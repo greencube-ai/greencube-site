@@ -1,4 +1,4 @@
-# Claude usage limit in 2026: the 5-hour and weekly limits, explained
+# Hit Claude's usage limit? When it resets + what to do now
 
 > How Claude's usage limits work in November 2026: a limit every 5 hours and one every week on Free, Pro and Max, no 5-hour limit on verified Ultra. What uses it up, when it resets, and what to do when you hit it.
 
