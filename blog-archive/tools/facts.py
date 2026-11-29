@@ -9,10 +9,11 @@ import re
 GC = re.compile(r'green\s?cube', re.I)
 
 PRICE_FIXES = [
-    # GreenCube was €8.99 / €9 at different times; it's €9.99 / US$9.99 now.
-    (r'€\s?8[.,]9[89]', '€9.99'),
-    (r'€\s?9(?![.,]?\d)', '€9.99'),
-    (r'\b9 euros\b', '9.99 euros'),
+    # GreenCube was €8.99 / €9 / €9.99 at different times; it's €19.99 / US$19.99 since 29 Nov 2026 (agent update).
+    (r'€\s?8[.,]9[89]', '€19.99'),
+    (r'€\s?9(?![.,]?\d)', '€19.99'),
+    (r'(?<![\d.,])9[.,]99 euros\b', '19.99 euros'),
+    (r'\b9 euros\b', '19.99 euros'),
 ]
 # "about $10" style wording only when the same sentence is about GreenCube
 ABOUT_10 = re.compile(r'\b(about|approximately|around|roughly) \$10\b( USD)?', re.I)
@@ -123,7 +124,7 @@ def fix_text(s):
         return re.sub(rx, r, s)
     for rx, rep in PRICE_FIXES:
         s = sub(rx, rep, s)
-    s = sub(ABOUT_10, 'US$9.99', s, only_gc=True)
+    s = sub(ABOUT_10, 'US$19.99', s, only_gc=True)
     # the refund window is 15 days since 2026-10-11 (terms §5); only inside sentences about a refund
     def refund15(m):
         a = max(s.rfind('.', 0, m.start()), s.rfind('>', 0, m.start()), s.rfind('"', 0, m.start()))
@@ -149,7 +150,7 @@ def fix_text(s):
     for old, new in HARDWARE_BLANKS:
         if old in s:
             changes.append((old[:40], new[:40])); s = s.replace(old, new)
-    s = s.replace('$9.99 USD', 'US$9.99')
+    s = s.replace('$19.99 USD', 'US$19.99').replace('$9.99 USD', 'US$19.99')
     n = len(re.findall(r'\bGreencube\b', s))
     if n: changes.append(('Greencube', 'GreenCube x%d' % n))
     s = re.sub(r'\bGreencube\b', 'GreenCube', s)
