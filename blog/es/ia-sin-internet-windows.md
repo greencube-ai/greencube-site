@@ -50,7 +50,7 @@ Esto sale de la web de cada app, comprobado el 21 de octubre de 2026. No hemos c
 
 | App | Windows | Precio | ¿Elige el modelo por ti? | Lee tus PDFs |
 | --- | --- | --- | --- | --- |
-| **GreenCube** | Windows 10 y 11 | 9,99 € una vez | Sí, según tu tarjeta y tu RAM | Sí |
+| **GreenCube** | Windows 10 y 11 | 19,99 € una vez | Sí, según tu tarjeta y tu RAM | Sí |
 | **LM Studio** | Necesita un procesador con AVX2 | Gratis | No, eliges tú de una lista | Sí |
 | **Jan** | Windows 10 o posterior | Gratis, código abierto | No | Sí |
 | **Ollama** | Windows; ventana de chat desde julio de 2025 | Gratis en tu PC | No | Sí |
@@ -99,4 +99,4 @@ No, pero ayuda mucho. En PCs gaming con una tarjeta de 6 GB o más medimos de 37
 
 ### ¿Hay alguna IA sin internet gratis para Windows?
 
-Sí: LM Studio, Jan, Ollama, GPT4All y AnythingLLM son gratis, y eliges y descargas tú el modelo. GreenCube cuesta 9,99 € una vez y elige por ti el modelo que encaja con tu PC.
+Sí: LM Studio, Jan, Ollama, GPT4All y AnythingLLM son gratis, y eliges y descargas tú el modelo. GreenCube cuesta 19,99 € una vez y elige por ti el modelo que encaja con tu PC.

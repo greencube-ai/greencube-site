@@ -59,7 +59,7 @@ All of these run online, so you upload your PDF to their site. The facts are fro
 | **NotebookLM** (Google) | Yes: flashcards and quizzes from your documents, exportable as CSV, citing the original text ([Google](https://support.google.com/notebooklm/answer/16958963?hl=en)) | Yes, to Google |
 | **SlideSpeak** | Yes, PDFs up to 50 pages, no account, exports to Anki or Quizlet ([SlideSpeak](https://slidespeak.co/free-tools/create-flashcards-from-pdf)) | Yes |
 | **Flashcards.world** | Up to 10 cards without signing up ([Flashcards.world](https://flashcards.world/pdf-to-flashcards/)) | Yes |
-| **GreenCube** (on your PC) | €9.99 once, no limits; it also chats, summarizes and answers questions about the chapter | **No**: everything stays on your computer |
+| **GreenCube** (on your PC) | €19.99 once, no limits; it also chats, summarizes and answers questions about the chapter | **No**: everything stays on your computer |
 
 If you don't mind uploading your notes to Google, NotebookLM is a very complete free option. If you'd rather they never left your computer, don't want limits, or study without a good connection, you need an AI on your own PC. We checked what each AI does with your uploads in [Which AI doesn't train on your chats?](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data)
 

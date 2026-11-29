@@ -46,7 +46,7 @@ If you mostly chat, ChatGPT Free is fine now that text is unlimited, and its mod
 
 If you study from PDFs and slides, that's where the cloud caps bite. An AI on your PC reads as many files as you give it, and if your PC has 12 GB of RAM it can make pictures without a counter too.
 
-If you want free and unlimited, LM Studio, Jan, Ollama and GPT4All cost nothing and have no limits, but you choose and download the model yourself. GreenCube costs €9.99 once, picks the model for your PC and makes pictures. All of them are compared in [12 offline AI apps](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+If you want free and unlimited, LM Studio, Jan, Ollama and GPT4All cost nothing and have no limits, but you choose and download the model yourself. GreenCube costs €19.99 once, picks the model for your PC and makes pictures. All of them are compared in [12 offline AI apps](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 Plans change often, so we re-read these help pages every month.
 
@@ -62,7 +62,7 @@ No cloud AI we checked. ChatGPT Free caps uploads without saying how many, Gemin
 
 ### Is there a free AI with no limits?
 
-For text chat, ChatGPT Free is now unlimited. For everything, files included, free apps that run AI on your PC (LM Studio, Jan, Ollama, GPT4All) have no limits, but you pick and download the model yourself; GreenCube is €9.99 once and also makes pictures.
+For text chat, ChatGPT Free is now unlimited. For everything, files included, free apps that run AI on your PC (LM Studio, Jan, Ollama, GPT4All) have no limits, but you pick and download the model yourself; GreenCube is €19.99 once and also makes pictures.
 
 ### Which AI makes unlimited pictures?
 

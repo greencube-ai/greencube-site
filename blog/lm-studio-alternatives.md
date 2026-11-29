@@ -34,7 +34,7 @@ PocketPal AI (iPhone and Android, MIT) and Atomic Chat (iPhone and Android, Apac
 
 ### You're on Windows and don't want to choose models
 
-This is the case I built GreenCube for. It reads your graphics card and RAM and downloads the AI that fits, then chats, reads PDFs and photos, makes flashcards and generates pictures, offline. It costs €9.99 once and runs on Windows 10 and 11. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+This is the case I built GreenCube for. It reads your graphics card and RAM and downloads the AI that fits, then chats, reads PDFs and photos, makes flashcards and generates pictures, offline. It costs €19.99 once and runs on Windows 10 and 11. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## The 9 alternatives, side by side
 
@@ -48,7 +48,7 @@ This is the case I built GreenCube for. It reads your graphics card and RAM and 
 | KoboldCpp ([GitHub](https://github.com/LostRuins/koboldcpp)) | Windows, Linux, Mac with Apple chip | AGPL-3.0, free; one .exe, chat in your browser | No | Text search; PDFs not stated |
 | PocketPal AI ([GitHub](https://github.com/a-ghorbani/pocketpal-ai)) | iPhone/iPad (iOS 15.1+), Android | MIT, free | No | Not stated |
 | Atomic Chat ([site](https://atomic.chat/offline-ai)) | Windows, macOS 13.6+, Linux; iPhone and Android | Apache 2.0, free | No | Yes: files and PDFs |
-| GreenCube ([site](https://greencube.app)) | Windows 10 and 11 | €9.99 (US$9.99) once; closed source | **Yes**, from your card and RAM | Yes: PDFs, notes, photos |
+| GreenCube ([site](https://greencube.app)) | Windows 10 and 11 | €19.99 (US$19.99) once; closed source | **Yes**, from your card and RAM | Yes: PDFs, notes, photos |
 
 Eight of the nine are free to try. If you want to know what each one sends online, from their privacy pages, see [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot). If you're leaving a self-hosted chat page rather than a desktop app, [Open WebUI alternatives](https://blog.greencube.app/blog/openwebui-alternatives) is the better list.
 
@@ -84,4 +84,4 @@ Yes, even for work, but it's closed source. On Windows it needs a processor with
 
 ### Is there an LM Studio alternative that picks the model for me?
 
-Yes, GreenCube (Windows 10 and 11, €9.99 once): it checks your graphics card and RAM and downloads the AI that fits, so there's no list of models. The free alternatives all let you pick one yourself, and expect you to.
+Yes, GreenCube (Windows 10 and 11, €19.99 once): it checks your graphics card and RAM and downloads the AI that fits, so there's no list of models. The free alternatives all let you pick one yourself, and expect you to.

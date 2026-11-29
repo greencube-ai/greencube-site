@@ -66,6 +66,18 @@
   `;
   document.head.appendChild(style);
 
+  // blog (and any page): <p class="send-pc" data-send-pc="URL"> becomes the line on phones, stays empty elsewhere
+  if (isPhone()) document.querySelectorAll('[data-send-pc]').forEach((p) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = T.link + ' →';
+    b.addEventListener('click', async () => {
+      if (window.gcMark) window.gcMark('send-pc');
+      await sendToPC(p.getAttribute('data-send-pc') || T.url);
+    });
+    p.append(T.line + ' ', b);
+  });
+
   // homepage: a phones-only line right under the main buttons
   const row = document.querySelector('.hero .cta-row');
   if (row && isPhone()) {

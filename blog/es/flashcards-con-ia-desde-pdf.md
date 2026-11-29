@@ -59,7 +59,7 @@ Todas funcionan en línea, así que subes tu PDF a su web. Los datos salen de su
 | **NotebookLM** (Google) | Sí: flashcards y cuestionarios a partir de tus documentos, exportables en CSV, citando el texto original ([Google](https://support.google.com/notebooklm/answer/16958963?hl=en)) | Sí, a Google |
 | **SlideSpeak** | Sí, PDF de hasta 50 páginas, sin cuenta, exporta a Anki o Quizlet ([SlideSpeak](https://slidespeak.co/free-tools/create-flashcards-from-pdf)) | Sí |
 | **Flashcards.world** | Hasta 10 tarjetas sin registrarte ([Flashcards.world](https://flashcards.world/pdf-to-flashcards/)) | Sí |
-| **GreenCube** (en tu PC) | 9,99 € una vez, sin límites; además chatea, resume y responde preguntas sobre el tema | **No**: todo se queda en tu ordenador |
+| **GreenCube** (en tu PC) | 19,99 € una vez, sin límites; además chatea, resume y responde preguntas sobre el tema | **No**: todo se queda en tu ordenador |
 
 Si no te importa subir tus apuntes a Google, NotebookLM es una opción gratis muy completa. Si prefieres que nunca salgan de tu ordenador, no quieres límites o estudias sin buena conexión, necesitas una IA en tu propio PC. Comprobamos qué hace cada IA con lo que subes en [¿Qué IA no entrena con tus chats?](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data)
 

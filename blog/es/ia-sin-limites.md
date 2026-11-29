@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/ia-sin-limites
 Published: 2026-10-23  
 Author: Hector Gras
 
-Para chatear con texto, ChatGPT gratis no tiene límite desde agosto de 2026. Para archivos, PDFs, imágenes y voz, todas las IAs en la nube que comprobamos ponen un tope. La única IA sin ningún límite de uso es la que funciona en tu propio PC, porque no hay un servidor contando lo que haces. El precio es la velocidad: la marca tu PC.
+Para chatear con texto, ChatGPT gratis no tiene límite de mensajes desde agosto de 2026. Para archivos, PDFs, imágenes y voz, todas las IAs en la nube que comprobamos ponen un tope. La única IA sin ningún límite de uso es la que funciona en tu propio PC, porque no hay un servidor contando lo que haces. El precio es la velocidad: la marca tu PC.
 
 Esta página trata de límites de uso, es decir, cuántos mensajes, archivos e imágenes tienes, no de filtros de contenido. Yo hago GreenCube, una de las opciones para PC que verás abajo, así que tenlo en cuenta cuando doy mi opinión.
 
@@ -21,6 +21,10 @@ Esta página trata de límites de uso, es decir, cuántos mensajes, archivos e i
 | GreenCube (en tu PC) | Sin límite | Sin límite | Sin límite (necesita 12 GB de RAM) | Sí |
 
 Las filas de la nube salen de las páginas de ayuda de cada empresa: OpenAI ([plan gratuito](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq)) y Google ([Gemini](https://support.google.com/gemini/answer/14903178?hl=en), [NotebookLM](https://support.google.com/notebooklm/answer/16213268?hl=en)). Cuando una página no da un número, hemos puesto "sin comprobar" o "sin número publicado" en vez de adivinar. ChatGPT tiene su propia página: [los límites de ChatGPT gratis en 2026](https://blog.greencube.app/blog/chatgpt-free-limits).
+
+## ¿Qué IA no tiene límite de imágenes?
+
+Ninguna en la nube con un plan gratis: ChatGPT gratis limita las imágenes sin publicar el número, y los demás generadores de imágenes en la nube también ponen un tope a las gratis. Una IA que crea las imágenes en tu propio PC no tiene contador. En nuestras pruebas, GreenCube creó una imagen de 512×512 en 8 a 89 segundos en PCs gaming y en unos 2 a 2,5 minutos en un portátil de 16 GB, tantas como quieras. Necesita 12 GB de RAM.
 
 ## Por qué la nube tiene límites y tu PC no
 
@@ -46,7 +50,7 @@ Si sobre todo chateas, ChatGPT gratis te sirve ahora que el texto es ilimitado, 
 
 Si estudias con PDFs y diapositivas, ahí es donde aprietan los límites de la nube. Una IA en tu PC lee todos los archivos que le des, y si tu PC tiene 12 GB de RAM también puede crear imágenes sin contador.
 
-Si lo quieres gratis e ilimitado, LM Studio, Jan, Ollama y GPT4All no cuestan nada y no tienen límites, pero el modelo lo eliges y lo descargas tú. GreenCube cuesta 9,99 € una vez, elige el modelo para tu PC y crea imágenes. Todas están comparadas en [12 apps de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+Si lo quieres gratis e ilimitado, LM Studio, Jan, Ollama y GPT4All no cuestan nada y no tienen límites, pero el modelo lo eliges y lo descargas tú. GreenCube cuesta 19,99 € una vez, elige el modelo para tu PC y crea imágenes. Todas están comparadas en [12 apps de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 Los planes cambian a menudo, así que volvemos a leer estas páginas de ayuda cada mes.
 
@@ -62,7 +66,7 @@ Ninguna de las IAs en la nube que comprobamos: ChatGPT gratis limita las subidas
 
 ### ¿Hay una IA gratis sin límites?
 
-Para chatear con texto, ChatGPT gratis ya no tiene límite. Para todo, archivos incluidos, las apps gratis que ejecutan la IA en tu PC (LM Studio, Jan, Ollama, GPT4All) no tienen límites de uso; eliges y descargas tú el modelo. GreenCube cuesta 9,99 € una vez y además crea imágenes.
+Para chatear con texto, ChatGPT gratis ya no tiene límite. Para todo, archivos incluidos, las apps gratis que ejecutan la IA en tu PC (LM Studio, Jan, Ollama, GPT4All) no tienen límites de uso; eliges y descargas tú el modelo. GreenCube cuesta 19,99 € una vez y además crea imágenes.
 
 ### ¿Qué IA crea imágenes sin límite?
 

@@ -45,7 +45,7 @@ If you want a window and a model browser, LM Studio lets you browse, download an
 
 If you have an Intel Mac, the decision is made for you. LM Studio won't install, and Ollama runs on the processor only, so expect it to be slow.
 
-And if you don't want to choose models at all, that's the gap GreenCube fills. It's for Windows, costs €9.99 once, and reads your card and RAM to pick the model that fits. There are more options in [LM Studio alternatives](https://blog.greencube.app/blog/lm-studio-alternatives).
+And if you don't want to choose models at all, that's the gap GreenCube fills. It's for Windows, costs €19.99 once, and reads your card and RAM to pick the model that fits. There are more options in [LM Studio alternatives](https://blog.greencube.app/blog/lm-studio-alternatives).
 
 ## FAQ
 
@@ -59,7 +59,7 @@ Ollama is open source (MIT) and built around a command line and a local API, wit
 
 ### Which is better for beginners, Ollama or LM Studio?
 
-LM Studio, if you want to browse and download models in a window; Ollama is simpler for developers who want a background service and an API. If you'd rather not pick a model at all, GreenCube (Windows, €9.99 once) picks one for your PC.
+LM Studio, if you want to browse and download models in a window; Ollama is simpler for developers who want a background service and an API. If you'd rather not pick a model at all, GreenCube (Windows, €19.99 once) picks one for your PC.
 
 ### Does Ollama or LM Studio work on an Intel Mac?
 

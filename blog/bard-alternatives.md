@@ -48,7 +48,7 @@ Every cloud assistant above, Gemini included, needs internet and sends your chat
 | 16 GB laptop, no graphics card | **14–18** tokens/s |
 | Gaming PC with a 6 GB+ card | **37–76** tokens/s on most cards |
 
-LM Studio, Jan and Ollama are free, and you pick the model. GreenCube (Windows, €9.99 once) picks the model for your PC and also reads PDFs and photos and makes pictures.
+LM Studio, Jan and Ollama are free, and you pick the model. GreenCube (Windows, €19.99 once) picks the model for your PC and also reads PDFs and photos and makes pictures.
 
 The trade-off is real. Models small enough for a PC are good for studying, writing and everyday questions, but the biggest cloud models are still stronger on the hardest problems, and an offline AI doesn't know today's news. You can compare the apps in [12 offline AI chatbots, checked](https://blog.greencube.app/blog/best-offline-ai-chatbot), and see what your card can do in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
 
@@ -76,4 +76,4 @@ On a free personal account, Claude trains only if you allow it, and Gemini only 
 
 ### Is there a free Bard alternative with no limits?
 
-ChatGPT Free comes close: unlimited text chats since August 2026, though files and pictures are limited. Apps that run AI on your own PC have no usage limits at all, because no server counts your messages: LM Studio, Jan and Ollama are free, and GreenCube is €9.99 once.
+ChatGPT Free comes close: unlimited text chats since August 2026, though files and pictures are limited. Apps that run AI on your own PC have no usage limits at all, because no server counts your messages: LM Studio, Jan and Ollama are free, and GreenCube is €19.99 once.

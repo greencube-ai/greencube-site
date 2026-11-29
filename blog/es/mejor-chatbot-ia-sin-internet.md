@@ -25,7 +25,7 @@ GreenCube también está en esta lista, y la hago yo, así que no he puesto las 
 | Open WebUI ([web](https://github.com/open-webui/open-webui)) | Donde haya Docker o Python 3.11; también app de escritorio | Gratis si lo alojas tú; licencia propia (mantener su marca a partir de 50 usuarios) ([licencia](https://github.com/open-webui/open-webui/blob/main/LICENSE)) | Chat en el navegador; normalmente encima de un motor como Ollama | Sí ([documentación](https://docs.openwebui.com/getting-started/)) | No lo dice |
 | llama.cpp ([web](https://github.com/ggml-org/llama.cpp)) | Windows, macOS, Linux; se puede compilar para Android | Gratis, código abierto (MIT) | Línea de comandos; su servidor incluye una página de chat en el navegador | No lo dice | Sí, marcado como experimental |
 | PocketPal AI ([web](https://github.com/a-ghorbani/pocketpal-ai)) | iPhone/iPad (iOS 15.1+), Android | Gratis, código abierto (MIT); extras opcionales dentro de la app | App de móvil | No lo dice | Admite modelos de visión (notas de la app) |
-| GreenCube ([web](https://greencube.app)) | Windows 10 y 11 | 9,99 € (9,99 US$) una vez, sin límites. Código cerrado | App de escritorio con ventana de chat; elige y descarga la IA que encaja con tu PC | Sí: PDF, apuntes, contratos | Sí: fotos y capturas de pantalla; además crea imágenes |
+| GreenCube ([web](https://greencube.app)) | Windows 10 y 11 | 19,99 € (19,99 US$) una vez, sin límites. Código cerrado | App de escritorio con ventana de chat; elige y descarga la IA que encaja con tu PC | Sí: PDF, apuntes, contratos | Sí: fotos y capturas de pantalla; además crea imágenes |
 
 ## Qué significa de verdad "sin internet"
 
@@ -57,7 +57,7 @@ Esto sale de la página de privacidad o la documentación de cada app, resumido 
 
 ### Usas Windows y no quieres elegir modelos
 
-Esta es la persona para la que hice GreenCube. Mira tu tarjeta gráfica y tu memoria y descarga la IA que encaja, así que no hay nada que elegir. Lee PDF y fotos, hace tarjetas de estudio y guías de estudio, y genera imágenes, por 9,99 € una vez. Si prefieres no pagar y no te importa elegir un modelo de una lista, LM Studio, Jan y [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) son apps de escritorio gratuitas. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+Esta es la persona para la que hice GreenCube. Mira tu tarjeta gráfica y tu memoria y descarga la IA que encaja, así que no hay nada que elegir. Lee PDF y fotos, hace tarjetas de estudio y guías de estudio, y genera imágenes, por 19,99 € una vez. Si prefieres no pagar y no te importa elegir un modelo de una lista, LM Studio, Jan y [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) son apps de escritorio gratuitas. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ### Usas Mac
 
@@ -95,7 +95,7 @@ Y el trabajo lo hace tu dispositivo. En un portátil de 8 GB escribe más o meno
 
 ### ¿Cuál es el mejor chatbot de IA sin internet?
 
-No hay uno mejor para todos. Gratis en el ordenador, eligiendo tú el modelo: LM Studio, Jan, Ollama o GPT4All. En el móvil: PocketPal AI o Atomic Chat. Para programadores: Ollama, llama.cpp o KoboldCpp. GreenCube (Windows, 9,99 € una vez) elige sola la IA que encaja con tu PC y además crea imágenes.
+No hay uno mejor para todos. Gratis en el ordenador, eligiendo tú el modelo: LM Studio, Jan, Ollama o GPT4All. En el móvil: PocketPal AI o Atomic Chat. Para programadores: Ollama, llama.cpp o KoboldCpp. GreenCube (Windows, 19,99 € una vez) elige sola la IA que encaja con tu PC y además crea imágenes.
 
 ### ¿De verdad funcionan sin internet?
 
@@ -103,7 +103,7 @@ Sí, una vez descargado el modelo. Necesitas internet para esa primera descarga 
 
 ### ¿Hay algún chatbot de IA sin internet gratis?
 
-Sí. LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Atomic Chat, KoboldCpp, llama.cpp y PocketPal AI son gratis, y Msty tiene un plan gratuito. De las 12 que comprobamos, solo GreenCube no tiene versión gratis (9,99 € una vez).
+Sí. LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Atomic Chat, KoboldCpp, llama.cpp y PocketPal AI son gratis, y Msty tiene un plan gratuito. De las 12 que comprobamos, solo GreenCube no tiene versión gratis (19,99 € una vez).
 
 ### ¿Puede una IA sin internet leer mis PDF?
 

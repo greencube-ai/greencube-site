@@ -109,7 +109,7 @@ Antes de comprar nada, mira lo que tienes. Pulsa Ctrl + Mayús + Esc, entra en R
 
 Si tu portátil tiene 16 GB, lo más probable es que ya te sirva para estudiar con IA. Si tiene 8 GB, también funciona, cerrando el navegador antes. El disco casi no importa: Cube 4B ocupa 4,2 GB.
 
-GreenCube hace una prueba de velocidad al arrancar para decidir si usa el procesador, los gráficos o la tarjeta, y elige Cube 2B o Cube 4B según lo que quepa en tu portátil. Cuesta 9,99 € una vez y, después de instalarla, funciona sin internet. Si con lo que tienes se te queda corto, sabrás exactamente qué te falta antes de gastar dinero.
+GreenCube hace una prueba de velocidad al arrancar para decidir si usa el procesador, los gráficos o la tarjeta, y elige Cube 2B o Cube 4B según lo que quepa en tu portátil. Cuesta 19,99 € una vez y, después de instalarla, funciona sin internet. Si con lo que tienes se te queda corto, sabrás exactamente qué te falta antes de gastar dinero.
 
 ## FAQ
 

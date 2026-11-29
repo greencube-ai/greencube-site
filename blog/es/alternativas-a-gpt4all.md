@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/alternativas-a-gpt4all
 Published: 2026-10-23  
 Author: Hector Gras
 
-La última versión de escritorio de GPT4All, la v3.10.0, salió el 25 de febrero de 2025, y cuando lo comprobamos en octubre de 2026 no había salido nada más nuevo. Sigue funcionando, pero no le llegan modelos nuevos ni correcciones. El sustituto de código abierto más parecido es Jan. Si sobre todo usabas LocalDocs para chatear con tus archivos, mira AnythingLLM. En Windows, si prefieres no elegir modelos, está GreenCube (9,99 € una vez).
+La última versión de escritorio de GPT4All, la v3.10.0, salió el 25 de febrero de 2025, y cuando lo comprobamos en octubre de 2026 no había salido nada más nuevo. Sigue funcionando, pero no le llegan modelos nuevos ni correcciones. El sustituto de código abierto más parecido es Jan. Si sobre todo usabas LocalDocs para chatear con tus archivos, mira AnythingLLM. En Windows, si prefieres no elegir modelos, está GreenCube (19,99 € una vez).
 
 Yo hago GreenCube, así que ten eso en cuenta al leer mi opinión. Todo lo que digo de las demás apps sale de sus propias webs, documentación y páginas de GitHub, y no las hemos medido unas contra otras.
 
@@ -28,7 +28,7 @@ AnythingLLM (MIT) gira en torno a chatear con documentos. Lee PDF, TXT y DOCX, f
 
 ### Windows, sin elegir modelos
 
-GreenCube mira tu tarjeta gráfica y tu RAM y descarga la IA que encaja. Luego responde preguntas sobre tus PDF, hace guías de estudio y tarjetas, lee fotos y hace imágenes, sin internet. Cuesta 9,99 € una vez y funciona en Windows 10 y 11. En [nuestra prueba con PDF](https://blog.greencube.app/blog/ai-to-study-from-pdf) acertó 11 de 12 preguntas sobre documentos largos, en unos 15 segundos cada una, en un portátil de 16 GB.
+GreenCube mira tu tarjeta gráfica y tu RAM y descarga la IA que encaja. Luego responde preguntas sobre tus PDF, hace guías de estudio y tarjetas, lee fotos y hace imágenes, sin internet. Cuesta 19,99 € una vez y funciona en Windows 10 y 11. En [nuestra prueba con PDF](https://blog.greencube.app/blog/ai-to-study-from-pdf) acertó 11 de 12 preguntas sobre documentos largos, en unos 15 segundos cada una, en un portátil de 16 GB.
 
 ### Un Mac con chip Intel
 
@@ -51,7 +51,7 @@ Sacado de la web, la documentación o la página de GitHub de cada app, comproba
 | **Msty** | Windows 10/11, macOS 11+, Linux | Plan gratis; Aurum 149 $ al año o 349 $ una vez | Knowledge Stacks | Dice que no hay analítica de producto ni telemetría ([privacidad](https://msty.ai/privacy/)) |
 | **KoboldCpp** | Windows, Linux, Mac (chip de Apple) | AGPL-3.0, gratis; un solo .exe | Búsqueda en textos; PDF no indicado | No menciona telemetría |
 | **Atomic Chat** | Windows, macOS 13.6+, Linux; iPhone y Android | Apache 2.0, gratis | Archivos y PDF | Su política niega la telemetría y a la vez menciona estadísticas de PostHog ([privacidad](https://atomic.chat/privacy)) |
-| **GreenCube** | Windows 10 y 11 | 9,99 € una vez; código cerrado | PDF, apuntes, fotos | "Nunca recibimos tus chats, archivos, recuerdos ni imágenes"; la búsqueda Online empieza apagada cada vez ([privacidad](https://legal.greencube.app/privacy)) |
+| **GreenCube** | Windows 10 y 11 | 19,99 € una vez; código cerrado | PDF, apuntes, fotos | "Nunca recibimos tus chats, archivos, recuerdos ni imágenes"; la búsqueda Online empieza apagada cada vez ([privacidad](https://legal.greencube.app/privacy)) |
 
 La comparativa completa, con apps para el móvil y lo que cada una envía a internet, está en [nuestra comparativa de 12 chatbots de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot). ¿Lo que dejas es LM Studio? Mira [alternativas a LM Studio](https://blog.greencube.app/blog/lm-studio-alternatives).
 
@@ -71,7 +71,7 @@ Su página de versiones en GitHub muestra la v3.10.0, publicada el 25 de febrero
 
 ### ¿Cuál es la mejor alternativa a GPT4All?
 
-Para una app de escritorio gratis y de código abierto como GPT4All, Jan (Apache 2.0) es la más parecida. Para chatear con tus documentos como en LocalDocs, AnythingLLM (MIT) está hecha justo para eso. En Windows, GreenCube (9,99 € una vez) elige el modelo por ti y lee PDF y fotos.
+Para una app de escritorio gratis y de código abierto como GPT4All, Jan (Apache 2.0) es la más parecida. Para chatear con tus documentos como en LocalDocs, AnythingLLM (MIT) está hecha justo para eso. En Windows, GreenCube (19,99 € una vez) elige el modelo por ti y lee PDF y fotos.
 
 ### ¿Hay alguna alternativa gratis a GPT4All?
 

@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/openwebui-alternatives
 Published: 2026-09-15 · Updated: 2026-10-21  
 Author: Hector Gras
 
-The best Open WebUI alternative depends on why you're leaving it. For a self-hosted chat page for a team, LibreChat (MIT, Docker) is the closest swap, and Onyx adds search across your company's documents. If it's just you on one computer and you'd rather skip Docker and a separate engine, LM Studio, Jan and text-generation-webui run models themselves, and Msty brings local engines and cloud models together in one desktop app.
+The best Open WebUI (OpenWebUI) alternative depends on why you're leaving it. For a self-hosted chat page for a team, LibreChat (MIT, Docker) is the closest swap, and Onyx adds search across your company's documents. If it's just you on one computer and you'd rather skip Docker and a separate engine, LM Studio, Jan and text-generation-webui run models themselves, and Msty brings local engines and cloud models together in one desktop app.
 
 I make GreenCube, which is one of the eleven, so I haven't ranked them. Every fact comes from the project's own website, docs, pricing page or licence, read on 21 October 2026 and linked in each row. Where a page doesn't say, we wrote "not stated", and we haven't benchmarked the apps against each other.
 
@@ -32,7 +32,7 @@ The second is setup: a server, Docker or a Python environment, plus a separate e
 | Msty ([site](https://msty.ai/products/studio/)) | Desktop app that brings local engines and cloud models together | Free plan; Aurum $149 a year or $349 once ([pricing](https://msty.ai/pricing)); licence not stated | Installer for Windows, Mac, Linux | Uses local engines (MLX, llama.cpp, Ollama) and hosted providers | Yes, Knowledge Stacks |
 | text-generation-webui (now "textgen", [GitHub](https://github.com/oobabooga/textgen)) | Local web UI for models, with an OpenAI/Anthropic-compatible API | AGPL-3.0, free | Portable build: unzip and run; or one-click scripts, Conda, Docker | Yes: llama.cpp, ExLlamaV3, Transformers and others | Yes: PDF, DOCX and text attachments |
 | llama.cpp server ([GitHub](https://github.com/ggml-org/llama.cpp)) | The engine itself; its server includes a browser chat page | MIT, free | Install script, prebuilt binaries, Docker or build from source | Yes | Not stated |
-| GreenCube ([site](https://greencube.app)) | Desktop app for one person: chat, study from PDFs, code, pictures | €9.99 once; closed source | Installer for Windows 10 and 11; no server or Docker | Yes, and picks the model that fits your PC | Yes: PDFs, notes, photos |
+| GreenCube ([site](https://greencube.app)) | Desktop app for one person: chat, study from PDFs, code, pictures | €19.99 once; closed source | Installer for Windows 10 and 11; no server or Docker | Yes, and picks the model that fits your PC | Yes: PDFs, notes, photos |
 
 Where pages disagreed, we went with the licence file. LobeHub is the example: its README badge says Apache 2.0, but its LICENSE file adds conditions. We re-check these pages every month and update the date at the top.
 
@@ -44,7 +44,7 @@ LibreChat is the closest swap. It has an MIT licence, runs in Docker, comes with
 
 ### Just you, on one computer, no Docker
 
-LM Studio and Jan install like normal apps and run the models themselves, and both can serve a local OpenAI-style API for other tools. Msty mixes local engines and cloud models. GreenCube, the one I make, is for Windows: it picks and downloads the model that fits your PC, reads PDFs and photos and makes pictures, for €9.99 once.
+LM Studio and Jan install like normal apps and run the models themselves, and both can serve a local OpenAI-style API for other tools. Msty mixes local engines and cloud models. GreenCube, the one I make, is for Windows: it picks and downloads the model that fits your PC, reads PDFs and photos and makes pictures, for €19.99 once.
 
 ### You like tinkering and want full control
 
@@ -70,7 +70,7 @@ Each card's numbers are in [Can my PC run AI?](https://blog.greencube.app/blog/c
 
 ### What is the best Open WebUI alternative?
 
-It depends why you're leaving. For a self-hosted team chat page: LibreChat (MIT, Docker); for searching company documents: Onyx; for one person on one computer with no Docker: LM Studio, Jan, Msty or text-generation-webui, which run the models themselves. GreenCube (Windows, €9.99 once) picks the model for your PC by itself.
+It depends why you're leaving. For a self-hosted team chat page: LibreChat (MIT, Docker); for searching company documents: Onyx; for one person on one computer with no Docker: LM Studio, Jan, Msty or text-generation-webui, which run the models themselves. GreenCube (Windows, €19.99 once) picks the model for your PC by itself.
 
 ### Is Open WebUI still open source?
 

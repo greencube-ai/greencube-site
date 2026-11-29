@@ -34,7 +34,7 @@ PocketPal AI (iPhone y Android, MIT) y Atomic Chat (iPhone y Android, Apache 2.0
 
 ### Usas Windows y no quieres elegir modelos
 
-Este es el caso para el que hice GreenCube. Lee tu tarjeta gráfica y tu RAM y descarga la IA que encaja, y luego chatea, lee PDF y fotos, hace tarjetas de estudio y genera imágenes, sin internet. Cuesta 9,99 € una vez y funciona en Windows 10 y 11. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+Este es el caso para el que hice GreenCube. Lee tu tarjeta gráfica y tu RAM y descarga la IA que encaja, y luego chatea, lee PDF y fotos, hace tarjetas de estudio y genera imágenes, sin internet. Cuesta 19,99 € una vez y funciona en Windows 10 y 11. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## Las 9 alternativas, una al lado de otra
 
@@ -48,7 +48,7 @@ Este es el caso para el que hice GreenCube. Lee tu tarjeta gráfica y tu RAM y d
 | KoboldCpp ([GitHub](https://github.com/LostRuins/koboldcpp)) | Windows, Linux, Mac con chip de Apple | AGPL-3.0, gratis; un solo .exe, chat en el navegador | No | Búsqueda en texto; PDF no lo dice |
 | PocketPal AI ([GitHub](https://github.com/a-ghorbani/pocketpal-ai)) | iPhone/iPad (iOS 15.1+), Android | MIT, gratis | No | No lo dice |
 | Atomic Chat ([web](https://atomic.chat/offline-ai)) | Windows, macOS 13.6+, Linux; iPhone y Android | Apache 2.0, gratis | No | Sí: archivos y PDF |
-| GreenCube ([web](https://greencube.app)) | Windows 10 y 11 | 9,99 € (9,99 US$) una vez; código cerrado | **Sí**, según tu tarjeta y tu RAM | Sí: PDF, apuntes, fotos |
+| GreenCube ([web](https://greencube.app)) | Windows 10 y 11 | 19,99 € (19,99 US$) una vez; código cerrado | **Sí**, según tu tarjeta y tu RAM | Sí: PDF, apuntes, fotos |
 
 Ocho de las nueve se pueden probar gratis. Si quieres saber qué envía cada una a internet, según sus páginas de privacidad, mira [nuestra comparativa de 12 chatbots de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot). Si lo que dejas es una página de chat autoalojada y no una app de escritorio, [alternativas a Open WebUI](https://blog.greencube.app/blog/openwebui-alternatives) es la lista que te sirve.
 
@@ -84,4 +84,4 @@ Sí, también para el trabajo, pero es de código cerrado. En Windows necesita u
 
 ### ¿Hay alguna alternativa a LM Studio que elija el modelo por mí?
 
-GreenCube (Windows 10 y 11, 9,99 € una vez) mira tu tarjeta gráfica y tu RAM y descarga la IA que encaja, así que no hay lista de modelos que elegir. Las alternativas gratis te dejan, y te piden, elegir el modelo tú.
+GreenCube (Windows 10 y 11, 19,99 € una vez) mira tu tarjeta gráfica y tu RAM y descarga la IA que encaja, así que no hay lista de modelos que elegir. Las alternativas gratis te dejan, y te piden, elegir el modelo tú.

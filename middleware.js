@@ -47,10 +47,11 @@ function next() {
   return new Response(null, { headers: { 'x-middleware-next': '1' } });
 }
 
-// Our price (9.99) and the usual paid plan (20 a month), written in euros, rewritten in dollars in the same spot.
+// Our price (14.99 launch, 19.99 from 1 Dec 2026; 9.99 kept for old copies) and the usual paid plan (20 a month),
+// written in euros, rewritten in dollars in the same spot.
 // "$" in English; "US$" in other languages, where "$" alone can mean a local peso. A price followed by "(" already
 // has its dollar price next to it.
-const AMOUNT = '(?:9[.,]99|20)(?![\\d.,]\\d)';
+const AMOUNT = '(?:1[49][.,]99|9[.,]99|20)(?![\\d.,]\\d)';
 const SEP = '(&nbsp;|\\u00a0| )?';
 const NOT_BOTH = '(?!(?:\\s|&nbsp;)*\\()';
 const BEFORE = new RegExp(`(?:€|&euro;)${SEP}(${AMOUNT})${NOT_BOTH}`, 'g');
@@ -65,9 +66,12 @@ export function toDollars(html, lang) {
     .replace(/currency: 'EUR'/g, "currency: 'USD'");
 }
 
-// "≈ £8.34", "≈ ₹1,040", "≈ ¥1,760": 9.99 euros in the visitor's currency, rounded so it reads as an estimate.
+// The price in euros the big number shows (keep in step with /buy): 14.99 until 30 Nov 2026, then 19.99.
+const PRICE_EUR = 19.99;
+
+// "≈ £12.51", "≈ ₹1,560", "≈ ¥2,640": the price in the visitor's currency, rounded so it reads as an estimate.
 export function approx(lang, currency) {
-  const v = 9.99 * EUR_RATE[currency];
+  const v = PRICE_EUR * EUR_RATE[currency];
   const n = v >= 1000 ? Math.round(v / 10 ** (Math.floor(Math.log10(v)) - 2)) * 10 ** (Math.floor(Math.log10(v)) - 2)
           : v >= 100 ? Math.round(v) : Math.round(v * 100) / 100;
   const fmt = (loc) => new Intl.NumberFormat(loc, {
@@ -85,6 +89,6 @@ export function approx(lang, currency) {
 export function withLocal(html, lang, currency) {
   const text = approx(lang, currency);
   const note = 'Approximate. Stripe shows the exact amount in your currency at checkout.';
-  return html.replace(/(<span class="amount"><span class="cur">€<\/span>9[.,]99<\/span>)/g, (m) =>
+  return html.replace(/(<span class="amount"><span class="cur">€<\/span>(?:1[49]|9)[.,]99<\/span>)/g, (m) =>
     `${m}<span class="approx" title="${note}" style="display:block;font-size:.34em;font-weight:500;letter-spacing:0;opacity:.72;margin-top:.15em;white-space:nowrap">≈ ${text}</span>`);
 }

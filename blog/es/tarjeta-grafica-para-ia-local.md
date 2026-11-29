@@ -99,7 +99,7 @@ Antes de gastarte 500 € en una gráfica, mira lo que tienes. Pulsa Ctrl + May�
 
 Lo más probable es que te baste. Una tarjeta de 6 GB de hace unos años ya escribe varias veces más rápido de lo que lees, y sin tarjeta un PC de 16 GB va de sobra para estudiar y escribir. Las imágenes son lo único donde una tarjeta potente cambia de verdad la experiencia: de unos 2 minutos y medio en un portátil a menos de 30 segundos en una RTX 3060 ([cuánto tarda una imagen](https://blog.greencube.app/blog/es/generar-imagenes-ia-local)).
 
-GreenCube funciona con tarjeta y sin ella. Al arrancar hace una prueba de velocidad para decidir si usa la tarjeta o el procesador, y elige Cube 2B o Cube 4B según lo que quepa en tu PC. Cuesta 9,99 € una vez y, después de instalarla, funciona sin internet. Si con lo que tienes se te queda corto, entonces sabrás qué te falta y podrás comprar con datos, no a ciegas.
+GreenCube funciona con tarjeta y sin ella. Al arrancar hace una prueba de velocidad para decidir si usa la tarjeta o el procesador, y elige Cube 2B o Cube 4B según lo que quepa en tu PC. Cuesta 19,99 € una vez y, después de instalarla, funciona sin internet. Si con lo que tienes se te queda corto, entonces sabrás qué te falta y podrás comprar con datos, no a ciegas.
 
 ## FAQ
 

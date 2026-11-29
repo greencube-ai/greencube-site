@@ -93,4 +93,4 @@ Want the bigger picture? [AI & the planet](https://greencube.app/ai-environmenta
 
 ## No cooling tower for your questions.
 
-[Get GreenCube, €9.99 →](https://greencube.app/buy) [AI & the planet](https://greencube.app/ai-environmental-impact)
+[Get GreenCube, €19.99 →](https://greencube.app/buy) [AI & the planet](https://greencube.app/ai-environmental-impact)

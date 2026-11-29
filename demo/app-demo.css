@@ -211,3 +211,235 @@
 
 .gd-wrap { position: relative; width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
 .gd-wrap > .gd-win { width: 100%; }
+
+/* the agent jobs (tidy a folder, school email): a plan or a draft, nothing happens until the click */
+.gd-plan, .gd-draft { margin-top: 10px; border: 1px solid var(--line); background: #FBF8F1; border-radius: 12px; padding: 12px 14px; max-width: 430px; }
+.gp-h { font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+.gd-plan ul { list-style: none; margin: 0; padding: 0; }
+.gd-plan li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px dashed var(--line); font-size: 13px; }
+.gd-plan li b { font-variant-numeric: tabular-nums; }
+.gp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; }
+.gp-go { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 15px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; cursor: pointer; }
+.gp-no { font: inherit; font-size: 13px; padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(31,30,27,.25); background: none; color: var(--ink); cursor: pointer; }
+.gp-go:hover { filter: brightness(1.25); } .gp-no:hover { background: #fff; }
+.gp-busy { color: var(--mute); }
+.gp-ok { color: #2F6B45; font-weight: 600; }
+.gp-bar { flex-basis: 100%; height: 4px; border-radius: 4px; background: rgba(31,30,27,.08); overflow: hidden; }
+.gp-bar i { display: block; height: 100%; width: 0; background: var(--moss); animation: gp-fill 1.4s ease forwards; }
+@keyframes gp-fill { to { width: 100%; } }
+.gm-to { font-size: 12.5px; color: var(--mute); }
+.gm-sub { font-size: 13px; font-weight: 600; margin-top: 2px; }
+.gd-draft p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; }
+
+/* ---- 21 Nov polish: title bar, turtle avatar, typed answers, drawn agent jobs ---- */
+.gd-win { grid-template-rows: 34px minmax(0, 1fr);
+  box-shadow: 0 1px 2px rgba(31,30,27,.06), 0 10px 26px -10px rgba(72,82,47,.22), 0 44px 90px -34px rgba(72,82,47,.42); }
+.gd-title { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; height: 34px; padding-left: 14px;
+  background: #DDD6C9; border-bottom: 1px solid var(--line); font-size: 12px; color: #5E5A52; user-select: none; }
+.gt-name { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.gt-name i { width: 11px; height: 11px; border: 1.5px solid var(--ink); border-radius: 3px; }
+.gt-ctl { display: flex; height: 100%; }
+.gt-ctl > span { width: 46px; display: grid; place-items: center; color: #3A3832; transition: background .15s; }
+.gt-ctl > span:hover { background: rgba(31,30,27,.07); }
+.gt-ctl > span.x:hover { background: #C42B1C; color: #fff; }
+.gt-ctl svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1; }
+/* GreenCube's answers carry the turtle */
+.gd-msg.a { position: relative; padding-left: 40px; }
+.gd-msg.a::before { content: ""; position: absolute; left: 0; top: -3px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(31,30,27,.14);
+  background: #E4ECD4 url("/img/turtle.svg") 55% 60% / 24px no-repeat; }
+.gd-wait { display: none !important; }
+.gd-popin { animation: gd-in .35s ease both; }
+/* tidy: a pile of files above 5 folders; Tidy it sends each file into its folder */
+.gd-plan { max-width: 470px; padding: 14px 16px; }
+.gp-h { display: flex; align-items: center; gap: 6px; }
+.gp-pile { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; margin: 6px 0 12px; border-radius: 10px; background: #F1ECE2; border: 1px dashed rgba(31,30,27,.18); }
+.gp-file { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #FFFDF7; border: 1px solid rgba(31,30,27,.14); font-size: 15px;
+  transition: transform .65s cubic-bezier(.5,0,.2,1), opacity .65s ease; will-change: transform; }
+.gp-folders { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.gp-f { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 9px 9px 8px; border-radius: 10px; background: var(--c); border: 1px solid rgba(31,30,27,.22); min-width: 0; }
+.gp-f .gp-fi { font-size: 15px; }
+.gp-f b { font-size: 11.5px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.gp-f i { font-style: normal; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.gp-f.got { animation: gp-got .45s cubic-bezier(.2,.9,.3,1.4); }
+@keyframes gp-got { 40% { transform: scale(1.08); } }
+/* email: an inbox with faces */
+.gd-inbox { margin-top: 10px; max-width: 470px; border: 1px solid var(--line); border-radius: 12px; background: #FBF8F1; overflow: hidden; }
+.gx-row { display: flex; gap: 11px; align-items: flex-start; padding: 11px 14px; }
+.gx-row + .gx-row { border-top: 1px solid var(--line); }
+.gx-av { flex: 0 0 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--c); border: 1px solid rgba(31,30,27,.18); font-size: 12px; font-weight: 700; }
+.gx-row b { display: block; font-size: 13px; }
+.gx-row p { margin: 1px 0 0; font-size: 13px; line-height: 1.45; color: #4E4A43; }
+.gd-draft { max-width: 470px; padding: 0; overflow: hidden; }
+.gd-draft .gm-to, .gd-draft .gm-sub { padding: 9px 14px; border-bottom: 1px solid var(--line); margin: 0; }
+.gd-draft p { padding: 0 14px; }
+.gd-draft .gp-acts { padding: 0 14px 12px; justify-content: flex-end; }
+@media (max-width: 860px) { .gp-folders { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gd-msg.a { padding-left: 34px; } .gd-msg.a::before { width: 24px; height: 24px; background-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .gp-file { transition: none; } .gp-f.got { animation: none; } }
+.gd-plan { max-width: 530px; }
+.gp-f b { overflow-wrap: normal; word-break: normal; hyphens: auto; font-size: 11.5px; }
+.gd-msg.a::before { background-position: center; background-size: 21px; }
+
+/* ---- tours: the screen before anything runs ---- */
+.gd-tour { position: absolute; inset: 34px 0 0 0; z-index: 20; display: none; place-items: center; padding: 24px; text-align: center;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(47,58,36,.92), rgba(22,22,19,.94)); color: #F6F2E9; backdrop-filter: blur(4px); }
+.gd-tour.on { display: grid; animation: gd-in .35s ease both; }
+.gt-in { max-width: 720px; }
+.gt-pw { display: block; width: 10px; height: 10px; margin: 0 auto 14px; border-radius: 50%; background: #BEE478; box-shadow: 0 0 12px #BEE478; }
+.gd-tour h3 { font-family: var(--display, inherit); font-size: clamp(30px, 4vw, 48px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; margin: 0 0 12px; color: #FFFDF7; }
+.gt-sub { font-size: 15px; line-height: 1.55; color: #D6D0C2; margin: 0 auto 28px; max-width: 520px; }
+.gt-ask { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #C9D8B4; margin: 0 0 14px; }
+.gt-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.gt-opts button { font: inherit; cursor: pointer; text-align: left; padding: 18px; border-radius: 16px; background: #FFFDF7; color: #1A1A1A; border: 1.5px solid #1A1A1A;
+  box-shadow: 4px 4px 0 #0E0E0C; display: flex; flex-direction: column; gap: 10px; transition: transform .2s cubic-bezier(.2,.9,.3,1.3), box-shadow .2s; }
+.gt-opts button:hover, .gt-opts button:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0E0E0C; outline: none; }
+.gt-ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: var(--c); border: 1.5px solid #1A1A1A; }
+.gt-t { display: flex; flex-direction: column; gap: 4px; }
+.gt-t b { font-family: var(--display, inherit); font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.gt-t small { font-size: 13px; line-height: 1.35; color: #6B665C; }
+.gd-win.touring .gd-click { display: none; }
+.gt-tours { font: inherit; font-size: 12px; font-weight: 600; color: #3A3832; background: #F2EEE6; border: 1px solid rgba(31,30,27,.18); border-radius: 99px; padding: 3px 11px; cursor: pointer; }
+.gt-tours:hover { background: #fff; }
+@media (max-width: 860px) {
+  .gt-opts { grid-template-columns: 1fr; gap: 10px; }
+  .gt-opts button { flex-direction: row; align-items: center; padding: 12px 14px; }
+  .gt-sub { font-size: 13.5px; margin-bottom: 18px; } .gd-tour h3 { font-size: 28px; }
+}
+/* the buttons under the composer: one tour at a time, with icons */
+.gd-chips { gap: 10px; margin-bottom: 10px; }
+.gd-chips button { font-size: 13.5px; padding: 8px 15px; background: #FBF8F1; border-color: rgba(31,30,27,.16); }
+.gd-chips button[aria-pressed="true"] { background: var(--ink); color: #FFFDF7; border-color: var(--ink); }
+.gd-follow button { background: #FFFDF7; border-color: rgba(31,30,27,.22); font-weight: 500; }
+.gd-follow button::before { content: "↳ "; color: var(--moss); }
+/* newsletters: a list that empties out */
+.gd-news .gp-acts { padding: 4px 14px 12px; }
+.gx-row { transition: opacity .35s ease; }
+.gx-row.gone { opacity: .35; }
+.gx-row.gone b { text-decoration: line-through; }
+
+/* ---- 21 Nov (Hector): no sidebar, the whole window is the chat; the start screen in the brand style (paper, ink,
+   offset shadows, colour tiles), not dark green; folder names never spill out of their tiles ---- */
+.gd-win { grid-template-columns: minmax(0, 1fr) !important; }
+.gd-side { display: none !important; }
+.gd-chat { padding-left: clamp(18px, 5vw, 72px); padding-right: clamp(18px, 5vw, 72px); }
+.gd-plan { max-width: 640px; }
+.gp-f b { font-size: 12px; overflow-wrap: break-word; hyphens: auto; }
+.gd-tour { background-color: #F6F2E8; background-image: linear-gradient(rgba(26,26,26,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(26,26,26,.045) 1px, transparent 1px);
+  background-size: 44px 44px; color: #1A1A1A; backdrop-filter: none; }
+.gt-pw { display: block; width: 64px; height: auto; margin: 0 auto 10px; border-radius: 0; background: none; box-shadow: none; animation: gt-bob 3s ease-in-out infinite; }
+@keyframes gt-bob { 50% { transform: translateY(-4px) rotate(-3deg); } }
+.gd-tour h3 { color: #1A1A1A; }
+.gt-sub { color: #55524A; }
+.gt-ask { color: #1A1A1A; }
+.gt-opts button { box-shadow: 4px 4px 0 #1A1A1A; }
+.gt-opts button:hover, .gt-opts button:focus-visible { box-shadow: 6px 6px 0 #1A1A1A; }
+.gt-ic { box-shadow: 2px 2px 0 #1A1A1A; transition: transform .25s cubic-bezier(.3,.7,.4,1.4); }
+.gt-opts button:hover .gt-ic { transform: rotate(-8deg) scale(1.06); }
+.gt-ic svg { width: 22px; height: 22px; fill: none; stroke: #1A1A1A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 860px) { .gt-pw { width: 48px; margin-bottom: 6px; } }
+@media (prefers-reduced-motion: reduce) { .gt-pw { animation: none; } }
+@media (max-width: 560px) { .gp-f { padding: 7px 7px 6px; } .gp-f b { font-size: 10.5px; } .gp-f i { font-size: 14px; } .gd-msg.a { max-width: 100%; } }
+
+/* ---- 21 Nov (Hector): buttons in the brand style: paper, ink outline, offset shadow, line icons; no "Click around" ---- */
+.gd-click { display: none !important; }
+.gd-chips { gap: 10px; }
+.gd-chips button, .gd-follow button { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13.5px; font-weight: 600; color: #1A1A1A;
+  padding: 8px 14px; border-radius: 10px; border: 1.5px solid #1A1A1A; background: #FFFDF7; box-shadow: 2px 2px 0 #1A1A1A; cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s; }
+.gd-chips button:hover, .gd-follow button:hover { background: #FFFDF7; border-color: #1A1A1A; transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #1A1A1A; }
+.gd-chips button:active, .gd-follow button:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #1A1A1A; }
+.gd-chips button[aria-pressed="true"] { background: #F9DD5E; color: #1A1A1A; border-color: #1A1A1A; }
+.gd-chips svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gd-follow { gap: 10px; margin: 6px 0 18px; }
+.gd-follow button { font-weight: 500; background: #F4F7EE; }
+.gd-follow button::before { content: none; }
+.gd-follow button::after { content: "→"; font-weight: 700; }
+.gd-inbox, .gd-draft { max-width: 640px; }
+
+/* /buy: the front page points at the job list beside the window */
+.gt-side { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 0; padding: 12px 18px; font-weight: 600; font-size: 15px; color: #1A1A1A;
+  background: #F9DD5E; border: 1.5px solid #1A1A1A; border-radius: 12px; box-shadow: 3px 3px 0 #1A1A1A; }
+.gt-side::before { content: "←"; font-weight: 700; animation: gt-nudge 1.6s ease-in-out infinite; }
+@keyframes gt-nudge { 50% { transform: translateX(-4px); } }
+@media (max-width: 1100px) { .gt-side::before { content: "↑"; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .gt-side::before { animation: none; } }
+[dir="rtl"] .gt-side::before { content: "→"; } @media (max-width: 1100px) { [dir="rtl"] .gt-side::before { content: "↑"; } }
+.gt-side { cursor: pointer; } .gt-side:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #1A1A1A; }
+
+/* ---- 21 Nov (Hector): the tidy card calm, like the app: line icons, plain paper folders, outlined buttons ---- */
+.gd-plan svg, .gd-draft .gp-acts svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.gp-h { font-size: 14px; gap: 8px; }
+.gp-pile { background: transparent; border-color: rgba(31,30,27,.16); }
+.gp-file { color: #6B665C; background: #FFFDF7; }
+.gp-file svg { width: 15px; height: 15px; }
+.gp-f { background: #FFFDF7 !important; border: 1px solid rgba(31,30,27,.16); color: #1F1E1B; }
+.gp-f .gp-fi { color: #6B665C; }
+.gp-f .gp-fi svg { width: 17px; height: 17px; }
+.gp-f.got { border-color: #7E8A5A; }
+.gp-go, .gp-no { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; padding: 8px 15px; border-radius: 12px;
+  border: 1px solid rgba(31,30,27,.28); background: #FFFDF7; color: #1F1E1B; transition: transform .2s cubic-bezier(.2,.9,.3,1.3), border-color .2s; filter: none; }
+.gp-go:hover, .gp-no:hover { filter: none; background: #FFFDF7; transform: translateY(-2px); border-color: #7E8A5A; }
+.gp-ok { color: #1F1E1B; font-weight: 600; }
+.gd-draft p { white-space: pre-line; }
+/* /buy + /get: the job list beside the window does the switching; only next steps show in the chat */
+[data-side-list] .gd-chips { display: none; }
+/* subscriptions: what you pay for, from your receipts; price on the right, total under */
+.gd-subs .gx-row { align-items: center; }
+.gd-subs .gs-p { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; }
+.gs-tot { display: flex; justify-content: space-between; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.gs-note { margin: 0; padding: 0 14px 12px; font-size: 12.5px; color: var(--mute); }
+.gd-page .gm-to { font-family: Consolas, "SF Mono", monospace; font-size: 12.5px; }
+.gd-page .gp-acts { padding: 0 14px 12px; }
+.gs-btn { display: inline-block; padding: 7px 14px; border-radius: 8px; background: #C42B1C; color: #fff; font-size: 13px; font-weight: 600; }
+.gs-hint { font-size: 12.5px; color: var(--mute); }
+/* 22 Nov: the turtle without the circle behind it; Cancel plan is a real button; the next-section button under a picture */
+.gd-msg.a::before { border: 0 !important; background-color: transparent !important; box-shadow: none !important; border-radius: 0 !important; background-size: 26px !important; }
+button.gs-btn { border: 0; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform .15s; }
+button.gs-btn:hover { transform: translateY(-1px); }
+.gd-nextbtn { margin-top: 12px; font: inherit; font-size: 13.5px; font-weight: 600; color: #1A1A1A; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #1A1A1A;
+  background: #F4F7EE; box-shadow: 2px 2px 0 #1A1A1A; cursor: pointer; }
+.gd-nextbtn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #1A1A1A; }
+/* 22 Nov: one button at a time: only the next step in the chat, no row of jobs above the composer */
+.gd-chips { display: none !important; }
+/* personas: bookings list (time on the left) and a picture in the chat */
+.gd-book .gb-t { flex: 0 0 auto; min-width: 52px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gd-book + .gd-inbox { margin-top: 8px; }
+.gd-pic img { max-width: 320px; border-radius: 12px; }
+/* personas v2: the 3 emails are buttons; a done one gets a tick */
+.gd-pin .gx-row { width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid var(--line); cursor: pointer; transition: background .15s; }
+.gd-pin .gx-row:first-child { border-top: 0; }
+.gd-pin .gx-row:hover { background: #F4F7EE; }
+.gd-pin .gx-go { margin-left: auto; align-self: center; font-weight: 700; color: var(--mute); padding-left: 10px; }
+.gd-pin .gx-row.done { opacity: .55; cursor: default; }
+.gd-pin .gx-row.done .gx-go::before { content: "✓ "; color: #2F6B45; }
+/* personas v3: the list is just a list; done emails get a tick; the opened email shows on its own */
+.gd-pin .gx-row { cursor: default !important; }
+.gd-pin .gx-row:hover { background: none !important; }
+.gd-pin .gx-row.done .gx-go::before { content: "✓"; color: #2F6B45; font-weight: 700; }
+.gd-pin .gx-row.done { opacity: .55; }
+.gd-one { border-color: rgba(31,30,27,.28); }
+/* personas v4: an email shown in full, bigger; the start screen line bigger */
+.gd-mail { margin-top: 10px; max-width: 640px; border: 1px solid rgba(31,30,27,.18); border-radius: 14px; background: #FFFDF7; overflow: hidden; }
+.gd-mail .gm-h { display: flex; align-items: center; gap: 12px; padding: 14px 18px 10px; }
+.gd-mail .gm-h b { display: block; font-size: 15.5px; }
+.gd-mail .gm-h small { color: var(--mute); font-size: 12.5px; }
+.gd-mail .gm-s { padding: 0 18px 10px; font-weight: 700; font-size: 16.5px; border-bottom: 1px solid var(--line); }
+.gd-mail p { margin: 0; padding: 14px 18px 18px; font-size: 15.5px; line-height: 1.6; white-space: pre-line; }
+.gt-sub { font-size: 18.5px !important; max-width: 600px !important; color: #3A3832 !important; }
+@media (max-width: 860px) { .gt-sub { font-size: 15.5px !important; } }
+/* found files (the file finder: by name, in Documents, Desktop and Downloads; read only) */
+.gd-found .gf-ic { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: #F4F0E6; border: 1px solid var(--line); color: #6B665C; }
+.gd-found .gf-ic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.gd-found .gf-more { padding: 8px 14px 10px; font-size: 13px; color: var(--mute); border-top: 1px solid var(--line); }
+/* Images: one button (the next picture), no row of pills (Hector 22 Nov) */
+.gi-one { justify-content: flex-start; }
+.gi-one button { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13.5px; font-weight: 600; color: #1A1A1A; padding: 8px 14px; border-radius: 10px;
+  border: 1.5px solid #1A1A1A; background: #F4F7EE; box-shadow: 2px 2px 0 #1A1A1A; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.gi-one button:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #1A1A1A; background: #F4F7EE; }
+.gi-one button::before { content: "Draw: "; font-weight: 500; }
+.gi-one button::after { content: "→"; font-weight: 700; }
+/* found files: Show in folder (in the app since 22 Nov, m32) */
+.gd-found .gx-row { align-items: center; }
+.gf-show { margin-left: auto; flex: none; font: inherit; font-size: 12.5px; font-weight: 600; color: #1F1E1B; padding: 6px 11px; border-radius: 9px; border: 1px solid rgba(31,30,27,.28); background: #FFFDF7; cursor: pointer; white-space: nowrap; }
+.gf-show:hover { border-color: #7E8A5A; }
+.gf-show.done { color: #2F6B45; border-color: transparent; background: none; cursor: default; }
+@media (max-width: 560px) { .gf-show { font-size: 11.5px; padding: 5px 8px; } }

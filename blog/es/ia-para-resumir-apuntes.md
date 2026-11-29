@@ -53,7 +53,7 @@ Un resumen completo tarda porque la IA tiene que leer cada parte del tema, así 
 
 En la nube, no. Todas las que comprobamos ponen un tope al plan gratis. ChatGPT limita las subidas sin decir cuántas, Gemini permite hasta 10 archivos por mensaje con límites cada 5 horas y semanales, y NotebookLM, 50 fuentes por cuaderno y 100 cuadernos. Los planes de pago suben esos límites, pero son suscripciones mensuales.
 
-Una IA que funciona en tu ordenador no tiene ese problema, porque no sube nada. Lee los archivos directamente de tu disco, y el único límite es lo que tarde tu PC. GreenCube cuesta 9,99 € una vez, sin límites de mensajes ni de archivos.
+Una IA que funciona en tu ordenador no tiene ese problema, porque no sube nada. Lee los archivos directamente de tu disco, y el único límite es lo que tarde tu PC. GreenCube cuesta 19,99 € una vez, sin límites de mensajes ni de archivos.
 
 ## Cómo sacar un resumen que de verdad te sirva
 

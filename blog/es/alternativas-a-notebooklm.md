@@ -29,7 +29,7 @@ Sacado de las propias páginas de cada herramienta, comprobado el 21 y el 23 de 
 | **ChatGPT** / **Claude** | Subida de archivos limitada en los planes gratis | No están pensados para citar páginas | La nube de OpenAI / de Anthropic | No |
 | **Open Notebook** ([GitHub](https://github.com/lfnovo/open-notebook)) | Sí, MIT, en tu propio servidor | No lo dice | Tu propio servidor; puede usar modelos locales con Ollama o LM Studio | Con modelos locales |
 | **AnythingLLM** ([GitHub](https://github.com/Mintplex-Labs/anything-llm)) | Sí, MIT, app de escritorio | No lo dice | Tu PC (eliges tú el modelo) | Sí |
-| **GreenCube** ([web](https://greencube.app)) | No: 9,99 € una vez, sin límites | Responde a partir de los párrafos que encajan con tu pregunta | **Tu PC**: no se sube nada | Sí |
+| **GreenCube** ([web](https://greencube.app)) | No: 19,99 € una vez, sin límites | Responde a partir de los párrafos que encajan con tu pregunta | **Tu PC**: no se sube nada | Sí |
 
 Hay más herramientas de PDF, con sus límites exactos, en [alternativas a Humata AI](https://blog.greencube.app/blog/humata-ai-alternatives), y lo que hace cada IA con lo que subes está en [qué IA no entrena con tus chats](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
@@ -41,7 +41,7 @@ Quédate con NotebookLM si no te importa subir los archivos. Si no, Humata y el 
 
 ### Tus apuntes no deberían salir de tu PC
 
-Una IA en tu propio ordenador lee los archivos directamente de tu disco. GreenCube (Windows, 9,99 € una vez) elige la IA para tu PC y además hace guías de estudio y tarjetas. AnythingLLM es gratis si no te importa elegir tú el modelo.
+Una IA en tu propio ordenador lee los archivos directamente de tu disco. GreenCube (Windows, 19,99 € una vez) elige la IA para tu PC y además hace guías de estudio y tarjetas. AnythingLLM es gratis si no te importa elegir tú el modelo.
 
 ### Quieres NotebookLM, pero de código abierto
 
@@ -75,7 +75,7 @@ Leímos la web, los precios, la ayuda y las páginas de GitHub de cada herramien
 
 ### ¿Cuál es la mejor alternativa a NotebookLM para estudiar?
 
-Si quieres respuestas que citen la fuente, Humata y el AI Assistant de Adobe Acrobat también enlazan a la página, pero limitan el plan gratis o piden pago. Si no quieres tus apuntes en los servidores de Google, una IA en tu PC los lee desde tu disco: GreenCube (9,99 € una vez, Windows) o AnythingLLM, gratis. Open Notebook es una app de código abierto al estilo de NotebookLM que instalas en tu propio servidor.
+Si quieres respuestas que citen la fuente, Humata y el AI Assistant de Adobe Acrobat también enlazan a la página, pero limitan el plan gratis o piden pago. Si no quieres tus apuntes en los servidores de Google, una IA en tu PC los lee desde tu disco: GreenCube (19,99 € una vez, Windows) o AnythingLLM, gratis. Open Notebook es una app de código abierto al estilo de NotebookLM que instalas en tu propio servidor.
 
 ### ¿Hay una alternativa gratis a NotebookLM?
 

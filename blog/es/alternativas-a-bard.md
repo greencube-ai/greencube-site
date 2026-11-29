@@ -48,7 +48,7 @@ Todos los asistentes en la nube de arriba, Gemini incluido, necesitan internet y
 | Portátil de 16 GB, sin tarjeta gráfica | **14–18** tokens/s |
 | PC gaming con tarjeta de 6 GB o más | **37–76** tokens/s en casi todas las tarjetas |
 
-LM Studio, Jan y Ollama son gratis, y eliges tú el modelo. GreenCube (Windows, 9,99 € una vez) elige el modelo para tu PC, y además lee PDFs y fotos y hace imágenes.
+LM Studio, Jan y Ollama son gratis, y eliges tú el modelo. GreenCube (Windows, 19,99 € una vez) elige el modelo para tu PC, y además lee PDFs y fotos y hace imágenes.
 
 La contrapartida es real. Los modelos lo bastante pequeños para un PC van bien para estudiar, escribir y las preguntas del día a día, pero los modelos más grandes de la nube siguen siendo más fuertes en los problemas más difíciles, y una IA sin internet no sabe las noticias de hoy. Puedes comparar las apps en [12 chatbots de IA sin internet, comprobados](https://blog.greencube.app/blog/best-offline-ai-chatbot), y ver lo que puede hacer tu tarjeta en [¿Puedo usar IA en mi PC?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
 
@@ -76,4 +76,4 @@ Con una cuenta personal gratis, Claude solo entrena si lo permites, y Gemini sol
 
 ### ¿Hay alguna alternativa gratis a Bard sin límites?
 
-ChatGPT gratis tiene chats de texto ilimitados desde agosto de 2026, pero limita los archivos y las imágenes. Las apps que ejecutan la IA en tu propio PC, como LM Studio, Jan y Ollama (gratis) o GreenCube (9,99 € una vez), no tienen límites de uso, porque ningún servidor cuenta tus mensajes.
+ChatGPT gratis tiene chats de texto ilimitados desde agosto de 2026, pero limita los archivos y las imágenes. Las apps que ejecutan la IA en tu propio PC, como LM Studio, Jan y Ollama (gratis) o GreenCube (19,99 € una vez), no tienen límites de uso, porque ningún servidor cuenta tus mensajes.

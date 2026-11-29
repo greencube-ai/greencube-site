@@ -3,7 +3,7 @@
 > ¿Qué IA es la más privada? Comprobamos ChatGPT, Gemini, Claude, Copilot, Perplexity, NotebookLM, Mistral, DeepSeek, Meta AI y una IA local: quién entrena con tus chats por defecto, quién los guarda, quién puede leerlos, y la única opción en la que nada sale de tu PC.
 
 Canonical: https://blog.greencube.app/blog/es/ia-privada  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-11-25  
 Author: Hector Gras
 
 La IA más privada es la que funciona en tu propio ordenador. Tus chats no llegan nunca al servidor de nadie, así que no hay nada con lo que una empresa pueda entrenar, que pueda guardar o que puedan revisar personas. Entre los asistentes en la nube, 5 de los 9 que comprobamos entrenan con tus chats por defecto en una cuenta personal gratis. Desactivarlo ayuda, pero tus chats siguen viajando a la empresa.
@@ -53,7 +53,9 @@ Una IA que funciona en local es un archivo en tu ordenador. Tus preguntas las re
 | Portátil de 16 GB, sin tarjeta gráfica | **14–18** tokens/s |
 | PC gaming con tarjeta de 6 GB o más | **37–76** tokens/s en la mayoría de tarjetas |
 
-Si la quieres gratis, LM Studio, Jan, Ollama y GPT4All funcionan en local y no cuestan nada, aunque el modelo lo eliges y lo descargas tú ([12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). GreenCube es la que hago yo para quien prefiere saltarse ese paso: es para Windows, cuesta 9,99 € una vez, elige el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes.
+Si la quieres gratis, LM Studio, Jan, Ollama y GPT4All funcionan en local y no cuestan nada, aunque el modelo lo eliges y lo descargas tú ([12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). GreenCube es la que hago yo para quien prefiere saltarse ese paso: es para Windows, cuesta 19,99 € una vez, elige el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes.
+
+Un asistente privado ya no solo chatea: también hace cosas por ti. GreenCube se conecta a tu Gmail, iCloud o Yahoo y encuentra, resume y responde tus emails (solo envía cuando pulsas Enviar), te enseña las suscripciones que aparecen en tus recibos y ordena una carpeta como Descargas con un botón de Deshacer. Tu PC habla directamente con tu proveedor de correo, como una app de correo, y la IA que lee tus emails está en tu PC: ninguno de tus datos nos llega a nosotros. Más en [un asistente de email con IA privado](https://blog.greencube.app/blog/es/asistente-email-ia-privado).
 
 Para un equipo, una página de chat alojada en vuestro propio servidor mantiene los chats en casa; [Open WebUI y sus alternativas](https://blog.greencube.app/blog/openwebui-alternatives) trata esas opciones.
 
@@ -75,7 +77,7 @@ No del todo. Las valoraciones que envías pueden seguir usándose, algunos servi
 
 ### ¿Hay una IA privada gratis?
 
-Sí: LM Studio, Jan, Ollama y GPT4All son gratis y ejecutan la IA en tu propio PC, así que no se envía nada; eliges y descargas tú el modelo. GreenCube cuesta 9,99 € una vez y elige el modelo por ti.
+Sí: LM Studio, Jan, Ollama y GPT4All son gratis y ejecutan la IA en tu propio PC, así que no se envía nada; eliges y descargas tú el modelo. GreenCube cuesta 19,99 € una vez y elige el modelo por ti.
 
 ### ¿Una IA privada funciona sin internet?
 

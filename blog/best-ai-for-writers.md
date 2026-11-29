@@ -39,7 +39,7 @@ Start with the rules, not the settings. Your contract, your client or your publi
 
 If cloud tools are allowed, a business or work account is the safer choice. OpenAI doesn't train on Business, Enterprise or API data by default, and work and school accounts are usually left out of training on the big services. The text is still processed and stored on the company's servers, though.
 
-The only way to keep a draft entirely on your machine is an AI that runs there, with no upload, no retention and no reviewers. GreenCube drafts emails, essays and documents and makes PowerPoint files offline, for €9.99 once. Free apps like LM Studio, Jan and [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) do it too, if you're happy choosing a model yourself.
+The only way to keep a draft entirely on your machine is an AI that runs there, with no upload, no retention and no reviewers. GreenCube drafts emails, essays and documents and makes PowerPoint files offline, for €19.99 once. Free apps like LM Studio, Jan and [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) do it too, if you're happy choosing a model yourself.
 
 ## Writing assistant or general chatbot?
 

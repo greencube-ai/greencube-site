@@ -32,7 +32,7 @@ El segundo es la instalación: un servidor, Docker o un entorno de Python, más 
 | Msty ([web](https://msty.ai/products/studio/)) | App de escritorio que junta motores locales y modelos en la nube | Plan gratuito; Aurum 149 $ al año o 349 $ una vez ([precios](https://msty.ai/pricing)); licencia no indicada | Instalador para Windows, Mac, Linux | Usa motores locales (MLX, llama.cpp, Ollama) y proveedores alojados | Sí, Knowledge Stacks |
 | text-generation-webui (ahora "textgen", [GitHub](https://github.com/oobabooga/textgen)) | Interfaz web local para modelos, con una API compatible con OpenAI y Anthropic | AGPL-3.0, gratis | Versión portable: descomprimir y ejecutar; o scripts de un clic, Conda, Docker | Sí: llama.cpp, ExLlamaV3, Transformers y otros | Sí: PDF, DOCX y adjuntos de texto |
 | Servidor de llama.cpp ([GitHub](https://github.com/ggml-org/llama.cpp)) | El propio motor; su servidor incluye una página de chat en el navegador | MIT, gratis | Script de instalación, binarios ya compilados, Docker o compilar desde el código | Sí | No lo dice |
-| GreenCube ([web](https://greencube.app)) | App de escritorio para una persona: chat, estudiar con PDF, código, imágenes | 9,99 € una vez; código cerrado | Instalador para Windows 10 y 11; sin servidor ni Docker | Sí, y elige el modelo que encaja con tu PC | Sí: PDF, apuntes, fotos |
+| GreenCube ([web](https://greencube.app)) | App de escritorio para una persona: chat, estudiar con PDF, código, imágenes | 19,99 € una vez; código cerrado | Instalador para Windows 10 y 11; sin servidor ni Docker | Sí, y elige el modelo que encaja con tu PC | Sí: PDF, apuntes, fotos |
 
 Cuando las páginas no coincidían, nos quedamos con el archivo de licencia. LobeHub es el ejemplo: la insignia de su README dice Apache 2.0, pero su archivo LICENSE añade condiciones. Volvemos a revisar estas páginas cada mes y actualizamos la fecha de arriba.
 
@@ -44,7 +44,7 @@ LibreChat es el cambio más directo. Tiene licencia MIT, funciona en Docker, tra
 
 ### Solo tú, en un ordenador, sin Docker
 
-LM Studio y Jan se instalan como apps normales y ejecutan los modelos ellas mismas, y las dos pueden servir una API local al estilo de OpenAI para otras herramientas. Msty mezcla motores locales y modelos en la nube. GreenCube, la que hago yo, es para Windows: elige y descarga el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes, por 9,99 € una vez.
+LM Studio y Jan se instalan como apps normales y ejecutan los modelos ellas mismas, y las dos pueden servir una API local al estilo de OpenAI para otras herramientas. Msty mezcla motores locales y modelos en la nube. GreenCube, la que hago yo, es para Windows: elige y descarga el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes, por 19,99 € una vez.
 
 ### Te gusta trastear y quieres control total
 
@@ -70,7 +70,7 @@ Los números de cada tarjeta están en [¿Puede mi PC ejecutar IA?](https://blog
 
 ### ¿Cuál es la mejor alternativa a Open WebUI?
 
-Depende de por qué la dejas. Para una página de chat autoalojada para un equipo: LibreChat (MIT, Docker). Para buscar en los documentos de tu empresa: Onyx. Para una persona en un ordenador sin Docker: LM Studio, Jan, Msty o text-generation-webui, que ejecutan los modelos ellas mismas. GreenCube (Windows, 9,99 € una vez) elige sola el modelo para tu PC.
+Depende de por qué la dejas. Para una página de chat autoalojada para un equipo: LibreChat (MIT, Docker). Para buscar en los documentos de tu empresa: Onyx. Para una persona en un ordenador sin Docker: LM Studio, Jan, Msty o text-generation-webui, que ejecutan los modelos ellas mismas. GreenCube (Windows, 19,99 € una vez) elige sola el modelo para tu PC.
 
 ### ¿Open WebUI sigue siendo de código abierto?
 

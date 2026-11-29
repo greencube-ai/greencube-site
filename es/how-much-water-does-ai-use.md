@@ -93,4 +93,4 @@ No gasta agua para enfriar centros de datos. Tu PC sigue gastando electricidad, 
 
 ## Ninguna torre de refrigeración para tus preguntas.
 
-[Consigue GreenCube, 9,99 € →](https://greencube.app/es/buy) [La IA y el planeta](https://greencube.app/es/ai-environmental-impact)
+[Consigue GreenCube, 19,99 € →](https://greencube.app/es/buy) [La IA y el planeta](https://greencube.app/es/ai-environmental-impact)

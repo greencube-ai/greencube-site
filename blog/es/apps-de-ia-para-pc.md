@@ -28,7 +28,7 @@ La opción local de Perplexity es la única excepción que merece la pena conoce
 
 | App | Qué pide en Windows | Precio | ¿Elige el modelo? |
 | --- | --- | --- | --- |
-| GreenCube | Windows 10 y 11; 8 GB de RAM como mínimo | 9,99 € una vez | Sí, según tu tarjeta y tu RAM |
+| GreenCube | Windows 10 y 11; 8 GB de RAM como mínimo | 19,99 € una vez | Sí, según tu tarjeta y tu RAM |
 | LM Studio | Un procesador con AVX2 | Gratis | No |
 | Jan | Windows 10 o posterior | Gratis, código abierto | No |
 | GPT4All | Windows (no PCs ARM); última versión en febrero de 2025 | Gratis, código abierto | No |
@@ -54,7 +54,7 @@ Mucha gente usa una de cada: una app en la nube para las preguntas más difícil
 
 ### ¿Cuál es la mejor app de IA para PC con Windows?
 
-Depende de si quieres el modelo más potente en la nube o una IA que funcione sin internet. ChatGPT, Claude, Gemini, Perplexity y Copilot tienen app para Windows pero necesitan internet. LM Studio, Jan y GPT4All (gratis) y GreenCube (9,99 € una vez) ejecutan la IA en tu propio PC y funcionan sin conexión.
+Depende de si quieres el modelo más potente en la nube o una IA que funcione sin internet. ChatGPT, Claude, Gemini, Perplexity y Copilot tienen app para Windows pero necesitan internet. LM Studio, Jan y GPT4All (gratis) y GreenCube (19,99 € una vez) ejecutan la IA en tu propio PC y funcionan sin conexión.
 
 ### ¿Hay app de Gemini para Windows?
 

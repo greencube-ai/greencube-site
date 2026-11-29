@@ -169,7 +169,7 @@ def bridge_box(lang, slug):
     B = WD[lang]['post'].get('bridge')
     if not B: return None
     g = bridge_group(slug)
-    if g not in B: g = 'private' if g == 'offline' else g
+    if g == 'offline' and 'h' not in B.get(g, {}): g = 'private'  # offline words may be top-strip only
     w = B[g]; main, second = BRIDGE_URL[g]
     if group_try(lang, slug): second = '#here'
     fig = ''
@@ -183,13 +183,18 @@ def bridge_box(lang, slug):
         fig = '<ul class="bridge-tiers">' + ''.join(f'<li><b>{n}</b><span>{need}</span><em>{does}</em></li>' for n, need, does in B['tiers']) + '</ul>'
     two = f'<a class="bridge-2" href="{site_url(lang, second)}">{w["a2"]}</a>' if second and w.get('a2') else ''
     return (f'\n<div class="cta-box bridge" data-group="{g}"><h3>{w["h"]}</h3>{fig}<p>{w["p"]}</p>'
-            f'<p class="bridge-btns"><a class="cta" href="{site_url(lang, main)}">{w["a"]} <span aria-hidden="true">&rarr;</span></a>{two}</p></div>\n')
+            f'<p class="bridge-btns"><a class="cta" href="{site_url(lang, main)}">{w["a"]} <span aria-hidden="true">&rarr;</span></a>{two}</p>{send_pc(lang)}</div>\n')
+
+def send_pc(lang):
+    """Phones only (filled by greencube.app/send-to-pc.js in the reader's language; empty and hidden elsewhere):
+    "On your phone? Send it to your PC" opens the phone's own share menu with this language's buy page."""
+    return f'<p class="send-pc" data-send-pc="{site_url(lang, "buy")}?src=sendpc"></p>'
 
 def bridge_mid(lang, slug, body):
     """One short line once the post has answered its question: before its second <h2>, only in posts with 3 or more."""
     B = WD[lang]['post'].get('bridge')
     g = bridge_group(slug)
-    if B and g not in B and g == 'offline': g = 'private'
+    if B and g == 'offline' and 'h' not in B.get(g, {}): g = 'private'
     if not B or 'mid' not in B[g]: return body
     heads = [m.start() for m in re.finditer(r'<h2\b', body)]
     if len(heads) < 3: return body
@@ -200,7 +205,7 @@ def bridge_mid(lang, slug, body):
     return body[:heads[1]] + line + body[heads[1]:]
 
 _G = open('get.html', encoding='utf-8').read()
-DEMO_WIN = re.search(r'  <div class="gd-win" id="gd">.*?\n  </div>\n(?=  <p class="gd-label">)', _G, re.S).group(0)
+DEMO_WIN = re.search(r'  <div class="gd-win" id="gd">.*?\n  </div>\n(?=\s*<p class="gd-label">)', _G, re.S).group(0)
 def group_try(lang, slug):
     """This post's group has its own demo words: its buttons that said 'try it in your browser' scroll to the demo."""
     B = WD[lang]['post'].get('bridge'); g = bridge_group(slug)
@@ -338,11 +343,12 @@ def bridge_top(lang, slug, body):
     m = re.search(r'<div class="answer">.*?</div>\n?', body, re.S)
     if not m: return body
     w = B[g]; main, second = BRIDGE_URL[g]
-    if group_try(lang, slug): second = '#here'
+    second = '#here' if has_try(lang, slug) else (second if second == '#try' else main)  # the easy first step
+    main = 'buy'  # Hector 29 Nov: buy buttons go to the buy page (it has the demo), never straight to checkout
     strip = (f'<aside class="bridge-top"><img src="https://greencube.app/icon-512.png" alt="" width="44" height="44"/>'
              f'<div class="bt-text"><b>{w["top_h"]}</b><span>{w["top_p"]}</span></div>'
              f'<div class="bt-btns"><a class="cta" href="{site_url(lang, second)}">{w["top_a"]} <span aria-hidden="true">&rarr;</span></a>'
-             f'<a class="bridge-2" href="{site_url(lang, main)}">{w["top_a2"]}</a></div></aside>\n')
+             f'<a class="bridge-2" href="{site_url(lang, main)}">{w["top_a2"]}</a></div>{send_pc(lang)}</aside>\n')
     return body[:m.end()] + strip + body[m.end():]
 
 shutil.rmtree(OUT, ignore_errors=True)
@@ -616,7 +622,7 @@ for lang, slug, meta, body in own:
     key = group_key(lang, slug, meta)
     byline = (f'{W["by"]} <a href="{author_url(lang).replace(HOST, "")}">{AUTHOR}</a> &middot; {W["date"](published)}'
               + (f' &middot; {W["updated"]} {W["date"](meta["modified"])}' if meta.get('modified', published) != published else ''))
-    content = frame(lang, key, title, byline, cover_img(lang, key),
+    content = frame(lang, key, meta.get('h1') or title, byline, cover_img(lang, key),  # meta "h1": a short heading; the long title stays in <title>
                     bridge_mid(lang, key, bridge_top(lang, key, body)) + faq_html,
                     try_box(lang, key)
                     + (bridge_box(lang, key)

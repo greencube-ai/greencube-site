@@ -66,7 +66,7 @@ It depends on what you do with it and on your school's rules. Using AI to unders
 
 Free ChatGPT now allows unlimited everyday text chats, but it caps file uploads and pictures and is starting to show ads in some countries ([we checked the details](https://blog.greencube.app/blog/chatgpt-free-limits)). ChatGPT Plus is $20 a month, about 23 euros in Spain, so more than 200 euros over a school year.
 
-GreenCube is €9.99 once, with no limits on messages, files or pictures, because it all runs on your own computer. It also doesn't train on what you type. Most cloud AIs do by default, and [we checked 9 of them](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
+GreenCube is €19.99 once, with no limits on messages, files or pictures, because it all runs on your own computer. It also doesn't train on what you type. Most cloud AIs do by default, and [we checked 9 of them](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
 ## FAQ
 

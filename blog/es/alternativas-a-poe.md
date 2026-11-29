@@ -39,7 +39,7 @@ Usar ChatGPT, Claude o Gemini directamente significa los modelos de una sola emp
 
 ### Que no salga nada de tu ordenador
 
-Una app local descarga un modelo una vez y lo ejecuta en tu propia tarjeta gráfica o procesador, así que nadie más recibe tus chats y funciona sin internet. **LM Studio**, **Jan** y **Ollama** son gratis y te dejan elegir los modelos. **GreenCube** (Windows, 9,99 € una vez) elige el modelo para tu PC, y además lee PDFs y fotos y hace imágenes. Hay una lista más larga en [12 apps de IA sin internet, comprobadas](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+Una app local descarga un modelo una vez y lo ejecuta en tu propia tarjeta gráfica o procesador, así que nadie más recibe tus chats y funciona sin internet. **LM Studio**, **Jan** y **Ollama** son gratis y te dejan elegir los modelos. **GreenCube** (Windows, 19,99 € una vez) elige el modelo para tu PC, y además lee PDFs y fotos y hace imágenes. Hay una lista más larga en [12 apps de IA sin internet, comprobadas](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 ## Comparadas
 
@@ -49,7 +49,7 @@ Una app local descarga un modelo una vez y lo ejecuta en tu propia tarjeta gráf
 | **Msty Studio** | Sí, online y locales | Sí (Ollama, llama.cpp, MLX) | Gratis; Aurum 149 $/año o 349 $ una vez | La empresa del modelo online, o a ningún sitio con modelos locales |
 | **Jan** | Sí, online y locales | Sí | Gratis, código abierto | La empresa del modelo online, o a ningún sitio con modelos locales |
 | **ChatGPT / Claude / Gemini** | Los modelos de una sola empresa | No | Planes gratis; planes de pago en sus webs | Esa empresa |
-| **GreenCube** | No, elige un modelo que encaje con tu PC | Sí, solo eso | 9,99 € una vez | A ningún sitio: tu PC |
+| **GreenCube** | No, elige un modelo que encaje con tu PC | Sí, solo eso | 19,99 € una vez | A ningún sitio: tu PC |
 
 ## Lo rápida que es una IA local en un PC normal
 

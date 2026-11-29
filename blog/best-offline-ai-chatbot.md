@@ -25,7 +25,7 @@ GreenCube is on this list too, and I make it, so I haven't ranked the apps. Ever
 | Open WebUI ([site](https://github.com/open-webui/open-webui)) | Anywhere with Docker or Python 3.11; also a desktop app | Free to host yourself; own licence (keep its branding above 50 users) ([licence](https://github.com/open-webui/open-webui/blob/main/LICENSE)) | Chat in your browser; usually on top of an engine like Ollama | Yes ([docs](https://docs.openwebui.com/getting-started/)) | Not stated |
 | llama.cpp ([site](https://github.com/ggml-org/llama.cpp)) | Windows, macOS, Linux; can be built for Android | Free, open source (MIT) | Command line; its server includes a browser chat page | Not stated | Yes, marked experimental |
 | PocketPal AI ([site](https://github.com/a-ghorbani/pocketpal-ai)) | iPhone/iPad (iOS 15.1+), Android | Free, open source (MIT); optional in-app extras | Phone app | Not stated | Supports vision models (app notes) |
-| GreenCube ([site](https://greencube.app)) | Windows 10 and 11 | €9.99 (US$9.99) once, no limits. Closed source | Desktop app with a chat window; picks and downloads the AI that fits your PC | Yes: PDFs, notes, contracts | Yes: photos and screenshots; also makes pictures |
+| GreenCube ([site](https://greencube.app)) | Windows 10 and 11 | €19.99 (US$19.99) once, no limits. Closed source | Desktop app with a chat window; picks and downloads the AI that fits your PC | Yes: PDFs, notes, contracts | Yes: photos and screenshots; also makes pictures |
 
 ## What "offline" really means
 
@@ -57,7 +57,7 @@ This is from each app's own privacy page or docs, summarised in their words. We 
 
 ### You're on Windows and don't want to choose models
 
-This is the person I built GreenCube for. It looks at your graphics card and memory and downloads the AI that fits, so there's nothing to pick. It reads PDFs and photos, makes flashcards and study guides, and generates pictures, for €9.99 once. If you'd rather not pay and don't mind choosing a model from a list, LM Studio, Jan and [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) are free desktop apps. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+This is the person I built GreenCube for. It looks at your graphics card and memory and downloads the AI that fits, so there's nothing to pick. It reads PDFs and photos, makes flashcards and study guides, and generates pictures, for €19.99 once. If you'd rather not pay and don't mind choosing a model from a list, LM Studio, Jan and [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) are free desktop apps. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ### You're on a Mac
 
@@ -95,7 +95,7 @@ And your device does the work. On an 8 GB laptop it writes about as fast as you 
 
 ### What is the best offline AI chatbot?
 
-There isn't one best for everyone. Free on a computer, picking the model yourself: LM Studio, Jan, Ollama or GPT4All; on a phone: PocketPal AI or Atomic Chat; for developers: Ollama, llama.cpp or KoboldCpp. GreenCube (Windows, €9.99 once) picks the AI for your PC by itself and also makes pictures.
+There isn't one best for everyone. Free on a computer, picking the model yourself: LM Studio, Jan, Ollama or GPT4All; on a phone: PocketPal AI or Atomic Chat; for developers: Ollama, llama.cpp or KoboldCpp. GreenCube (Windows, €19.99 once) picks the AI for your PC by itself and also makes pictures.
 
 ### Do offline AI chatbots really work without internet?
 
@@ -103,7 +103,7 @@ Yes, once the model is downloaded. That first download needs internet (usually a
 
 ### Is there a free offline AI chatbot?
 
-Yes. LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Atomic Chat, KoboldCpp, llama.cpp and PocketPal AI are free, and Msty has a free plan. Of the 12 we checked, only GreenCube has no free version (€9.99 once).
+Yes. LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Atomic Chat, KoboldCpp, llama.cpp and PocketPal AI are free, and Msty has a free plan. Of the 12 we checked, only GreenCube has no free version (€19.99 once).
 
 ### Can an offline AI chatbot read my PDFs?
 

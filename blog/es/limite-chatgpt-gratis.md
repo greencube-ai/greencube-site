@@ -26,7 +26,7 @@ Así que si en 2025 te salía "Has alcanzado tu límite" solo por chatear, eso y
 | Conversaciones de voz | Con límite | Límite más alto | No disponible |
 | Anuncios | Pueden aparecer en algunos países | No | No |
 | Funciona sin internet | No ([por qué](https://blog.greencube.app/blog/chatgpt-offline)) | No | Sí, tras una descarga |
-| Precio | Gratis | 20 $ al mes (unos 23 € en España) | 9,99 € una vez |
+| Precio | Gratis | 20 $ al mes (unos 23 € en España) | 19,99 € una vez |
 
 Comprobado con las páginas de ayuda de OpenAI en octubre de 2026 ([plan gratuito](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), [anuncios](https://help.openai.com/en/articles/20001047-ads-in-chatgpt)). OpenAI cambia sus planes a menudo y no publica los límites exactos, así que donde ves los tuyos es en la página de Configuración de ChatGPT. El precio en España es de [GEO Toolbox](https://geotoolbox.ai/es/blog/precio-chatgpt).
 
@@ -42,7 +42,7 @@ Si sobre todo chateas y casi nunca subes archivos, quédate en ChatGPT gratis. E
 
 Plus merece la pena si necesitas los modelos más potentes, la voz o la investigación a fondo todos los días, y 20 $ al mes no te suponen un problema.
 
-Una IA en tu propio PC le va bien a quien estudia mucho con PDFs y diapositivas, quiere imágenes sin contador, suele tener mal wifi o no quiere otra suscripción. GreenCube es una: 9,99 € una vez, sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. También hay apps gratuitas que ejecutan IA en tu PC; las tengo en [qué IAs no tienen ningún límite](https://blog.greencube.app/blog/unlimited-ai).
+Una IA en tu propio PC le va bien a quien estudia mucho con PDFs y diapositivas, quiere imágenes sin contador, suele tener mal wifi o no quiere otra suscripción. GreenCube es una: 19,99 € una vez, sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. También hay apps gratuitas que ejecutan IA en tu PC; las tengo en [qué IAs no tienen ningún límite](https://blog.greencube.app/blog/unlimited-ai).
 
 Mucha gente combina las dos: ChatGPT para dudas rápidas y una IA en su propio PC para el trabajo pesado y repetitivo, como resumir los PDFs de todo un cuatrimestre.
 
@@ -68,4 +68,4 @@ OpenAI anuncia Plus a 20 dólares al mes. En España sale por unos 23 euros al m
 
 ### ¿Hay alguna IA sin límites de PDFs ni de imágenes?
 
-Una IA que funciona en tu propio PC no tiene límites diarios ni semanales, porque nadie paga servidores por cada mensaje. GreenCube es una: sin límites de chats, PDFs ni imágenes, funciona sin internet, 9,99 euros un solo pago. A cambio, su velocidad depende de tu PC.
+Una IA que funciona en tu propio PC no tiene límites diarios ni semanales, porque nadie paga servidores por cada mensaje. GreenCube es una: sin límites de chats, PDFs ni imágenes, funciona sin internet, 19,99 euros un solo pago. A cambio, su velocidad depende de tu PC.

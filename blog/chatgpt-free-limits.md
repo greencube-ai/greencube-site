@@ -26,7 +26,7 @@ So if you used to see "You've reached your limit" in 2025 just from chatting, th
 | Voice conversations | Capped | Higher cap | Not available |
 | Ads | May appear in some countries | None | None |
 | Works with no internet | No ([why](https://blog.greencube.app/blog/chatgpt-offline)) | No | Yes, after one download |
-| Price | Free | $20 a month (about €23 in Spain) | €9.99 once |
+| Price | Free | $20 a month (about €23 in Spain) | €19.99 once |
 
 Checked against OpenAI's help pages in October 2026 ([Free tier](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), [ads](https://help.openai.com/en/articles/20001047-ads-in-chatgpt)). OpenAI changes its plans often and doesn't publish the exact caps, so the Settings page in ChatGPT is the place to see your own. The Spanish price is from [GEO Toolbox](https://geotoolbox.ai/es/blog/precio-chatgpt).
 
@@ -42,7 +42,7 @@ If you mostly chat and rarely upload files, stay on ChatGPT Free. Unlimited text
 
 Plus is worth it if you need the strongest models, voice or deep research every day, and $20 a month doesn't bother you.
 
-An AI on your own PC suits people who study from PDFs and slides a lot, want pictures without a counter, often have bad Wi-Fi, or don't want another subscription. GreenCube is one: €9.99 once, no caps on chats, files or pictures, and it works offline after the first download. There are free apps that run AI on your PC too, which I've listed in [which AIs have no limits at all](https://blog.greencube.app/blog/unlimited-ai).
+An AI on your own PC suits people who study from PDFs and slides a lot, want pictures without a counter, often have bad Wi-Fi, or don't want another subscription. GreenCube is one: €19.99 once, no caps on chats, files or pictures, and it works offline after the first download. There are free apps that run AI on your PC too, which I've listed in [which AIs have no limits at all](https://blog.greencube.app/blog/unlimited-ai).
 
 Plenty of people mix the two: ChatGPT for quick questions, and an AI on their own PC for the heavy, repetitive work, like summarising a whole semester of PDFs.
 
@@ -68,4 +68,4 @@ $20 a month, or about 23 euros a month in Spain. It raises the limits on files, 
 
 ### Is there an AI with no limits on PDFs and pictures?
 
-Yes, an AI that runs on your own PC, because nobody pays for servers per message. GreenCube is one: no caps on chats, PDFs or pictures, works without internet, 9.99 euros once. The catch is that its speed depends on your PC.
+Yes, an AI that runs on your own PC, because nobody pays for servers per message. GreenCube is one: no caps on chats, PDFs or pictures, works without internet, 19.99 euros once. The catch is that its speed depends on your PC.

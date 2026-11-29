@@ -101,4 +101,4 @@ Use an AI that runs on your own computer, like GreenCube. Then there’s no serv
 
 ## Your chats. Your PC.
 
-[Get GreenCube, €9.99 →](https://greencube.app/buy) [Your data](https://greencube.app/your-data)
+[Get GreenCube, €19.99 →](https://greencube.app/buy) [Your data](https://greencube.app/your-data)

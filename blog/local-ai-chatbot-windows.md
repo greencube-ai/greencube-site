@@ -50,7 +50,7 @@ This comes from each app's own website, checked on 21 October 2026. We haven't t
 
 | App | Windows | Price | Picks the model for you? | Reads your PDFs |
 | --- | --- | --- | --- | --- |
-| **GreenCube** | Windows 10 and 11 | €9.99 once | Yes, from your card and RAM | Yes |
+| **GreenCube** | Windows 10 and 11 | €19.99 once | Yes, from your card and RAM | Yes |
 | **LM Studio** | Needs a processor with AVX2 | Free | No, you choose from a list | Yes |
 | **Jan** | Windows 10 or newer | Free, open source | No | Yes |
 | **Ollama** | Windows; chat window since July 2025 | Free on your PC | No | Yes |
@@ -99,4 +99,4 @@ No, but it helps a lot. On gaming PCs with a 6 GB or bigger card we measured 37 
 
 ### Is there a free offline AI for Windows?
 
-Yes: LM Studio, Jan, Ollama, GPT4All and AnythingLLM are free, and you pick and download a model yourself. GreenCube is €9.99 once and picks the model that fits your PC.
+Yes: LM Studio, Jan, Ollama, GPT4All and AnythingLLM are free, and you pick and download a model yourself. GreenCube is €19.99 once and picks the model that fits your PC.

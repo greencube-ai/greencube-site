@@ -45,7 +45,7 @@ We measure on Windows PCs, so we don't have Mac speeds of our own to give you.
 
 ## On a Windows PC instead?
 
-If you also have a Windows 10 or 11 PC, that's where GreenCube runs. It picks the AI that fits the PC, reads PDFs and photos and makes pictures, all offline, for €9.99 once. There's no Mac version for sale. The Windows side, with speeds, is in [offline AI for Windows, measured on 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+If you also have a Windows 10 or 11 PC, that's where GreenCube runs. It picks the AI that fits the PC, reads PDFs and photos and makes pictures, all offline, for €19.99 once. There's no Mac version for sale. The Windows side, with speeds, is in [offline AI for Windows, measured on 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## FAQ
 

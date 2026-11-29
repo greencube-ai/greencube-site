@@ -10,13 +10,13 @@ No, ChatGPT no funciona sin internet. Cada mensaje que escribes viaja a los serv
 
 Lo que sí funciona sin conexión es una IA que vive en tu propio ordenador. La descargas una vez y a partir de ahí puedes apagar el wifi y seguir. Yo hago una de estas apps, GreenCube, así que ten eso en cuenta al leer mi opinión. Más abajo están también las opciones gratuitas y lo que necesita tu PC para usar cualquiera de ellas.
 
-## Por qué ChatGPT no puede funcionar sin internet
+## ¿Se puede descargar ChatGPT y usarlo sin internet?
 
 Las apps de ChatGPT son una ventana a los centros de datos de OpenAI, no una copia del modelo. El modelo es demasiado grande para un portátil, así que se queda en sus máquinas y tu dispositivo solo envía y recibe texto.
 
 Un aviso: las tiendas de apps están llenas de aplicaciones con "ChatGPT" y "sin internet" en el nombre. Ninguna es de OpenAI. Si alguna funciona de verdad sin conexión, está ejecutando otro modelo, más pequeño, en tu móvil o tu PC, y conviene mirar quién la ha hecho.
 
-## Qué puedes usar en su lugar
+## ¿Cómo usar una IA sin internet?
 
 ### El modelo abierto de OpenAI, gpt-oss-20b
 
@@ -28,7 +28,7 @@ En agosto de 2025 OpenAI publicó gpt-oss, dos modelos que cualquiera puede desc
 
 ### GreenCube
 
-GreenCube es la app que hago yo, pensada para quien quiere el resultado sin la configuración. La instalas, revisa tu PC y elige el modelo que le va bien: Cube 2B en portátiles más modestos y Cube 4B en PCs con tarjeta gráfica, los dos basados en Gemma de Google. Después funciona sin conexión. Además de chatear, hace presentaciones, tarjetas de estudio, tests e imágenes, y lee tus PDF y fotos, todo en tu ordenador. Es para Windows y cuesta 9,99 € una sola vez. Inicias sesión una vez para activarla, y el primer arranque descarga el modelo.
+GreenCube es la app que hago yo, pensada para quien quiere el resultado sin la configuración. La instalas, revisa tu PC y elige el modelo que le va bien: Cube 2B en portátiles más modestos y Cube 4B en PCs con tarjeta gráfica, los dos basados en Gemma de Google. Después funciona sin conexión. Además de chatear, hace presentaciones, tarjetas de estudio, tests e imágenes, y lee tus PDF y fotos, todo en tu ordenador. Es para Windows y cuesta 19,99 € una sola vez. Inicias sesión una vez para activarla, y el primer arranque descarga el modelo.
 
 Una imagen que hizo GreenCube en un portátil de 16 GB con gráficos Intel, en unos 2 minutos y sin internet.
 
@@ -44,7 +44,7 @@ Esta es la velocidad a la que escribe GreenCube en 10 PCs reales que probamos. L
 
 Para comprobar tu tarjeta gráfica exacta, prueba [¿Puede mi PC ejecutar IA?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker) Para los detalles de Windows, mira [qué necesita tu PC para usar IA sin internet](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
-## Lo que pierdes
+## ¿Qué pierdes frente a ChatGPT?
 
 Una IA en tu portátil es más pequeña que la que hay detrás de ChatGPT, y se nota en los problemas más difíciles: cadenas largas de matemáticas, código enrevesado, datos muy de nicho. Tampoco sabe las noticias de hoy, solo lo que aprendió antes de salir.
 
@@ -56,7 +56,7 @@ Lo que ganas a cambio: funciona en un avión, no tiene topes diarios de archivos
 | Problemas más difíciles | Más fuerte | Buena para estudiar, escribir y dudas del día a día |
 | Noticias de hoy | Sí, con búsqueda | No |
 | Dónde se guardan tus chats | En los servidores de OpenAI | En tu PC |
-| Precio | Gratis, o 20 $ al mes con Plus | Apps gratis, o GreenCube 9,99 € una vez |
+| Precio | Gratis, o 20 $ al mes con Plus | Apps gratis, o GreenCube 19,99 € una vez |
 
 Mucha gente usa las dos: ChatGPT cuando tiene conexión y necesita el modelo más potente, y una IA sin internet en el tren, en una biblioteca con mal wifi o para apuntes que prefiere guardarse para sí.
 
@@ -72,7 +72,7 @@ De ChatGPT en sí, no. Lo más parecido de OpenAI es gpt-oss-20b, un modelo de p
 
 ### ¿Cuál es la mejor alternativa a ChatGPT sin internet?
 
-Una app que ejecute un modelo de IA en tu propio PC: LM Studio, Jan, Ollama y GPT4All son gratis (eliges tú el modelo); GreenCube cuesta 9,99 € una vez y elige el modelo para tu PC. Tras la primera descarga funcionan con el wifi apagado.
+Una app que ejecute un modelo de IA en tu propio PC: LM Studio, Jan, Ollama y GPT4All son gratis (eliges tú el modelo); GreenCube cuesta 19,99 € una vez y elige el modelo para tu PC. Tras la primera descarga funcionan con el wifi apagado.
 
 ### ¿Cómo de rápida es una alternativa a ChatGPT sin internet?
 

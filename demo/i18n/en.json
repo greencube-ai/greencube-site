@@ -60,7 +60,10 @@
    "slides": "Slides",
    "quiz": "Quiz",
    "cards": "Flashcards",
-   "diagram": "Diagram"
+   "diagram": "Diagram",
+   "tidy": "Tidy a folder",
+   "mail": "Email",
+   "subs": "Subscriptions"
   },
   "kinds": {
    "slides": "Slides",
@@ -102,7 +105,267 @@
   "imgs_foot": "GreenCube’s AI draws pictures on this computer and marks them as made by AI.",
   "back": "← Back",
   "made_by": "made by GreenCube",
-  "made_note": "Made by GreenCube on a 16 GB laptop with Intel graphics, in about 2 minutes. No internet, no credits. Kept on this computer only."
+  "made_note": "Made by GreenCube on a 16 GB laptop with Intel graphics, in about 2 minutes. No internet, no credits. Kept on this computer only.",
+  "tour": {
+   "title": "Try GreenCube",
+   "sub": "Click around and try the app. Everything here runs on your own computer, so it’s fully private.",
+   "ask": "What do you want to see?",
+   "agent": [
+    "It does things for you",
+    "Tidy folders · handle email"
+   ],
+   "make": [
+    "It makes things",
+    "Slides · quizzes · flashcards · diagrams"
+   ],
+   "images": [
+    "It draws pictures",
+    "Logos · art · wallpapers"
+   ],
+   "back": "All tours",
+   "side": "Pick a job from the list to see it work."
+  },
+  "next_images": "draw me a picture",
+  "personas_ask": "Whose day do you want to see?",
+  "personas": [
+   {
+    "id": "student",
+    "title": "Uni student",
+    "sub": "A presentation on Friday, an exam on Tuesday",
+    "recent": "This week at uni",
+    "steps": [
+     {
+      "u": "anything I need to do for uni this week?",
+      "say": "Yes, your history professor emailed you this morning:",
+      "block": {
+       "type": "mail",
+       "from": "Prof. Grant, History",
+       "when": "Today, 9:12",
+       "c": "#C9D8B4",
+       "subject": "Group presentation on Friday: causes of the First World War",
+       "body": "Hi all,\n\nYour group presentations are this Friday in the seminar room. You and Lucas are presenting the causes of the First World War: ten minutes, then five minutes of questions.\n\nPlease cover the assassination in Sarajevo, the alliance system, and how a local crisis turned into a European war. Slides are welcome.\n\nBest,\nProf. Grant"
+      }
+     },
+     {
+      "u": "make the slides for it",
+      "say": "Here’s your deck for Friday: a cover, five slides and an ending.",
+      "block": {
+       "type": "deck",
+       "deck": "para",
+       "fresh": true
+      }
+     },
+     {
+      "u": "less text, put it in bullet points so I can read it out",
+      "say": "Done: short bullet points, easy to read out.",
+      "block": {
+       "type": "deck",
+       "deck": "full"
+      }
+     },
+     {
+      "u": "tell Lucas the slides are ready",
+      "say": "Here’s the email. It only goes when you press Send.",
+      "block": {
+       "type": "draft",
+       "to": "To: Lucas",
+       "subject": "History slides",
+       "body": "Hi Lucas,\n\nThe slides for Friday are ready. You take the alliances, I’ll do Sarajevo?\n\nSee you Friday!"
+      }
+     },
+     {
+      "u": "and we have a bio exam too, right?",
+      "say": "Yes, on Tuesday. Dr Lopez emailed you about it:",
+      "block": {
+       "type": "mail",
+       "from": "Dr Lopez, Biology",
+       "when": "Friday, 16:40",
+       "c": "#FBC3A6",
+       "subject": "Cell biology exam on Tuesday",
+       "body": "Hi everyone,\n\nA reminder that the cell biology exam is on Tuesday at 10:00 in Hall B.\n\nYou’ll need to label a plant cell and explain what each part does: the cell wall, membrane, nucleus, chloroplasts, vacuole and mitochondria.\n\nGood luck,\nDr Lopez"
+      }
+     },
+     {
+      "u": "ok, show me a diagram",
+      "say": "Here’s a plant cell with every part labelled:",
+      "block": {
+       "type": "diagram"
+      }
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "title": "Freelance designer",
+    "sub": "Invoices to find, subscriptions to check",
+    "recent": "Admin day",
+    "steps": [
+     {
+      "u": "anything urgent in my email?",
+      "say": "One thing: your accountant needs your invoices.",
+      "block": {
+       "type": "mail",
+       "from": "Javier (accountant)",
+       "when": "Today, 8:05",
+       "c": "#C3D3F2",
+       "subject": "Invoices for your tax return",
+       "body": "Hi,\n\nCan you send me all of this year’s invoices by Friday? I need them for your tax return.\n\nPDFs are fine.\n\nThanks,\nJavier"
+      }
+     },
+     {
+      "u": "find this year’s invoices for me",
+      "say": "I found 9 invoices from this year, in your Downloads and Documents. Show in folder opens each one where it is:",
+      "block": {
+       "type": "found",
+       "files": [
+        [
+         "Invoice_2026-01_Nordline.pdf",
+         "Downloads"
+        ],
+        [
+         "Invoice_2026-03_Studio-Mar.pdf",
+         "Downloads"
+        ],
+        [
+         "Invoice_2026-04_Nordline.pdf",
+         "Documents › Work"
+        ],
+        [
+         "Invoice_2026-06_Casa-Lumen.pdf",
+         "Downloads"
+        ],
+        [
+         "Invoice_2026-09_Studio-Mar.pdf",
+         "Documents › Work"
+        ]
+       ],
+       "more": "+ 4 more"
+      }
+     },
+     {
+      "u": "tell Javier he’ll have them by Friday",
+      "say": "Here’s the reply. It only goes when you press Send.",
+      "block": {
+       "type": "draft",
+       "to": "To: Javier",
+       "subject": "Re: Invoices for your tax return",
+       "body": "Hi Javier,\n\nI’ve found all nine invoices for this year. You’ll have them by Friday.\n\nThanks!"
+      }
+     },
+     {
+      "u": "and what am I paying for every month?",
+      "say": "From the receipts in your email, you pay for 4 things:",
+      "block": {
+       "type": "subs"
+      },
+      "wait": true
+     }
+    ]
+   },
+   {
+    "id": "home",
+    "title": "Working parent",
+    "sub": "Times tables to learn by Friday",
+    "recent": "Leo’s homework",
+    "steps": [
+     {
+      "u": "make flashcards so Leo can learn his 7 times table",
+      "say": "Here are the cards. Click a card to flip it.",
+      "block": {
+       "type": "cards",
+       "title": "The 7 times table",
+       "cards": [
+        [
+         "7 × 3",
+         "21"
+        ],
+        [
+         "7 × 6",
+         "42"
+        ],
+        [
+         "7 × 7",
+         "49"
+        ],
+        [
+         "7 × 8",
+         "56"
+        ],
+        [
+         "7 × 9",
+         "63"
+        ]
+       ]
+      }
+     },
+     {
+      "u": "now quiz him on it",
+      "say": "Five questions. Pick an answer and I’ll mark it.",
+      "block": {
+       "type": "quiz",
+       "title": "7 times table quiz",
+       "quiz": [
+        {
+         "q": "What is 7 × 4?",
+         "o": [
+          "24",
+          "28",
+          "32",
+          "21"
+         ],
+         "a": 1
+        },
+        {
+         "q": "What is 7 × 6?",
+         "o": [
+          "42",
+          "36",
+          "48",
+          "49"
+         ],
+         "a": 0
+        },
+        {
+         "q": "What is 7 × 8?",
+         "o": [
+          "54",
+          "64",
+          "56",
+          "63"
+         ],
+         "a": 2
+        },
+        {
+         "q": "What is 7 × 9?",
+         "o": [
+          "72",
+          "63",
+          "61",
+          "56"
+         ],
+         "a": 1
+        },
+        {
+         "q": "What is 7 × 12?",
+         "o": [
+          "84",
+          "74",
+          "96",
+          "82"
+         ],
+         "a": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "personas_again": "see another day",
+  "p_open": "open the email from {from}",
+  "p_show": "Here’s the email from {from}:",
+  "show_folder": "Show in folder",
+  "shown_folder": "Opened {where} in File Explorer"
  },
  "jobs": {
   "slides": {
@@ -155,7 +418,117 @@
     ]
    ],
    "caption": "Drawn by GreenCube’s own code, labels included.",
-   "alt": "A labelled plant cell drawn by GreenCube: cell wall, membrane, nucleus, chloroplasts, vacuole and more"
+   "alt": "A labelled plant cell drawn by GreenCube: cell wall, membrane, nucleus, chloroplasts, vacuole and more",
+   "more": "now a volcano, cut in half",
+   "more_say": "Here it is: a volcano cut in half, with every part labelled.",
+   "more_alt": "Cross-section of a volcano with labels: ash cloud, crater, main vent, side vent, layers of ash and lava, sill, magma chamber, dyke, lava flow"
+  },
+  "tidy": {
+   "prompt": "clean up my downloads folder, it's a mess",
+   "recent": "Tidy Downloads",
+   "say": "Here's the plan. Nothing gets deleted, and Undo puts everything back.",
+   "head": "Downloads · 44 files",
+   "rows": [
+    [
+     "Images",
+     18
+    ],
+    [
+     "Documents and PDFs",
+     12
+    ],
+    [
+     "Installers",
+     7
+    ],
+    [
+     "Videos",
+     3
+    ],
+    [
+     "Zip files",
+     4
+    ]
+   ],
+   "go": "Tidy it",
+   "cancel": "Not now",
+   "moving": "Moving files…",
+   "done": "Done. 44 files sorted into 5 folders.",
+   "undo": "Undo",
+   "undone": "Undone. Everything is back where it was.",
+   "cancelled": "OK, nothing was moved.",
+   "more": "tidy my Desktop too",
+   "desk_say": "Desktop next. Here's the plan:",
+   "desk_head": "Desktop · 23 files"
+  },
+  "mail": {
+   "prompt": "what did school send me this week",
+   "recent": "School emails this week",
+   "say": "3 emails from school this week:",
+   "items": [
+    [
+     "Ms Lopez, Biology",
+     "Lab report due Friday, 2 pages. Include your results table and one graph, and send it as a PDF."
+    ],
+    [
+     "School office",
+     "Museum trip on 3 Dec: they need the signed permission slip by Monday. The bus leaves at 8:30 from the main gate; bring a packed lunch."
+    ],
+    [
+     "Coach Ruiz",
+     "Practice moves to Thursday at 17:30. The gym is being repaired, so it’s outside: bring running shoes."
+    ]
+   ],
+   "follow": "write the reply to the office",
+   "draft_say": "Here's the reply. It only goes when you press Send.",
+   "to": "To: School office",
+   "subject": "Re: Museum trip on 3 Dec",
+   "body": "Hi,\n\nI'll bring the signed permission slip on Monday.\n\nThanks!",
+   "send": "Send",
+   "sent_note": "This is a demo, so nothing was sent. In the app it goes only when you press Send.",
+   "more": "unsubscribe me from newsletters",
+   "unsub_say": "These 4 newsletters sent you 31 emails this month. You opened none:",
+   "unsub_go": "Unsubscribe from all 4",
+   "unsub_done": "Done. They won't email you again."
+  },
+  "subs": {
+   "prompt": "what am I paying for every month?",
+   "recent": "Monthly subscriptions",
+   "title": "Monthly subscriptions",
+   "say": "From the receipts in your email, you pay for 4 things:",
+   "rows": [
+    [
+     "StreamBox",
+     "€12.99 a month",
+     "Billed by the service · next charge 14 Dec"
+    ],
+    [
+     "TuneFlow",
+     "€10.99 a month",
+     "Billed by Google Play · next charge 3 Dec"
+    ],
+    [
+     "CloudVault Plus",
+     "€9.99 a month",
+     "Billed by Apple · next charge 22 Dec"
+    ],
+    [
+     "FitTrack Pro",
+     "€9.99 a month",
+     "Billed by PayPal · next charge 8 Dec"
+    ]
+   ],
+   "total_label": "Total",
+   "total": "€43.96 a month",
+   "note": "Only what has a receipt in a connected inbox.",
+   "more": "stop paying for StreamBox",
+   "stop_say": "I opened StreamBox’s own cancel page in your browser. Your last charge was €12.99 on 14 Nov. You press the final Cancel there.",
+   "page_url": "streambox.example/account/cancel",
+   "page_title": "Cancel your StreamBox plan",
+   "page_text": "Your plan stays active until 14 Dec.",
+   "page_btn": "Cancel plan",
+   "page_hint": "← you press this, GreenCube doesn’t",
+   "cancelled": "Cancelled on StreamBox’s page. Your plan stays active until 14 Dec."
   }
  },
  "quiz": [
