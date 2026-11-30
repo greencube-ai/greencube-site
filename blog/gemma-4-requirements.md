@@ -3,12 +3,15 @@
 > Gemma 4 requirements for E2B, E4B and 12B, measured on real PCs: how much RAM and VRAM each needs, and how fast it runs on laptops and gaming graphics cards.
 
 Canonical: https://blog.greencube.app/blog/gemma-4-requirements  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
-The smallest Gemma 4, E2B, runs on an 8 GB laptop with no graphics card. E4B wants 16 GB of RAM, or any graphics card with 6 GB or more, where it's fast. Gemma 4 12B needs at least 10 GB of VRAM to hold a real conversation.
+- Gemma 4 E2B runs on an 8 GB laptop with no graphics card.
+- Gemma 4 E4B wants 16 GB of RAM, or any graphics card with 6 GB or more, where it's fast.
+- Gemma 4 12B needs at least 10 GB of VRAM for a real conversation.
+- [GreenCube](https://greencube.app/) runs on Gemma 4 and picks the right size for your PC, so you don't have to choose. €19.99 once.
 
-These numbers come from our own tests. GreenCube, the app I build, runs on Gemma 4 (Cube 2B is built on Gemma 4 E2B and Cube 4B on Gemma 4 E4B), so we've timed these models on 10 real PCs, in September and October 2026. Gemma 4 itself is free: Google released it under the Apache 2.0 licence, which allows commercial use.
+These numbers come from our own tests. [GreenCube](https://greencube.app/), the app I build, runs on Gemma 4 (Cube 2B is built on Gemma 4 E2B and Cube 4B on Gemma 4 E4B), so we've timed these models on 10 real PCs, in September and October 2026. Gemma 4 itself is free: Google released it under the Apache 2.0 licence, which allows commercial use.
 
 ## Gemma 4 requirements at a glance
 
@@ -59,7 +62,7 @@ On an 8 GB card, 12B answered one short question fine, then crashed every time t
 | Gaming PC with a 6–8 GB card | E4B, fully on the card |
 | 12 GB+ card | E4B is fast; 12B becomes an option |
 
-If you'd rather not choose, GreenCube checks your PC and picks the right one for you. The speeds for every PC we tested are in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai)
+If you'd rather not choose, [GreenCube](https://greencube.app/) checks your PC and picks the right one for you. The speeds for every PC we tested are in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai)
 
 ## FAQ
 

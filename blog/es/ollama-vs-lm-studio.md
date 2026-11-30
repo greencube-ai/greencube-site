@@ -3,12 +3,15 @@
 > Ollama frente a LM Studio, según sus propias páginas: código abierto frente a cerrado, línea de comandos frente a app de escritorio, requisitos en Mac con Intel y Windows, qué envía cada uno a internet y qué decide la velocidad. Y la opción que elige el modelo por ti.
 
 Canonical: https://blog.greencube.app/blog/es/ollama-vs-lm-studio  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Ollama es de código abierto (MIT) y está pensado para programadores: línea de comandos, API local y, desde julio de 2025, una ventana de chat sencilla. LM Studio es una app de escritorio de código cerrado con una ventana de chat completa, un buscador de modelos y un servidor local, y también es gratis para el trabajo. En cuanto a la velocidad, depende sobre todo de tu hardware y de si el modelo cabe en tu tarjeta gráfica, no de cuál de los dos elijas.
+- Ollama es de código abierto y está pensado para programadores: línea de comandos, API local y una ventana de chat sencilla.
+- LM Studio es una app de escritorio gratis, de código cerrado, con chat completo, buscador de modelos y servidor local.
+- La velocidad depende de tu hardware y de si el modelo cabe en la tarjeta gráfica, no de cuál de los dos elijas.
+- ¿No quieres elegir modelos? [GreenCube](https://greencube.app/es/) mira tu PC y elige uno que quepa. Windows, 19,99 € una vez.
 
-Los datos de abajo salen de la web, la documentación y la página de privacidad de cada app, comprobadas el 21 y el 23 de octubre de 2026. Yo hago GreenCube, que aparece al final como tercera opción, así que ten eso en cuenta con mi opinión.
+Los datos de abajo salen de la web, la documentación y la página de privacidad de cada app, comprobadas el 21 y el 23 de octubre de 2026. Yo hago [GreenCube](https://greencube.app/es/), que aparece al final como tercera opción, así que ten eso en cuenta con mi opinión.
 
 ## Ollama frente a LM Studio, uno al lado del otro
 
@@ -29,7 +32,7 @@ Las mayores diferencias en la práctica son la licencia, la forma de usar cada u
 
 Los dos usan por debajo motores abiertos de la familia de llama.cpp. Así que en el mismo PC, con el mismo archivo de modelo y los mismos ajustes, el hardware decide casi toda la velocidad. No hemos cronometrado las dos apps una al lado de la otra, así que no voy a nombrar un ganador.
 
-Lo que sí hemos medido, con GreenCube en 10 PCs, es lo que más mueve la velocidad. Estos números son de nuestras pruebas con GreenCube, no de Ollama ni de LM Studio, pero las mismas reglas de hardware valen para cualquier app:
+Lo que sí hemos medido, con [GreenCube](https://greencube.app/es/) en 10 PCs, es lo que más mueve la velocidad. Estos números son de nuestras pruebas con GreenCube, no de Ollama ni de LM Studio, pero las mismas reglas de hardware valen para cualquier app:
 
 - Si el modelo cabe en la tarjeta gráfica. El mismo modelo 12B escribía 35,6 tokens por segundo entero en una tarjeta de 8 GB y 5,9 con una parte fuera, [6 veces más lento](https://blog.greencube.app/blog/how-much-vram-for-ai).
 - Tarjeta frente a procesador. La misma IA en el mismo sobremesa escribía 5 tokens por segundo en el procesador y 72 en una RX 5700 XT.
@@ -45,7 +48,7 @@ Si quieres una ventana y un buscador de modelos, LM Studio te deja buscar, desca
 
 Si tienes un Mac con Intel, la decisión está tomada. LM Studio no se instala, y Ollama funciona solo con el procesador, así que cuenta con que vaya lento.
 
-Y si no quieres elegir modelos en absoluto, ese es el hueco que cubre GreenCube. Es para Windows, cuesta 19,99 € una vez y lee tu tarjeta y tu RAM para elegir el modelo que cabe. Hay más opciones en [alternativas a LM Studio](https://blog.greencube.app/blog/lm-studio-alternatives).
+Y si no quieres elegir modelos en absoluto, ese es el hueco que cubre [GreenCube](https://greencube.app/es/). Es para Windows, cuesta 19,99 € una vez y lee tu tarjeta y tu RAM para elegir el modelo que cabe. Hay más opciones en [alternativas a LM Studio](https://blog.greencube.app/blog/lm-studio-alternatives).
 
 ## FAQ
 

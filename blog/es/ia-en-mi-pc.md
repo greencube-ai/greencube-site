@@ -3,12 +3,15 @@
 > ¿Puedes tener IA en tu PC? Velocidades reales de 10 PCs, de una GTX 1650 a una RTX 2080 Ti y portátiles sin tarjeta gráfica, y qué significan tu gráfica, la VRAM y la RAM.
 
 Canonical: https://blog.greencube.app/blog/es/ia-en-mi-pc  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Sí. Si tu PC mueve juegos, puede mover una IA. Lo medimos en 10 PCs reales, desde sobremesas gaming con una GTX 1650 veterana hasta una RTX 2080 Ti, más dos portátiles sin tarjeta gráfica, y todos chatearon con una IA que funcionaba entera dentro del PC, sin internet. Lo que cambia de un PC a otro es la velocidad.
+- Si tu PC mueve juegos, puede mover una IA: los 10 PCs que medimos la ejecutaron sin internet.
+- Incluso dos portátiles sin tarjeta gráfica chatearon con una IA que funcionaba entera en el PC.
+- Lo que cambia de un PC a otro es la velocidad, y la VRAM no lo es todo: cuatro tarjetas de 8 GB fueron de 11 a 72 tokens por segundo.
+- [GreenCube](https://greencube.app/es/) revisa tu PC y elige una IA que le va. Escribe tu tarjeta gráfica más abajo para ver tu velocidad.
 
-Hicimos todas las pruebas con GreenCube, la app que hago yo, porque es la que podemos medir al detalle. La velocidad depende mucho más del hardware que de la app. Escribe tu tarjeta gráfica aquí abajo para ver lo que encontramos con ella.
+Hicimos todas las pruebas con [GreenCube](https://greencube.app/es/), la app que hago yo, porque es la que podemos medir al detalle. La velocidad depende mucho más del hardware que de la app. Escribe tu tarjeta gráfica aquí abajo para ver lo que encontramos con ella.
 
 ## ¿Funcionará la IA en tu PC?
 
@@ -31,7 +34,7 @@ Escribe tu tarjeta gráfica y elige tu RAM: verás qué funciona, a qué velocid
 | Sobremesa | [AMD RX 580, 8 GB](https://blog.greencube.app/blog/es/ia-en-rx-580) | 16 GB | Cube 4B (Gemma 4 E4B) | **10–11** |
 | Portátil | [Solo Intel Iris Xe](https://blog.greencube.app/blog/es/ia-en-portatil-intel-iris-xe) | 8 GB | Cube 2B (Gemma 4 E2B) | **5–7** |
 
-Pulsa una tarjeta gráfica para ver su prueba completa. Medimos en septiembre y octubre de 2026, en chats reales y con la prueba de velocidad de la propia GreenCube. La velocidad varía un poco entre pruebas en el mismo PC, así que cuando tenemos varias damos el rango.
+Pulsa una tarjeta gráfica para ver su prueba completa. Medimos en septiembre y octubre de 2026, en chats reales y con la prueba de velocidad de la propia [GreenCube](https://greencube.app/es/). La velocidad varía un poco entre pruebas en el mismo PC, así que cuando tenemos varias damos el rango.
 
 ## Lo que aprendimos
 
@@ -43,7 +46,7 @@ En el sobremesa con la RX 5700 XT, la misma IA escribía 5 tokens por segundo en
 
 Para ir a toda velocidad, la IA tiene que caber en la memoria propia de la tarjeta (la VRAM). Ese mismo sobremesa tenía 48 GB de RAM y no le sirvieron para un modelo más grande: una IA de 12.000 millones de parámetros cupo en la tarjeta de 8 GB para una pregunta corta y se cayó en cuanto el chat se alargó, con la tarjeta casi llena. Para la IA, la VRAM importa más que la RAM ([la prueba completa de VRAM](https://blog.greencube.app/blog/how-much-vram-for-ai)).
 
-Eso sí, VRAM no es velocidad. Cuatro tarjetas de 8 GB que medimos escribían desde unos 11 tokens por segundo (RX 580) hasta 72 (RX 5700 XT). Por eso GreenCube mira tu tarjeta y elige una IA que quepa, en vez de la más grande.
+Eso sí, VRAM no es velocidad. Cuatro tarjetas de 8 GB que medimos escribían desde unos 11 tokens por segundo (RX 580) hasta 72 (RX 5700 XT). Por eso [GreenCube](https://greencube.app/es/) mira tu tarjeta y elige una IA que quepa, en vez de la más grande.
 
 ### Sin tarjeta gráfica también funciona
 

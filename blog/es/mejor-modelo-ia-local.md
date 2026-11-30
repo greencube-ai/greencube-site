@@ -3,12 +3,15 @@
 > El mejor modelo de IA local es el más grande que cabe entero en tu tarjeta gráfica con margen. Qué modelo para portátiles de 8 y 16 GB y para tarjetas de 4, 6, 8 y 12 GB, con velocidades reales de Gemma 4 E2B, E4B y 12B medidas en 10 PCs.
 
 Canonical: https://blog.greencube.app/blog/es/mejor-modelo-ia-local  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-El mejor modelo de IA local para tu PC es el más grande que cabe entero en tu tarjeta gráfica con unos 1,5 GB de margen. Sin tarjeta gráfica, elige un modelo pequeño que funcione en tu RAM. Un modelo más pequeño entero en la tarjeta gana a uno más grande que se sale: cuando parte de un modelo no cabía, lo medimos 6 veces más lento.
+- El mejor modelo local es el más grande que cabe entero en tu tarjeta gráfica, con 1,5 GB de margen más o menos.
+- ¿Sin tarjeta gráfica? Elige un modelo pequeño que funcione en la RAM.
+- Un modelo más pequeño que cabe gana a uno más grande que se desborda: medimos el desbordado 6 veces más lento.
+- [GreenCube](https://greencube.app/es/) lee tu tarjeta gráfica y tu RAM y elige un modelo que cabe con margen. 19,99 € una vez.
 
-Abajo está la elección para cada tipo de PC, con velocidades que medimos en 10 PCs reales. Algo que conviene saber antes: solo hemos cronometrado los modelos Gemma 4 que trae GreenCube (yo hago GreenCube), así que son los únicos modelos de los que doy velocidades. La regla del tamaño vale para cualquier familia de modelos.
+Abajo está la elección para cada tipo de PC, con velocidades que medimos en 10 PCs reales. Algo que conviene saber antes: solo hemos cronometrado los modelos Gemma 4 que trae [GreenCube](https://greencube.app/es/) (yo hago GreenCube), así que son los únicos modelos de los que doy velocidades. La regla del tamaño vale para cualquier familia de modelos.
 
 ## El mejor modelo para tu PC
 
@@ -47,7 +50,7 @@ Para cualquier otro modelo vale la misma regla: toma el tamaño del archivo, sú
 2. Ve a Rendimiento y luego a GPU.
 3. Mira la memoria dedicada de GPU: esa es tu VRAM. Si no hay memoria dedicada, usa un modelo pequeño en la RAM.
 
-Las apps gratuitas como LM Studio, Jan y Ollama te dejan elegir el modelo tú ([12 apps comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). Si prefieres no elegir nada, GreenCube lee tu tarjeta y tu RAM y escoge un modelo que quepa con margen.
+Las apps gratuitas como LM Studio, Jan y Ollama te dejan elegir el modelo tú ([12 apps comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). Si prefieres no elegir nada, [GreenCube](https://greencube.app/es/) lee tu tarjeta y tu RAM y escoge un modelo que quepa con margen.
 
 ## FAQ
 

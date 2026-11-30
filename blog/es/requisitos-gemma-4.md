@@ -3,12 +3,15 @@
 > Requisitos de Gemma 4 E2B, E4B y 12B, medidos en PCs reales: cuánta RAM y VRAM necesita cada uno y a qué velocidad va en portátiles y en tarjetas gráficas gaming.
 
 Canonical: https://blog.greencube.app/blog/es/requisitos-gemma-4  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
-El Gemma 4 más pequeño, E2B, funciona en un portátil de 8 GB sin tarjeta gráfica. E4B pide 16 GB de RAM, o cualquier tarjeta gráfica de 6 GB o más, donde va rápido. Gemma 4 12B necesita al menos 10 GB de VRAM para aguantar una conversación de verdad.
+- Gemma 4 E2B funciona en un portátil de 8 GB sin tarjeta gráfica.
+- Gemma 4 E4B pide 16 GB de RAM, o cualquier tarjeta gráfica de 6 GB o más, donde va rápido.
+- Gemma 4 12B necesita al menos 10 GB de VRAM para mantener una conversación de verdad.
+- [GreenCube](https://greencube.app/es/) funciona con Gemma 4 y elige el tamaño que le va a tu PC, así que no tienes que elegir. 19,99 € una vez.
 
-Estos números salen de nuestras propias pruebas. GreenCube, la app que hago, funciona con Gemma 4 (Cube 2B está basado en Gemma 4 E2B y Cube 4B en Gemma 4 E4B), así que hemos cronometrado estos modelos en 10 PCs reales, en septiembre y octubre de 2026. Gemma 4 en sí es gratis: Google lo publicó con licencia Apache 2.0, que permite el uso comercial.
+Estos números salen de nuestras propias pruebas. [GreenCube](https://greencube.app/es/), la app que hago, funciona con Gemma 4 (Cube 2B está basado en Gemma 4 E2B y Cube 4B en Gemma 4 E4B), así que hemos cronometrado estos modelos en 10 PCs reales, en septiembre y octubre de 2026. Gemma 4 en sí es gratis: Google lo publicó con licencia Apache 2.0, que permite el uso comercial.
 
 ## Requisitos de Gemma 4 de un vistazo
 
@@ -59,7 +62,7 @@ En una tarjeta de 8 GB, 12B contestó bien una pregunta corta y luego se cayó c
 | PC gaming con tarjeta de 6–8 GB | E4B, entero en la tarjeta |
 | Tarjeta de 12 GB o más | E4B va rápido; 12B pasa a ser una opción |
 
-Si prefieres no elegir, GreenCube revisa tu PC y elige el adecuado por ti. Las velocidades de cada PC que probamos están en [¿Puede mi PC ejecutar IA?](https://blog.greencube.app/blog/can-my-pc-run-ai)
+Si prefieres no elegir, [GreenCube](https://greencube.app/es/) revisa tu PC y elige el adecuado por ti. Las velocidades de cada PC que probamos están en [¿Puede mi PC ejecutar IA?](https://blog.greencube.app/blog/can-my-pc-run-ai)
 
 ## FAQ
 

@@ -3,12 +3,15 @@
 > Which local AI model should you run? The biggest one that fits on your graphics card with room to spare. Picks for 8 and 16 GB laptops and 4 to 12 GB cards, with speeds we measured on 10 PCs.
 
 Canonical: https://blog.greencube.app/blog/best-local-ai-models  
-Published: 2026-08-03 · Updated: 2026-10-23  
+Published: 2026-08-03 · Updated: 2026-11-30  
 Author: Hector Gras
 
-The best local AI model for your PC is the biggest one that fits whole on your graphics card with about 1.5 GB to spare. With no graphics card, pick a small model that runs in your RAM. A smaller model fully on the card beats a bigger one that spills over: when part of a model didn't fit, we measured it running 6 times slower.
+- The best local model is the biggest one that fits whole on your graphics card, with about 1.5 GB to spare.
+- No graphics card? Pick a small model that runs in your RAM.
+- A smaller model that fits beats a bigger one that spills over: we measured spill-over running 6 times slower.
+- [GreenCube](https://greencube.app/) reads your graphics card and RAM and picks a model that fits with room to spare. €19.99 once.
 
-Below is the pick for each kind of PC, with speeds we measured on 10 real PCs. One thing to know first: we've only timed the Gemma 4 models that GreenCube ships (I build GreenCube), so those are the only models I give speeds for. The sizing rule works for any model family.
+Below is the pick for each kind of PC, with speeds we measured on 10 real PCs. One thing to know first: we've only timed the Gemma 4 models that [GreenCube](https://greencube.app/) ships (I build GreenCube), so those are the only models I give speeds for. The sizing rule works for any model family.
 
 ## The best model for your PC
 
@@ -47,7 +50,7 @@ For any other model, the same rule applies: take the file size, add about 1.5 GB
 2. Go to Performance, then GPU.
 3. Look at Dedicated GPU memory: that's your VRAM. If there's no dedicated memory, use a small model in RAM.
 
-Free apps like LM Studio, Jan and Ollama let you choose the model yourself ([12 apps compared](https://blog.greencube.app/blog/best-offline-ai-chatbot)). If you'd rather not pick at all, GreenCube reads your card and RAM and chooses a model that fits with room to spare.
+Free apps like LM Studio, Jan and Ollama let you choose the model yourself ([12 apps compared](https://blog.greencube.app/blog/best-offline-ai-chatbot)). If you'd rather not pick at all, [GreenCube](https://greencube.app/) reads your card and RAM and chooses a model that fits with room to spare.
 
 ## FAQ
 

@@ -3,12 +3,15 @@
 > Can your PC run AI locally? Real speeds from 10 PCs, from a GTX 1650 to an RTX 2080 Ti and laptops with no graphics card, and what your graphics card, VRAM and RAM mean.
 
 Canonical: https://blog.greencube.app/blog/can-my-pc-run-ai  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Yes. If your PC runs games, it can run AI. We measured 10 real PCs, from gaming desktops with an old GTX 1650 up to an RTX 2080 Ti, plus two laptops with no graphics card at all, and every one of them chatted with an AI running entirely on the PC, with no internet. What changes from one PC to the next is how fast it goes.
+- If your PC runs games, it can run AI: all 10 PCs we measured ran it with no internet.
+- Even two laptops with no graphics card chatted with an AI running entirely on the PC.
+- What changes from PC to PC is speed, and VRAM isn't everything: four 8 GB cards ranged from 11 to 72 tokens a second.
+- [GreenCube](https://greencube.app/) checks your PC and picks an AI that fits. Type your graphics card below to see your speed.
 
-We ran every test with GreenCube, the app I build, because it's the one we can measure in detail. The speeds depend on the hardware far more than on the app. Type your graphics card below to see what we found for it.
+We ran every test with [GreenCube](https://greencube.app/), the app I build, because it's the one we can measure in detail. The speeds depend on the hardware far more than on the app. Type your graphics card below to see what we found for it.
 
 ## Will AI run on your PC?
 
@@ -31,7 +34,7 @@ Type your graphics card and pick your RAM: you get what runs, how fast it ran on
 | Desktop | [AMD RX 580, 8 GB](https://blog.greencube.app/blog/ai-on-rx-580) | 16 GB | Cube 4B (Gemma 4 E4B) | **10–11** |
 | Laptop | [Intel Iris Xe only](https://blog.greencube.app/blog/ai-on-intel-iris-xe-laptop) | 8 GB | Cube 2B (Gemma 4 E2B) | **5–7** |
 
-Click a graphics card to see its full test. We measured in September and October 2026, in real chats and in GreenCube's own speed tests. Speeds move a little between runs on the same PC, so where we have several runs we show the range.
+Click a graphics card to see its full test. We measured in September and October 2026, in real chats and in [GreenCube](https://greencube.app/)'s own speed tests. Speeds move a little between runs on the same PC, so where we have several runs we show the range.
 
 ## What we learned
 
@@ -43,7 +46,7 @@ On the RX 5700 XT desktop, the same AI wrote 5 tokens a second on the processor 
 
 The AI has to fit in the card's own memory (VRAM) to run at full speed. That same desktop had 48 GB of RAM, and it didn't save a bigger model: a 12-billion-parameter AI fitted on the 8 GB card for one short question, then crashed once the chat got longer, with the card almost full. For AI, VRAM matters more than RAM ([the full VRAM test](https://blog.greencube.app/blog/how-much-vram-for-ai)).
 
-VRAM isn't speed, though. Four 8 GB cards we measured wrote anywhere from about 11 tokens a second (RX 580) to 72 (RX 5700 XT). That's why GreenCube checks your card and picks an AI that fits, rather than the biggest one.
+VRAM isn't speed, though. Four 8 GB cards we measured wrote anywhere from about 11 tokens a second (RX 580) to 72 (RX 5700 XT). That's why [GreenCube](https://greencube.app/) checks your card and picks an AI that fits, rather than the biggest one.
 
 ### No graphics card still works
 
