@@ -1,4 +1,4 @@
-# ¿ChatGPT sin internet? La IA que funciona sin conexión (2026)
+# ¿ChatGPT sin internet? No funciona, pero esta IA sí (2026)
 
 > ChatGPT necesita internet. Así puedes tener una IA que funciona con el Wi-Fi apagado: gpt-oss-20b, el modelo abierto de OpenAI, o una app de IA local. Qué necesita tu PC y velocidades medidas.
 

@@ -1,4 +1,4 @@
-# ChatGPT offline? The AI that works without internet (2026)
+# ChatGPT Offline? No, But This AI Works Without Internet (2026)
 
 > ChatGPT needs internet. Here's how to get an AI that runs with Wi-Fi off: OpenAI's own gpt-oss-20b or a local AI app, what your PC needs, and measured speeds.
 
