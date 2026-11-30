@@ -3,7 +3,7 @@
 > Humata gives 60 free pages a month, then $9.99 a month. NotebookLM, ChatPDF, Adobe Acrobat AI Assistant, ChatGPT, Claude, Gemini and 5 apps that read PDFs on your own PC: limits, prices and whether they train on your files, from their own pages.
 
 Canonical: https://blog.greencube.app/blog/humata-ai-alternatives  
-Published: 2026-08-01 · Updated: 2026-10-21  
+Published: 2026-08-01 · Updated: 2026-11-30  
 Author: Hector Gras
 
 If you're happy to upload your PDFs, the best free swap for Humata is NotebookLM. If you'd rather they never left your computer, use an app that runs the AI on your own PC. Humata's free plan stops at 60 pages a month, and Expert costs $9.99 a month after that. NotebookLM is free, takes up to 50 sources per notebook and shows where each answer comes from. Local apps (GreenCube for €19.99 once, or the free LM Studio, Jan, GPT4All and AnythingLLM) read PDFs on your PC with no page limit.
@@ -26,7 +26,7 @@ Every fact comes from the tool's own website or help pages, linked in each row. 
 | **NotebookLM** (Google) | 100 notebooks, 50 sources each ([Google](https://support.google.com/notebooklm/answer/16213268?hl=en)) | Not checked | No, unless you send feedback ([Google](https://support.google.com/notebooklm/answer/17004255?hl=en)) | Google's cloud. Needs a Google account |
 | **ChatPDF** ([site](https://www.chatpdf.com)) | 2 documents a day | Plus: unlimited documents; price not shown on the pages we could read | Not stated on the pages we could read | Its cloud; it says it answers with OpenAI's GPT-4o models. Web, desktop and phone apps |
 | **Adobe Acrobat AI Assistant** ([site](https://www.adobe.com/acrobat/generative-ai-pdf.html)) | No free AI Assistant stated (Acrobat Reader is free) | Acrobat Studio $24.99 a month on a yearly plan, or $34.99 month to month ([pricing](https://www.adobe.com/acrobat/pricing.html)) | No: "never used to train Adobe's AI models" | Adobe's cloud. Desktop, phone and web |
-| **ChatGPT** | File uploads limited, no number published ([OpenAI](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq)) | Go $8, Plus $20 a month | Yes by default; can be turned off ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | OpenAI's cloud |
+| **ChatGPT** | 3 file uploads a day ([OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)) | Go $8, Plus $20 a month | Yes by default; can be turned off ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | OpenAI's cloud |
 | **Claude** | Up to 20 files per chat, 500 MB each, PDFs up to 1,000 pages ([Anthropic](https://support.claude.com/en/articles/8241126-upload-files-to-claude)) | Pro $20 a month, or $17 a month paid yearly ([pricing](https://claude.com/pricing)) | Only if you allow it | Anthropic's cloud |
 | **Gemini** | Up to 10 files per message, limits refresh every 5 hours ([Google](https://support.google.com/gemini/answer/14903178?hl=en)) | Google AI Plus €4.99, AI Pro €21.99 a month | Yes, while Keep Activity is on ([Google](https://support.google.com/gemini/answer/13594961?hl=en)) | Google's cloud |
 | **GreenCube** ([site](https://greencube.app)) | No free version | €19.99 (US$19.99) once, no limits on files or pages | No: your files never reach us ([privacy](https://legal.greencube.app/privacy)) | Stays on your PC. Windows 10 and 11. Works offline |
@@ -49,7 +49,7 @@ Humata, NotebookLM, Adobe Acrobat's AI Assistant and ChatPDF all say their answe
 
 ### You already pay for a chatbot
 
-ChatGPT, Claude and Gemini all read PDFs too. They're general chatbots rather than PDF tools, and the free plans limit uploads in different ways: Claude by files per chat, Gemini by files per message, ChatGPT without a published number. ChatGPT trains on your chats by default unless you turn it off, Gemini does while Keep Activity is on, and Claude only if you allow it.
+ChatGPT, Claude and Gemini all read PDFs too. They're general chatbots rather than PDF tools, and the free plans limit uploads in different ways: Claude by files per chat, Gemini by files per message, ChatGPT by 3 uploads a day. ChatGPT trains on your chats by default unless you turn it off, Gemini does while Keep Activity is on, and Claude only if you allow it.
 
 ### You don't want to upload your files, or you keep hitting page limits
 

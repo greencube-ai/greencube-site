@@ -3,7 +3,7 @@
 > ChatGPT gratis no tiene límite de texto desde agosto de 2026, pero archivos, imágenes y voz siguen limitados. Qué significa y cuál es la IA sin ningún límite de uso.
 
 Canonical: https://blog.greencube.app/blog/es/limite-chatgpt-gratis  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
 Desde agosto de 2026, ChatGPT gratis te deja chatear todo lo que quieras. Lo que sigue limitado es el trabajo pesado: subir archivos y PDFs, crear imágenes, la voz y el análisis de datos. Si estudias con tus propios apuntes y diapositivas, eso es justo lo que se acaba.
@@ -21,14 +21,14 @@ Así que si en 2025 te salía "Has alcanzado tu límite" solo por chatear, eso y
 |  | ChatGPT gratis | ChatGPT Plus | IA en tu propio PC (GreenCube) |
 | --- | --- | --- | --- |
 | Chat de texto | Ilimitado | Ilimitado | Ilimitado |
-| Archivos y PDFs | Con límite (no publican cuántos) | Límite más alto | Sin límite |
+| Archivos y PDFs | 3 subidas al día | Límite más alto | Sin límite |
 | Crear imágenes | Con límite | Límite más alto | Sin límite (necesita 12 GB de RAM; de 28 s a 2,5 min por imagen en nuestras pruebas) |
 | Conversaciones de voz | Con límite | Límite más alto | No disponible |
 | Anuncios | Pueden aparecer en algunos países | No | No |
 | Funciona sin internet | No ([por qué](https://blog.greencube.app/blog/chatgpt-offline)) | No | Sí, tras una descarga |
 | Precio | Gratis | 20 $ al mes (unos 23 € en España) | 19,99 € una vez |
 
-Comprobado con las páginas de ayuda de OpenAI en octubre de 2026 ([plan gratuito](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), [anuncios](https://help.openai.com/en/articles/20001047-ads-in-chatgpt)). OpenAI cambia sus planes a menudo y no publica los límites exactos, así que donde ves los tuyos es en la página de Configuración de ChatGPT. El precio en España es de [GEO Toolbox](https://geotoolbox.ai/es/blog/precio-chatgpt).
+Comprobado con las páginas de ayuda de OpenAI en octubre de 2026 ([plan gratuito](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), [anuncios](https://help.openai.com/en/articles/20001047-ads-in-chatgpt)). El límite de archivos sale de su página sobre [subir archivos](https://help.openai.com/en/articles/8555545-file-uploads-faq), comprobada el 30 de noviembre de 2026. OpenAI cambia sus planes a menudo y no publica todos los límites, así que donde ves los tuyos es en la página de Configuración de ChatGPT. El precio en España es de [GEO Toolbox](https://geotoolbox.ai/es/blog/precio-chatgpt).
 
 ## Por qué los límites están justo ahí
 
@@ -54,9 +54,9 @@ Elijas lo que elijas, los límites aprietan más justo antes de los exámenes, c
 
 Para texto, sí. Desde agosto de 2026, la página de ayuda de OpenAI dice que el plan gratuito tiene chats de texto cotidianos ilimitados, sujetos a medidas de protección contra abusos. Subir archivos y PDFs, crear imágenes, la voz y el análisis de datos siguen teniendo límites aparte.
 
-### ¿Cuántos PDFs puedo subir a ChatGPT gratis?
+### ¿Cuántos archivos o PDFs puedo subir a ChatGPT gratis?
 
-OpenAI no publica un número exacto. Su página de ayuda dice que subir archivos tiene sus propios límites en el plan gratuito, más estrictos que en los de pago, y ChatGPT te avisa cuando llegas a uno.
+Tres al día. La página de ayuda de OpenAI sobre subir archivos dice que el plan gratuito permite 3 subidas de archivos al día, y que OpenAI puede bajar los límites en horas punta.
 
 ### ¿ChatGPT gratis tiene anuncios?
 

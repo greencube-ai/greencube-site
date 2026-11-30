@@ -3,7 +3,7 @@
 > Free ChatGPT has no text limit since August 2026, but files, images and voice are still capped. What that means, and the AI with no usage limits at all.
 
 Canonical: https://blog.greencube.app/blog/chatgpt-free-limits  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
 Since August 2026, ChatGPT Free lets you chat as much as you like. What's still capped is the heavier work: uploading files and PDFs, making pictures, voice and data analysis. If you study from your own notes and slides, those are exactly the parts that run out.
@@ -21,14 +21,14 @@ So if you used to see "You've reached your limit" in 2025 just from chatting, th
 |  | ChatGPT Free | ChatGPT Plus | AI on your own PC (GreenCube) |
 | --- | --- | --- | --- |
 | Text chat | Unlimited | Unlimited | Unlimited |
-| Files and PDFs | Capped (number not published) | Higher cap | No cap |
+| Files and PDFs | 3 uploads a day | Higher cap | No cap |
 | Making pictures | Capped | Higher cap | No cap (needs 12 GB of RAM; 28 s to 2.5 min per picture in our tests) |
 | Voice conversations | Capped | Higher cap | Not available |
 | Ads | May appear in some countries | None | None |
 | Works with no internet | No ([why](https://blog.greencube.app/blog/chatgpt-offline)) | No | Yes, after one download |
 | Price | Free | $20 a month (about €23 in Spain) | €19.99 once |
 
-Checked against OpenAI's help pages in October 2026 ([Free tier](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), [ads](https://help.openai.com/en/articles/20001047-ads-in-chatgpt)). OpenAI changes its plans often and doesn't publish the exact caps, so the Settings page in ChatGPT is the place to see your own. The Spanish price is from [GEO Toolbox](https://geotoolbox.ai/es/blog/precio-chatgpt).
+Checked against OpenAI's help pages in October 2026 ([Free tier](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), [ads](https://help.openai.com/en/articles/20001047-ads-in-chatgpt)). The file cap is from its [file uploads](https://help.openai.com/en/articles/8555545-file-uploads-faq) page, checked on 30 November 2026. OpenAI changes its plans often and doesn't publish every cap, so the Settings page in ChatGPT is the place to see your own. The Spanish price is from [GEO Toolbox](https://geotoolbox.ai/es/blog/precio-chatgpt).
 
 ## Why the caps are where they are
 
@@ -54,9 +54,9 @@ Whatever you pick, the caps bite hardest right before exams, when you want every
 
 For text, yes. Since August 2026 OpenAI says Free users get unlimited everyday text chats, with abuse safeguards, but file and PDF uploads, images, voice and data analysis still have their own limits.
 
-### How many PDFs can I upload to ChatGPT for free?
+### How many files or PDFs can I upload to ChatGPT for free?
 
-OpenAI doesn't say. Its help page only says Free has its own upload limits, stricter than paid plans, and ChatGPT tells you when you hit one.
+Three a day. OpenAI's help page on file uploads says Free users are limited to 3 file uploads per day, and that OpenAI may lower limits at busy times.
 
 ### Does ChatGPT free have ads?
 

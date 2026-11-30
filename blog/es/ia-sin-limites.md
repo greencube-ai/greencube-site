@@ -3,7 +3,7 @@
 > ¿Qué IA es de verdad ilimitada? ChatGPT gratis no tiene límite de mensajes de texto desde agosto de 2026, pero limita archivos, imágenes y voz; Gemini y NotebookLM limitan las subidas. La única IA sin ningún límite de uso es la que funciona en tu propio PC. Límites comprobados y velocidades medidas.
 
 Canonical: https://blog.greencube.app/blog/es/ia-sin-limites  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
 Para chatear con texto, ChatGPT gratis no tiene límite de mensajes desde agosto de 2026. Para archivos, PDFs, imágenes y voz, todas las IAs en la nube que comprobamos ponen un tope. La única IA sin ningún límite de uso es la que funciona en tu propio PC, porque no hay un servidor contando lo que haces. El precio es la velocidad: la marca tu PC.
@@ -14,13 +14,13 @@ Esta página trata de límites de uso, es decir, cuántos mensajes, archivos e i
 
 |  | Mensajes | Archivos y PDFs | Imágenes | Funciona sin internet |
 | --- | --- | --- | --- | --- |
-| ChatGPT gratis | Texto ilimitado desde agosto de 2026 | Con límite, sin número publicado | Con límite | No |
+| ChatGPT gratis | Texto ilimitado desde agosto de 2026 | 3 subidas al día | Con límite | No |
 | Gemini (gratis) | Límites que se renuevan cada 5 horas, hasta un tope semanal | Hasta 10 por mensaje, de 100 MB cada uno | Sin comprobar | No |
 | NotebookLM | Sin comprobar | 50 fuentes por cuaderno, 100 cuadernos | Sin comprobar | No |
 | Apps locales gratis (LM Studio, Jan, Ollama, GPT4All) | Sin límite | Sin límite | Sin comprobar | Sí |
 | GreenCube (en tu PC) | Sin límite | Sin límite | Sin límite (necesita 12 GB de RAM) | Sí |
 
-Las filas de la nube salen de las páginas de ayuda de cada empresa: OpenAI ([plan gratuito](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq)) y Google ([Gemini](https://support.google.com/gemini/answer/14903178?hl=en), [NotebookLM](https://support.google.com/notebooklm/answer/16213268?hl=en)). Cuando una página no da un número, hemos puesto "sin comprobar" o "sin número publicado" en vez de adivinar. ChatGPT tiene su propia página: [los límites de ChatGPT gratis en 2026](https://blog.greencube.app/blog/chatgpt-free-limits).
+Las filas de la nube salen de las páginas de ayuda de cada empresa: OpenAI ([plan gratuito](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [subir archivos](https://help.openai.com/en/articles/8555545-file-uploads-faq)) y Google ([Gemini](https://support.google.com/gemini/answer/14903178?hl=en), [NotebookLM](https://support.google.com/notebooklm/answer/16213268?hl=en)). Cuando una página no da un número, hemos puesto "sin comprobar" en vez de adivinar. ChatGPT tiene su propia página: [los límites de ChatGPT gratis en 2026](https://blog.greencube.app/blog/chatgpt-free-limits).
 
 ## ¿Qué IA no tiene límite de imágenes?
 
@@ -62,7 +62,7 @@ Sí. Desde agosto de 2026, ChatGPT gratis tiene chats de texto ilimitados para e
 
 ### ¿Qué IA no tiene límite de archivos?
 
-Ninguna de las IAs en la nube que comprobamos: ChatGPT gratis limita las subidas sin publicar el número, Gemini permite hasta 10 archivos por mensaje con límites que se renuevan cada 5 horas, y NotebookLM permite 50 fuentes por cuaderno. Una IA en tu PC lee los archivos de tu disco, así que el único límite es el tiempo de tu PC.
+Ninguna de las IAs en la nube que comprobamos: ChatGPT gratis permite 3 subidas de archivos al día, Gemini permite hasta 10 archivos por mensaje con límites que se renuevan cada 5 horas, y NotebookLM permite 50 fuentes por cuaderno. Una IA en tu PC lee los archivos de tu disco, así que el único límite es el tiempo de tu PC.
 
 ### ¿Hay una IA gratis sin límites?
 

@@ -3,7 +3,7 @@
 > NotebookLM, ChatGPT, Gemini or an AI on your own PC to summarize notes: how many files each lets you upload for free, whether it trains on them, and how long it takes locally, checked in October 2026.
 
 Canonical: https://blog.greencube.app/blog/ai-to-summarize-notes  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
 It depends on which matters more to you: free, or your notes never leaving your computer. NotebookLM is free, cites where each sentence comes from and doesn't train on your notes, but you upload them to Google. Free ChatGPT and Gemini are fine for a quick summary, but they cap your files and train on what you upload unless you switch it off. If you don't want to upload your notes anywhere, you need an AI that runs on your own PC.
@@ -17,7 +17,7 @@ These are the rules for a free, personal account. We haven't measured how good e
 | Tool | Free upload limit | Trains on your uploads? | Works offline? |
 | --- | --- | --- | --- |
 | **NotebookLM** (Gemini Notebook) | 100 notebooks, 50 sources per notebook ([Google](https://support.google.com/notebooklm/answer/16213268?hl=en)) | No, unless you send feedback ([Google](https://support.google.com/notebooklm/answer/17004255?hl=en)) | No |
-| **ChatGPT** free | Limited, no number published; stricter than paid plans ([OpenAI](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq)) | Yes, by default; can be turned off ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | No |
+| **ChatGPT** free | 3 file uploads a day ([OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)) | Yes, by default; can be turned off ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | No |
 | **Gemini** free | Up to 10 files per message, 100 MB each, limits refresh every 5 hours up to a weekly cap ([Google](https://support.google.com/gemini/answer/14903178?hl=en)) | Yes, while Keep Activity is on ([Google](https://support.google.com/gemini/answer/13594961?hl=en)) | No |
 | **An AI on your PC** (GreenCube) | No limit: nothing is uploaded, only your computer's time counts | No, your files never reach us ([GreenCube](https://legal.greencube.app/privacy)) | Yes, once installed |
 
@@ -51,7 +51,7 @@ A full summary takes a while because the AI has to read every part of the chapte
 
 ## Is there an AI with no file upload limit?
 
-Not in the cloud. Every one we checked caps the free plan. ChatGPT limits uploads without saying how many, Gemini allows up to 10 files per message with 5-hour and weekly limits, and NotebookLM allows 50 sources per notebook and 100 notebooks. Paid plans raise those limits, but they're monthly subscriptions.
+Not in the cloud. Every one we checked caps the free plan. ChatGPT allows 3 file uploads a day, Gemini allows up to 10 files per message with 5-hour and weekly limits, and NotebookLM allows 50 sources per notebook and 100 notebooks. Paid plans raise those limits, but they're monthly subscriptions.
 
 An AI that runs on your computer doesn't have this problem, because it uploads nothing. It reads files straight from your disk, and the only limit is how long your PC takes. GreenCube costs €19.99 once, with no limits on messages or files.
 
@@ -81,7 +81,7 @@ NotebookLM, if you're fine with your notes going to Google: it's free, shows whi
 
 ### Is there an AI with no file upload limit?
 
-Not in the cloud. Free ChatGPT limits uploads without saying how many, free Gemini allows up to 10 files per message with limits that refresh every 5 hours, and NotebookLM takes 50 sources per notebook. An AI on your own PC uploads nothing, so the only limit is how long your computer takes.
+Not in the cloud. Free ChatGPT allows 3 file uploads a day, free Gemini allows up to 10 files per message with limits that refresh every 5 hours, and NotebookLM takes 50 sources per notebook. An AI on your own PC uploads nothing, so the only limit is how long your computer takes.
 
 ### Does ChatGPT train on the notes I upload?
 

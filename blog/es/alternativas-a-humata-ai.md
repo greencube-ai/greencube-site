@@ -3,7 +3,7 @@
 > Humata da 60 páginas gratis al mes y luego cuesta 9,99 $ al mes. NotebookLM, ChatPDF, el AI Assistant de Adobe Acrobat, ChatGPT, Claude, Gemini y 5 apps que leen PDF en tu propio PC: límites, precios y si entrenan con tus archivos, según sus propias páginas.
 
 Canonical: https://blog.greencube.app/blog/es/alternativas-a-humata-ai  
-Published: 2026-10-21  
+Published: 2026-10-21 · Updated: 2026-11-30  
 Author: Hector Gras
 
 Si no te importa subir tus PDF, la mejor alternativa gratis a Humata es NotebookLM. Si prefieres que nunca salgan de tu ordenador, usa una app que ejecute la IA en tu propio PC. El plan gratis de Humata se queda en 60 páginas al mes, y a partir de ahí Expert cuesta 9,99 $ al mes. NotebookLM es gratis, admite hasta 50 fuentes por cuaderno y te enseña de dónde sale cada respuesta. Las apps locales (GreenCube por 19,99 € una vez, o las gratuitas LM Studio, Jan, GPT4All y AnythingLLM) leen los PDF en tu PC sin límite de páginas.
@@ -26,7 +26,7 @@ Cada dato sale de la web o las páginas de ayuda de la propia herramienta, enlaz
 | **NotebookLM** (Google) | 100 cuadernos, 50 fuentes cada uno ([Google](https://support.google.com/notebooklm/answer/16213268?hl=en)) | No comprobado | No, salvo que envíes valoraciones ([Google](https://support.google.com/notebooklm/answer/17004255?hl=en)) | La nube de Google. Necesita cuenta de Google |
 | **ChatPDF** ([web](https://www.chatpdf.com)) | 2 documentos al día | Plus: documentos ilimitados; precio no visible en las páginas que pudimos leer | No lo dice en las páginas que pudimos leer | Su nube; dice que responde con los modelos GPT-4o de OpenAI. Apps web, de escritorio y de móvil |
 | **AI Assistant de Adobe Acrobat** ([web](https://www.adobe.com/acrobat/generative-ai-pdf.html)) | No indica AI Assistant gratis (Acrobat Reader sí es gratis) | Acrobat Studio 24,99 $ al mes con plan anual, o 34,99 $ mes a mes ([precios](https://www.adobe.com/acrobat/pricing.html)) | No: "nunca se usa para entrenar los modelos de IA de Adobe" | La nube de Adobe. Escritorio, móvil y web |
-| **ChatGPT** | Subidas de archivos limitadas, sin cifra publicada ([OpenAI](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq)) | Go 8 $, Plus 20 $ al mes | Sí por defecto; se puede desactivar ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | La nube de OpenAI |
+| **ChatGPT** | 3 subidas de archivos al día ([OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)) | Go 8 $, Plus 20 $ al mes | Sí por defecto; se puede desactivar ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | La nube de OpenAI |
 | **Claude** | Hasta 20 archivos por chat, 500 MB cada uno, PDF de hasta 1.000 páginas ([Anthropic](https://support.claude.com/en/articles/8241126-upload-files-to-claude)) | Pro 20 $ al mes, o 17 $ al mes pagando el año entero ([precios](https://claude.com/pricing)) | Solo si lo permites | La nube de Anthropic |
 | **Gemini** | Hasta 10 archivos por mensaje, límites que se renuevan cada 5 horas ([Google](https://support.google.com/gemini/answer/14903178?hl=en)) | Google AI Plus 4,99 €, AI Pro 21,99 € al mes | Sí, mientras la actividad esté activada ([Google](https://support.google.com/gemini/answer/13594961?hl=en)) | La nube de Google |
 | **GreenCube** ([web](https://greencube.app)) | Sin versión gratis | 19,99 € (19,99 US$) una vez, sin límites de archivos ni páginas | No: tus archivos nunca nos llegan ([privacidad](https://legal.greencube.app/privacy)) | Se quedan en tu PC. Windows 10 y 11. Funciona sin internet |
@@ -49,7 +49,7 @@ Humata, NotebookLM, el AI Assistant de Adobe Acrobat y ChatPDF dicen que sus res
 
 ### Ya pagas un chatbot
 
-ChatGPT, Claude y Gemini también leen PDF. Son chatbots generales más que herramientas para PDF, y sus planes gratis limitan las subidas de formas distintas: Claude por archivos por chat, Gemini por archivos por mensaje, ChatGPT sin cifra publicada. ChatGPT entrena con tus chats por defecto salvo que lo desactives, Gemini lo hace mientras la actividad está activada, y Claude solo si lo permites.
+ChatGPT, Claude y Gemini también leen PDF. Son chatbots generales más que herramientas para PDF, y sus planes gratis limitan las subidas de formas distintas: Claude por archivos por chat, Gemini por archivos por mensaje, ChatGPT por 3 subidas al día. ChatGPT entrena con tus chats por defecto salvo que lo desactives, Gemini lo hace mientras la actividad está activada, y Claude solo si lo permites.
 
 ### No quieres subir tus archivos, o te topas una y otra vez con los límites de páginas
 

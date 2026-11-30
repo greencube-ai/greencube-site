@@ -3,7 +3,7 @@
 > NotebookLM, ChatGPT o una IA en tu propio PC para estudiar oposiciones: resumir el temario, sacar preguntas tipo test y flashcards, cuántos archivos deja subir cada una y qué pasa con el temario de tu academia. Con tiempos y aciertos medidos.
 
 Canonical: https://blog.greencube.app/blog/es/ia-para-estudiar-oposiciones  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
 **Respuesta corta:** la IA sirve para tres cosas en una oposición: **preguntarle dudas concretas sobre tu temario**, **resumir temas** y **sacar preguntas y flashcards para repasar**. Lo que decide cuál usar es dónde quieres tener el temario: **NotebookLM** es gratis y cita de dónde sale cada respuesta, pero lo subes a Google; una **IA en tu propio PC** lee todos los temas que quieras sin subirlos a ningún sitio. Lo medimos: 11 de 12 preguntas bien, unos 15 segundos cada una, en un portátil normal.
@@ -24,7 +24,7 @@ Author: Hector Gras
 |  | Archivos que deja usar gratis | ¿Sube tu temario? | ¿Entrena con él? | Sin internet |
 | --- | --- | --- | --- | --- |
 | **NotebookLM** | 50 fuentes por cuaderno, 100 cuadernos ([Google](https://support.google.com/notebooklm/answer/16213268?hl=es)) | Sí, a Google | No, salvo que envíes valoraciones ([Google](https://support.google.com/notebooklm/answer/17004255?hl=es)) | No |
-| **ChatGPT gratis** | Con límite, sin número publicado ([OpenAI](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq)) | Sí, a OpenAI | Sí por defecto; se puede desactivar | No |
+| **ChatGPT gratis** | 3 subidas de archivos al día ([OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)) | Sí, a OpenAI | Sí por defecto; se puede desactivar | No |
 | **Gemini gratis** | Hasta 10 archivos por mensaje; límites que se renuevan cada 5 horas | Sí, a Google | Sí, mientras "Keep Activity" esté activado | No |
 | **IA en tu PC** (GreenCube) | Sin límite: lee los archivos de tu disco | **No** | **No**: tus archivos no nos llegan | Sí |
 

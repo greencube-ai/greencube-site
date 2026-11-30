@@ -3,7 +3,7 @@
 > NotebookLM, ChatGPT, Gemini o una IA en tu propio PC para resumir apuntes: cuántos archivos deja subir cada una gratis, si entrena con lo que subes y cuánto tarda en local, con datos comprobados en octubre de 2026.
 
 Canonical: https://blog.greencube.app/blog/es/ia-para-resumir-apuntes  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
 Depende de qué te importe más: que sea gratis, o que tus apuntes no salgan nunca de tu ordenador. NotebookLM es gratis, cita de dónde sale cada frase y no entrena con tus apuntes, pero los subes a Google. ChatGPT y Gemini gratis van bien para un resumen rápido, pero limitan tus archivos y entrenan con lo que subes salvo que lo desactives. Si no quieres subir tus apuntes a ningún sitio, necesitas una IA que funcione en tu propio PC.
@@ -17,7 +17,7 @@ Estas son las normas para una cuenta personal gratuita. No hemos medido lo bueno
 | Herramienta | Límite de subida gratis | ¿Entrena con lo que subes? | ¿Funciona sin internet? |
 | --- | --- | --- | --- |
 | **NotebookLM** (Gemini Notebook) | 100 cuadernos, 50 fuentes por cuaderno ([Google](https://support.google.com/notebooklm/answer/16213268?hl=en)) | No, salvo que envíes comentarios ([Google](https://support.google.com/notebooklm/answer/17004255?hl=en)) | No |
-| **ChatGPT** gratis | Limitado, sin cifra publicada; más estricto que en los planes de pago ([OpenAI](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq)) | Sí, por defecto; se puede desactivar ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | No |
+| **ChatGPT** gratis | 3 subidas de archivos al día ([OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)) | Sí, por defecto; se puede desactivar ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | No |
 | **Gemini** gratis | Hasta 10 archivos por mensaje, 100 MB cada uno, límites que se renuevan cada 5 horas hasta un tope semanal ([Google](https://support.google.com/gemini/answer/14903178?hl=en)) | Sí, mientras la actividad esté activada ([Google](https://support.google.com/gemini/answer/13594961?hl=en)) | No |
 | **Una IA en tu PC** (GreenCube) | Sin límite: no se sube nada, solo cuenta el tiempo de tu ordenador | No, tus archivos nunca nos llegan ([GreenCube](https://legal.greencube.app/privacy)) | Sí, una vez instalada |
 
@@ -51,7 +51,7 @@ Un resumen completo tarda porque la IA tiene que leer cada parte del tema, así 
 
 ## ¿Hay alguna IA para subir archivos sin límite?
 
-En la nube, no. Todas las que comprobamos ponen un tope al plan gratis. ChatGPT limita las subidas sin decir cuántas, Gemini permite hasta 10 archivos por mensaje con límites cada 5 horas y semanales, y NotebookLM, 50 fuentes por cuaderno y 100 cuadernos. Los planes de pago suben esos límites, pero son suscripciones mensuales.
+En la nube, no. Todas las que comprobamos ponen un tope al plan gratis. ChatGPT permite 3 subidas de archivos al día, Gemini permite hasta 10 archivos por mensaje con límites cada 5 horas y semanales, y NotebookLM, 50 fuentes por cuaderno y 100 cuadernos. Los planes de pago suben esos límites, pero son suscripciones mensuales.
 
 Una IA que funciona en tu ordenador no tiene ese problema, porque no sube nada. Lee los archivos directamente de tu disco, y el único límite es lo que tarde tu PC. GreenCube cuesta 19,99 € una vez, sin límites de mensajes ni de archivos.
 
@@ -71,7 +71,7 @@ Depende de lo que te importe. NotebookLM es gratis, cita de qué parte de tus ap
 
 ### ¿Hay alguna IA para subir archivos sin límite?
 
-En la nube, no: ChatGPT gratis limita las subidas sin publicar una cifra, Gemini gratis permite hasta 10 archivos por mensaje con límites que se renuevan cada 5 horas, y NotebookLM, 50 fuentes por cuaderno. Una IA que funciona en tu propio PC no sube nada, así que el único límite es lo que tarde tu ordenador.
+En la nube, no: ChatGPT gratis permite 3 subidas de archivos al día, Gemini gratis permite hasta 10 archivos por mensaje con límites que se renuevan cada 5 horas, y NotebookLM, 50 fuentes por cuaderno. Una IA que funciona en tu propio PC no sube nada, así que el único límite es lo que tarde tu ordenador.
 
 ### ¿ChatGPT entrena con los apuntes que le subo?
 
