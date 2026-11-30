@@ -1,12 +1,12 @@
-# Mejor IA para estudiantes universitarios (2026), probada
+# IA para estudiar: la mejor para estudiantes, tarea por tarea (2026)
 
-> La mejor IA para estudiantes depende de la tarea: ChatGPT gratis para dudas rápidas, NotebookLM para citar tus apuntes, el año gratis de AI Plus de Google para universitarios, y una IA en tu propio PC para PDF sin límite, flashcards y estudiar sin internet. Límites comprobados y tiempos medidos.
+> La mejor IA para estudiar depende de la tarea: ChatGPT gratis para dudas rápidas, NotebookLM para citar tus apuntes, el año gratis de AI Plus de Google para universitarios, y una IA en tu propio PC para PDF sin límite, flashcards y estudiar sin internet. Límites comprobados y tiempos medidos.
 
 Canonical: https://blog.greencube.app/blog/es/mejor-ia-para-estudiantes  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-No hay una mejor IA para estudiantes, hay una mejor para cada tarea. Para dudas rápidas, usa ChatGPT gratis, que tiene texto ilimitado desde agosto de 2026. Para estudiar con tus propios apuntes y que cite la fuente, NotebookLM es gratis y te enseña de dónde sale cada respuesta. Si estás en la universidad, pide el año gratis de AI Plus de Google. Para muchos PDF, flashcards, imágenes, estudiar sin internet o apuntes que prefieres no subir, una IA en tu propio PC hace el trabajo.
+No hay una mejor IA para estudiar, hay una mejor para cada tarea. Para dudas rápidas, usa ChatGPT gratis, que tiene texto ilimitado desde agosto de 2026. Para estudiar con tus propios apuntes y que cite la fuente, NotebookLM es gratis y te enseña de dónde sale cada respuesta. Si estás en la universidad, pide el año gratis de AI Plus de Google. Para muchos PDF, flashcards, imágenes, estudiar sin internet o apuntes que prefieres no subir, una IA en tu propio PC hace el trabajo.
 
 Esto último es lo que hago yo, GreenCube, así que ten eso en cuenta al leer mi opinión. Los límites de abajo salen de las páginas de cada empresa, y los tiempos son de nuestras propias pruebas.
 
@@ -14,14 +14,23 @@ Esto último es lo que hago yo, GreenCube, así que ten eso en cuenta al leer mi
 
 | Quieres… | La mejor opción gratis | Ojo con |
 | --- | --- | --- |
-| Hacer preguntas rápidas y que te expliquen cosas | ChatGPT gratis: chats de texto ilimitados | Entrena con tus chats por defecto; anuncios en algunos países |
+| Hacer preguntas rápidas y que te expliquen cosas | ChatGPT gratis: chats de texto ilimitados | Solo 3 subidas de archivos al día; entrena con tus chats por defecto |
 | Estudiar con tus apuntes, citando la fuente | NotebookLM: 50 fuentes por cuaderno, cita cada respuesta | Tus apuntes van a Google; necesita internet |
 | Hacer flashcards y cuestionarios | NotebookLM (exporta CSV), o una IA en tu PC | Las tarjetas hechas por IA tienen errores, así que revísalas |
 | Leer muchos PDF largos | Una IA en tu PC: sin límite de archivos | La velocidad depende de tu PC |
 | Hacer imágenes y esquemas | Una IA en tu PC: sin contador | Las imágenes necesitan al menos 12 GB de RAM; una tarjeta gráfica las hace mucho más rápido |
 | Estudiar sin internet | Solo funciona sin conexión una IA en tu PC | No sabe las noticias de hoy |
 
-Los límites salen de las páginas de cada empresa: [ChatGPT gratis](https://blog.greencube.app/blog/chatgpt-free-limits), [NotebookLM](https://support.google.com/notebooklm/answer/16213268?hl=en), [Google AI Plus para estudiantes](https://gemini.google/students/).
+Los límites salen de las páginas de cada empresa: [ChatGPT gratis](https://blog.greencube.app/blog/es/limite-chatgpt-gratis), [NotebookLM](https://support.google.com/notebooklm/answer/16213268?hl=en), [Google AI Plus para estudiantes](https://gemini.google/students/).
+
+## Cómo estudiar con IA, paso a paso
+
+1. **Resume el tema.** Pide un resumen de tus apuntes y compáralo con el original. Cuánto deja subir cada IA está en [IA para resumir apuntes](https://blog.greencube.app/blog/es/ia-para-resumir-apuntes).
+2. **Haz flashcards.** Convierte el resumen en tarjetas de pregunta y respuesta, y revisa cada una. En [flashcards con IA desde un PDF](https://blog.greencube.app/blog/es/flashcards-con-ia-desde-pdf) medimos cuántas salen bien.
+3. **Ponte a prueba.** Pide preguntas tipo examen y respóndelas sin mirar. Solo después pide que te corrija.
+4. **Pregunta lo que no entiendas.** Con el PDF delante, pregunta por la parte concreta que falla: [cómo estudiar un PDF con IA](https://blog.greencube.app/blog/es/ia-para-estudiar-pdf).
+
+No te saltes el paso 3: leer un resumen da sensación de saber, y responder sin mirar te enseña lo que de verdad sabes. Si preparas oposiciones, lo mismo con tu temario está en [IA para estudiar oposiciones](https://blog.greencube.app/blog/es/ia-para-estudiar-oposiciones).
 
 ## Ofertas gratis que conviene conocer
 
@@ -59,9 +68,13 @@ Con 8 GB de RAM funciona para chatear y estudiar, despacio. Con 16 GB va cómodo
 
 ## FAQ
 
-### ¿Cuál es la mejor IA gratis para estudiantes?
+### ¿Cuál es la mejor IA gratis para estudiar?
 
 Para dudas rápidas, ChatGPT gratis (texto ilimitado desde agosto de 2026). Para estudiar con tus apuntes y que cite la fuente, NotebookLM (gratis, 50 fuentes por cuaderno). Si estás en la universidad y tienes 18 años o más, Google ofrece un año gratis de AI Plus, que se puede canjear hasta el 31 de diciembre de 2026.
+
+### ¿Cómo usar la IA para estudiar?
+
+En cuatro pasos: resume el tema con tus apuntes, convierte el resumen en flashcards y revísalas, pide preguntas tipo examen y respóndelas sin mirar, y pregunta solo la parte que no entiendas. Responder sin mirar es lo que te dice lo que de verdad sabes.
 
 ### ¿Cuál es la mejor IA para estudiar con PDF?
 
