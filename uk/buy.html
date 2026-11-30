@@ -1453,7 +1453,7 @@
     <a href="/uk/ai-environmental-impact">ШІ і планета</a>
     <a href="/uk/your-data">Ваші дані</a>
     <a href="/uk/mission">Наша місія</a>
-    <a href="/uk/buy">Завантажити</a>
+    <a href="/uk/buy">Ціна</a>
   </nav>
   <div class="head-right">
     <details class="lang-pick"><summary class="lang" aria-label="Language">UK</summary><div class="lang-list"><a href="/buy" hreflang="en" lang="en">English</a><a href="/es/buy" hreflang="es" lang="es">Español</a><a href="/pt/buy" hreflang="pt" lang="pt-BR">Português</a><a href="/fr/buy" hreflang="fr" lang="fr">Français</a><a href="/de/buy" hreflang="de" lang="de">Deutsch</a><a href="/it/buy" hreflang="it" lang="it">Italiano</a><a href="/nl/buy" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/buy" hreflang="pl" lang="pl">Polski</a><a href="/tr/buy" hreflang="tr" lang="tr">Türkçe</a><a href="/ru/buy" hreflang="ru" lang="ru">Русский</a><a href="/uk/buy" hreflang="uk" lang="uk" aria-current="true">Українська</a><a href="/ar/buy" hreflang="ar" lang="ar">العربية</a><a href="/hi/buy" hreflang="hi" lang="hi">हिन्दी</a><a href="/id/buy" hreflang="id" lang="id">Indonesia</a><a href="/vi/buy" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/th/buy" hreflang="th" lang="th">ไทย</a><a href="/ja/buy" hreflang="ja" lang="ja">日本語</a><a href="/ko/buy" hreflang="ko" lang="ko">한국어</a><a href="/zh/buy" hreflang="zh" lang="zh-CN">简体中文</a><a href="/zh-tw/buy" hreflang="zh-tw" lang="zh-TW">繁體中文</a></div></details>
@@ -1566,13 +1566,13 @@
       anyway.textContent = 'Купити зараз, встановити на мій ПК \\u2192';
       const send = document.getElementById('os-note-send');
       send.hidden = false;
-      send.addEventListener('click', () => { if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/get'); });
+      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/get'); });
     } else {
       title.textContent = os === 'mac' ? 'Версія для Mac — незабаром.' : 'Версія для Linux — незабаром.';
       sub.textContent = 'Поки що GreenCube працює лише на Windows 10 і 11.';
       anyway.textContent = 'У мене ПК з Windows, покажіть \\u2192';
     }
-    anyway.addEventListener('click', () => { order.classList.remove('not-windows'); document.getElementById('buy-btn').focus(); });
+    anyway.addEventListener('click', () => { if (window.gcMark) window.gcMark('not-windows-anyway'); order.classList.remove('not-windows'); document.getElementById('buy-btn').focus(); });
     order.classList.add('not-windows');
   })();
   </script>

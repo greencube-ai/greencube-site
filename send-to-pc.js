@@ -86,7 +86,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = T.link + ' →';
-    b.addEventListener('click', sendToPC);
+    b.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); sendToPC(); });
     p.append(T.line + ' ', b);
     row.insertAdjacentElement('afterend', p);
   }
