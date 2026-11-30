@@ -108,6 +108,7 @@
     if (!a) return;
     // links that scroll down to the demo window: the one in the answer box vs the "Try it right here" ones
     if (/^#(gd|try)$/.test(a.getAttribute('href') || '')) { mark(a.closest('.answer') ? 'click-answer-demo' : 'click-try-demo'); return; }
+    if (a.classList.contains('gc-try')) mark('click-gc-word');  // 'GreenCube' in a blog post's text, linking to the site
     try {
       var u = new URL(a.getAttribute('href'), location.href), p = u.pathname.replace(/\/+$/, '');
       if (/(^|\.)stripe\.com$/.test(u.hostname)) mark('click-checkout');

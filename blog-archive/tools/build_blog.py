@@ -292,6 +292,30 @@ def h2_ids(body):
         return f'<h2{attrs}>{inner}</h2>'
     return re.sub(r'<h2([^>]*)>(.*?)</h2>', one, body, flags=re.S), out
 
+DEMO_UP = set()  # posts whose clickable app sits right after the answer box (tried 30 Nov; Hector: not that high)
+# Funnel prototype (Hector 30 Nov): no "buy" strip after the answer (the side card already sells), and every mention of
+# GreenCube in the text is a link to the GreenCube site, once per paragraph. Starts on these posts (English key).
+PROTO = {'chatgpt-offline'}
+KEY_POINTS = {'en': 'Key points', 'es': 'Puntos clave', 'de': 'Das Wichtigste', 'fr': 'Points clés', 'it': 'Punti chiave',
+              'pt': 'Pontos-chave', 'nl': 'Belangrijkste punten', 'pl': 'Najważniejsze', 'tr': 'Önemli noktalar', 'ru': 'Главное',
+              'uk': 'Головне', 'ar': 'أهم النقاط', 'hi': 'मुख्य बातें', 'id': 'Poin penting', 'vi': 'Ý chính', 'th': 'ประเด็นสำคัญ',
+              'ja': '要点', 'ko': '핵심', 'zh': '要点', 'zh-tw': '重點'}
+def gc_home(lang): return 'https://greencube.app/' + ('' if lang == 'en' else lang + '/')
+def link_gc(body, lang):
+    """Turn the first 'GreenCube' of each <p>/<li>/<td> into a link to the GreenCube site, skipping text already in a link."""
+    def para(m):
+        open_t, inner, close_t = m.group(1), m.group(2), m.group(3)
+        if 'class="gc-try"' in inner: return m.group(0)
+        parts = re.split(r'(<a\b.*?</a>|<[^>]+>)', inner, flags=re.S)
+        for i, part in enumerate(parts):
+            if part.startswith('<'): continue
+            j = part.find('GreenCube')
+            if j >= 0:
+                parts[i] = part[:j] + f'<a class="gc-try" href="{gc_home(lang)}">GreenCube</a>' + part[j + 9:]
+                break
+        return open_t + ''.join(parts) + close_t
+    return re.sub(r'(<(?:p|li|td)\b[^>]*>)(.*?)(</(?:p|li|td)>)', para, body, flags=re.S)
+
 def frame(lang, key, title, byline, cover, body, tail):
     """The whole post: header band, side column + text, then whatever follows (the demo section, the end box).
     body = the text from the answer box down to the FAQ; tail = try box + end box (may close/reopen <article>)."""
@@ -304,6 +328,9 @@ def frame(lang, key, title, byline, cover, body, tail):
           else '<span class="av" aria-hidden="true">HG</span>')
     tk = TAKEAWAYS.get(lang, {}).get(key)
     tk_html = (f'<div class="takeaways"><p class="tk-h">{U[1]}</p><ul>' + ''.join(f'<li>{t}</li>' for t in tk) + '</ul></div>\n') if tk else ''
+    if tk_html and key in PROTO: tk_html = link_gc(tk_html, lang)  # funnel prototype: GreenCube in the takeaways links to the app too
+    if key in PROTO:  # the opening list of main points gets a small 'Key points' heading
+        body = body.replace('<div class="answer"><ul>', f'<div class="answer kp"><p class="tk-h">{KEY_POINTS.get(lang, KEY_POINTS["en"])}</p><ul>', 1)
     toc = ''
     if len(heads) >= 3:
         toc = (f'<nav class="toc" aria-label="{U[0]}"><p class="toc-h">{U[0]}</p><ol>'
@@ -622,9 +649,14 @@ for lang, slug, meta, body in own:
     key = group_key(lang, slug, meta)
     byline = (f'{W["by"]} <a href="{author_url(lang).replace(HOST, "")}">{AUTHOR}</a> &middot; {W["date"](published)}'
               + (f' &middot; {W["updated"]} {W["date"](meta["modified"])}' if meta.get('modified', published) != published else ''))
+    up = key in DEMO_UP and has_try(lang, key) and re.search(r'<div class="answer">.*?</div>\n?', body, re.S)
+    if up:  # pipeline test (30 Nov): the clickable app right after the answer, where readers still are, instead of the strip
+        body = body[:up.end()] + try_box(lang, key) + body[up.end():]
+    proto = key in PROTO and has_try(lang, key)
+    if proto: body = link_gc(body, lang)
     content = frame(lang, key, meta.get('h1') or title, byline, cover_img(lang, key),  # meta "h1": a short heading; the long title stays in <title>
-                    bridge_mid(lang, key, bridge_top(lang, key, body)) + faq_html,
-                    try_box(lang, key)
+                    bridge_mid(lang, key, body if (up or proto) else bridge_top(lang, key, body)) + faq_html,
+                    ('' if up else try_box(lang, key))
                     + (bridge_box(lang, key)
                        or f'\n<div class="cta-box"><h3>{W["cta_h"]}</h3><p>{W["cta_p"]}</p>'
                           f'<a class="cta" href="{W["cta_url"]}">{W["cta_a"]} <span aria-hidden="true">&rarr;</span></a></div>\n'))
@@ -679,6 +711,20 @@ QUESTIONS = {'en': [('best-ai-for-students', 'Best AI for students?'), ('study-g
                     ('hardware-for-local-ai', 'What PC do I need?'), ('flashcards-from-pdf', 'Flashcards from a PDF?'),
                     ('ai-without-subscription', 'AI without a subscription?'), ('chatgpt-offline', 'ChatGPT offline?')]}
 GUIDE_WORDS = {'en': dict(lib='Library', lib_sub='All {n} guides, A to Z.')}
+SCROLL_TO = {'en': 'Scroll down to discover our articles', 'es': 'Baja para descubrir nuestros artículos',
+             'de': 'Scroll nach unten und entdecke unsere Artikel', 'fr': 'Faites défiler pour découvrir nos articles',
+             'it': 'Scorri per scoprire i nostri articoli', 'pt': 'Role para descobrir nossos artigos',
+             'nl': 'Scroll omlaag en ontdek onze artikelen', 'pl': 'Przewiń w dół, aby odkryć nasze artykuły',
+             'tr': 'Makalelerimizi keşfetmek için aşağı kaydırın', 'ru': 'Прокрутите вниз, чтобы открыть наши статьи',
+             'uk': 'Прокрутіть униз, щоб відкрити наші статті', 'ar': 'مرّر للأسفل لتكتشف مقالاتنا',
+             'hi': 'हमारे लेख देखने के लिए नीचे स्क्रॉल करें', 'id': 'Gulir ke bawah untuk menemukan artikel kami',
+             'vi': 'Cuộn xuống để khám phá các bài viết của chúng tôi', 'th': 'เลื่อนลงเพื่อดูบทความของเรา',
+             'ja': '下にスクロールして記事を読む', 'ko': '아래로 스크롤해 글을 둘러보세요', 'zh': '向下滚动，发现我们的文章',
+             'zh-tw': '向下捲動，探索我們的文章'}
+BY_TOPIC = {'en': 'Browse by topic', 'es': 'Por temas', 'de': 'Nach Thema', 'fr': 'Par thème', 'it': 'Per argomento',
+            'pt': 'Por tema', 'nl': 'Per onderwerp', 'pl': 'Według tematu', 'tr': 'Konuya göre', 'ru': 'По темам',
+            'uk': 'За темами', 'ar': 'حسب الموضوع', 'hi': 'विषय के अनुसार', 'id': 'Menurut topik', 'vi': 'Theo chủ đề',
+            'th': 'ตามหัวข้อ', 'ja': 'テーマ別', 'ko': '주제별', 'zh': '按主题', 'zh-tw': '依主題'}
 
 def topic_sections(lang, rest, L):
     pinned = {s: key for key, picks in PICKS.get(lang, {}).items() for s, _ in picks}
@@ -694,7 +740,7 @@ def topic_sections(lang, rest, L):
         have = {e[0] for e in posts}
         top = [(s, label) for s, label in PICKS.get(lang, {}).get(key, []) if s in have]
         others = [(e[0], e[1]) for e in posts if e[0] not in dict(top)]
-        items = ''.join(f'<li><a href="{L["base"]}{s}">{esc(label)}</a></li>' for s, label in top + others)
+        items = ''.join(f'<li><a href="{L["base"]}{s}">{esc(label)}</a></li>' for s, label in (top + others)[:8])
         sections.append(f'<section class="hub-topic {tint}" id="t-{key}"><h2><span class="dot" aria-hidden="true"></span>{L["topics"][key]}</h2>'
                         f'<ul class="hub-list">{items}</ul></section>')
     return sections
@@ -730,13 +776,21 @@ def list_page(lang, entries, url, path):
                         for s, t, d, *_ in sorted(rest, key=sort_key))
         guides = (f'<section class="hub-sec" id="library"><h2>{G["lib"]}</h2><p class="hub-sub">{G["lib_sub"].format(n=len(rest))}</p>'
                   f'<ul class="library">{books}</ul></section>\n')
+    topics = topic_sections(lang, rest, L)
+    jump = ((f'<a href="#tests">{L["tests"]}</a>' if cards else '')
+            + ''.join(f'<a href="#t-{k}">{L["topics"][k]}</a>' for k in [t[0] for t in TOPICS] + ['more'] if f'id="t-{k}"' in ''.join(topics))
+            + (f'<a href="#library">{G["lib"]}</a>' if guides else ''))
     content = (
         '<article class="list hub">\n'
-        f'<section class="hub-hero"><p class="kicker">{L["kicker"]}</p><h1>{L["h1"]}</h1><p class="lede">{L["lede"]}</p>'
-        f'<p class="hub-btns"><a class="cta" href="#tests">{L["go"]} <span aria-hidden="true">&darr;</span></a>'
-        f'<a class="hub-ghost" href="{L["nudge_url"]}">{L["nudge"]}</a></p></section>\n'
+        # Hector 30 Nov: the banner is the GreenCube wordmark + "you are infinite"; the old words stay as a hidden heading
+        f'<section class="hub-hero hub-inf"><h1 class="vh">{L["kicker"]}: {re.sub(r"<[^>]+>", "", L["h1"])} {L["lede"]}</h1>'
+        '<figure class="hub-quote"><blockquote class="hub-big">&ldquo;you are infinite&rdquo;</blockquote>'
+        f'<figcaption>&mdash; Hector Gras</figcaption></figure><p class="hub-name">{L["kicker"]}</p>'
+        f'<a class="hub-scroll" href="#tests">{SCROLL_TO.get(lang, SCROLL_TO["en"])} <span aria-hidden="true">&darr;</span></a></section>\n'
         + (f'<section class="hub-sec" id="tests"><h2>{L["tests"]}</h2><p class="hub-sub">{L["tests_sub"]}</p>'
            f'<div class="hub-feats">{"".join(cards)}</div></section>\n' if cards else '')
+        + (f'<section class="hub-sec" id="topics"><h2>{BY_TOPIC.get(lang, BY_TOPIC["en"])}</h2>'
+           f'<div class="hub-topics">{"".join(topics)}</div></section>\n' if topics else '')
         + guides
         + '</article>\n')
     open(path, 'w', encoding='utf-8').write(page(L['title'], L['desc'], url, 'https://greencube.app/og.jpg',
