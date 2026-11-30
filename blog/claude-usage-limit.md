@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/claude-usage-limit
 Published: 2026-11-06 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Claude has two usage limits: one that resets every 5 hours and one that resets once a week. Free, Pro and Max have both. The $200 Ultra plan has only the weekly one, once your account is verified. Anthropic doesn't publish how many messages any plan gets, because long chats, big files and the stronger models use the limit up faster.
+- Claude has two limits: one resets every 5 hours, one every week. Free, Pro and Max have both; the $200 Ultra plan has only the weekly one once your account is verified.
+- Anthropic doesn't say how many messages you get: long chats, big files and the strongest models use the limit up faster.
+- Hit it? Start a new chat, send smaller files, use a lighter model for simple questions, or wait for the reset shown in your Usage settings.
+- [GreenCube](https://greencube.app/) runs the AI on your own PC with no 5-hour or weekly limit, even with no internet. €19.99 once.
 
 ## The limits, plan by plan
 

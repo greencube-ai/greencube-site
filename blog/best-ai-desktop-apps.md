@@ -3,12 +3,15 @@
 > The AI desktop apps for Windows, checked on their makers' pages: ChatGPT, Claude, Gemini (new on Windows since September 2026), Perplexity and Copilot need internet; LM Studio, Jan, GPT4All and GreenCube run the AI on your PC. Requirements, prices and where your chats go.
 
 Canonical: https://blog.greencube.app/blog/best-ai-desktop-apps  
-Published: 2026-08-04 · Updated: 2026-10-23  
+Published: 2026-08-04 · Updated: 2026-11-30  
 Author: Hector Gras
 
-AI desktop apps for Windows come in two kinds. Cloud apps such as ChatGPT, Claude, Gemini, Perplexity and Copilot put the strongest models in a window, but they need internet and your chats go to the company. Local apps such as LM Studio, Jan, GPT4All and GreenCube run the AI on your own PC, so they work offline, have no usage limits and keep your chats on your machine, at whatever speed your PC manages.
+- AI desktop apps for Windows come in two kinds: cloud apps and local apps.
+- Cloud apps (ChatGPT, Claude, Gemini, Perplexity, Copilot) have the strongest models, but need internet and send your chats to the company.
+- Local apps (LM Studio, Jan, GPT4All, [GreenCube](https://greencube.app/)) run the AI on your own PC: they work offline, have no usage limits and keep your chats on your machine.
+- [GreenCube](https://greencube.app/) is the local app with nothing to set up: it picks the AI for your PC, €19.99 once.
 
-I make GreenCube, one of the local apps, so take my opinion with that in mind. The newest arrival on the cloud side is Gemini, which Google launched for Windows on 10 September 2026.
+I make [GreenCube](https://greencube.app/), one of the local apps, so take my opinion with that in mind. The newest arrival on the cloud side is Gemini, which Google launched for Windows on 10 September 2026.
 
 ## Cloud AI desktop apps for Windows
 
@@ -28,13 +31,13 @@ Perplexity's local option is the one exception worth knowing about. It's for Pro
 
 | App | Windows needs | Price | Picks the model? |
 | --- | --- | --- | --- |
-| GreenCube | Windows 10 and 11; 8 GB RAM minimum | €19.99 once | Yes, from your card and RAM |
+| [GreenCube](https://greencube.app/) | Windows 10 and 11; 8 GB RAM minimum | €19.99 once | Yes, from your card and RAM |
 | LM Studio | A processor with AVX2 | Free | No |
 | Jan | Windows 10 or later | Free, open source | No |
 | GPT4All | Windows (not ARM PCs); last release Feb 2025 | Free, open source | No |
 | Msty | Windows 10 and 11 | Free plan | No |
 
-The free ones expect you to choose and download a model from a list. GreenCube does that step for you, which is the main reason I built it. For all twelve offline apps and what each one sends online, see [best offline AI chatbot](https://blog.greencube.app/blog/best-offline-ai-chatbot), and for the hardware side, [what a Windows PC needs to run AI offline](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+The free ones expect you to choose and download a model from a list. [GreenCube](https://greencube.app/) does that step for you, which is the main reason I built it. For all twelve offline apps and what each one sends online, see [best offline AI chatbot](https://blog.greencube.app/blog/best-offline-ai-chatbot), and for the hardware side, [what a Windows PC needs to run AI offline](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## Cloud app or local app?
 

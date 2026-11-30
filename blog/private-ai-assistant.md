@@ -3,12 +3,15 @@
 > Which AI keeps your chats private? We checked ChatGPT, Gemini, Claude, Copilot, Perplexity and five more: who trains on your chats, who keeps them, and how to keep them on your own PC.
 
 Canonical: https://blog.greencube.app/blog/private-ai-assistant  
-Published: 2026-07-21 · Updated: 2026-11-25  
+Published: 2026-07-21 · Updated: 2026-11-30  
 Author: Hector Gras
 
-The most private AI assistant is one that runs on your own computer. Your chats never reach anyone's server, so there's nothing for a company to train on, keep or have people review. Among cloud assistants, 5 of the 9 we checked train on your chats by default on a free personal account. Turning that off helps, but your chats still travel to the company.
+- The most private AI assistant runs on your own computer: your chats never reach anyone's server.
+- [GreenCube](https://greencube.app/) is one: for Windows, €19.99 once, it picks the model that fits your PC and reads your PDFs and photos.
+- Among cloud assistants, 5 of the 9 we checked train on your chats by default on a free personal account.
+- Turning training off helps, but your chats still travel to the company.
 
-I build GreenCube, one of the assistants that runs on your PC, so weigh my opinions with that in mind. The facts about the others come from each company's own help and privacy pages, linked in the table.
+I build [GreenCube](https://greencube.app/), one of the assistants that runs on your PC, so weigh my opinions with that in mind. The facts about the others come from each company's own help and privacy pages, linked in the table.
 
 ## Three levels of "private"
 
@@ -33,7 +36,7 @@ For a free, personal, adult account. Training rules were checked on 18 October 2
 | Mistral Le Chat | **Yes, by default** | Feedback is used whatever you choose ([Mistral](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training)) | Mistral's servers |
 | DeepSeek | **Yes, by default** (de-identified) | Switch off "Improve the model for everyone" ([DeepSeek](https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html)) | DeepSeek's servers |
 | Meta AI | **Yes** | In the EU you can object with Meta's form ([Meta](https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/)) | Meta's servers |
-| GreenCube (on your PC) | **No** | "We never receive your chats, files, memories or images"; Online search, off at every start, sends search terms ([privacy](https://legal.greencube.app/privacy)) | Nowhere, it stays on your PC |
+| [GreenCube](https://greencube.app/) (on your PC) | **No** | "We never receive your chats, files, memories or images"; Online search, off at every start, sends search terms ([privacy](https://legal.greencube.app/privacy)) | Nowhere, it stays on your PC |
 
 Every row in more detail, with how to switch each one off, is in [which AI doesn't train on your chats](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data). Where a page doesn't answer the question, as with Microsoft's new Copilot app, we wrote "not stated". Policies change often, so we re-check every month.
 
@@ -45,7 +48,7 @@ Where there's a temporary or incognito mode, use it, knowing the chat is still k
 
 ## A private AI assistant on your own PC
 
-An AI that runs locally is a file on your computer. Your questions are answered by your own graphics card or processor, with no company in the middle. What you give up is speed, which depends on your PC. We measured GreenCube on 10 real PCs:
+An AI that runs locally is a file on your computer. Your questions are answered by your own graphics card or processor, with no company in the middle. What you give up is speed, which depends on your PC. We measured [GreenCube](https://greencube.app/) on 10 real PCs:
 
 | Your PC | Writes |
 | --- | --- |
@@ -53,9 +56,9 @@ An AI that runs locally is a file on your computer. Your questions are answered 
 | 16 GB laptop, no graphics card | **14–18** tokens/s |
 | Gaming PC with a 6 GB+ card | **37–76** tokens/s on most cards |
 
-If you want it free, LM Studio, Jan, Ollama and GPT4All run locally and cost nothing, though you pick and download a model yourself ([12 offline AI apps compared](https://blog.greencube.app/blog/best-offline-ai-chatbot)). GreenCube is the one I make for people who'd rather skip that step: it's for Windows, costs €19.99 once, picks the model that fits your PC, reads PDFs and photos and makes pictures.
+If you want it free, LM Studio, Jan, Ollama and GPT4All run locally and cost nothing, though you pick and download a model yourself ([12 offline AI apps compared](https://blog.greencube.app/blog/best-offline-ai-chatbot)). [GreenCube](https://greencube.app/) is the one I make for people who'd rather skip that step: it's for Windows, costs €19.99 once, picks the model that fits your PC, reads PDFs and photos and makes pictures.
 
-A private assistant can also do things for you now, not just chat. GreenCube connects to your Gmail, iCloud or Yahoo inbox and finds, sums up and answers your email (it only sends when you press Send), lists the subscriptions in your receipts, and tidies a folder like Downloads with an Undo button. Your PC talks to your email provider directly, the way a mail app does, and the AI reading your mail is on your PC: none of your data goes to us. More on that in [a private AI email assistant](https://blog.greencube.app/blog/private-ai-email-assistant).
+A private assistant can also do things for you now, not just chat. [GreenCube](https://greencube.app/) connects to your Gmail, iCloud or Yahoo inbox and finds, sums up and answers your email (it only sends when you press Send), lists the subscriptions in your receipts, and tidies a folder like Downloads with an Undo button. Your PC talks to your email provider directly, the way a mail app does, and the AI reading your mail is on your PC: none of your data goes to us. More on that in [a private AI email assistant](https://blog.greencube.app/blog/private-ai-email-assistant).
 
 For a team, a self-hosted chat page on your own server keeps chats in-house; [Open WebUI and its alternatives](https://blog.greencube.app/blog/openwebui-alternatives) covers those.
 

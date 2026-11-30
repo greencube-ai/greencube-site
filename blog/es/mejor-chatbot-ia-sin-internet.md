@@ -3,12 +3,15 @@
 > LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Msty, Atomic Chat, KoboldCpp, Open WebUI, llama.cpp, PocketPal AI y GreenCube: en qué funciona cada una, cuánto cuesta, si lee tus PDF y qué sigue saliendo a internet, según sus propias páginas.
 
 Canonical: https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet  
-Published: 2026-10-21  
+Published: 2026-10-21 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Depende de tu dispositivo y de cuánto te apetezca configurar. En el ordenador, LM Studio, Jan, Ollama y GPT4All son gratis y funcionan sin internet en cuanto has descargado un modelo, que eliges tú. En el móvil, PocketPal AI y Atomic Chat. Los programadores suelen tirar de Ollama, llama.cpp o KoboldCpp. Todas necesitan internet una vez, para la primera descarga.
+- ¿En Windows y sin ganas de elegir modelos? [GreenCube](https://greencube.app/es/) elige la IA que le va a tu PC y funciona sin internet: chat, PDF, tarjetas de estudio e imágenes, 19,99 € una vez.
+- Gratis en el ordenador: LM Studio, Jan, Ollama y GPT4All funcionan sin internet en cuanto descargas tú un modelo.
+- En el móvil: PocketPal AI y Atomic Chat ejecutan modelos en el propio teléfono.
+- Todas necesitan internet una vez, para la primera descarga. Después, la velocidad depende más de tu ordenador que de la app.
 
-GreenCube también está en esta lista, y la hago yo, así que no he puesto las apps en ningún orden de mejor a peor. Cada dato de abajo sale de la web, la documentación o la página de GitHub de la propia app, leídas el 21 de octubre de 2026 y enlazadas en cada fila. Cuando las páginas de una app no dicen algo, la tabla pone "no lo dice". No hemos cronometrado las demás apps en nuestros PCs de prueba, así que aquí nada compara su velocidad ni la calidad de sus respuestas.
+[GreenCube](https://greencube.app/es/) también está en esta lista, y la hago yo, así que no he puesto las apps en ningún orden de mejor a peor. Cada dato de abajo sale de la web, la documentación o la página de GitHub de la propia app, leídas el 21 de octubre de 2026 y enlazadas en cada fila. Cuando las páginas de una app no dicen algo, la tabla pone "no lo dice". No hemos cronometrado las demás apps en nuestros PCs de prueba, así que aquí nada compara su velocidad ni la calidad de sus respuestas.
 
 ## Las 12 apps, una al lado de otra
 
@@ -25,7 +28,7 @@ GreenCube también está en esta lista, y la hago yo, así que no he puesto las 
 | Open WebUI ([web](https://github.com/open-webui/open-webui)) | Donde haya Docker o Python 3.11; también app de escritorio | Gratis si lo alojas tú; licencia propia (mantener su marca a partir de 50 usuarios) ([licencia](https://github.com/open-webui/open-webui/blob/main/LICENSE)) | Chat en el navegador; normalmente encima de un motor como Ollama | Sí ([documentación](https://docs.openwebui.com/getting-started/)) | No lo dice |
 | llama.cpp ([web](https://github.com/ggml-org/llama.cpp)) | Windows, macOS, Linux; se puede compilar para Android | Gratis, código abierto (MIT) | Línea de comandos; su servidor incluye una página de chat en el navegador | No lo dice | Sí, marcado como experimental |
 | PocketPal AI ([web](https://github.com/a-ghorbani/pocketpal-ai)) | iPhone/iPad (iOS 15.1+), Android | Gratis, código abierto (MIT); extras opcionales dentro de la app | App de móvil | No lo dice | Admite modelos de visión (notas de la app) |
-| GreenCube ([web](https://greencube.app)) | Windows 10 y 11 | 19,99 € (19,99 US$) una vez, sin límites. Código cerrado | App de escritorio con ventana de chat; elige y descarga la IA que encaja con tu PC | Sí: PDF, apuntes, contratos | Sí: fotos y capturas de pantalla; además crea imágenes |
+| [GreenCube](https://greencube.app/es/) ([web](https://greencube.app)) | Windows 10 y 11 | 19,99 € (19,99 US$) una vez, sin límites. Código cerrado | App de escritorio con ventana de chat; elige y descarga la IA que encaja con tu PC | Sí: PDF, apuntes, contratos | Sí: fotos y capturas de pantalla; además crea imágenes |
 
 ## Qué significa de verdad "sin internet"
 
@@ -51,17 +54,17 @@ Esto sale de la página de privacidad o la documentación de cada app, resumido 
 | KoboldCpp, llama.cpp | Sus páginas no mencionan telemetría. llama.cpp tiene una opción sin conexión que bloquea el acceso a la red ([documentación](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)). KoboldCpp avisa de que koboldcpp.com es una web falsa, no el proyecto. |
 | Open WebUI | "Hecho para funcionar totalmente sin conexión"; la búsqueda web y los servicios de IA externos necesitan internet ([fuente](https://github.com/open-webui/open-webui)). |
 | PocketPal AI | Etiqueta de la App Store: "No se recopilan datos". La app no tiene herramientas de analítica ni de informes de errores; los comentarios y los resultados de benchmarks que decidas enviar sí salen ([privacidad](https://pocketpal.dev/privacy-policy)). |
-| GreenCube | "Nunca recibimos tus chats, archivos, recuerdos ni imágenes." Inicias sesión una vez para activarla, descarga la IA y sus actualizaciones, y si activas la búsqueda Online envía los términos de búsqueda a buscadores. Online empieza apagado cada vez que abres la app. |
+| [GreenCube](https://greencube.app/es/) | "Nunca recibimos tus chats, archivos, recuerdos ni imágenes." Inicias sesión una vez para activarla, descarga la IA y sus actualizaciones, y si activas la búsqueda Online envía los términos de búsqueda a buscadores. Online empieza apagado cada vez que abres la app. |
 
 ## ¿Cuál encaja contigo?
 
 ### Usas Windows y no quieres elegir modelos
 
-Esta es la persona para la que hice GreenCube. Mira tu tarjeta gráfica y tu memoria y descarga la IA que encaja, así que no hay nada que elegir. Lee PDF y fotos, hace tarjetas de estudio y guías de estudio, y genera imágenes, por 19,99 € una vez. Si prefieres no pagar y no te importa elegir un modelo de una lista, LM Studio, Jan y [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) son apps de escritorio gratuitas. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+Esta es la persona para la que hice [GreenCube](https://greencube.app/es/). Mira tu tarjeta gráfica y tu memoria y descarga la IA que encaja, así que no hay nada que elegir. Lee PDF y fotos, hace tarjetas de estudio y guías de estudio, y genera imágenes, por 19,99 € una vez. Si prefieres no pagar y no te importa elegir un modelo de una lista, LM Studio, Jan y [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) son apps de escritorio gratuitas. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ### Usas Mac
 
-LM Studio (solo chips de Apple, macOS 14+), Jan, Ollama, GPT4All, Msty y Atomic Chat tienen versión para Mac. GreenCube es solo para Windows.
+LM Studio (solo chips de Apple, macOS 14+), Jan, Ollama, GPT4All, Msty y Atomic Chat tienen versión para Mac. [GreenCube](https://greencube.app/es/) es solo para Windows.
 
 ### La quieres en el móvil
 
@@ -73,7 +76,7 @@ Ollama y llama.cpp son motores de línea de comandos con una API local, y Kobold
 
 ## ¿Qué velocidad tiene una IA sin internet?
 
-La velocidad depende mucho más de tu ordenador que de la app, porque el modelo funciona en tu tarjeta gráfica o tu procesador. Cronometramos GreenCube en 10 PCs reales. No hemos cronometrado las demás apps en las mismas máquinas, así que estos números no son una comparación.
+La velocidad depende mucho más de tu ordenador que de la app, porque el modelo funciona en tu tarjeta gráfica o tu procesador. Cronometramos [GreenCube](https://greencube.app/es/) en 10 PCs reales. No hemos cronometrado las demás apps en las mismas máquinas, así que estos números no son una comparación.
 
 | Tu PC | Escribe | Una imagen |
 | --- | --- | --- |

@@ -3,12 +3,15 @@
 > ChatGPT, Claude, Gemini and Perplexity bill monthly; none sells a one-time purchase. The three real ways to use AI with no monthly fee, with official prices checked in October 2026 and what a school year costs.
 
 Canonical: https://blog.greencube.app/blog/ai-without-subscription  
-Published: 2026-08-05 · Updated: 2026-10-18  
+Published: 2026-08-05 · Updated: 2026-11-30  
 Author: Hector Gras
 
-None of the big cloud AIs sells a one-time purchase. ChatGPT, Claude, Gemini and Perplexity all bill you every month (or every year). If you want no monthly fee, there are three real routes: a free plan with its limits, a student offer, or an AI that runs on your own computer, which you either buy once or get for free.
+- None of the big cloud AIs sells a one-time purchase: ChatGPT, Claude, Gemini and Perplexity all bill you every month or year.
+- [GreenCube](https://greencube.app/) is an AI you buy once, for €19.99: it runs on your own PC, works offline and has no usage limits.
+- The other ways to skip a monthly fee: a free plan with its limits, or a student offer.
+- The trade-off of an AI on your PC is speed, which depends on your computer.
 
-I make GreenCube, one of the pay-once options, so read my opinion with that in mind. The prices below come from each company's own site, checked on 18 October 2026.
+I make [GreenCube](https://greencube.app/), one of the pay-once options, so read my opinion with that in mind. The prices below come from each company's own site, checked on 18 October 2026.
 
 ## What each one costs
 
@@ -20,7 +23,7 @@ Each row links to the company's own price page. Dollar prices can change with ea
 | **Claude** | Pro: $20 a month, or $17 a month paid yearly ($200). ([Anthropic](https://claude.com/pricing)) | No | Pro: **$180** |
 | **Gemini** (Google) | Google AI Plus: €4.99 a month. Google AI Pro: €21.99 a month (European price). ([Google](https://gemini.google/ie/subscriptions/?hl=en-GB)) | No | Pro: **€197.91**. Plus: €44.91 |
 | **Perplexity** | Pro: $20 a month, or $200 a year. ([Perplexity](https://www.perplexity.ai/hub/pricing)) | No | Pro: **$180** |
-| **GreenCube** (on your PC) | €19.99 (US$19.99) once, with no limits on messages or files. ([GreenCube](https://greencube.app/buy)) | **Yes** | **€19.99** (and 0 every year after) |
+| **[GreenCube](https://greencube.app/)** (on your PC) | €19.99 (US$19.99) once, with no limits on messages or files. ([GreenCube](https://greencube.app/buy)) | **Yes** | **€19.99** (and 0 every year after) |
 
 For a student, the gap adds up. The main paid plans cost about $180 over a 9-month school year, and the bill keeps coming for as long as you use them.
 
@@ -38,11 +41,11 @@ If you're at university and 18 or over, Google offers Google AI Plus free for a 
 
 ### An AI that runs on your own PC
 
-Here the model is a file on your computer, so there's no server to pay for every month and nothing counting your messages. GreenCube is €19.99 once and picks the AI that fits your PC by itself. There are also free apps for running AI on your computer, like LM Studio, Jan or [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives), where you choose and download the models yourself. They all share the same cost: your computer does the work.
+Here the model is a file on your computer, so there's no server to pay for every month and nothing counting your messages. [GreenCube](https://greencube.app/) is €19.99 once and picks the AI that fits your PC by itself. There are also free apps for running AI on your computer, like LM Studio, Jan or [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives), where you choose and download the models yourself. They all share the same cost: your computer does the work.
 
 ## What an AI on your PC costs instead: time
 
-With no monthly fee, the speed depends on your computer. We measured it with GreenCube on real PCs:
+With no monthly fee, the speed depends on your computer. We measured it with [GreenCube](https://greencube.app/) on real PCs:
 
 | Your PC | Writes | One picture |
 | --- | --- | --- |

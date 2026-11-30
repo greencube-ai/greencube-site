@@ -3,12 +3,15 @@
 > ¿Qué IA es la más privada? Comprobamos ChatGPT, Gemini, Claude, Copilot, Perplexity, NotebookLM, Mistral, DeepSeek, Meta AI y una IA local: quién entrena con tus chats por defecto, quién los guarda, quién puede leerlos, y la única opción en la que nada sale de tu PC.
 
 Canonical: https://blog.greencube.app/blog/es/ia-privada  
-Published: 2026-10-23 · Updated: 2026-11-25  
+Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-La IA más privada es la que funciona en tu propio ordenador. Tus chats no llegan nunca al servidor de nadie, así que no hay nada con lo que una empresa pueda entrenar, que pueda guardar o que puedan revisar personas. Entre los asistentes en la nube, 5 de los 9 que comprobamos entrenan con tus chats por defecto en una cuenta personal gratis. Desactivarlo ayuda, pero tus chats siguen viajando a la empresa.
+- La IA más privada es la que funciona en tu propio ordenador: tus chats no llegan nunca al servidor de nadie.
+- [GreenCube](https://greencube.app/es/) es una: para Windows, 19,99 € una vez, elige el modelo que le va a tu PC y lee tus PDF y fotos.
+- Entre los asistentes en la nube, 5 de los 9 que comprobamos entrenan con tus chats por defecto en una cuenta personal gratis.
+- Desactivarlo ayuda, pero tus chats siguen viajando a la empresa.
 
-Yo hago GreenCube, uno de los asistentes que funcionan en tu PC, así que ten eso en cuenta con mis opiniones. Los datos sobre los demás salen de las páginas de ayuda y de privacidad de cada empresa, enlazadas en la tabla.
+Yo hago [GreenCube](https://greencube.app/es/), uno de los asistentes que funcionan en tu PC, así que ten eso en cuenta con mis opiniones. Los datos sobre los demás salen de las páginas de ayuda y de privacidad de cada empresa, enlazadas en la tabla.
 
 ## Tres niveles de "privado"
 
@@ -33,7 +36,7 @@ Para una cuenta gratis, personal y de adulto. Las reglas de entrenamiento se com
 | Mistral Le Chat | **Sí, por defecto** | Las valoraciones se usan elijas lo que elijas ([Mistral](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training)) | Servidores de Mistral |
 | DeepSeek | **Sí, por defecto** (anonimizado) | Desactiva "Improve the model for everyone" ([DeepSeek](https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html)) | Servidores de DeepSeek |
 | Meta AI | **Sí** | En la UE puedes oponerte con el formulario de Meta ([Meta](https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/)) | Servidores de Meta |
-| GreenCube (en tu PC) | **No** | "Nunca recibimos tus chats, archivos, recuerdos ni imágenes"; la búsqueda Online, apagada en cada arranque, envía términos de búsqueda ([privacidad](https://legal.greencube.app/privacy)) | A ningún sitio, se queda en tu PC |
+| [GreenCube](https://greencube.app/es/) (en tu PC) | **No** | "Nunca recibimos tus chats, archivos, recuerdos ni imágenes"; la búsqueda Online, apagada en cada arranque, envía términos de búsqueda ([privacidad](https://legal.greencube.app/privacy)) | A ningún sitio, se queda en tu PC |
 
 Cada fila con más detalle, y cómo desactivar cada cosa, está en [qué IA no entrena con tus chats](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data). Cuando una página no responde a la pregunta, como pasa con la app nueva de Copilot de Microsoft, hemos puesto "no lo dice". Las políticas cambian a menudo, así que lo volvemos a comprobar cada mes.
 
@@ -45,7 +48,7 @@ Si hay un modo temporal o incógnito, úsalo, sabiendo que el chat se sigue guar
 
 ## Un asistente de IA privado en tu propio PC
 
-Una IA que funciona en local es un archivo en tu ordenador. Tus preguntas las responde tu propia tarjeta gráfica o tu procesador, sin ninguna empresa en medio. Lo que pierdes es velocidad, que depende de tu PC. Medimos GreenCube en 10 PCs reales:
+Una IA que funciona en local es un archivo en tu ordenador. Tus preguntas las responde tu propia tarjeta gráfica o tu procesador, sin ninguna empresa en medio. Lo que pierdes es velocidad, que depende de tu PC. Medimos [GreenCube](https://greencube.app/es/) en 10 PCs reales:
 
 | Tu PC | Escribe |
 | --- | --- |
@@ -53,9 +56,9 @@ Una IA que funciona en local es un archivo en tu ordenador. Tus preguntas las re
 | Portátil de 16 GB, sin tarjeta gráfica | **14–18** tokens/s |
 | PC gaming con tarjeta de 6 GB o más | **37–76** tokens/s en la mayoría de tarjetas |
 
-Si la quieres gratis, LM Studio, Jan, Ollama y GPT4All funcionan en local y no cuestan nada, aunque el modelo lo eliges y lo descargas tú ([12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). GreenCube es la que hago yo para quien prefiere saltarse ese paso: es para Windows, cuesta 19,99 € una vez, elige el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes.
+Si la quieres gratis, LM Studio, Jan, Ollama y GPT4All funcionan en local y no cuestan nada, aunque el modelo lo eliges y lo descargas tú ([12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). [GreenCube](https://greencube.app/es/) es la que hago yo para quien prefiere saltarse ese paso: es para Windows, cuesta 19,99 € una vez, elige el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes.
 
-Un asistente privado ya no solo chatea: también hace cosas por ti. GreenCube se conecta a tu Gmail, iCloud o Yahoo y encuentra, resume y responde tus emails (solo envía cuando pulsas Enviar), te enseña las suscripciones que aparecen en tus recibos y ordena una carpeta como Descargas con un botón de Deshacer. Tu PC habla directamente con tu proveedor de correo, como una app de correo, y la IA que lee tus emails está en tu PC: ninguno de tus datos nos llega a nosotros. Más en [un asistente de email con IA privado](https://blog.greencube.app/blog/es/asistente-email-ia-privado).
+Un asistente privado ya no solo chatea: también hace cosas por ti. [GreenCube](https://greencube.app/es/) se conecta a tu Gmail, iCloud o Yahoo y encuentra, resume y responde tus emails (solo envía cuando pulsas Enviar), te enseña las suscripciones que aparecen en tus recibos y ordena una carpeta como Descargas con un botón de Deshacer. Tu PC habla directamente con tu proveedor de correo, como una app de correo, y la IA que lee tus emails está en tu PC: ninguno de tus datos nos llega a nosotros. Más en [un asistente de email con IA privado](https://blog.greencube.app/blog/es/asistente-email-ia-privado).
 
 Para un equipo, una página de chat alojada en vuestro propio servidor mantiene los chats en casa; [Open WebUI y sus alternativas](https://blog.greencube.app/blog/openwebui-alternatives) trata esas opciones.
 

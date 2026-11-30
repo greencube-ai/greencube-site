@@ -3,12 +3,15 @@
 > Las apps de IA de escritorio para Windows, comprobadas en las páginas de sus creadores: ChatGPT, Claude, Gemini (nueva en Windows desde septiembre de 2026), Perplexity y Copilot necesitan internet; LM Studio, Jan, GPT4All y GreenCube ejecutan la IA en tu PC. Requisitos, precios y adónde van tus chats.
 
 Canonical: https://blog.greencube.app/blog/es/apps-de-ia-para-pc  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Las apps de IA de escritorio para Windows son de dos tipos. Las de la nube, como ChatGPT, Claude, Gemini, Perplexity y Copilot, te ponen los modelos más potentes en una ventana, pero necesitan internet y tus chats van a la empresa. Las locales, como LM Studio, Jan, GPT4All y GreenCube, ejecutan la IA en tu propio PC, así que funcionan sin internet, no tienen límites de uso y guardan tus chats en tu máquina, a la velocidad que dé tu PC.
+- Las apps de IA para Windows son de dos tipos: de la nube y locales.
+- Las de la nube (ChatGPT, Claude, Gemini, Perplexity, Copilot) tienen los modelos más potentes, pero necesitan internet y tus chats van a la empresa.
+- Las locales (LM Studio, Jan, GPT4All, [GreenCube](https://greencube.app/es/)) ejecutan la IA en tu propio PC: funcionan sin internet, no tienen límites de uso y tus chats se quedan en tu máquina.
+- [GreenCube](https://greencube.app/es/) es la local que no hay que configurar: elige la IA para tu PC, 19,99 € una vez.
 
-Yo hago GreenCube, una de las apps locales, así que ten eso en cuenta con mi opinión. La última en llegar al lado de la nube es Gemini, que Google lanzó para Windows el 10 de septiembre de 2026.
+Yo hago [GreenCube](https://greencube.app/es/), una de las apps locales, así que ten eso en cuenta con mi opinión. La última en llegar al lado de la nube es Gemini, que Google lanzó para Windows el 10 de septiembre de 2026.
 
 ## Apps de IA en la nube para Windows
 
@@ -28,13 +31,13 @@ La opción local de Perplexity es la única excepción que merece la pena conoce
 
 | App | Qué pide en Windows | Precio | ¿Elige el modelo? |
 | --- | --- | --- | --- |
-| GreenCube | Windows 10 y 11; 8 GB de RAM como mínimo | 19,99 € una vez | Sí, según tu tarjeta y tu RAM |
+| [GreenCube](https://greencube.app/es/) | Windows 10 y 11; 8 GB de RAM como mínimo | 19,99 € una vez | Sí, según tu tarjeta y tu RAM |
 | LM Studio | Un procesador con AVX2 | Gratis | No |
 | Jan | Windows 10 o posterior | Gratis, código abierto | No |
 | GPT4All | Windows (no PCs ARM); última versión en febrero de 2025 | Gratis, código abierto | No |
 | Msty | Windows 10 y 11 | Plan gratuito | No |
 
-Las gratuitas esperan que elijas y descargues un modelo de una lista. GreenCube hace ese paso por ti, que es la razón principal por la que la creé. Para las doce apps sin internet y lo que cada una envía a la red, mira [el mejor chatbot de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot), y para la parte del hardware, [qué necesita un PC con Windows para usar IA sin internet](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+Las gratuitas esperan que elijas y descargues un modelo de una lista. [GreenCube](https://greencube.app/es/) hace ese paso por ti, que es la razón principal por la que la creé. Para las doce apps sin internet y lo que cada una envía a la red, mira [el mejor chatbot de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot), y para la parte del hardware, [qué necesita un PC con Windows para usar IA sin internet](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## ¿App en la nube o app local?
 

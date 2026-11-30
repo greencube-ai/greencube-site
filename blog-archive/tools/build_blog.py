@@ -295,7 +295,7 @@ def h2_ids(body):
 DEMO_UP = set()  # posts whose clickable app sits right after the answer box (tried 30 Nov; Hector: not that high)
 # Funnel prototype (Hector 30 Nov): no "buy" strip after the answer (the side card already sells), and every mention of
 # GreenCube in the text is a link to the GreenCube site, once per paragraph. Starts on these posts (English key).
-PROTO = {'chatgpt-offline'}
+PROTO = {'chatgpt-offline', 'claude-usage-limit', 'best-offline-ai-chatbot', 'private-ai-assistant', 'ai-without-subscription', 'best-ai-desktop-apps'}
 KEY_POINTS = {'en': 'Key points', 'es': 'Puntos clave', 'de': 'Das Wichtigste', 'fr': 'Points clés', 'it': 'Punti chiave',
               'pt': 'Pontos-chave', 'nl': 'Belangrijkste punten', 'pl': 'Najważniejsze', 'tr': 'Önemli noktalar', 'ru': 'Главное',
               'uk': 'Головне', 'ar': 'أهم النقاط', 'hi': 'मुख्य बातें', 'id': 'Poin penting', 'vi': 'Ý chính', 'th': 'ประเด็นสำคัญ',
