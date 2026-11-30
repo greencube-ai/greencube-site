@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/ia-sin-limites
 Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Para chatear con texto, ChatGPT gratis no tiene límite de mensajes desde agosto de 2026. Para archivos, PDFs, imágenes y voz, todas las IAs en la nube que comprobamos ponen un tope. La única IA sin ningún límite de uso es la que funciona en tu propio PC, porque no hay un servidor contando lo que haces. El precio es la velocidad: la marca tu PC.
+Para chatear con texto, ChatGPT gratis no tiene límite de mensajes desde agosto de 2026. Para archivos, PDFs, imágenes y voz, todas las IAs en la nube que comprobamos ponen un tope. La única IA sin ningún límite de uso es la que funciona en tu propio PC, porque no hay un servidor contando lo que haces. El precio es la velocidad: la marca tu PC. GreenCube es una IA así: mira lo que hace [más abajo en esta página](https://blog.greencube.app/blog/es/ia-sin-limites#gd).
 
 Esta página trata de límites de uso, es decir, cuántos mensajes, archivos e imágenes tienes, no de filtros de contenido. Yo hago GreenCube, una de las opciones para PC que verás abajo, así que tenlo en cuenta cuando doy mi opinión.
 

@@ -1,4 +1,4 @@
-# ¿ChatGPT gratis e ilimitado? Lo que sigue limitado en 2026
+# ¿Cuántos archivos se pueden subir a ChatGPT gratis? 3 al día, y otros límites (2026)
 
 > ChatGPT gratis no tiene límite de texto desde agosto de 2026, pero archivos, imágenes y voz siguen limitados. Qué significa y cuál es la IA sin ningún límite de uso.
 
@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/limite-chatgpt-gratis
 Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Desde agosto de 2026, ChatGPT gratis te deja chatear todo lo que quieras. Lo que sigue limitado es el trabajo pesado: subir archivos y PDFs, crear imágenes, la voz y el análisis de datos. Si estudias con tus propios apuntes y diapositivas, eso es justo lo que se acaba.
+Desde agosto de 2026, ChatGPT gratis te deja chatear todo lo que quieras. Lo que sigue limitado es el trabajo pesado: subir archivos y PDFs, crear imágenes, la voz y el análisis de datos. Si estudias con tus propios apuntes y diapositivas, eso es justo lo que se acaba. Una IA que funciona en tu propio PC no tiene ninguno de estos límites: GreenCube es una, y puedes ver lo que hace [más abajo en esta página](https://blog.greencube.app/blog/es/limite-chatgpt-gratis#gd).
 
 Yo hago GreenCube, una IA que funciona en tu propio PC, así que no soy neutral en esto de los límites. Todo lo que cuento de ChatGPT sale de las páginas de ayuda de la propia OpenAI, enlazadas donde las uso.
 

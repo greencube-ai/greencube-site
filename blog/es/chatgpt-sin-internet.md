@@ -3,10 +3,10 @@
 > ChatGPT necesita internet. Así puedes tener una IA que funciona con el Wi-Fi apagado: gpt-oss-20b, el modelo abierto de OpenAI, o una app de IA local. Qué necesita tu PC y velocidades medidas.
 
 Canonical: https://blog.greencube.app/blog/es/chatgpt-sin-internet  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-No, ChatGPT no funciona sin internet. Cada mensaje que escribes viaja a los servidores de OpenAI y la respuesta vuelve desde allí, así que sin conexión la app no tiene con qué contestarte. Pasa lo mismo con la web, la app del móvil y las apps de Windows y Mac.
+No, ChatGPT no funciona sin internet. Cada mensaje que escribes viaja a los servidores de OpenAI y la respuesta vuelve desde allí, así que sin conexión la app no tiene con qué contestarte. Pasa lo mismo con la web, la app del móvil y las apps de Windows y Mac. Una IA que funciona en tu propio PC sí funciona sin internet: GreenCube es una, y puedes ver lo que hace [más abajo en esta página](https://blog.greencube.app/blog/es/chatgpt-sin-internet#gd).
 
 Lo que sí funciona sin conexión es una IA que vive en tu propio ordenador. La descargas una vez y a partir de ahí puedes apagar el wifi y seguir. Yo hago una de estas apps, GreenCube, así que ten eso en cuenta al leer mi opinión. Más abajo están también las opciones gratuitas y lo que necesita tu PC para usar cualquiera de ellas.
 

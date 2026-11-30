@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/chatgpt-free-limits
 Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Since August 2026, ChatGPT Free lets you chat as much as you like. What's still capped is the heavier work: uploading files and PDFs, making pictures, voice and data analysis. If you study from your own notes and slides, those are exactly the parts that run out.
+Since August 2026, ChatGPT Free lets you chat as much as you like. What's still capped is the heavier work: uploading files and PDFs, making pictures, voice and data analysis. If you study from your own notes and slides, those are exactly the parts that run out. An AI that runs on your own PC has none of these limits: GreenCube is one, and you can see what it does [further down this page](https://blog.greencube.app/blog/chatgpt-free-limits#gd).
 
 I build GreenCube, an AI that runs on your own PC, so I'm not neutral about limits. Everything about ChatGPT below comes from OpenAI's own help pages, linked where it's used.
 

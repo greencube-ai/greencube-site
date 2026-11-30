@@ -1,9 +1,9 @@
-# Hit Claude's usage limit? When it resets + what to do now
+# Claude's limit every 5 hours and every week: when it resets, what to do (2026)
 
 > How Claude's usage limits work in November 2026: a limit every 5 hours and one every week on Free, Pro and Max, no 5-hour limit on verified Ultra. What uses it up, when it resets, and what to do when you hit it.
 
 Canonical: https://blog.greencube.app/blog/claude-usage-limit  
-Published: 2026-11-06  
+Published: 2026-11-06 · Updated: 2026-11-30  
 Author: Hector Gras
 
 Claude has two usage limits: one that resets every 5 hours and one that resets once a week. Free, Pro and Max have both. The $200 Ultra plan has only the weekly one, once your account is verified. Anthropic doesn't publish how many messages any plan gets, because long chats, big files and the stronger models use the limit up faster.

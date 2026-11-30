@@ -1892,8 +1892,8 @@
   // Each step shows in Cloudflare Web Analytics as its own page (/get/note, /get/checkout; /buy/note, /buy/checkout),
   // so we can see where visitors stop. Cloudflare's own counter records address changes; nothing else is sent
   // and nothing is stored. vercel.json sends a reload of those back to /get or /buy.
-  const base = (location.pathname.match(/^\/(get|buy)(?=\/|$)/) || [''])[0];
-  const onGet = !!base && /^\/(get|buy)(\/(note|checkout))?\/?$/.test(location.pathname);
+  const base = (location.pathname.match(/^(\/[a-z]{2}(-tw)?)?\/(get|buy)(?=\/|$)/) || [''])[0];
+  const onGet = !!base && /^(\/[a-z]{2}(-tw)?)?\/(get|buy)(\/(note|checkout))?\/?$/.test(location.pathname);
   function step(name) {
     if (onGet && location.pathname !== base + '/' + name) history.pushState({ gcStep: name }, '', base + '/' + name + location.search);
   }

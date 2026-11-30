@@ -3,10 +3,10 @@
 > ChatGPT needs internet. Here's how to get an AI that runs with Wi-Fi off: OpenAI's own gpt-oss-20b or a local AI app, what your PC needs, and measured speeds.
 
 Canonical: https://blog.greencube.app/blog/chatgpt-offline  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-No, ChatGPT doesn't work offline. Every message you type goes to OpenAI's servers and the answer comes back from there, so without a connection the app has nothing to answer you with. That goes for the website, the phone app and the Windows and Mac apps too.
+No, ChatGPT doesn't work offline. Every message you type goes to OpenAI's servers and the answer comes back from there, so without a connection the app has nothing to answer you with. That goes for the website, the phone app and the Windows and Mac apps too. An AI that runs on your own PC does work offline: GreenCube is one, and you can see what it does [further down this page](https://blog.greencube.app/blog/chatgpt-offline#gd).
 
 What does work offline is an AI that lives on your own computer. You download it once, and after that you can switch the Wi-Fi off and keep going. I make one of these apps, GreenCube, so read my opinion with that in mind. Below are the free options as well, and what your PC needs to run any of them.
 

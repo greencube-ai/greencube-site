@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/unlimited-ai
 Published: 2026-09-05 · Updated: 2026-11-30  
 Author: Hector Gras
 
-For text chat, ChatGPT Free has been unlimited since August 2026. For files, PDFs, pictures and voice, every cloud AI we checked has a cap. The only AI with no usage limits at all is one that runs on your own PC, because there is no server counting what you do. The price of that is speed: your PC sets it.
+For text chat, ChatGPT Free has been unlimited since August 2026. For files, PDFs, pictures and voice, every cloud AI we checked has a cap. The only AI with no usage limits at all is one that runs on your own PC, because there is no server counting what you do. The price of that is speed: your PC sets it. GreenCube is an AI like that: see what it does [further down this page](https://blog.greencube.app/blog/unlimited-ai#gd).
 
 This page is about usage limits, meaning how many messages, files and pictures you get, not content filters. I build GreenCube, one of the PC options below, so keep that in mind when I give an opinion.
 
