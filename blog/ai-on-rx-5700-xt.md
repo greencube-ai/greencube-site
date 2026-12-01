@@ -1,4 +1,4 @@
-# Can an RX 5700 XT run AI? Measured: 63–72 tokens a second
+# Does the RX 5700 XT have AI cores? No, but it runs local AI
 
 > Real test: Cube 4B (Gemma 4 E4B) wrote 63–72 tokens a second on a desktop with an AMD RX 5700 XT (8 GB) and 48 GB of RAM. What it means for chat, study and pictures.
 
@@ -116,6 +116,10 @@ Very likely, but we haven't timed a picture on this card yet. When we do, the nu
 ### Is AI faster on the RX 5700 XT or on the processor?
 
 On the card, by far: 63–72 tokens a second against 5 on the processor, about 14 times faster.
+
+### Does the RX 5700 XT have AI cores?
+
+No. The RX 5700 XT (RDNA 1, 2019) has no dedicated AI cores; AMD added AI accelerators with RDNA 3, the RX 7000 cards. It still runs local AI on its normal graphics cores, through Vulkan, as the speeds on this page show.
 
 ### Can an RX 5700 XT run Gemma 4 12B?
 

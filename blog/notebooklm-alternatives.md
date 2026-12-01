@@ -37,7 +37,7 @@ More PDF tools with their exact limits are in [Humata AI alternatives](https://b
 
 ### You need citations for essays
 
-Stay on NotebookLM if uploading is fine. Otherwise Humata and Acrobat's AI Assistant also point back to the page, though Humata's free plan is small and Acrobat's AI needs a paid plan. ChatPDF cites too, with 2 free documents a day. Check every quote against the PDF anyway.
+Stay on NotebookLM if uploading is fine. Otherwise Humata and Acrobat's AI Assistant also point back to the page, though Humata's free plan is small and Acrobat's AI needs a paid plan. ChatPDF cites too, with 2 free documents a day. Check every quote against the PDF anyway. For a thesis or a paper, [our guide for researchers](https://blog.greencube.app/blog/best-ai-for-researchers) covers finding papers and managing citations too.
 
 ### Your notes shouldn't leave your PC
 

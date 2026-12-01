@@ -45,7 +45,7 @@ Up to 50 sources per notebook, answers that cite the part of your files they com
 
 ### Answers that point to the exact page
 
-Humata, NotebookLM, Adobe Acrobat's AI Assistant and ChatPDF all say their answers link back to the source in your document. That matters for essays and research, where you have to check and quote. Acrobat's AI comes with a paid plan. ChatPDF's free plan is 2 documents a day, and its pages didn't tell us whether it trains on your files.
+Humata, NotebookLM, Adobe Acrobat's AI Assistant and ChatPDF all say their answers link back to the source in your document. That matters for essays and research, where you have to check and quote (for a whole research project, see [the best AI tools for researchers](https://blog.greencube.app/blog/best-ai-for-researchers), one for each step). Acrobat's AI comes with a paid plan. ChatPDF's free plan is 2 documents a day, and its pages didn't tell us whether it trains on your files.
 
 ### You already pay for a chatbot
 

@@ -3,7 +3,7 @@
 > Ollama vs LM Studio, from their own pages: open source vs closed source, command line vs desktop app, Intel Mac and Windows requirements, what each sends online, and what decides speed. Plus the option that picks the model for you.
 
 Canonical: https://blog.greencube.app/blog/ollama-vs-lm-studio  
-Published: 2026-08-13 · Updated: 2026-11-30  
+Published: 2026-08-13 · Updated: 2026-12-01  
 Author: Hector Gras
 
 - Ollama is open source and made for developers: a command line, a local API and a simple chat window.
@@ -39,6 +39,12 @@ What we have measured, in [GreenCube](https://greencube.app/) on 10 PCs, is what
 - How new the card is. Four 8 GB cards ranged from about 11 to 72 tokens a second with the same model.
 
 So in either app, pick a model that fits your VRAM with about 1.5 GB to spare. [Which model fits your PC](https://blog.greencube.app/blog/best-local-ai-models) goes through that card by card.
+
+## Ollama or LM Studio for documents?
+
+LM Studio is the easier pick for asking questions about a file. You attach a PDF, Word or text file to the chat: if it fits in the model's context, LM Studio adds the whole file, and if it is very long it switches to retrieval (RAG) and uses the passages that match your question ([docs](https://lmstudio.ai/docs/app/basics/rag)). Ollama's desktop app, out since July 2025, also takes PDFs and text by drag and drop; for a long document you raise the context length in its settings first, which needs more memory ([Ollama](https://ollama.com/blog/new-app)).
+
+[GreenCube](https://greencube.app/) reads PDFs as well, and sets the AI up for your PC by itself, so there is no context length to choose.
 
 ## Which should you pick?
 

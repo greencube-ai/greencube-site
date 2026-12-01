@@ -40,6 +40,8 @@ The second is human review. Gemini uses human reviewers while Keep Activity is o
 
 The third is what's already been used. Anthropic and Perplexity both say data already in training isn't removed when you switch off. So if you're going to turn it off, do it before you paste in your notes, not after.
 
+For client files the bar is higher than training: where the file is stored, for how long, and who can read it. Our guide to [AI for lawyers](https://blog.greencube.app/blog/best-ai-for-lawyers) lists the questions to ask before you upload anything.
+
 ## The only way your words stay on your computer
 
 Every service above runs the AI on its own servers, so what you type has to travel there, whatever the training setting says. An AI that runs on your own computer works the other way round. The model is a file on your PC, your chats and documents are stored there, and no company server holds them.

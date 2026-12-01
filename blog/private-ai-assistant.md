@@ -46,6 +46,8 @@ Switch training off before you paste anything sensitive, not after, because what
 
 Where there's a temporary or incognito mode, use it, knowing the chat is still kept for a while. If you have a school or work account, use that instead, as those are usually left out of training by default.
 
+If your work comes with confidentiality rules, ask before you paste anything in. We went through [which AI tools lawyers can use with client files](https://blog.greencube.app/blog/best-ai-for-lawyers), and the same questions fit any job with private records.
+
 ## A private AI assistant on your own PC
 
 An AI that runs locally is a file on your computer. Your questions are answered by your own graphics card or processor, with no company in the middle. What you give up is speed, which depends on your PC. We measured [GreenCube](https://greencube.app/) on 10 real PCs:
