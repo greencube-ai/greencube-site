@@ -297,7 +297,9 @@ DEMO_UP = set()  # posts whose clickable app sits right after the answer box (tr
 # GreenCube in the text is a link to the GreenCube site, once per paragraph. Starts on these posts (English key).
 PROTO = {'chatgpt-offline', 'claude-usage-limit', 'best-offline-ai-chatbot', 'private-ai-assistant', 'ai-without-subscription', 'best-ai-desktop-apps',
          'gemma-4-requirements', 'ollama-vs-lm-studio', 'openwebui-alternatives', 'best-local-ai-models', 'can-my-pc-run-ai',
-         'how-much-vram-for-ai', 'offline-ai-mac', 'ai-to-summarize-notes', 'best-ai-for-students', 'local-ai-chatbot-windows'}
+         'how-much-vram-for-ai', 'offline-ai-mac', 'ai-to-summarize-notes', 'best-ai-for-students', 'local-ai-chatbot-windows',
+         'best-ai-for-lawyers', 'best-ai-for-researchers',
+         'lm-studio-alternatives', 'best-ai-for-writers', 'ai-that-doesnt-train-on-your-data', 'local-ai-image-generator-speed', 'run-ai-on-8gb-ram'}
 KEY_POINTS = {'en': 'Key points', 'es': 'Puntos clave', 'de': 'Das Wichtigste', 'fr': 'Points clés', 'it': 'Punti chiave',
               'pt': 'Pontos-chave', 'nl': 'Belangrijkste punten', 'pl': 'Najważniejsze', 'tr': 'Önemli noktalar', 'ru': 'Главное',
               'uk': 'Головне', 'ar': 'أهم النقاط', 'hi': 'मुख्य बातें', 'id': 'Poin penting', 'vi': 'Ý chính', 'th': 'ประเด็นสำคัญ',
@@ -572,8 +574,10 @@ for p in idx:
     faq_html = ('<h2>Questions</h2>\n<div class="faq">\n' + '\n'.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)
                 + '\n</div>\n') if faq else ''
     cover_html = (cover_img('en', slug) if cover_of('en', slug) else (f'<img class="cover" src="{cover[0]}" alt="{esc(p["cover_alt"] or "")}" width="{cover[1]}" height="{cover[2]}" fetchpriority="high"/>' if cover else ''))
+    aproto = slug in PROTO and has_try('en', slug)  # archived post in the new structure: GreenCube links, no strip
+    if aproto: body = link_gc(body, 'en')
     content = frame('en', slug, title, byline, cover_html,
-                    f'{note(kinds)}\n{tested_box(slug)}' + bridge_mid('en', slug, bridge_top('en', slug, body)) + faq_html,
+                    f'{note(kinds)}\n{tested_box(slug)}' + bridge_mid('en', slug, body if aproto else bridge_top('en', slug, body)) + faq_html,
                     try_box('en', slug) + bridge_box('en', slug))
     framed.append((f'{OUT}/{slug}.html', 'en', slug))
     open(f'{OUT}/{slug}.html', 'w', encoding='utf-8').write(page(f'{title} | GreenCube blog', desc, url, og, ld, content))

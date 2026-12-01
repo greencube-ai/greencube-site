@@ -3,16 +3,19 @@
 > Cronometramos cómo generar imágenes con IA en local en una tarjeta de 12 GB, un portátil con gráficos Intel y el procesador de un portátil: de 28 segundos a 11 minutos.
 
 Canonical: https://blog.greencube.app/blog/es/generar-imagenes-ia-local  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-12-01  
 Author: Hector Gras
 
-En un PC con una tarjeta gráfica decente, alrededor de medio minuto por imagen. En un portátil normal de 16 GB, de 2 a 3 minutos. En un portátil de 8 GB no funciona, porque la IA de imágenes necesita más memoria de la que el portátil puede dejarle libre.
+- Con una tarjeta gráfica decente, una IA local hace una imagen en medio minuto más o menos.
+- En un portátil normal de 16 GB tarda de 2 a 3 minutos.
+- En un portátil de 8 GB no funciona: la IA de imágenes necesita unos 7 GB libres.
+- [GreenCube](https://greencube.app/es/) hace imágenes sin internet en PCs con 12 GB de RAM o más, y comprueba antes que haya sitio. 19,99 € una vez.
 
 Cronometramos la misma imagen en tres tipos de PC, y la diferencia es mayor de lo que casi todo el mundo espera: de 28 segundos a más de 11 minutos.
 
 ## La prueba
 
-Usamos la misma IA de imágenes en todos los PCs (Z-Image Turbo, dentro de GreenCube) e hicimos una imagen de 512 por 512 con 8 pasos. Medimos desde que se pulsa el botón hasta la imagen terminada, en septiembre y octubre de 2026.
+Usamos la misma IA de imágenes en todos los PCs (Z-Image Turbo, dentro de [GreenCube](https://greencube.app/es/)) e hicimos una imagen de 512 por 512 con 8 pasos. Medimos desde que se pulsa el botón hasta la imagen terminada, en septiembre y octubre de 2026.
 
 | PC | Quién hizo el trabajo | Tiempo por imagen |
 | --- | --- | --- |
@@ -29,7 +32,7 @@ Una tarjeta gráfica de verdad es otras 5 veces más rápida además de eso. Si 
 
 ## Por qué 8 GB no bastan
 
-La IA de imágenes le pide a Windows unos 7 GB mientras trabaja, y un portátil de 8 GB no puede liberar tanto. Por eso GreenCube solo hace imágenes en PCs con al menos 12 GB de RAM, y comprueba que hay sitio antes de empezar en vez de bloquearse a mitad. Chatear y estudiar siguen funcionando con 8 GB, solo que despacio ([nuestra prueba con 8 GB](https://blog.greencube.app/blog/run-ai-on-8gb-ram)).
+La IA de imágenes le pide a Windows unos 7 GB mientras trabaja, y un portátil de 8 GB no puede liberar tanto. Por eso [GreenCube](https://greencube.app/es/) solo hace imágenes en PCs con al menos 12 GB de RAM, y comprueba que hay sitio antes de empezar en vez de bloquearse a mitad. Chatear y estudiar siguen funcionando con 8 GB, solo que despacio ([nuestra prueba con 8 GB](https://blog.greencube.app/blog/run-ai-on-8gb-ram)).
 
 ## ¿Lo frenan otras apps?
 

@@ -3,12 +3,15 @@
 > Does ChatGPT, Gemini, Claude, Copilot, Perplexity, NotebookLM, Mistral, DeepSeek or Meta AI train on what you type? What each one's own help pages say, how to turn it off, and what the switch doesn't cover.
 
 Canonical: https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-12-01  
 Author: Hector Gras
 
-Most of them do, unless you switch it off. Of 9 popular AIs we checked, 5 train on what you type by default on a free personal account: ChatGPT, Perplexity, Mistral, DeepSeek and Meta AI. Gemini and Claude depend on a setting, NotebookLM says it doesn't unless you send feedback, and Microsoft's new Copilot app doesn't say.
+- Most AIs train on your chats unless you switch it off: 5 of the 9 we checked do by default on a free personal account.
+- Those 5 are ChatGPT, Perplexity, Mistral, DeepSeek and Meta AI; Gemini and Claude depend on a setting.
+- Turning training off helps, but your chats still go to the company.
+- [GreenCube](https://greencube.app/) runs on your own PC and never receives your chats, files or images. €19.99 once.
 
-Turning training off is worth doing, but it doesn't make a chat private, for reasons I'll get to below. I build GreenCube, an AI that runs on your own PC, so weigh my view with that in mind. Everything about the other services comes from their own help pages, linked in the table.
+Turning training off is worth doing, but it doesn't make a chat private, for reasons I'll get to below. I build [GreenCube](https://greencube.app/), an AI that runs on your own PC, so weigh my view with that in mind. Everything about the other services comes from their own help pages, linked in the table.
 
 ## What each one says (checked 18 October 2026)
 
@@ -25,7 +28,7 @@ We read each company's own help pages for a free personal account. Work and scho
 | **Mistral Le Chat** (free) | **Yes, by default** | Settings → Privacy → "Allow your interactions to be used to train our models" off. | Thumbs up or down feedback is used whatever you choose. [Mistral](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training) |
 | **DeepSeek** | **Yes, by default** (de-identified) | Turn off "Improve the model for everyone". | [DeepSeek](https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html) |
 | **Meta AI** | **Yes**, your questions to Meta AI are used | In the EU, object with Meta's form (from the app or the email Meta sent). | The objection covers the account you're logged into and others in the same Accounts Centre. [Meta](https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/) |
-| **GreenCube** (runs on your PC) | **No**, your chats never reach us | Nothing to switch off. | Online search, which starts off every time, sends search terms to search engines. [GreenCube](https://legal.greencube.app/privacy) |
+| **[GreenCube](https://greencube.app/)** (runs on your PC) | **No**, your chats never reach us | Nothing to switch off. | Online search, which starts off every time, sends search terms to search engines. [GreenCube](https://legal.greencube.app/privacy) |
 
 ## What "turn off training" doesn't do
 
@@ -41,7 +44,7 @@ The third is what's already been used. Anthropic and Perplexity both say data al
 
 Every service above runs the AI on its own servers, so what you type has to travel there, whatever the training setting says. An AI that runs on your own computer works the other way round. The model is a file on your PC, your chats and documents are stored there, and no company server holds them.
 
-That's how GreenCube works, and its privacy policy says it plainly: "We never receive your chats, files, memories or images." The honest exceptions are that you sign in once to activate it, it downloads the AI and its updates, and if you switch on Online search for something current, it sends search terms built from your question to search engines. Online starts off every time you open the app.
+That's how [GreenCube](https://greencube.app/) works, and its privacy policy says it plainly: "We never receive your chats, files, memories or images." The honest exceptions are that you sign in once to activate it, it downloads the AI and its updates, and if you switch on Online search for something current, it sends search terms built from your question to search engines. Online starts off every time you open the app.
 
 The trade-off is that your computer does the work. On the PCs we measured, it writes at about reading speed on an 8 GB laptop and many times faster on a gaming PC. You can [check what yours can run](https://blog.greencube.app/blog/can-my-pc-run-ai#checker).
 

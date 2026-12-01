@@ -3,12 +3,15 @@
 > ¿Qué asistente de IA para escribir protege mejor tu texto? Entrenamiento por defecto, cuánto se guardan los chats, revisión humana y cuentas de empresa de ChatGPT, Gemini, Claude, Perplexity, Mistral y otros, comprobados en sus propias páginas, y la única opción en la que tus borradores confidenciales no salen de tu PC.
 
 Canonical: https://blog.greencube.app/blog/es/ia-para-escribir-privada  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-12-01  
 Author: Hector Gras
 
-El asistente de IA para escribir más privado es uno que funcione en tu propio PC. Tus borradores no llegan nunca a ninguna empresa, así que nada se puede usar para entrenar, guardar ni revisar. En la nube, la privacidad depende de tu plan y tus ajustes: en una cuenta personal gratis, 5 de 9 IAs populares entrenan con tu texto por defecto, y algunas lo guardan hasta 5 años.
+- La IA para escribir más privada es la que funciona en tu propio PC: tus borradores no llegan nunca a una empresa.
+- En la nube depende de tu plan: en una cuenta personal gratis, 5 de 9 IAs populares entrenan con tu texto por defecto.
+- Algunas guardan tu texto hasta 5 años.
+- [GreenCube](https://greencube.app/es/) redacta emails, trabajos y documentos y hace presentaciones de PowerPoint sin internet, por 19,99 € una vez.
 
-Yo hago GreenCube, una IA que funciona en tu PC, así que ten eso en cuenta al leer mi opinión. Los datos sobre los demás asistentes salen de sus propias páginas de ayuda, enlazadas abajo.
+Yo hago [GreenCube](https://greencube.app/es/), una IA que funciona en tu PC, así que ten eso en cuenta al leer mi opinión. Los datos sobre los demás asistentes salen de sus propias páginas de ayuda, enlazadas abajo.
 
 ## Qué significa "privado" en un asistente de escritura
 
@@ -29,7 +32,7 @@ Estas son las normas para cuentas personales gratis, sacadas de las páginas de 
 | **Perplexity** | Sí, por defecto | El ajuste solo detiene los datos futuros ([Perplexity](https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity)) |
 | **Mistral Le Chat** | Sí, por defecto | Las valoraciones se usan elijas lo que elijas ([Mistral](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training)) |
 | **Microsoft Copilot** (app nueva) | No lo dice | Revisa los ajustes de la propia app ([Microsoft](https://support.microsoft.com/en-us/privacy/microsoft-copilot/overview)) |
-| **Una IA en tu PC** (GreenCube) | No | No se envía nada; tus borradores se quedan en tu equipo ([privacidad](https://legal.greencube.app/privacy)) |
+| **Una IA en tu PC** ([GreenCube](https://greencube.app/es/)) | No | No se envía nada; tus borradores se quedan en tu equipo ([privacidad](https://legal.greencube.app/privacy)) |
 
 Aquí no hemos revisado herramientas específicas de escritura como Grammarly o Notion AI, así que lee sus páginas de privacidad del mismo modo. Las nueve IAs en detalle están en [qué IA no entrena con tus chats](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
@@ -39,7 +42,7 @@ Empieza por las normas, no por los ajustes. Tu contrato, tu cliente o tu editori
 
 Si se permiten las herramientas en la nube, una cuenta de empresa o de trabajo es la opción más segura. OpenAI no entrena por defecto con los datos de Business, Enterprise ni de la API, y en los grandes servicios las cuentas de trabajo y de centros educativos suelen quedar fuera del entrenamiento. Aun así, el texto se procesa y se guarda en los servidores de la empresa.
 
-La única forma de que un borrador se quede entero en tu equipo es una IA que funcione ahí, sin subidas, sin retención y sin revisores. GreenCube redacta correos, trabajos y documentos y hace archivos de PowerPoint sin internet, por 19,99 € una vez. Las apps gratis como LM Studio, Jan y [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) también lo hacen, si no te importa elegir tú el modelo.
+La única forma de que un borrador se quede entero en tu equipo es una IA que funcione ahí, sin subidas, sin retención y sin revisores. [GreenCube](https://greencube.app/es/) redacta correos, trabajos y documentos y hace archivos de PowerPoint sin internet, por 19,99 € una vez. Las apps gratis como LM Studio, Jan y [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) también lo hacen, si no te importa elegir tú el modelo.
 
 ## ¿Asistente de escritura o chatbot general?
 
@@ -49,7 +52,7 @@ En calidad, los modelos más grandes de la nube siguen siendo más fuertes en la
 
 ## ¿A qué velocidad va una IA privada en tu propio PC?
 
-Medimos GreenCube en 10 PCs reales. Escribe de 5 a 7 tokens por segundo en un portátil de 8 GB (más o menos a tu ritmo de lectura), de 14 a 18 en un portátil de 16 GB, y de 37 a 76 en la mayoría de PCs gaming. Puedes comprobar el tuyo con [¿Puedo usar IA en mi PC?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker), y hay más sobre asistentes privados en [el asistente de IA más privado](https://blog.greencube.app/blog/private-ai-assistant).
+Medimos [GreenCube](https://greencube.app/es/) en 10 PCs reales. Escribe de 5 a 7 tokens por segundo en un portátil de 8 GB (más o menos a tu ritmo de lectura), de 14 a 18 en un portátil de 16 GB, y de 37 a 76 en la mayoría de PCs gaming. Puedes comprobar el tuyo con [¿Puedo usar IA en mi PC?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker), y hay más sobre asistentes privados en [el asistente de IA más privado](https://blog.greencube.app/blog/private-ai-assistant).
 
 ## FAQ
 

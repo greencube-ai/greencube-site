@@ -3,16 +3,19 @@
 > We timed a local AI image generator on a 12 GB graphics card, a laptop with Intel graphics and a laptop processor: from 28 seconds to 11 minutes per picture. What your PC needs.
 
 Canonical: https://blog.greencube.app/blog/local-ai-image-generator-speed  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-12-01  
 Author: Hector Gras
 
-On a PC with a decent graphics card, about half a minute per picture. On an ordinary 16 GB laptop, 2 to 3 minutes. On an 8 GB laptop it doesn't work at all, because the picture AI needs more memory than the laptop can spare.
+- With a decent graphics card, a local AI makes a picture in about half a minute.
+- On an ordinary 16 GB laptop it takes 2 to 3 minutes.
+- On an 8 GB laptop it doesn't work: the picture AI needs about 7 GB free.
+- [GreenCube](https://greencube.app/) makes pictures offline on PCs with 12 GB of RAM or more, and checks there's room first. €19.99 once.
 
 We timed the same picture on three kinds of PC, and the gap is bigger than most people expect: from 28 seconds to more than 11 minutes.
 
 ## The test
 
-We used the same picture AI on every PC (Z-Image Turbo, running inside GreenCube) and made one 512 by 512 picture with 8 steps. We timed from pressing the button to the finished picture, in September and October 2026.
+We used the same picture AI on every PC (Z-Image Turbo, running inside [GreenCube](https://greencube.app/)) and made one 512 by 512 picture with 8 steps. We timed from pressing the button to the finished picture, in September and October 2026.
 
 | PC | What did the work | Time per picture |
 | --- | --- | --- |
@@ -29,7 +32,7 @@ A real graphics card is another 5 times faster on top of that. If you want to ma
 
 ## Why 8 GB isn't enough
 
-The picture AI asks Windows for about 7 GB while it works, and an 8 GB laptop can't free that much. That's why GreenCube only makes pictures on PCs with at least 12 GB of RAM, and checks there's room before it starts instead of crashing halfway. Chat and study still work on 8 GB, just slowly ([our 8 GB test](https://blog.greencube.app/blog/run-ai-on-8gb-ram)).
+The picture AI asks Windows for about 7 GB while it works, and an 8 GB laptop can't free that much. That's why [GreenCube](https://greencube.app/) only makes pictures on PCs with at least 12 GB of RAM, and checks there's room before it starts instead of crashing halfway. Chat and study still work on 8 GB, just slowly ([our 8 GB test](https://blog.greencube.app/blog/run-ai-on-8gb-ram)).
 
 ## Do other apps slow it down?
 

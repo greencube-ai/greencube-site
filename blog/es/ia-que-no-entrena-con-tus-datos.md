@@ -3,12 +3,15 @@
 > ¿ChatGPT, Gemini, Claude, Copilot, Perplexity, NotebookLM, Mistral, DeepSeek o Meta AI entrenan con lo que escribes? Lo que dicen sus propias páginas de ayuda, cómo desactivarlo y lo que ese ajuste no cubre.
 
 Canonical: https://blog.greencube.app/blog/es/ia-que-no-entrena-con-tus-datos  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-12-01  
 Author: Hector Gras
 
-Casi todas, salvo que lo desactives. De 9 IAs populares que comprobamos, 5 entrenan con lo que escribes por defecto en una cuenta personal gratuita: ChatGPT, Perplexity, Mistral, DeepSeek y Meta AI. Gemini y Claude dependen de un ajuste, NotebookLM dice que no lo hace salvo que envíes comentarios, y la nueva app de Copilot de Microsoft no lo dice.
+- La mayoría de IAs entrenan con tus chats si no lo desactivas: 5 de las 9 que comprobamos lo hacen por defecto en una cuenta personal gratis.
+- Esas 5 son ChatGPT, Perplexity, Mistral, DeepSeek y Meta AI; Gemini y Claude dependen de un ajuste.
+- Desactivar el entrenamiento ayuda, pero tus chats siguen yendo a la empresa.
+- [GreenCube](https://greencube.app/es/) funciona en tu propio PC y nunca recibe tus chats, archivos ni imágenes. 19,99 € una vez.
 
-Merece la pena desactivar el entrenamiento, pero eso no hace privado un chat, por motivos que explico más abajo. Yo hago GreenCube, una IA que funciona en tu propio PC, así que ten eso en cuenta al leer mi opinión. Todo lo que digo de los demás servicios sale de sus propias páginas de ayuda, enlazadas en la tabla.
+Merece la pena desactivar el entrenamiento, pero eso no hace privado un chat, por motivos que explico más abajo. Yo hago [GreenCube](https://greencube.app/es/), una IA que funciona en tu propio PC, así que ten eso en cuenta al leer mi opinión. Todo lo que digo de los demás servicios sale de sus propias páginas de ayuda, enlazadas en la tabla.
 
 ## Qué dice cada una (comprobado el 18 de octubre de 2026)
 
@@ -25,7 +28,7 @@ Leímos las páginas de ayuda de cada empresa para una cuenta personal gratuita.
 | **Mistral Le Chat** (gratis) | **Sí, por defecto** | Ajustes → Privacidad → desactiva "Allow your interactions to be used to train our models". | Los pulgares arriba o abajo se usan elijas lo que elijas. [Mistral](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training) |
 | **DeepSeek** | **Sí, por defecto** (anonimizado) | Desactiva "Improve the model for everyone". | [DeepSeek](https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html) |
 | **Meta AI** | **Sí**, se usan tus preguntas a Meta AI | En la UE, oponte con el formulario de Meta (desde la app o el correo que te envió Meta). | La oposición cubre la cuenta con la que has iniciado sesión y las demás del mismo Centro de cuentas. [Meta](https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/) |
-| **GreenCube** (funciona en tu PC) | **No**, tus chats nunca nos llegan | No hay nada que desactivar. | La búsqueda Online, que empieza apagada cada vez, envía términos de búsqueda a buscadores. [GreenCube](https://legal.greencube.app/privacy) |
+| **[GreenCube](https://greencube.app/es/)** (funciona en tu PC) | **No**, tus chats nunca nos llegan | No hay nada que desactivar. | La búsqueda Online, que empieza apagada cada vez, envía términos de búsqueda a buscadores. [GreenCube](https://legal.greencube.app/privacy) |
 
 ## Lo que no hace "desactivar el entrenamiento"
 
@@ -41,7 +44,7 @@ La tercera es lo que ya se ha usado. Anthropic y Perplexity dicen que los datos 
 
 Todos los servicios de arriba ejecutan la IA en sus propios servidores, así que lo que escribes tiene que viajar hasta allí, diga lo que diga el ajuste de entrenamiento. Una IA que funciona en tu propio ordenador va al revés. El modelo es un archivo en tu PC, tus chats y documentos se guardan ahí, y ningún servidor de ninguna empresa los tiene.
 
-Así funciona GreenCube, y su política de privacidad lo dice sin rodeos: "Nunca recibimos tus chats, archivos, recuerdos ni imágenes". Las excepciones, para ser honestos, son que inicias sesión una vez para activarlo, que descarga la IA y sus actualizaciones, y que si activas la búsqueda Online para algo actual, envía a los buscadores términos de búsqueda sacados de tu pregunta. Online empieza apagado cada vez que abres la app.
+Así funciona [GreenCube](https://greencube.app/es/), y su política de privacidad lo dice sin rodeos: "Nunca recibimos tus chats, archivos, recuerdos ni imágenes". Las excepciones, para ser honestos, son que inicias sesión una vez para activarlo, que descarga la IA y sus actualizaciones, y que si activas la búsqueda Online para algo actual, envía a los buscadores términos de búsqueda sacados de tu pregunta. Online empieza apagado cada vez que abres la app.
 
 La contrapartida es que el trabajo lo hace tu ordenador. En los PCs que medimos, escribe más o menos a tu ritmo de lectura en un portátil de 8 GB y muchas veces más rápido en un PC gaming. Puedes [comprobar qué puede ejecutar el tuyo](https://blog.greencube.app/blog/can-my-pc-run-ai#checker).
 

@@ -3,12 +3,15 @@
 > Which AI writing assistant protects your text best? Training defaults, how long chats are kept, human review and business accounts for ChatGPT, Gemini, Claude, Perplexity, Mistral and others, checked on their own pages, plus the only setup where confidential drafts never leave your PC.
 
 Canonical: https://blog.greencube.app/blog/best-ai-for-writers  
-Published: 2026-08-25 · Updated: 2026-10-23  
+Published: 2026-08-25 · Updated: 2026-12-01  
 Author: Hector Gras
 
-The most private AI writing assistant is one that runs on your own PC. Your drafts never reach a company, so nothing can be trained on, kept or reviewed. In the cloud, privacy depends on your plan and settings: on a free personal account, 5 of 9 popular AIs train on your text by default, and some keep it for up to 5 years.
+- The most private AI writing assistant runs on your own PC: your drafts never reach a company.
+- In the cloud it depends on your plan: on a free personal account, 5 of 9 popular AIs train on your text by default.
+- Some keep your text for up to 5 years.
+- [GreenCube](https://greencube.app/) drafts emails, essays and documents and makes PowerPoint files offline, for €19.99 once.
 
-I build GreenCube, an AI that runs on your PC, so weigh my opinion with that in mind. The facts about the other assistants come from their own help pages, linked below.
+I build [GreenCube](https://greencube.app/), an AI that runs on your PC, so weigh my opinion with that in mind. The facts about the other assistants come from their own help pages, linked below.
 
 ## What "private" means for a writing assistant
 
@@ -29,7 +32,7 @@ These are the rules for free personal accounts, from each company's own help and
 | **Perplexity** | Yes, by default | Switch stops future data only ([Perplexity](https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity)) |
 | **Mistral Le Chat** | Yes, by default | Feedback used whatever you choose ([Mistral](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training)) |
 | **Microsoft Copilot** (new app) | Not stated | Check the app's own settings ([Microsoft](https://support.microsoft.com/en-us/privacy/microsoft-copilot/overview)) |
-| **An AI on your PC** (GreenCube) | No | Nothing is sent; your drafts stay on your machine ([privacy](https://legal.greencube.app/privacy)) |
+| **An AI on your PC** ([GreenCube](https://greencube.app/)) | No | Nothing is sent; your drafts stay on your machine ([privacy](https://legal.greencube.app/privacy)) |
 
 We haven't checked dedicated writing tools such as Grammarly or Notion AI here, so read their own privacy pages the same way. All nine AIs in detail are in [which AI doesn't train on your chats](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
@@ -39,7 +42,7 @@ Start with the rules, not the settings. Your contract, your client or your publi
 
 If cloud tools are allowed, a business or work account is the safer choice. OpenAI doesn't train on Business, Enterprise or API data by default, and work and school accounts are usually left out of training on the big services. The text is still processed and stored on the company's servers, though.
 
-The only way to keep a draft entirely on your machine is an AI that runs there, with no upload, no retention and no reviewers. GreenCube drafts emails, essays and documents and makes PowerPoint files offline, for €19.99 once. Free apps like LM Studio, Jan and [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) do it too, if you're happy choosing a model yourself.
+The only way to keep a draft entirely on your machine is an AI that runs there, with no upload, no retention and no reviewers. [GreenCube](https://greencube.app/) drafts emails, essays and documents and makes PowerPoint files offline, for €19.99 once. Free apps like LM Studio, Jan and [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) do it too, if you're happy choosing a model yourself.
 
 ## Writing assistant or general chatbot?
 
@@ -49,7 +52,7 @@ For quality, the biggest cloud models are still stronger at the hardest writing.
 
 ## How fast is a private AI on your own PC?
 
-We measured GreenCube on 10 real PCs. It writes 5 to 7 tokens a second on an 8 GB laptop (about reading speed), 14 to 18 on a 16 GB laptop, and 37 to 76 on most gaming PCs. You can check yours with [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker), and there's more on private assistants in [the most private AI assistant](https://blog.greencube.app/blog/private-ai-assistant).
+We measured [GreenCube](https://greencube.app/) on 10 real PCs. It writes 5 to 7 tokens a second on an 8 GB laptop (about reading speed), 14 to 18 on a 16 GB laptop, and 37 to 76 on most gaming PCs. You can check yours with [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker), and there's more on private assistants in [the most private AI assistant](https://blog.greencube.app/blog/private-ai-assistant).
 
 ## FAQ
 
