@@ -300,7 +300,7 @@ def pages(lang):
         sp = hl(pc, lang)
         a = name(pc, lang, art=True)
         eng = ENG[h['engine']]['name']
-        title = tx(lang, 'pc_title', a=a, sp=sp)
+        title = words_for(pc, lang).get('title', '').format(a=a, sp=sp) or tx(lang, 'pc_title', a=a, sp=sp)  # a card's own title when its searches ask something else ("has the rx 5700 xt an ai chip")
         ans = answer(pc, lang)
         pic = picture_sentence(pc, lang)
         desc = tx(lang, 'pc_desc', eng=eng, sp=sp, where=where_phrase(pc, lang))
@@ -309,6 +309,7 @@ def pages(lang):
         if cv:
             faq.append({'q': L['q_cpu'].format(n=name(pc, lang)),
                         'a': tx(lang, 'faq_cpu', card=rng(cv[0]['writes'], lang), cpu=rng(cv[1]['writes'], lang), x=times_x(cv, lang))})
+        faq += words_for(pc, lang).get('faq', [])  # a card's own questions, from its real searches
         if big_sentence(pc, lang):
             faq.append({'q': L['q_big'].format(a=a), 'a': big_sentence(pc, lang)})
         latest = max(r['date'] for r in pc['runs'])
