@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="stylesheet" href="/blog/blog.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI 需要多少顯示記憶體？為什麼模型必須裝進顯示卡", "description": "AI 需要多少顯示記憶體？我們實測了：溢位顯示卡的模型會慢 6 倍，還會在長對話中崩潰。如何挑一個裝得下的模型。", "image": "https://blog.greencube.app/blog/covers/art/how-much-vram-for-ai.jpg", "datePublished": "2026-10-23", "dateModified": "2026-10-23", "inLanguage": "zh-TW", "mainEntityOfPage": "https://blog.greencube.app/blog/zh-tw/how-much-vram-for-ai", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/zh-tw/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI 需要多少顯示記憶體？為什麼模型必須裝進顯示卡", "description": "AI 需要多少顯示記憶體？我們實測了：溢位顯示卡的模型會慢 6 倍，還會在長對話中崩潰。如何挑一個裝得下的模型。", "image": "https://blog.greencube.app/blog/covers/art/how-much-vram-for-ai.jpg", "datePublished": "2026-10-23", "dateModified": "2026-12-01", "inLanguage": "zh-TW", "mainEntityOfPage": "https://blog.greencube.app/blog/zh-tw/how-much-vram-for-ai", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/zh-tw/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI 模型裝不進顯示記憶體會怎樣？", "acceptedAnswer": {"@type": "Answer", "text": "裝不下的部分會改從一般記憶體執行，整體都會變慢。在我們的 8 GB 顯示卡上，一個把 28 層放在顯示卡上的模型每秒寫出 5.9 個 token，全部放在顯示卡上時則是 35.6 個：慢了 6 倍。"}}, {"@type": "Question", "name": "應該跑顯示卡載入得了的最大 AI 模型嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不應該。要留空間給對話。一個 120 億參數的模型在 8 GB 顯示卡上回答短問題時裝得下，但對話一變長就當掉了。一個裝得下又有餘裕的小模型更快，而且從來沒當過。"}}, {"@type": "Question", "name": "應該留多少顯示記憶體？", "acceptedAnswer": {"@type": "Answer", "text": "GreenCube 會在顯示卡上留約 1.5 GB 給對話和 Windows。沒有這些空間時，一張 4 GB 顯示卡在第一則訊息就記憶體不足了。"}}]}</script>
 </head>
 <body>
@@ -62,13 +62,17 @@
 <main>
 <div class="post-head"><div class="ph-in"><div class="ph-text"><p class="crumbs"><a href="/blog/zh-tw">GreenCube 部落格</a></p>
 <h1>AI 需要多少顯示記憶體？為什麼模型必須裝進顯示卡</h1>
-<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>作者：<a href="/blog/zh-tw/hector-gras">Hector Gras</a> &middot; 2026年10月23日</span></p></div><div class="ph-cover"><img class="cover" src="/blog/covers/art/how-much-vram-for-ai.webp" alt="" width="800" height="420" fetchpriority="high"/></div></div></div>
+<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>作者：<a href="/blog/zh-tw/hector-gras">Hector Gras</a> &middot; 2026年10月23日 &middot; 更新於 2026年12月1日</span></p></div><div class="ph-cover"><img class="cover" src="/blog/covers/art/how-much-vram-for-ai.webp" alt="" width="800" height="420" fetchpriority="high"/></div></div></div>
 <div class="post-grid"><aside class="post-side"><nav class="toc" aria-label="目錄"><p class="toc-h">目錄</p><ol><li><a href="#測試">測試</a></li><li><a href="#我們學到了什麼">我們學到了什麼</a></li><li><a href="#怎麼替你的顯示卡挑模型">怎麼替你的顯示卡挑模型</a></li><li><a href="#常見問題">常見問題</a></li></ol></nav><div class="side-card"><img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/><b>替你做事的私人 AI 助理</b><p>GreenCube 在你自己的電腦上幫你寫電子郵件、整理檔案、查看預約，還會做圖片、簡報和記憶卡。私密，不聯網也能用。&euro;19.99 (US$19.99)，一次付清。</p><a class="cta" href="#try">在這裡試試 <span aria-hidden="true">&rarr;</span></a></div></aside><div class="post-main">
 <article>
-<div class="answer"><p>你需要的顯示記憶體，要能裝下整個模型，再加上約 1.5 GB 給對話和 Windows。整個裝進顯示卡記憶體的 AI 跑得很快。溢出去的那種，最後可能比完全不用顯示卡還慢，而且可能會當掉。小一點但整個在顯示卡上，勝過大一點但只有一半在上面。</p></div>
-<aside class="bridge-top"><img src="https://greencube.app/icon-512.png" alt="" width="44" height="44"/><div class="bt-text"><b>你的電腦跑得動嗎？GreenCube 會裝好適合它的 AI。</b><span>不用終端機，不用設定：它會看你的電腦，幫你選好模型。&euro;19.99（US$19.99），一次付清。</span></div><div class="bt-btns"><a class="cta" href="#try">在這裡試試 <span aria-hidden="true">&rarr;</span></a><a class="bridge-2" href="https://greencube.app/zh-tw/buy">檢查你的電腦</a></div><p class="send-pc" data-send-pc="https://greencube.app/zh-tw/buy?src=sendpc"></p></aside>
+<div class="answer kp"><p class="tk-h">重點</p><ul>
+<li>你需要足夠的顯示記憶體放下整個模型，再留約 1.5 GB 給對話和 Windows。</li>
+<li>完整放進顯示卡的模型很快；放不下的模型可能比不用顯示卡還慢，還可能當掉。</li>
+<li>小一點但完整在顯示卡上，勝過大一點卻只放一半。</li>
+<li><a class="gc-try" href="https://greencube.app/zh-tw/">GreenCube</a> 會讀取你的顯示卡，選一個留有餘裕的模型。19.99 歐元，一次買斷。</li>
+</ul></div>
 
-<p>這不是我們從規格表上抄來的。我們在開發 GreenCube（我做的應用程式）時，在一台真實的遊戲電腦上量出來，而這些結果改變了 GreenCube 挑選模型的方式。</p>
+<p>這不是我們從規格表上抄來的。我們在開發 <a class="gc-try" href="https://greencube.app/zh-tw/">GreenCube</a>（我做的應用程式）時，在一台真實的遊戲電腦上量出來，而這些結果改變了 GreenCube 挑選模型的方式。</p>
 
 <h2 id="測試">測試</h2>
 <p>測試用的是一台桌機，配備 AMD RX 5700 XT（8 GB 顯示記憶體）和 48 GB 記憶體。我們載入一個 120 億參數的模型（Gemma 4 12B，約 6.7 GB），把它或多或少地放到顯示卡上，全部在 2026 年 9 月的同一次測試中完成。</p>
@@ -92,7 +96,7 @@
 <p>12B 模型在回答一個短問題時，確實整個裝進了 8 GB 顯示卡。但隨著對話變長，它每次都當掉，因為顯示卡幾乎沒有空間留給對話了。比較小的模型還剩約 3 GB，每秒跑出 63 到 72 個 token。</p>
 
 <h3>要留空間</h3>
-<p>在一張 4 GB 的 GTX 1650 上，一個 4.2 GB 的模型被硬塞進 3.9 GB 的顯示卡，結果第一則訊息就以「記憶體不足」失敗。從那之後，GreenCube 都會在顯示卡上留約 1.5 GB 給聊天和 Windows。</p>
+<p>在一張 4 GB 的 GTX 1650 上，一個 4.2 GB 的模型被硬塞進 3.9 GB 的顯示卡，結果第一則訊息就以「記憶體不足」失敗。從那之後，<a class="gc-try" href="https://greencube.app/zh-tw/">GreenCube</a> 都會在顯示卡上留約 1.5 GB 給聊天和 Windows。</p>
 
 <h2 id="怎麼替你的顯示卡挑模型">怎麼替你的顯示卡挑模型</h2>
 <ol class="steps">
@@ -100,7 +104,7 @@
 <li>把模型的檔案大小加上約 1.5 GB。這個總數應該要能裝進你的顯示記憶體。</li>
 <li>拿不定主意時，就選小一點的。整個在顯示卡上的小模型，勝過只有一半在上面的大模型。</li>
 </ol>
-<p>如果你不想自己算，GreenCube 會讀取你的顯示卡，挑一個裝得下、還留有餘裕的模型。從 GTX 1650 到 RTX 5060，10 台電腦的真實速度都在 <a href="/blog/zh-tw/can-my-pc-run-ai">我的電腦能跑 AI 嗎？</a></p>
+<p>如果你不想自己算，<a class="gc-try" href="https://greencube.app/zh-tw/">GreenCube</a> 會讀取你的顯示卡，挑一個裝得下、還留有餘裕的模型。從 GTX 1650 到 RTX 5060，10 台電腦的真實速度都在 <a href="/blog/zh-tw/can-my-pc-run-ai">我的電腦能跑 AI 嗎？</a></p>
 <h2 id="常見問題">常見問題</h2>
 <div class="faq">
 <details><summary>AI 模型裝不進顯示記憶體會怎樣？</summary><p>裝不下的部分會改從一般記憶體執行，整體都會變慢。在我們的 8 GB 顯示卡上，一個把 28 層放在顯示卡上的模型每秒寫出 5.9 個 token，全部放在顯示卡上時則是 35.6 個：慢了 6 倍。</p></details>

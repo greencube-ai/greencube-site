@@ -3,12 +3,15 @@
 > The best AI for students depends on the job: ChatGPT Free for quick questions, NotebookLM for citing your notes, Google's free year of AI Plus for university students, and an AI on your own PC for unlimited PDFs, flashcards and offline study. Checked limits and measured times.
 
 Canonical: https://blog.greencube.app/blog/best-ai-for-students  
-Published: 2026-08-20 · Updated: 2026-10-23  
+Published: 2026-08-20 · Updated: 2026-12-01  
 Author: Hector Gras
 
-There isn't one best AI for students, there's a best one for each job. For quick questions, use ChatGPT Free, which has had unlimited text since August 2026. For studying from your own notes with citations, NotebookLM is free and shows where each answer comes from. At university, claim Google's free year of AI Plus. For lots of PDFs, flashcards, pictures, offline study or notes you'd rather not upload, an AI on your own PC does the job.
+- There's no single best AI for students: there's a best one for each job.
+- Quick questions: ChatGPT Free, with unlimited text since August 2026. Studying from your notes with citations: NotebookLM, free.
+- At university, claim Google's free year of AI Plus.
+- Lots of PDFs, flashcards, offline study or notes you'd rather not upload: an AI on your own PC, like [GreenCube](https://greencube.app/), €19.99 once.
 
-That last kind is what I build, GreenCube, so weigh my opinion with that in mind. The limits below come from each company's own pages, and the times are our own tests.
+That last kind is what I build, [GreenCube](https://greencube.app/), so weigh my opinion with that in mind. The limits below come from each company's own pages, and the times are our own tests.
 
 ## The best AI for each part of studying
 
@@ -31,7 +34,7 @@ It's also worth asking your school. Many universities give students an AI throug
 
 ## An AI on your own PC: what it does for studying
 
-We tested GreenCube on a normal 16 GB laptop with no graphics card, using its smaller AI. With a gaming graphics card, everything is several times faster.
+We tested [GreenCube](https://greencube.app/) on a normal 16 GB laptop with no graphics card, using its smaller AI. With a gaming graphics card, everything is several times faster.
 
 | Study task | Time | Result |
 | --- | --- | --- |

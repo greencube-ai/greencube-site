@@ -3,12 +3,15 @@
 > NotebookLM, ChatGPT, Gemini o una IA en tu propio PC para resumir apuntes: cuántos archivos deja subir cada una gratis, si entrena con lo que subes y cuánto tarda en local, con datos comprobados en octubre de 2026.
 
 Canonical: https://blog.greencube.app/blog/es/ia-para-resumir-apuntes  
-Published: 2026-10-18 · Updated: 2026-11-30  
+Published: 2026-10-18 · Updated: 2026-12-01  
 Author: Hector Gras
 
-Depende de qué te importe más: que sea gratis, o que tus apuntes no salgan nunca de tu ordenador. NotebookLM es gratis, cita de dónde sale cada frase y no entrena con tus apuntes, pero los subes a Google. ChatGPT y Gemini gratis van bien para un resumen rápido, pero limitan tus archivos y entrenan con lo que subes salvo que lo desactives. Si no quieres subir tus apuntes a ningún sitio, necesitas una IA que funcione en tu propio PC.
+- NotebookLM es gratis, cita de dónde sale cada frase y no entrena con tus apuntes, pero los subes a Google.
+- ChatGPT y Gemini gratis sirven para un resumen rápido, pero limitan los archivos y entrenan con lo que subes si no lo desactivas.
+- Si tus apuntes no deben salir de tu ordenador, necesitas una IA que funcione en tu propio PC.
+- [GreenCube](https://greencube.app/es/) hace eso: en un portátil normal, unos 15 minutos por un capítulo entero y 15 segundos por pregunta, sin límite de archivos. 19,99 € una vez.
 
-Yo hago una de esas, GreenCube, así que ten eso en cuenta al leer mi opinión. Medimos cuánto tarda en un portátil normal: unos 15 minutos para un tema entero, y unos 15 segundos para una sola pregunta.
+Yo hago una de esas, [GreenCube](https://greencube.app/es/), así que ten eso en cuenta al leer mi opinión. Medimos cuánto tarda en un portátil normal: unos 15 minutos para un tema entero, y unos 15 segundos para una sola pregunta.
 
 ## Las opciones, según sus propias páginas de ayuda (octubre de 2026)
 
@@ -19,7 +22,7 @@ Estas son las normas para una cuenta personal gratuita. No hemos medido lo bueno
 | **NotebookLM** (Gemini Notebook) | 100 cuadernos, 50 fuentes por cuaderno ([Google](https://support.google.com/notebooklm/answer/16213268?hl=en)) | No, salvo que envíes comentarios ([Google](https://support.google.com/notebooklm/answer/17004255?hl=en)) | No |
 | **ChatGPT** gratis | 3 subidas de archivos al día ([OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)) | Sí, por defecto; se puede desactivar ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | No |
 | **Gemini** gratis | Hasta 10 archivos por mensaje, 100 MB cada uno, límites que se renuevan cada 5 horas hasta un tope semanal ([Google](https://support.google.com/gemini/answer/14903178?hl=en)) | Sí, mientras la actividad esté activada ([Google](https://support.google.com/gemini/answer/13594961?hl=en)) | No |
-| **Una IA en tu PC** (GreenCube) | Sin límite: no se sube nada, solo cuenta el tiempo de tu ordenador | No, tus archivos nunca nos llegan ([GreenCube](https://legal.greencube.app/privacy)) | Sí, una vez instalada |
+| **Una IA en tu PC** ([GreenCube](https://greencube.app/es/)) | Sin límite: no se sube nada, solo cuenta el tiempo de tu ordenador | No, tus archivos nunca nos llegan ([GreenCube](https://legal.greencube.app/privacy)) | Sí, una vez instalada |
 
 Si te interesan otras IAs, comprobamos si 9 de ellas entrenan con tus chats en [qué IA no entrena con tus chats](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
@@ -39,7 +42,7 @@ Es la tuya si no quieres subir tus apuntes a ningún sitio, quieres añadir todo
 
 ## Cuánto tarda en resumir en tu propio PC
 
-Lo medimos con GreenCube en un portátil normal de 16 GB sin tarjeta gráfica, con su IA pequeña, Cube 2B (basada en [Gemma 4 E2B](https://blog.greencube.app/blog/gemma-4-requirements)), sobre documentos largos de estudio. Los detalles están en [nuestra prueba de estudiar con PDFs](https://blog.greencube.app/blog/ai-to-study-from-pdf).
+Lo medimos con [GreenCube](https://greencube.app/es/) en un portátil normal de 16 GB sin tarjeta gráfica, con su IA pequeña, Cube 2B (basada en [Gemma 4 E2B](https://blog.greencube.app/blog/gemma-4-requirements)), sobre documentos largos de estudio. Los detalles están en [nuestra prueba de estudiar con PDFs](https://blog.greencube.app/blog/ai-to-study-from-pdf).
 
 | Lo que pides | Tiempo medido |
 | --- | --- |
@@ -53,7 +56,7 @@ Un resumen completo tarda porque la IA tiene que leer cada parte del tema, así 
 
 En la nube, no. Todas las que comprobamos ponen un tope al plan gratis. ChatGPT permite 3 subidas de archivos al día, Gemini permite hasta 10 archivos por mensaje con límites cada 5 horas y semanales, y NotebookLM, 50 fuentes por cuaderno y 100 cuadernos. Los planes de pago suben esos límites, pero son suscripciones mensuales.
 
-Una IA que funciona en tu ordenador no tiene ese problema, porque no sube nada. Lee los archivos directamente de tu disco, y el único límite es lo que tarde tu PC. GreenCube cuesta 19,99 € una vez, sin límites de mensajes ni de archivos.
+Una IA que funciona en tu ordenador no tiene ese problema, porque no sube nada. Lee los archivos directamente de tu disco, y el único límite es lo que tarde tu PC. [GreenCube](https://greencube.app/es/) cuesta 19,99 € una vez, sin límites de mensajes ni de archivos.
 
 ## Cómo sacar un resumen que de verdad te sirva
 

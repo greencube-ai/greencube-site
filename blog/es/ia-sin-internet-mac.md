@@ -3,12 +3,15 @@
 > Apps de IA sin internet para Mac, comprobadas en sus propias páginas: LM Studio, Jan, Ollama, GPT4All, Msty, AnythingLLM, Atomic Chat y KoboldCpp. Cuáles necesitan chip de Apple, cuáles siguen funcionando en Mac con Intel, qué macOS pide cada una y si Apple Intelligence funciona sin conexión.
 
 Canonical: https://blog.greencube.app/blog/es/ia-sin-internet-mac  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-12-01  
 Author: Hector Gras
 
-Sí, un Mac puede usar IA sin internet. En un Mac con chip de Apple, LM Studio, Jan, Ollama, GPT4All, Msty y AnythingLLM funcionan sin conexión una vez descargado un modelo, y LM Studio y Jan son las más fáciles para empezar. En un Mac antiguo con Intel, la lista se reduce a Ollama, funcionando solo con el procesador. Apple Intelligence funciona sin internet solo en parte.
+- Apple Intelligence solo funciona sin internet en parte en el Mac.
+- En un Mac con chip de Apple, LM Studio, Jan, Ollama, GPT4All, Msty y AnythingLLM funcionan sin conexión cuando ya has descargado un modelo.
+- LM Studio y Jan son los más fáciles para empezar; en un Mac Intel antiguo, la lista se queda en Ollama con el procesador.
+- [GreenCube](https://greencube.app/es/), la IA sin internet que hago yo, no tiene versión para Mac: funciona en Windows.
 
-Yo mismo hago una app de IA sin internet, GreenCube, pero es solo para Windows, así que no es una de las opciones de aquí. Todo lo de abajo sale de las propias páginas de cada app, que leímos el 21 y el 23 de octubre de 2026.
+Yo mismo hago una app de IA sin internet, [GreenCube](https://greencube.app/es/), pero es solo para Windows, así que no es una de las opciones de aquí. Todo lo de abajo sale de las propias páginas de cada app, que leímos el 21 y el 23 de octubre de 2026.
 
 ## Apps de IA sin internet para Mac, comprobadas
 
@@ -45,7 +48,7 @@ Nosotros medimos en PCs con Windows, así que no tenemos velocidades propias de 
 
 ## ¿Tienes un PC con Windows?
 
-Si también tienes un PC con Windows 10 u 11, ahí es donde funciona GreenCube. Elige la IA que encaja con el PC, lee PDFs y fotos y hace imágenes, todo sin internet, por 19,99 € una vez. No hay versión para Mac a la venta. La parte de Windows, con velocidades, está en [IA sin internet en Windows, medida en 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+Si también tienes un PC con Windows 10 u 11, ahí es donde funciona [GreenCube](https://greencube.app/es/). Elige la IA que encaja con el PC, lee PDFs y fotos y hace imágenes, todo sin internet, por 19,99 € una vez. No hay versión para Mac a la venta. La parte de Windows, con velocidades, está en [IA sin internet en Windows, medida en 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## FAQ
 

@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="stylesheet" href="/blog/blog.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Yapay zekâ için ne kadar VRAM gerekir? Model neden ekran kartına sığmalı", "description": "Yapay zekâ için ne kadar VRAM gerekir? Ölçtük: ekran kartından taşan bir model 6 kat yavaş çalışır ve uzun sohbetlerde çöker. Sığan bir model nasıl seçilir.", "image": "https://blog.greencube.app/blog/covers/art/how-much-vram-for-ai.jpg", "datePublished": "2026-10-23", "dateModified": "2026-10-23", "inLanguage": "tr", "mainEntityOfPage": "https://blog.greencube.app/blog/tr/how-much-vram-for-ai", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/tr/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Yapay zekâ için ne kadar VRAM gerekir? Model neden ekran kartına sığmalı", "description": "Yapay zekâ için ne kadar VRAM gerekir? Ölçtük: ekran kartından taşan bir model 6 kat yavaş çalışır ve uzun sohbetlerde çöker. Sığan bir model nasıl seçilir.", "image": "https://blog.greencube.app/blog/covers/art/how-much-vram-for-ai.jpg", "datePublished": "2026-10-23", "dateModified": "2026-12-01", "inLanguage": "tr", "mainEntityOfPage": "https://blog.greencube.app/blog/tr/how-much-vram-for-ai", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/tr/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bir yapay zekâ modeli VRAM'e sığmazsa ne olur?", "acceptedAnswer": {"@type": "Answer", "text": "Sığmayan kısım normal bellekten çalışır ve her şey yavaşlar. 8 GB'lık kartımızda katmanlarının 28'i kartta olan bir model, hepsi kartta olduğunda yazdığı saniyede 35,6 token yerine 5,9 token yazdı: 6 kat daha yavaş."}}, {"@type": "Question", "name": "Kartımın yükleyebildiği en büyük yapay zekâ modelini mi çalıştırmalıyım?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Sohbete yer bırak. 12 milyar parametreli bir model kısa bir soru için 8 GB'lık bir karta sığdı, sonra sohbet uzayınca çöktü. Boş yer bırakarak sığan daha küçük bir model daha hızlıydı ve hiç çökmedi."}}, {"@type": "Question", "name": "Ne kadar VRAM boş bırakmalıyım?", "acceptedAnswer": {"@type": "Answer", "text": "GreenCube kartın yaklaşık 1,5 GB'ını sohbet ve Windows için boş bırakır. Bu pay olmadan 4 GB'lık bir kartın belleği daha ilk mesajda tükendi."}}]}</script>
 </head>
 <body>
@@ -62,13 +62,17 @@
 <main>
 <div class="post-head"><div class="ph-in"><div class="ph-text"><p class="crumbs"><a href="/blog/tr">GreenCube blogu</a></p>
 <h1>Yapay zekâ için ne kadar VRAM gerekir? Model neden ekran kartına sığmalı</h1>
-<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>Yazar: <a href="/blog/tr/hector-gras">Hector Gras</a> &middot; 23 Ekim 2026</span></p></div><div class="ph-cover"><img class="cover" src="/blog/covers/art/how-much-vram-for-ai.webp" alt="" width="800" height="420" fetchpriority="high"/></div></div></div>
+<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>Yazar: <a href="/blog/tr/hector-gras">Hector Gras</a> &middot; 23 Ekim 2026 &middot; güncellendi 1 Aralık 2026</span></p></div><div class="ph-cover"><img class="cover" src="/blog/covers/art/how-much-vram-for-ai.webp" alt="" width="800" height="420" fetchpriority="high"/></div></div></div>
 <div class="post-grid"><aside class="post-side"><nav class="toc" aria-label="İçindekiler"><p class="toc-h">İçindekiler</p><ol><li><a href="#test">Test</a></li><li><a href="#öğrendiklerimiz">Öğrendiklerimiz</a></li><li><a href="#kartın-için-model-nasıl-seçilir">Kartın için model nasıl seçilir</a></li><li><a href="#sorular">Sorular</a></li></ol></nav><div class="side-card"><img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/><b>İşleri senin yerine yapan kişisel yapay zekâ asistanın</b><p>GreenCube e-postalarını yazar, dosyalarını düzenler, rezervasyonlarını kontrol eder; görseller, slaytlar ve bilgi kartları hazırlar, hepsi kendi bilgisayarında. Gizli kalır ve internetsiz çalışır. 19,99&nbsp;&euro; (19,99&nbsp;US$), tek seferlik ödeme.</p><a class="cta" href="#try">Burada deneyin <span aria-hidden="true">&rarr;</span></a></div></aside><div class="post-main">
 <article>
-<div class="answer"><p>Modelin tamamını, üstüne sohbet ve Windows için yaklaşık 1,5 GB'ı taşıyacak kadar VRAM gerekir. Tamamı ekran kartının belleğine sığan bir yapay zekâ hızlıdır. Taşan bir model ise kartı hiç kullanmamaktan bile yavaş kalabilir ve çökebilir. Daha küçük ve tamamı kartta olan model, daha büyük ve yarısı kartta olanı yener.</p></div>
-<aside class="bridge-top"><img src="https://greencube.app/icon-512.png" alt="" width="44" height="44"/><div class="bt-text"><b>Bilgisayarında çalışır mı? GreenCube ona uyan yapay zekâyı kurar.</b><span>Terminal yok, ayar yok: bilgisayarına bakar ve modeli senin yerine seçer. 19,99&nbsp;&euro; (19,99 US$), tek seferlik ödeme.</span></div><div class="bt-btns"><a class="cta" href="#try">Burada deneyin <span aria-hidden="true">&rarr;</span></a><a class="bridge-2" href="https://greencube.app/tr/buy">Bilgisayarını kontrol et</a></div><p class="send-pc" data-send-pc="https://greencube.app/tr/buy?src=sendpc"></p></aside>
+<div class="answer kp"><p class="tk-h">Önemli noktalar</p><ul>
+<li>Modelin tamamını ve sohbet ile Windows için yaklaşık 1,5 GB'ı alacak kadar VRAM gerekir.</li>
+<li>Ekran kartına tamamen sığan model hızlıdır; taşan model, kartı hiç kullanmamaktan bile yavaş olabilir ve çökebilir.</li>
+<li>Küçük ve tamamen kartta olan, büyük ve yarısı kartta olanı yener.</li>
+<li><a class="gc-try" href="https://greencube.app/tr/">GreenCube</a> ekran kartınızı okur ve boşluk bırakarak sığan bir model seçer. Tek seferlik 19,99 €.</li>
+</ul></div>
 
-<p>Bunu bir teknik özellik tablosundan almadık. Geliştirdiğim uygulama GreenCube'u yaparken gerçek bir oyun PC'sinde ölçtük ve sonuçlar GreenCube'un model seçme biçimini değiştirdi.</p>
+<p>Bunu bir teknik özellik tablosundan almadık. Geliştirdiğim uygulama <a class="gc-try" href="https://greencube.app/tr/">GreenCube</a>'u yaparken gerçek bir oyun PC'sinde ölçtük ve sonuçlar GreenCube'un model seçme biçimini değiştirdi.</p>
 
 <h2 id="test">Test</h2>
 <p>PC, AMD RX 5700 XT (8 GB VRAM) ve 48 GB RAM'li bir masaüstüydü. 12 milyar parametreli bir model (Gemma 4 12B, yaklaşık 6,7 GB) yükledik ve Eylül 2026'da tek bir oturumda modelin daha büyük ya da daha küçük bir kısmını karta koyduk.</p>
@@ -92,7 +96,7 @@
 <p>12B modeli gerçekten de tek bir kısa soru için 8 GB'lık karta tamamen sığdı. Sohbet uzadıkça her seferinde çöktü, çünkü kartta konuşmaya neredeyse hiç yer kalmamıştı. Daha küçük modelin yaklaşık 3 GB boş payı vardı ve saniyede 63–72 tokenla çalıştı.</p>
 
 <h3>Yer bırak</h3>
-<p>4 GB'lık bir GTX 1650'de 4,2 GB'lık bir model 3,9 GB'lık karta sıkıştırıldı ve daha ilk mesaj "yetersiz bellek" hatasıyla başarısız oldu. O zamandan beri GreenCube kartın yaklaşık 1,5 GB'ını sohbet ve Windows için boş tutuyor.</p>
+<p>4 GB'lık bir GTX 1650'de 4,2 GB'lık bir model 3,9 GB'lık karta sıkıştırıldı ve daha ilk mesaj "yetersiz bellek" hatasıyla başarısız oldu. O zamandan beri <a class="gc-try" href="https://greencube.app/tr/">GreenCube</a> kartın yaklaşık 1,5 GB'ını sohbet ve Windows için boş tutuyor.</p>
 
 <h2 id="kartın-için-model-nasıl-seçilir">Kartın için model nasıl seçilir</h2>
 <ol class="steps">
@@ -100,7 +104,7 @@
 <li>Modelin dosya boyutuna yaklaşık 1,5 GB ekle. Bu toplam VRAM'ine sığmalı.</li>
 <li>Emin değilsen küçüğünü seç. Tamamı kartta olan daha küçük bir model, yarısı kartta olan daha büyük bir modeli yener.</li>
 </ol>
-<p>Hesapla uğraşmak istemiyorsan GreenCube kartını okur ve boş yer bırakarak sığan bir model seçer. GTX 1650'den RTX 5060'a kadar 10 PC'deki gerçek hızlar <a href="/blog/tr/can-my-pc-run-ai">PC'm yapay zekâ çalıştırabilir mi?</a> yazısında.</p>
+<p>Hesapla uğraşmak istemiyorsan <a class="gc-try" href="https://greencube.app/tr/">GreenCube</a> kartını okur ve boş yer bırakarak sığan bir model seçer. GTX 1650'den RTX 5060'a kadar 10 PC'deki gerçek hızlar <a href="/blog/tr/can-my-pc-run-ai">PC'm yapay zekâ çalıştırabilir mi?</a> yazısında.</p>
 <h2 id="sorular">Sorular</h2>
 <div class="faq">
 <details><summary>Bir yapay zekâ modeli VRAM&#x27;e sığmazsa ne olur?</summary><p>Sığmayan kısım normal bellekten çalışır ve her şey yavaşlar. 8 GB&#x27;lık kartımızda katmanlarının 28&#x27;i kartta olan bir model, hepsi kartta olduğunda yazdığı saniyede 35,6 token yerine 5,9 token yazdı: 6 kat daha yavaş.</p></details>

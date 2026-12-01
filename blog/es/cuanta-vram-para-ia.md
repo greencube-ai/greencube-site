@@ -3,12 +3,15 @@
 > ¿Cuánta VRAM necesitas para usar IA en local? Lo medimos: un modelo que no cabe en tu tarjeta gráfica va 6 veces más lento y falla en chats largos. Cómo elegir uno que quepa.
 
 Canonical: https://blog.greencube.app/blog/es/cuanta-vram-para-ia  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-12-01  
 Author: Hector Gras
 
-Necesitas VRAM suficiente para el modelo entero más unos 1,5 GB para la conversación y Windows. Una IA que cabe entera en la memoria de tu tarjeta gráfica va rápida. Una que se sale puede acabar yendo más lenta que si no usaras la tarjeta, y puede fallar. Más pequeña y entera en la tarjeta gana a más grande y a medias.
+- Necesitas VRAM suficiente para el modelo entero más unos 1,5 GB para la conversación y Windows.
+- Un modelo que cabe entero en la tarjeta gráfica va rápido; uno que se desborda puede ir más lento que sin usar la tarjeta, y puede colgarse.
+- Más pequeño y entero en la tarjeta gana a más grande y a medias.
+- [GreenCube](https://greencube.app/es/) lee tu tarjeta gráfica y elige un modelo que cabe con margen. 19,99 € una vez.
 
-No lo sacamos de una ficha técnica. Lo medimos en un PC gaming real mientras construíamos GreenCube, la app que hago, y los resultados cambiaron cómo GreenCube elige el modelo.
+No lo sacamos de una ficha técnica. Lo medimos en un PC gaming real mientras construíamos [GreenCube](https://greencube.app/es/), la app que hago, y los resultados cambiaron cómo GreenCube elige el modelo.
 
 ## La prueba
 
@@ -34,7 +37,7 @@ El modelo 12B sí cabía entero en la tarjeta de 8 GB, para una pregunta corta. 
 
 ### Deja margen
 
-En una GTX 1650 de 4 GB, un modelo de 4,2 GB se metió a presión en una tarjeta de 3,9 GB, y el primer mensaje ya falló con "no hay memoria suficiente". Desde entonces, GreenCube deja libres unos 1,5 GB de la tarjeta para el chat y para Windows.
+En una GTX 1650 de 4 GB, un modelo de 4,2 GB se metió a presión en una tarjeta de 3,9 GB, y el primer mensaje ya falló con "no hay memoria suficiente". Desde entonces, [GreenCube](https://greencube.app/es/) deja libres unos 1,5 GB de la tarjeta para el chat y para Windows.
 
 ## Cómo elegir un modelo para tu tarjeta
 
@@ -42,7 +45,7 @@ En una GTX 1650 de 4 GB, un modelo de 4,2 GB se metió a presión en una tarjeta
 2. Suma unos 1,5 GB al tamaño del archivo del modelo. Ese total tiene que caber en tu VRAM.
 3. Si dudas, elige uno más pequeño. Un modelo más pequeño entero en la tarjeta gana a uno más grande a medias.
 
-Si prefieres no hacer cuentas, GreenCube lee tu tarjeta y elige un modelo que quepa con margen. Las velocidades reales en 10 PCs, de una GTX 1650 a una RTX 5060, están en [¿Puede mi PC ejecutar IA?](https://blog.greencube.app/blog/can-my-pc-run-ai)
+Si prefieres no hacer cuentas, [GreenCube](https://greencube.app/es/) lee tu tarjeta y elige un modelo que quepa con margen. Las velocidades reales en 10 PCs, de una GTX 1650 a una RTX 5060, están en [¿Puede mi PC ejecutar IA?](https://blog.greencube.app/blog/can-my-pc-run-ai)
 
 ## FAQ
 

@@ -3,12 +3,15 @@
 > NotebookLM, ChatGPT, Gemini or an AI on your own PC to summarize notes: how many files each lets you upload for free, whether it trains on them, and how long it takes locally, checked in October 2026.
 
 Canonical: https://blog.greencube.app/blog/ai-to-summarize-notes  
-Published: 2026-10-18 · Updated: 2026-11-30  
+Published: 2026-10-18 · Updated: 2026-12-01  
 Author: Hector Gras
 
-It depends on which matters more to you: free, or your notes never leaving your computer. NotebookLM is free, cites where each sentence comes from and doesn't train on your notes, but you upload them to Google. Free ChatGPT and Gemini are fine for a quick summary, but they cap your files and train on what you upload unless you switch it off. If you don't want to upload your notes anywhere, you need an AI that runs on your own PC.
+- NotebookLM is free, cites where each sentence comes from and doesn't train on your notes, but you upload them to Google.
+- Free ChatGPT and Gemini are fine for a quick summary, but they cap your files and train on uploads unless you switch it off.
+- If your notes shouldn't leave your computer, you need an AI that runs on your own PC.
+- [GreenCube](https://greencube.app/) does that: on a normal laptop, about 15 minutes for a whole chapter and 15 seconds per question, with no file limits. €19.99 once.
 
-I build one of those, GreenCube, so weigh my opinion with that in mind. We measured how long it takes on a normal laptop: about 15 minutes for a whole chapter, and about 15 seconds for a single question.
+I build one of those, [GreenCube](https://greencube.app/), so weigh my opinion with that in mind. We measured how long it takes on a normal laptop: about 15 minutes for a whole chapter, and about 15 seconds for a single question.
 
 ## The options, from their own help pages (October 2026)
 
@@ -19,7 +22,7 @@ These are the rules for a free, personal account. We haven't measured how good e
 | **NotebookLM** (Gemini Notebook) | 100 notebooks, 50 sources per notebook ([Google](https://support.google.com/notebooklm/answer/16213268?hl=en)) | No, unless you send feedback ([Google](https://support.google.com/notebooklm/answer/17004255?hl=en)) | No |
 | **ChatGPT** free | 3 file uploads a day ([OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)) | Yes, by default; can be turned off ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | No |
 | **Gemini** free | Up to 10 files per message, 100 MB each, limits refresh every 5 hours up to a weekly cap ([Google](https://support.google.com/gemini/answer/14903178?hl=en)) | Yes, while Keep Activity is on ([Google](https://support.google.com/gemini/answer/13594961?hl=en)) | No |
-| **An AI on your PC** (GreenCube) | No limit: nothing is uploaded, only your computer's time counts | No, your files never reach us ([GreenCube](https://legal.greencube.app/privacy)) | Yes, once installed |
+| **An AI on your PC** ([GreenCube](https://greencube.app/)) | No limit: nothing is uploaded, only your computer's time counts | No, your files never reach us ([GreenCube](https://legal.greencube.app/privacy)) | Yes, once installed |
 
 For other AIs, we checked whether 9 of them train on your chats in [which AI doesn't train on your chats](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
@@ -39,7 +42,7 @@ This is the one for you if you don't want to upload your notes anywhere, you wan
 
 ## How long summarizing takes on your own PC
 
-We measured it with GreenCube on a normal 16 GB laptop with no graphics card, using its smaller AI, Cube 2B (built on [Gemma 4 E2B](https://blog.greencube.app/blog/gemma-4-requirements)), on long study documents. The details are in [our PDF study test](https://blog.greencube.app/blog/ai-to-study-from-pdf).
+We measured it with [GreenCube](https://greencube.app/) on a normal 16 GB laptop with no graphics card, using its smaller AI, Cube 2B (built on [Gemma 4 E2B](https://blog.greencube.app/blog/gemma-4-requirements)), on long study documents. The details are in [our PDF study test](https://blog.greencube.app/blog/ai-to-study-from-pdf).
 
 | What you ask for | Measured time |
 | --- | --- |
@@ -53,7 +56,7 @@ A full summary takes a while because the AI has to read every part of the chapte
 
 Not in the cloud. Every one we checked caps the free plan. ChatGPT allows 3 file uploads a day, Gemini allows up to 10 files per message with 5-hour and weekly limits, and NotebookLM allows 50 sources per notebook and 100 notebooks. Paid plans raise those limits, but they're monthly subscriptions.
 
-An AI that runs on your computer doesn't have this problem, because it uploads nothing. It reads files straight from your disk, and the only limit is how long your PC takes. GreenCube costs €19.99 once, with no limits on messages or files.
+An AI that runs on your computer doesn't have this problem, because it uploads nothing. It reads files straight from your disk, and the only limit is how long your PC takes. [GreenCube](https://greencube.app/) costs €19.99 once, with no limits on messages or files.
 
 ## Can AI combine several notes and PDFs into one summary?
 
@@ -63,7 +66,7 @@ An AI on your own PC can read several of your files as well. On a laptop, long m
 
 ## Can I summarize notes on a tablet?
 
-On an iPad or Android tablet, use a cloud AI: NotebookLM works in the browser, and ChatGPT and Gemini have tablet apps. GreenCube runs on Windows PCs, not on iPads or Android tablets.
+On an iPad or Android tablet, use a cloud AI: NotebookLM works in the browser, and ChatGPT and Gemini have tablet apps. [GreenCube](https://greencube.app/) runs on Windows PCs, not on iPads or Android tablets.
 
 ## Getting a summary you can actually use
 

@@ -3,12 +3,15 @@
 > How to run a local AI chatbot on Windows 10 or 11 with no internet: the RAM and graphics card you need, real speeds measured on 10 Windows PCs, the apps that work offline, and how to check nothing leaves your PC.
 
 Canonical: https://blog.greencube.app/blog/local-ai-chatbot-windows  
-Published: 2026-08-11 · Updated: 2026-10-23  
+Published: 2026-08-11 · Updated: 2026-12-01  
 Author: Hector Gras
 
-Any Windows 10 or 11 PC with 8 GB of RAM can run an AI chatbot with no internet, and 16 GB or a gaming graphics card makes it comfortable. You download the app and the AI model once, and after that it works with the Wi-Fi off. On the 10 Windows PCs we measured, it ran from about reading speed on an 8 GB laptop to many times faster on a gaming PC.
+- Any Windows 10 or 11 PC with 8 GB of RAM can run an AI chatbot with no internet; 16 GB or a gaming graphics card makes it comfortable.
+- You download the app and the model once; after that it works with the Wi-Fi off.
+- On the 10 Windows PCs we measured, speed went from about reading speed on an 8 GB laptop to many times faster on a gaming PC.
+- Free apps let you pick the model yourself; [GreenCube](https://greencube.app/) picks it for you. €19.99 once.
 
-I make GreenCube, one of the apps below, so weigh my opinion with that in mind. All the speeds here are from GreenCube, because that's what we test with; the other apps are compared on what their own websites say.
+I make [GreenCube](https://greencube.app/), one of the apps below, so weigh my opinion with that in mind. All the speeds here are from GreenCube, because that's what we test with; the other apps are compared on what their own websites say.
 
 ## What your Windows PC needs
 
@@ -24,7 +27,7 @@ Not sure what your PC has? Press **Ctrl + Shift + Esc**, open **Performance**, a
 
 ## How fast it runs on real Windows PCs
 
-Every number below comes from GreenCube on a real Windows PC in September and October 2026, mostly in real chats. A token is a piece of a word, and most people read about 5 a second.
+Every number below comes from [GreenCube](https://greencube.app/) on a real Windows PC in September and October 2026, mostly in real chats. A token is a piece of a word, and most people read about 5 a second.
 
 | Your Windows PC | Writes | One picture (512 by 512) |
 | --- | --- | --- |
@@ -50,7 +53,7 @@ This comes from each app's own website, checked on 21 October 2026. We haven't t
 
 | App | Windows | Price | Picks the model for you? | Reads your PDFs |
 | --- | --- | --- | --- | --- |
-| **GreenCube** | Windows 10 and 11 | €19.99 once | Yes, from your card and RAM | Yes |
+| **[GreenCube](https://greencube.app/)** | Windows 10 and 11 | €19.99 once | Yes, from your card and RAM | Yes |
 | **LM Studio** | Needs a processor with AVX2 | Free | No, you choose from a list | Yes |
 | **Jan** | Windows 10 or newer | Free, open source | No | Yes |
 | **Ollama** | Windows; chat window since July 2025 | Free on your PC | No | Yes |
@@ -59,7 +62,7 @@ This comes from each app's own website, checked on 21 October 2026. We haven't t
 | **Msty** | Windows 10 and 11 | Free plan | No | Yes |
 | **KoboldCpp** | One .exe, chat in your browser | Free, open source | No | Text only |
 
-The free apps are a good fit if you like choosing models and settings yourself. GreenCube is for people who'd rather it picked for them. To see what each one sends online, plus Mac and phone apps, read [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+The free apps are a good fit if you like choosing models and settings yourself. [GreenCube](https://greencube.app/) is for people who'd rather it picked for them. To see what each one sends online, plus Mac and phone apps, read [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 ## Windows 10 or Windows 11?
 
@@ -69,7 +72,7 @@ The AI runs the same on both, because what matters is your RAM and graphics card
 
 1. After the first download, turn on airplane mode (or unplug the cable) and chat. If it answers, the AI is running on your PC.
 2. Watch the network. Press **Windows + R**, type **resmon** and open the **Network** tab. "Processes with Network Activity" lists every program sending or receiving data while you chat.
-3. Read what the app says goes online. GreenCube signs in once to activate, downloads the AI and its updates, and its Online search (which starts off every time you open the app) sends search terms to search engines. Nothing else leaves: "We never receive your chats, files, memories or images."
+3. Read what the app says goes online. [GreenCube](https://greencube.app/) signs in once to activate, downloads the AI and its updates, and its Online search (which starts off every time you open the app) sends search terms to search engines. Nothing else leaves: "We never receive your chats, files, memories or images."
 
 ## What offline AI on Windows can't do
 

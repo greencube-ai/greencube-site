@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="stylesheet" href="/blog/blog.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Скільки відеопам'яті потрібно для ШІ? Чому модель має вміщуватися на відеокарту", "description": "Скільки відеопам'яті потрібно для ШІ? Ми виміряли: модель, яка не вміщується на відеокарту, працює вшестеро повільніше й падає в довгих чатах. Як вибрати ту, що вміститься.", "image": "https://blog.greencube.app/blog/covers/art/how-much-vram-for-ai.jpg", "datePublished": "2026-10-23", "dateModified": "2026-10-23", "inLanguage": "uk", "mainEntityOfPage": "https://blog.greencube.app/blog/uk/how-much-vram-for-ai", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/uk/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Скільки відеопам'яті потрібно для ШІ? Чому модель має вміщуватися на відеокарту", "description": "Скільки відеопам'яті потрібно для ШІ? Ми виміряли: модель, яка не вміщується на відеокарту, працює вшестеро повільніше й падає в довгих чатах. Як вибрати ту, що вміститься.", "image": "https://blog.greencube.app/blog/covers/art/how-much-vram-for-ai.jpg", "datePublished": "2026-10-23", "dateModified": "2026-12-01", "inLanguage": "uk", "mainEntityOfPage": "https://blog.greencube.app/blog/uk/how-much-vram-for-ai", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/uk/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Що буде, якщо модель ШІ не вміщується у відеопам'ять?", "acceptedAnswer": {"@type": "Answer", "text": "Частина, яка не вмістилася, працює зі звичайної пам'яті, і все сповільнюється. На нашій відеокарті з 8 ГБ модель, у якої на відеокарті було 28 шарів, писала 5,9 токена за секунду замість 35,6 з усіма шарами: ушестеро повільніше."}}, {"@type": "Question", "name": "Чи варто запускати найбільшу модель ШІ, яку може завантажити моя відеокарта?", "acceptedAnswer": {"@type": "Answer", "text": "Ні. Залиште місце для розмови. Модель на 12 мільярдів параметрів умістилася на відеокарту з 8 ГБ для короткого запитання, а потім упала, коли чат став довшим. Менша модель, яка вміщувалася із запасом, була швидшою і жодного разу не впала."}}, {"@type": "Question", "name": "Скільки відеопам'яті лишати вільною?", "acceptedAnswer": {"@type": "Answer", "text": "GreenCube лишає близько 1,5 ГБ відеокарти вільними для розмови і для Windows. Без цього запасу відеокарті з 4 ГБ забракло пам'яті на першому ж повідомленні."}}]}</script>
 </head>
 <body>
@@ -62,13 +62,17 @@
 <main>
 <div class="post-head"><div class="ph-in"><div class="ph-text"><p class="crumbs"><a href="/blog/uk">Блог GreenCube</a></p>
 <h1>Скільки відеопам&#x27;яті потрібно для ШІ? Чому модель має вміщуватися на відеокарту</h1>
-<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>Автор: <a href="/blog/uk/hector-gras">Hector Gras</a> &middot; 23 жовтня 2026 р.</span></p></div><div class="ph-cover"><img class="cover" src="/blog/covers/art/how-much-vram-for-ai.webp" alt="" width="800" height="420" fetchpriority="high"/></div></div></div>
+<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>Автор: <a href="/blog/uk/hector-gras">Hector Gras</a> &middot; 23 жовтня 2026 р. &middot; оновлено 1 грудня 2026 р.</span></p></div><div class="ph-cover"><img class="cover" src="/blog/covers/art/how-much-vram-for-ai.webp" alt="" width="800" height="420" fetchpriority="high"/></div></div></div>
 <div class="post-grid"><aside class="post-side"><nav class="toc" aria-label="Зміст"><p class="toc-h">Зміст</p><ol><li><a href="#тест">Тест</a></li><li><a href="#що-ми-з-ясували">Що ми з&#x27;ясували</a></li><li><a href="#як-підібрати-модель-під-свою-відеокарту">Як підібрати модель під свою відеокарту</a></li><li><a href="#запитання">Запитання</a></li></ol></nav><div class="side-card"><img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/><b>Особистий ШІ-асистент, який робить справи за вас</b><p>GreenCube пише ваші листи, наводить лад у файлах, перевіряє бронювання і створює зображення, слайди й картки просто на вашому ПК. Приватно й без інтернету. 19,99&nbsp;&euro; (19,99&nbsp;US$), оплата один раз.</p><a class="cta" href="#try">Спробуйте тут <span aria-hidden="true">&rarr;</span></a></div></aside><div class="post-main">
 <article>
-<div class="answer"><p>Вам потрібно стільки відеопам'яті, щоб умістити всю модель плюс близько 1,5 ГБ на розмову й Windows. ШІ, що повністю вміщується в пам'ять відеокарти, працює швидко. Той, що з неї вилазить, може зрештою працювати повільніше, ніж зовсім без відеокарти, і може падати. Менша модель повністю на відеокарті краща за більшу, яка на ній лише наполовину.</p></div>
-<aside class="bridge-top"><img src="https://greencube.app/icon-512.png" alt="" width="44" height="44"/><div class="bt-text"><b>Чи запрацює на вашому ПК? GreenCube сам встановить ШІ, який підходить.</b><span>Без терміналу й налаштувань: він дивиться на ваш ПК і вибирає модель за вас. 19,99&nbsp;&euro; (19,99 US$), разова оплата.</span></div><div class="bt-btns"><a class="cta" href="#try">Спробуйте тут <span aria-hidden="true">&rarr;</span></a><a class="bridge-2" href="https://greencube.app/uk/buy">Перевірте свій ПК</a></div><p class="send-pc" data-send-pc="https://greencube.app/uk/buy?src=sendpc"></p></aside>
+<div class="answer kp"><p class="tk-h">Головне</p><ul>
+<li>Потрібно стільки відеопам'яті, щоб вмістилася вся модель плюс близько 1,5 ГБ на розмову й Windows.</li>
+<li>Модель, що повністю вміщується у відеокарту, працює швидко; та, що не влазить, може працювати повільніше, ніж без карти, і падати.</li>
+<li>Менша й повністю в карті краща за більшу й наполовину.</li>
+<li><a class="gc-try" href="https://greencube.app/uk/">GreenCube</a> дивиться на вашу відеокарту й підбирає модель, що вміщується із запасом. 19,99 € один раз.</li>
+</ul></div>
 
-<p>Ми не взяли це з технічних характеристик. Ми виміряли це на справжньому ігровому ПК, коли робили GreenCube, застосунок, який я створюю, і результати змінили те, як GreenCube обирає модель.</p>
+<p>Ми не взяли це з технічних характеристик. Ми виміряли це на справжньому ігровому ПК, коли робили <a class="gc-try" href="https://greencube.app/uk/">GreenCube</a>, застосунок, який я створюю, і результати змінили те, як GreenCube обирає модель.</p>
 
 <h2 id="тест">Тест</h2>
 <p>Це був настільний ПК з AMD RX 5700 XT (8 ГБ відеопам'яті) і 48 ГБ ОЗП. Ми завантажили модель на 12 мільярдів параметрів (Gemma 4 12B, близько 6,7 ГБ) і клали на відеокарту більшу чи меншу її частину, усе за одну сесію у вересні 2026 року.</p>
@@ -92,7 +96,7 @@
 <p>Модель 12B справді вмістилася повністю на відеокарту з 8 ГБ, для одного короткого запитання. Коли чат ставав довшим, вона щоразу падала, бо на відеокарті майже не лишалося місця для розмови. У меншої моделі було близько 3 ГБ запасу, і вона писала від 63 до 72 токенів за секунду.</p>
 
 <h3>Залишайте місце</h3>
-<p>На GTX 1650 з 4 ГБ модель на 4,2 ГБ втиснули у відеокарту з 3,9 ГБ, і вже перше повідомлення завершилося помилкою «недостатньо пам'яті». Відтоді GreenCube залишає близько 1,5 ГБ відеокарти вільними для чату й для Windows.</p>
+<p>На GTX 1650 з 4 ГБ модель на 4,2 ГБ втиснули у відеокарту з 3,9 ГБ, і вже перше повідомлення завершилося помилкою «недостатньо пам'яті». Відтоді <a class="gc-try" href="https://greencube.app/uk/">GreenCube</a> залишає близько 1,5 ГБ відеокарти вільними для чату й для Windows.</p>
 
 <h2 id="як-підібрати-модель-під-свою-відеокарту">Як підібрати модель під свою відеокарту</h2>
 <ol class="steps">
@@ -100,7 +104,7 @@
 <li>Додайте близько 1,5 ГБ до розміру файлу моделі. Ця сума має вміщатися у вашу відеопам'ять.</li>
 <li>Якщо сумніваєтеся, беріть меншу. Менша модель повністю на відеокарті краща за більшу, яка на ній лише наполовину.</li>
 </ol>
-<p>Якщо не хочеться рахувати, GreenCube дивиться на вашу відеокарту й обирає модель, яка вміщується із запасом. Реальні швидкості на 10 ПК, від GTX 1650 до RTX 5060, є в статті <a href="/blog/uk/can-my-pc-run-ai">Чи потягне мій ПК ШІ?</a></p>
+<p>Якщо не хочеться рахувати, <a class="gc-try" href="https://greencube.app/uk/">GreenCube</a> дивиться на вашу відеокарту й обирає модель, яка вміщується із запасом. Реальні швидкості на 10 ПК, від GTX 1650 до RTX 5060, є в статті <a href="/blog/uk/can-my-pc-run-ai">Чи потягне мій ПК ШІ?</a></p>
 <h2 id="запитання">Запитання</h2>
 <div class="faq">
 <details><summary>Що буде, якщо модель ШІ не вміщується у відеопам&#x27;ять?</summary><p>Частина, яка не вмістилася, працює зі звичайної пам&#x27;яті, і все сповільнюється. На нашій відеокарті з 8 ГБ модель, у якої на відеокарті було 28 шарів, писала 5,9 токена за секунду замість 35,6 з усіма шарами: ушестеро повільніше.</p></details>

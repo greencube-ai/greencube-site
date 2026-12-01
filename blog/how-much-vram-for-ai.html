@@ -44,7 +44,7 @@
   <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="stylesheet" href="/blog/blog.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How much VRAM do you need for AI? Why the model must fit on your GPU", "description": "How much VRAM do you need for AI? We measured it: a model that spills out of your graphics card runs 6 times slower and crashes in long chats. How to pick one that fits.", "image": "https://blog.greencube.app/blog/covers/en/how-much-vram-for-ai.jpg", "datePublished": "2026-10-18", "dateModified": "2026-10-18", "inLanguage": "en", "mainEntityOfPage": "https://blog.greencube.app/blog/how-much-vram-for-ai", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How much VRAM do you need for AI? Why the model must fit on your GPU", "description": "How much VRAM do you need for AI? We measured it: a model that spills out of your graphics card runs 6 times slower and crashes in long chats. How to pick one that fits.", "image": "https://blog.greencube.app/blog/covers/en/how-much-vram-for-ai.jpg", "datePublished": "2026-10-18", "dateModified": "2026-12-01", "inLanguage": "en", "mainEntityOfPage": "https://blog.greencube.app/blog/how-much-vram-for-ai", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens if an AI model doesn't fit in VRAM?", "acceptedAnswer": {"@type": "Answer", "text": "The part that doesn't fit runs from normal memory, and everything slows down. On our 8 GB card, a model with 28 of its layers on the card wrote 5.9 tokens a second, against 35.6 with all of them: 6 times slower."}}, {"@type": "Question", "name": "Should I run the biggest AI model my card can load?", "acceptedAnswer": {"@type": "Answer", "text": "No, leave room for the conversation. A 12-billion-parameter model fit on an 8 GB card for a short question, then crashed once the chat got longer, while a smaller one with room to spare was faster and never crashed."}}, {"@type": "Question", "name": "How much VRAM should I leave free?", "acceptedAnswer": {"@type": "Answer", "text": "About 1.5 GB, for the conversation and Windows; that's what GreenCube leaves. Without that room, a 4 GB card ran out of memory on the first message."}}]}</script>
 </head>
 <body>
@@ -63,13 +63,17 @@
 <main>
 <div class="post-head"><div class="ph-in"><div class="ph-text"><p class="crumbs"><a href="/blog">GreenCube blog</a></p>
 <h1>How much VRAM do you need for AI? Why the model must fit on your GPU</h1>
-<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>By <a href="/blog/hector-gras">Hector Gras</a> &middot; 18 October 2026</span></p></div><div class="ph-cover"><img class="cover" src="/blog/covers/en/how-much-vram-for-ai.webp" alt="" width="800" height="420" fetchpriority="high"/></div></div></div>
+<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>By <a href="/blog/hector-gras">Hector Gras</a> &middot; 18 October 2026 &middot; updated 1 December 2026</span></p></div><div class="ph-cover"><img class="cover" src="/blog/covers/en/how-much-vram-for-ai.webp" alt="" width="800" height="420" fetchpriority="high"/></div></div></div>
 <div class="post-grid"><aside class="post-side"><nav class="toc" aria-label="Contents"><p class="toc-h">Contents</p><ol><li><a href="#the-test">The test</a></li><li><a href="#what-we-learned">What we learned</a></li><li><a href="#how-to-pick-a-model-for-your-card">How to pick a model for your card</a></li><li><a href="#questions">Questions</a></li></ol></nav><div class="side-card"><img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/><b>A personal AI assistant that does things for you</b><p>GreenCube writes your emails, tidies your files, checks your bookings and makes images, slides and flashcards, on your own PC. Private, and it works without internet. &euro;19.99 (US$19.99), paid once.</p><a class="cta" href="#try">Try it right here <span aria-hidden="true">&rarr;</span></a></div></aside><div class="post-main">
 <article>
-<div class="answer"><p>You need enough VRAM to hold the whole model plus about 1.5 GB for the conversation and Windows. An AI that fits entirely in your graphics card's memory is fast. One that spills over can end up slower than not using the card at all, and it can crash. Smaller and fully on the card beats bigger and half on.</p></div>
-<aside class="bridge-top"><img src="https://greencube.app/icon-512.png" alt="" width="44" height="44"/><div class="bt-text"><b>Will it run on your PC? GreenCube sets up the AI that fits it.</b><span>No terminal, no settings: it looks at your PC and picks the model for you. &euro;19.99 (US$19.99), paid once.</span></div><div class="bt-btns"><a class="cta" href="#try">Try it right here <span aria-hidden="true">&rarr;</span></a><a class="bridge-2" href="https://greencube.app/buy">Get GreenCube</a></div><p class="send-pc" data-send-pc="https://greencube.app/buy?src=sendpc"></p></aside>
+<div class="answer kp"><p class="tk-h">Key points</p><ul>
+<li>You need enough VRAM to hold the whole model plus about 1.5 GB for the chat and Windows.</li>
+<li>A model that fits entirely on the graphics card is fast; one that spills over can be slower than not using the card at all, and can crash.</li>
+<li>Smaller and fully on the card beats bigger and half on.</li>
+<li><a class="gc-try" href="https://greencube.app/">GreenCube</a> reads your graphics card and picks a model that fits with room to spare. &euro;19.99 once.</li>
+</ul></div>
 
-<p>We didn't take that from a spec sheet. We measured it on a real gaming PC while building GreenCube, the app I make, and the results changed how GreenCube picks a model.</p>
+<p>We didn't take that from a spec sheet. We measured it on a real gaming PC while building <a class="gc-try" href="https://greencube.app/">GreenCube</a>, the app I make, and the results changed how GreenCube picks a model.</p>
 
 <h2 id="the-test">The test</h2>
 <p>The PC was a desktop with an AMD RX 5700 XT (8 GB of VRAM) and 48 GB of RAM. We loaded a 12-billion-parameter model (Gemma 4 12B, about 6.7 GB) and put more or less of it on the card, all in one session in September 2026.</p>
@@ -93,7 +97,7 @@
 <p>The 12B model did fit entirely on the 8 GB card, for one short question. As the chat grew, it crashed every time, because the card had almost no room left for the conversation. The smaller model had about 3 GB spare and ran at 63 to 72 tokens a second.</p>
 
 <h3>Leave room</h3>
-<p>On a 4 GB GTX 1650, a 4.2 GB model was squeezed onto a 3.9 GB card, and the very first message failed with "not enough memory". Since then, GreenCube keeps about 1.5 GB of the card free for the chat and for Windows.</p>
+<p>On a 4 GB GTX 1650, a 4.2 GB model was squeezed onto a 3.9 GB card, and the very first message failed with "not enough memory". Since then, <a class="gc-try" href="https://greencube.app/">GreenCube</a> keeps about 1.5 GB of the card free for the chat and for Windows.</p>
 
 <h2 id="how-to-pick-a-model-for-your-card">How to pick a model for your card</h2>
 <ol class="steps">
@@ -101,7 +105,7 @@
 <li>Add about 1.5 GB to the model's file size. That total should fit in your VRAM.</li>
 <li>When in doubt, go smaller. A smaller model fully on the card beats a bigger one half on it.</li>
 </ol>
-<p>If you'd rather not do the sums, GreenCube reads your card and picks a model that fits with room to spare. Real speeds on 10 PCs, from a GTX 1650 to an RTX 5060, are in <a href="/blog/can-my-pc-run-ai">Can my PC run AI?</a></p>
+<p>If you'd rather not do the sums, <a class="gc-try" href="https://greencube.app/">GreenCube</a> reads your card and picks a model that fits with room to spare. Real speeds on 10 PCs, from a GTX 1650 to an RTX 5060, are in <a href="/blog/can-my-pc-run-ai">Can my PC run AI?</a></p>
 <h2 id="questions">Questions</h2>
 <div class="faq">
 <details><summary>What happens if an AI model doesn&#x27;t fit in VRAM?</summary><p>The part that doesn&#x27;t fit runs from normal memory, and everything slows down. On our 8 GB card, a model with 28 of its layers on the card wrote 5.9 tokens a second, against 35.6 with all of them: 6 times slower.</p></details>

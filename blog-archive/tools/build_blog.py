@@ -296,7 +296,8 @@ DEMO_UP = set()  # posts whose clickable app sits right after the answer box (tr
 # Funnel prototype (Hector 30 Nov): no "buy" strip after the answer (the side card already sells), and every mention of
 # GreenCube in the text is a link to the GreenCube site, once per paragraph. Starts on these posts (English key).
 PROTO = {'chatgpt-offline', 'claude-usage-limit', 'best-offline-ai-chatbot', 'private-ai-assistant', 'ai-without-subscription', 'best-ai-desktop-apps',
-         'gemma-4-requirements', 'ollama-vs-lm-studio', 'openwebui-alternatives', 'best-local-ai-models', 'can-my-pc-run-ai'}
+         'gemma-4-requirements', 'ollama-vs-lm-studio', 'openwebui-alternatives', 'best-local-ai-models', 'can-my-pc-run-ai',
+         'how-much-vram-for-ai', 'offline-ai-mac', 'ai-to-summarize-notes', 'best-ai-for-students', 'local-ai-chatbot-windows'}
 KEY_POINTS = {'en': 'Key points', 'es': 'Puntos clave', 'de': 'Das Wichtigste', 'fr': 'Points clés', 'it': 'Punti chiave',
               'pt': 'Pontos-chave', 'nl': 'Belangrijkste punten', 'pl': 'Najważniejsze', 'tr': 'Önemli noktalar', 'ru': 'Главное',
               'uk': 'Головне', 'ar': 'أهم النقاط', 'hi': 'मुख्य बातें', 'id': 'Poin penting', 'vi': 'Ý chính', 'th': 'ประเด็นสำคัญ',

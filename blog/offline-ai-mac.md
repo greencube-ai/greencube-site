@@ -3,12 +3,15 @@
 > Does Apple Intelligence work without internet on a Mac? Partly. What runs on the Mac itself, plus the offline AI apps for Apple chips and Intel Macs, checked on their own pages.
 
 Canonical: https://blog.greencube.app/blog/offline-ai-mac  
-Published: 2026-08-07 · Updated: 2026-10-23  
+Published: 2026-08-07 · Updated: 2026-12-01  
 Author: Hector Gras
 
-Yes, a Mac can run AI with no internet. On a Mac with an Apple chip, LM Studio, Jan, Ollama, GPT4All, Msty and AnythingLLM all work offline once you've downloaded a model, and LM Studio and Jan are the easiest to start with. On an older Intel Mac the list shrinks to Ollama, running on the processor only. Apple Intelligence is only partly offline.
+- Apple Intelligence is only partly offline on a Mac.
+- On a Mac with an Apple chip, LM Studio, Jan, Ollama, GPT4All, Msty and AnythingLLM all work offline once you've downloaded a model.
+- LM Studio and Jan are the easiest to start with; on an older Intel Mac, the list shrinks to Ollama on the processor.
+- There's no Mac version of [GreenCube](https://greencube.app/), the offline AI I make: it runs on Windows.
 
-I make an offline AI app myself, GreenCube, but it's Windows-only, so it isn't one of the options here. Everything below comes from each app's own pages, which we read on 21 and 23 October 2026.
+I make an offline AI app myself, [GreenCube](https://greencube.app/), but it's Windows-only, so it isn't one of the options here. Everything below comes from each app's own pages, which we read on 21 and 23 October 2026.
 
 ## Offline AI apps for Mac, checked
 
@@ -45,7 +48,7 @@ We measure on Windows PCs, so we don't have Mac speeds of our own to give you.
 
 ## On a Windows PC instead?
 
-If you also have a Windows 10 or 11 PC, that's where GreenCube runs. It picks the AI that fits the PC, reads PDFs and photos and makes pictures, all offline, for €19.99 once. There's no Mac version for sale. The Windows side, with speeds, is in [offline AI for Windows, measured on 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+If you also have a Windows 10 or 11 PC, that's where [GreenCube](https://greencube.app/) runs. It picks the AI that fits the PC, reads PDFs and photos and makes pictures, all offline, for €19.99 once. There's no Mac version for sale. The Windows side, with speeds, is in [offline AI for Windows, measured on 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## FAQ
 

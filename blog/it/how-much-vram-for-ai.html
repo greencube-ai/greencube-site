@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="stylesheet" href="/blog/blog.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Quanta VRAM serve per l'IA? Perché il modello deve stare nella tua GPU", "description": "Quanta VRAM serve per l'IA? L'abbiamo misurato: un modello che esce dalla scheda grafica va 6 volte più lento e si blocca nelle chat lunghe. Come sceglierne uno che ci stia.", "image": "https://blog.greencube.app/blog/covers/art/how-much-vram-for-ai.jpg", "datePublished": "2026-10-23", "dateModified": "2026-10-23", "inLanguage": "it", "mainEntityOfPage": "https://blog.greencube.app/blog/it/how-much-vram-for-ai", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/it/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Quanta VRAM serve per l'IA? Perché il modello deve stare nella tua GPU", "description": "Quanta VRAM serve per l'IA? L'abbiamo misurato: un modello che esce dalla scheda grafica va 6 volte più lento e si blocca nelle chat lunghe. Come sceglierne uno che ci stia.", "image": "https://blog.greencube.app/blog/covers/art/how-much-vram-for-ai.jpg", "datePublished": "2026-10-23", "dateModified": "2026-12-01", "inLanguage": "it", "mainEntityOfPage": "https://blog.greencube.app/blog/it/how-much-vram-for-ai", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/it/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Cosa succede se un modello di IA non sta nella VRAM?", "acceptedAnswer": {"@type": "Answer", "text": "La parte che non ci sta gira dalla memoria normale, e tutto rallenta. Sulla nostra scheda da 8 GB, un modello con 28 dei suoi strati sulla scheda ha scritto a 5,9 token al secondo invece di 35,6 con tutti: 6 volte più lento."}}, {"@type": "Question", "name": "Devo usare il modello di IA più grande che la mia scheda riesce a caricare?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lascia spazio per la conversazione. Un modello da 12 miliardi di parametri è entrato in una scheda da 8 GB per una domanda breve, poi si è bloccato appena la chat si è allungata. Un modello più piccolo che ci stava con margine è stato più veloce e non si è mai bloccato."}}, {"@type": "Question", "name": "Quanta VRAM devo lasciare libera?", "acceptedAnswer": {"@type": "Answer", "text": "GreenCube lascia libero circa 1,5 GB della scheda per la conversazione e per Windows. Senza quel margine, una scheda da 4 GB è rimasta senza memoria al primo messaggio."}}]}</script>
 </head>
 <body>
@@ -62,13 +62,17 @@
 <main>
 <div class="post-head"><div class="ph-in"><div class="ph-text"><p class="crumbs"><a href="/blog/it">Blog di GreenCube</a></p>
 <h1>Quanta VRAM serve per l&#x27;IA? Perché il modello deve stare nella tua GPU</h1>
-<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>Di <a href="/blog/it/hector-gras">Hector Gras</a> &middot; 23 ottobre 2026</span></p></div><div class="ph-cover"><img class="cover" src="/blog/covers/art/how-much-vram-for-ai.webp" alt="" width="800" height="420" fetchpriority="high"/></div></div></div>
+<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>Di <a href="/blog/it/hector-gras">Hector Gras</a> &middot; 23 ottobre 2026 &middot; aggiornato 1 dicembre 2026</span></p></div><div class="ph-cover"><img class="cover" src="/blog/covers/art/how-much-vram-for-ai.webp" alt="" width="800" height="420" fetchpriority="high"/></div></div></div>
 <div class="post-grid"><aside class="post-side"><nav class="toc" aria-label="Indice"><p class="toc-h">Indice</p><ol><li><a href="#il-test">Il test</a></li><li><a href="#cosa-abbiamo-imparato">Cosa abbiamo imparato</a></li><li><a href="#come-scegliere-un-modello-per-la-tua-scheda">Come scegliere un modello per la tua scheda</a></li><li><a href="#domande">Domande</a></li></ol></nav><div class="side-card"><img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/><b>Un assistente personale IA che fa le cose al posto tuo</b><p>GreenCube scrive le tue email, riordina i tuoi file, controlla le tue prenotazioni e crea immagini, slide e flashcard, sul tuo PC. Privato, e funziona senza internet. 19,99&nbsp;&euro; (19,99&nbsp;US$), pagati una volta.</p><a class="cta" href="#try">Provalo qui <span aria-hidden="true">&rarr;</span></a></div></aside><div class="post-main">
 <article>
-<div class="answer"><p>Ti serve abbastanza VRAM per contenere tutto il modello, più circa 1,5 GB per la conversazione e per Windows. Un'IA che sta tutta nella memoria della tua scheda grafica è veloce. Una che trabocca può finire per essere più lenta che non usare affatto la scheda, e può bloccarsi. Più piccola e tutta sulla scheda batte più grande e a metà.</p></div>
-<aside class="bridge-top"><img src="https://greencube.app/icon-512.png" alt="" width="44" height="44"/><div class="bt-text"><b>Girerà sul tuo PC? GreenCube installa l’IA adatta.</b><span>Niente terminale, niente impostazioni: guarda il tuo PC e sceglie il modello per te. 19,99&nbsp;&euro; (19,99 US$), pagamento unico.</span></div><div class="bt-btns"><a class="cta" href="#try">Provalo qui <span aria-hidden="true">&rarr;</span></a><a class="bridge-2" href="https://greencube.app/it/buy">Controlla il tuo PC</a></div><p class="send-pc" data-send-pc="https://greencube.app/it/buy?src=sendpc"></p></aside>
+<div class="answer kp"><p class="tk-h">Punti chiave</p><ul>
+<li>Serve abbastanza VRAM per tutto il modello più circa 1,5 GB per la chat e Windows.</li>
+<li>Un modello che sta tutto nella scheda grafica è veloce; uno che trabocca può essere più lento che senza scheda, e bloccarsi.</li>
+<li>Più piccolo e tutto nella scheda batte più grande e a metà.</li>
+<li><a class="gc-try" href="https://greencube.app/it/">GreenCube</a> legge la tua scheda grafica e sceglie un modello che ci sta con margine. 19,99 € una volta sola.</li>
+</ul></div>
 
-<p>Non l'abbiamo preso da una scheda tecnica. L'abbiamo misurato su un vero PC da gaming mentre sviluppavamo GreenCube, l'app che faccio, e i risultati hanno cambiato il modo in cui GreenCube sceglie un modello.</p>
+<p>Non l'abbiamo preso da una scheda tecnica. L'abbiamo misurato su un vero PC da gaming mentre sviluppavamo <a class="gc-try" href="https://greencube.app/it/">GreenCube</a>, l'app che faccio, e i risultati hanno cambiato il modo in cui GreenCube sceglie un modello.</p>
 
 <h2 id="il-test">Il test</h2>
 <p>Il PC era un desktop con una AMD RX 5700 XT (8 GB di VRAM) e 48 GB di RAM. Abbiamo caricato un modello da 12 miliardi di parametri (Gemma 4 12B, circa 6,7 GB) e ne abbiamo messo più o meno sulla scheda, tutto in un'unica sessione a settembre 2026.</p>
@@ -92,7 +96,7 @@
 <p>Il modello 12B ci stava tutto sulla scheda da 8 GB, per una domanda breve. Man mano che la chat cresceva, si bloccava ogni volta, perché sulla scheda non restava quasi spazio per la conversazione. Il modello più piccolo aveva circa 3 GB di margine e andava da 63 a 72 token al secondo.</p>
 
 <h3>Lascia spazio</h3>
-<p>Su una GTX 1650 da 4 GB, un modello da 4,2 GB è stato schiacciato su una scheda da 3,9 GB, e il primissimo messaggio è fallito con «memoria insufficiente». Da allora GreenCube tiene libero circa 1,5 GB della scheda per la chat e per Windows.</p>
+<p>Su una GTX 1650 da 4 GB, un modello da 4,2 GB è stato schiacciato su una scheda da 3,9 GB, e il primissimo messaggio è fallito con «memoria insufficiente». Da allora <a class="gc-try" href="https://greencube.app/it/">GreenCube</a> tiene libero circa 1,5 GB della scheda per la chat e per Windows.</p>
 
 <h2 id="come-scegliere-un-modello-per-la-tua-scheda">Come scegliere un modello per la tua scheda</h2>
 <ol class="steps">
@@ -100,7 +104,7 @@
 <li>Aggiungi circa 1,5 GB alla dimensione del file del modello. Quel totale deve stare nella tua VRAM.</li>
 <li>Nel dubbio, scegli più piccolo. Un modello più piccolo tutto sulla scheda batte uno più grande a metà.</li>
 </ol>
-<p>Se preferisci non fare i conti, GreenCube legge la tua scheda e sceglie un modello che ci sta con margine. Le velocità reali su 10 PC, da una GTX 1650 a una RTX 5060, sono in <a href="/blog/it/can-my-pc-run-ai">Il mio PC può far girare l'IA?</a></p>
+<p>Se preferisci non fare i conti, <a class="gc-try" href="https://greencube.app/it/">GreenCube</a> legge la tua scheda e sceglie un modello che ci sta con margine. Le velocità reali su 10 PC, da una GTX 1650 a una RTX 5060, sono in <a href="/blog/it/can-my-pc-run-ai">Il mio PC può far girare l'IA?</a></p>
 <h2 id="domande">Domande</h2>
 <div class="faq">
 <details><summary>Cosa succede se un modello di IA non sta nella VRAM?</summary><p>La parte che non ci sta gira dalla memoria normale, e tutto rallenta. Sulla nostra scheda da 8 GB, un modello con 28 dei suoi strati sulla scheda ha scritto a 5,9 token al secondo invece di 35,6 con tutti: 6 volte più lento.</p></details>

@@ -3,12 +3,15 @@
 > Cómo instalar una IA local en tu PC con Windows 10 u 11 y usarla sin internet: la RAM y la tarjeta gráfica que necesitas, velocidades reales en 10 PCs con Windows, las apps que funcionan sin conexión y cómo comprobar que nada sale de tu PC.
 
 Canonical: https://blog.greencube.app/blog/es/ia-sin-internet-windows  
-Published: 2026-10-23  
+Published: 2026-10-23 · Updated: 2026-12-01  
 Author: Hector Gras
 
-Cualquier PC con Windows 10 u 11 y 8 GB de RAM puede usar un chatbot de IA sin internet, y con 16 GB o una tarjeta gráfica gaming va cómodo. Descargas la app y el modelo de IA una vez, y a partir de ahí funciona con el wifi apagado. En los 10 PCs con Windows que medimos, fue desde más o menos tu ritmo de lectura en un portátil de 8 GB hasta muchas veces más rápido en un PC gaming.
+- Cualquier PC con Windows 10 u 11 y 8 GB de RAM puede usar un chatbot de IA sin internet; con 16 GB o una tarjeta gráfica gaming va cómodo.
+- Descargas la app y el modelo una vez; después funciona con el wifi apagado.
+- En los 10 PCs con Windows que medimos, la velocidad fue de leer a tu ritmo en un portátil de 8 GB a muchas veces más rápido en un PC gaming.
+- Las apps gratis te dejan elegir el modelo; [GreenCube](https://greencube.app/es/) lo elige por ti. 19,99 € una vez.
 
-Yo hago GreenCube, una de las apps de abajo, así que ten eso en cuenta al leer mi opinión. Todas las velocidades de aquí son de GreenCube, porque es con lo que hacemos las pruebas; las otras apps se comparan según lo que dicen sus propias webs.
+Yo hago [GreenCube](https://greencube.app/es/), una de las apps de abajo, así que ten eso en cuenta al leer mi opinión. Todas las velocidades de aquí son de GreenCube, porque es con lo que hacemos las pruebas; las otras apps se comparan según lo que dicen sus propias webs.
 
 ## Qué necesita tu PC con Windows
 
@@ -24,7 +27,7 @@ Yo hago GreenCube, una de las apps de abajo, así que ten eso en cuenta al leer 
 
 ## A qué velocidad va en PCs con Windows reales
 
-Todos los números de abajo salen de GreenCube en un PC con Windows real, en septiembre y octubre de 2026, casi todos en chats reales. Un token es un trozo de palabra, y la mayoría de la gente lee en inglés unos 5 por segundo.
+Todos los números de abajo salen de [GreenCube](https://greencube.app/es/) en un PC con Windows real, en septiembre y octubre de 2026, casi todos en chats reales. Un token es un trozo de palabra, y la mayoría de la gente lee en inglés unos 5 por segundo.
 
 | Tu PC con Windows | Escribe | Una imagen (512 por 512) |
 | --- | --- | --- |
@@ -50,7 +53,7 @@ Esto sale de la web de cada app, comprobado el 21 de octubre de 2026. No hemos c
 
 | App | Windows | Precio | ¿Elige el modelo por ti? | Lee tus PDFs |
 | --- | --- | --- | --- | --- |
-| **GreenCube** | Windows 10 y 11 | 19,99 € una vez | Sí, según tu tarjeta y tu RAM | Sí |
+| **[GreenCube](https://greencube.app/es/)** | Windows 10 y 11 | 19,99 € una vez | Sí, según tu tarjeta y tu RAM | Sí |
 | **LM Studio** | Necesita un procesador con AVX2 | Gratis | No, eliges tú de una lista | Sí |
 | **Jan** | Windows 10 o posterior | Gratis, código abierto | No | Sí |
 | **Ollama** | Windows; ventana de chat desde julio de 2025 | Gratis en tu PC | No | Sí |
@@ -59,7 +62,7 @@ Esto sale de la web de cada app, comprobado el 21 de octubre de 2026. No hemos c
 | **Msty** | Windows 10 y 11 | Plan gratis | No | Sí |
 | **KoboldCpp** | Un solo .exe, chat en tu navegador | Gratis, código abierto | No | Solo texto |
 
-Las apps gratis encajan bien si te gusta elegir tú los modelos y los ajustes. GreenCube es para quien prefiere que elija por él. Para ver qué envía cada una a internet, además de apps para Mac y móvil, lee [nuestra comparativa de 12 chatbots de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+Las apps gratis encajan bien si te gusta elegir tú los modelos y los ajustes. [GreenCube](https://greencube.app/es/) es para quien prefiere que elija por él. Para ver qué envía cada una a internet, además de apps para Mac y móvil, lee [nuestra comparativa de 12 chatbots de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 ## ¿Windows 10 o Windows 11?
 
@@ -69,7 +72,7 @@ La IA funciona igual en los dos, porque lo que importa es tu RAM y tu tarjeta gr
 
 1. Después de la primera descarga, activa el modo avión (o desenchufa el cable) y chatea. Si responde, la IA está funcionando en tu PC.
 2. Vigila la red. Pulsa **Windows + R**, escribe **resmon** y abre la pestaña **Red**. "Procesos con actividad de red" muestra todos los programas que envían o reciben datos mientras chateas.
-3. Lee lo que la app dice que se conecta a internet. GreenCube inicia sesión una vez para activarse, descarga la IA y sus actualizaciones, y su búsqueda Online (que empieza apagada cada vez que abres la app) envía términos de búsqueda a buscadores. No sale nada más: "Nunca recibimos tus chats, archivos, recuerdos ni imágenes".
+3. Lee lo que la app dice que se conecta a internet. [GreenCube](https://greencube.app/es/) inicia sesión una vez para activarse, descarga la IA y sus actualizaciones, y su búsqueda Online (que empieza apagada cada vez que abres la app) envía términos de búsqueda a buscadores. No sale nada más: "Nunca recibimos tus chats, archivos, recuerdos ni imágenes".
 
 ## Lo que no puede hacer una IA sin internet en Windows
 

@@ -8,7 +8,7 @@ Author: Hector Gras
 
 No hay una mejor IA para estudiar, hay una mejor para cada tarea. Para dudas rápidas, usa ChatGPT gratis, que tiene texto ilimitado desde agosto de 2026. Para estudiar con tus propios apuntes y que cite la fuente, NotebookLM es gratis y te enseña de dónde sale cada respuesta. Si estás en la universidad, pide el año gratis de AI Plus de Google. Para muchos PDF, flashcards, imágenes, estudiar sin internet o apuntes que prefieres no subir, una IA en tu propio PC hace el trabajo.
 
-Esto último es lo que hago yo, GreenCube, así que ten eso en cuenta al leer mi opinión. Los límites de abajo salen de las páginas de cada empresa, y los tiempos son de nuestras propias pruebas.
+Esto último es lo que hago yo, [GreenCube](https://greencube.app/es/), así que ten eso en cuenta al leer mi opinión. Los límites de abajo salen de las páginas de cada empresa, y los tiempos son de nuestras propias pruebas.
 
 ## La mejor IA para cada parte del estudio
 
@@ -40,7 +40,7 @@ También merece la pena preguntar en tu centro. Muchas universidades dan a sus e
 
 ## Una IA en tu propio PC: qué hace para estudiar
 
-Probamos GreenCube en un portátil normal de 16 GB sin tarjeta gráfica, con su IA pequeña. Con una tarjeta gráfica gaming, todo va varias veces más rápido.
+Probamos [GreenCube](https://greencube.app/es/) en un portátil normal de 16 GB sin tarjeta gráfica, con su IA pequeña. Con una tarjeta gráfica gaming, todo va varias veces más rápido.
 
 | Tarea de estudio | Tiempo | Resultado |
 | --- | --- | --- |

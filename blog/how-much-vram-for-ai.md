@@ -3,12 +3,15 @@
 > How much VRAM do you need for AI? We measured it: a model that spills out of your graphics card runs 6 times slower and crashes in long chats. How to pick one that fits.
 
 Canonical: https://blog.greencube.app/blog/how-much-vram-for-ai  
-Published: 2026-10-18  
+Published: 2026-10-18 · Updated: 2026-12-01  
 Author: Hector Gras
 
-You need enough VRAM to hold the whole model plus about 1.5 GB for the conversation and Windows. An AI that fits entirely in your graphics card's memory is fast. One that spills over can end up slower than not using the card at all, and it can crash. Smaller and fully on the card beats bigger and half on.
+- You need enough VRAM to hold the whole model plus about 1.5 GB for the chat and Windows.
+- A model that fits entirely on the graphics card is fast; one that spills over can be slower than not using the card at all, and can crash.
+- Smaller and fully on the card beats bigger and half on.
+- [GreenCube](https://greencube.app/) reads your graphics card and picks a model that fits with room to spare. €19.99 once.
 
-We didn't take that from a spec sheet. We measured it on a real gaming PC while building GreenCube, the app I make, and the results changed how GreenCube picks a model.
+We didn't take that from a spec sheet. We measured it on a real gaming PC while building [GreenCube](https://greencube.app/), the app I make, and the results changed how GreenCube picks a model.
 
 ## The test
 
@@ -34,7 +37,7 @@ The 12B model did fit entirely on the 8 GB card, for one short question. As the 
 
 ### Leave room
 
-On a 4 GB GTX 1650, a 4.2 GB model was squeezed onto a 3.9 GB card, and the very first message failed with "not enough memory". Since then, GreenCube keeps about 1.5 GB of the card free for the chat and for Windows.
+On a 4 GB GTX 1650, a 4.2 GB model was squeezed onto a 3.9 GB card, and the very first message failed with "not enough memory". Since then, [GreenCube](https://greencube.app/) keeps about 1.5 GB of the card free for the chat and for Windows.
 
 ## How to pick a model for your card
 
@@ -42,7 +45,7 @@ On a 4 GB GTX 1650, a 4.2 GB model was squeezed onto a 3.9 GB card, and the very
 2. Add about 1.5 GB to the model's file size. That total should fit in your VRAM.
 3. When in doubt, go smaller. A smaller model fully on the card beats a bigger one half on it.
 
-If you'd rather not do the sums, GreenCube reads your card and picks a model that fits with room to spare. Real speeds on 10 PCs, from a GTX 1650 to an RTX 5060, are in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai)
+If you'd rather not do the sums, [GreenCube](https://greencube.app/) reads your card and picks a model that fits with room to spare. Real speeds on 10 PCs, from a GTX 1650 to an RTX 5060, are in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai)
 
 ## FAQ
 
