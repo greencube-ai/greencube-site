@@ -53,6 +53,8 @@ Las diapositivas de GreenCube son solo texto y diseño: todavía no pone imágen
 
 Si tienes conexión y quieres diapositivas llenas de imágenes, Canva o Copilot quedarán más vistosos. Si quieres una presentación hecha sin cobertura, o prefieres que tu contenido no salga nunca de tu portátil, para eso hice GreenCube. Puedes probarlo aquí mismo, en esta página: pídele una presentación.
 
+Si quieres comparar todas las opciones, con y sin internet, están en [IA para hacer presentaciones](https://blog.greencube.app/blog/es/ia-para-hacer-presentaciones).
+
 ## FAQ
 
 ### ¿Puede una IA hacer diapositivas de PowerPoint sin internet?

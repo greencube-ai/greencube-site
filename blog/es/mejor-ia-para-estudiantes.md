@@ -32,6 +32,8 @@ Los límites salen de las páginas de cada empresa: [ChatGPT gratis](https://blo
 
 No te saltes el paso 3: leer un resumen da sensación de saber, y responder sin mirar te enseña lo que de verdad sabes. Si preparas oposiciones, lo mismo con tu temario está en [IA para estudiar oposiciones](https://blog.greencube.app/blog/es/ia-para-estudiar-oposiciones).
 
+Para sacar un esquema o una presentación de tus apuntes: [IA para hacer esquemas](https://blog.greencube.app/blog/es/ia-para-hacer-esquemas) y [IA para hacer presentaciones](https://blog.greencube.app/blog/es/ia-para-hacer-presentaciones).
+
 ## Ofertas gratis que conviene conocer
 
 Si estás en la universidad y tienes 18 años o más, Google da un año gratis de AI Plus, canjeable hasta el 31 de diciembre de 2026. Pide una forma de pago y, pasado el año, cobra 4,99 € al mes salvo que canceles, así que apunta la fecha ([Google](https://gemini.google/students/)).

@@ -299,7 +299,8 @@ PROTO = {'chatgpt-offline', 'claude-usage-limit', 'best-offline-ai-chatbot', 'pr
          'gemma-4-requirements', 'ollama-vs-lm-studio', 'openwebui-alternatives', 'best-local-ai-models', 'can-my-pc-run-ai',
          'how-much-vram-for-ai', 'offline-ai-mac', 'ai-to-summarize-notes', 'best-ai-for-students', 'local-ai-chatbot-windows',
          'best-ai-for-lawyers', 'best-ai-for-researchers',
-         'lm-studio-alternatives', 'best-ai-for-writers', 'ai-that-doesnt-train-on-your-data', 'local-ai-image-generator-speed', 'run-ai-on-8gb-ram'}
+         'lm-studio-alternatives', 'best-ai-for-writers', 'ai-that-doesnt-train-on-your-data', 'local-ai-image-generator-speed', 'run-ai-on-8gb-ram',
+         'ia-para-hacer-presentaciones', 'ia-para-hacer-esquemas'}
 KEY_POINTS = {'en': 'Key points', 'es': 'Puntos clave', 'de': 'Das Wichtigste', 'fr': 'Points clés', 'it': 'Punti chiave',
               'pt': 'Pontos-chave', 'nl': 'Belangrijkste punten', 'pl': 'Najważniejsze', 'tr': 'Önemli noktalar', 'ru': 'Главное',
               'uk': 'Головне', 'ar': 'أهم النقاط', 'hi': 'मुख्य बातें', 'id': 'Poin penting', 'vi': 'Ý chính', 'th': 'ประเด็นสำคัญ',
