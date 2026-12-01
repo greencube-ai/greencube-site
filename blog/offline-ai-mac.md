@@ -1,4 +1,4 @@
-# Offline AI on Mac: does Apple Intelligence work offline, and which apps do?
+# Does Apple Intelligence Work Offline on a Mac? Partly. Here's What Does (2026)
 
 > Does Apple Intelligence work without internet on a Mac? Partly. What runs on the Mac itself, plus the offline AI apps for Apple chips and Intel Macs, checked on their own pages.
 
