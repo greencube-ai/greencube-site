@@ -39,6 +39,17 @@
 </ol>
 <p>Before you give any AI tool access to files or commands, ask what the worst thing it could do with that access would be. Then narrow the access until the answer is dull.</p>
 
+<h2>Safeguards for AI agents: how to restrict what they can do</h2>
+<p>An agent is an AI that can act: open files, run commands, send messages. OWASP calls the main risk "excessive agency" (LLM06 in its 2025 Top 10): the AI has more tools, more permissions or more freedom than the job needs. The fixes narrow what it can do rather than trusting the model to behave:</p>
+<ul>
+<li>Give it a short list of allowed actions, each doing one narrow thing ("read files in this folder"), instead of a general tool like a terminal.</li>
+<li>Run its tools with the person's own permissions, never an admin account, so it can't reach more than they could.</li>
+<li>Split reading from acting: reading can run freely; anything that writes, sends, deletes or pays waits for a person to approve that exact action.</li>
+<li>Block by default: a new tool, folder or website stays off until someone switches it on.</li>
+<li>Cap how many actions it can take in a row, and log each one where the AI can't edit it.</li>
+</ul>
+<p>GreenCube's assistant works this way: an email, a file move or any other action appears on a card first, and nothing is sent, moved or changed until you press the button.</p>
+
 <h2>How to prevent data leaks with local AI</h2>
 <p>Running the model on your PC stops the obvious leak, but data can still slip out around it. These are the usual gaps:</p>
 <ul>
