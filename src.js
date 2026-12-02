@@ -62,6 +62,7 @@
     ev = String(ev).toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
     if (!ev || done[ev]) return;
     done[ev] = 1; queue.push(ev); flush();
+    if (window.gcTrail) window.gcTrail(ev);  // the same moment, into the visit trail (below)
   }
   window.gcMark = mark;
 
@@ -122,4 +123,30 @@
 
   function start() { depth(); setTimeout(function () { busy = false; flush(); }, 3000); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+
+/* Visit trails (privacy policy, "Our website"): the pages one visit opened, in order, how long each was on screen,
+   how far down, and the moments above. No cookie and nothing stored on the device: the server turns the IP address and
+   browser into a code that changes every 30 days, and never keeps the IP. Read with ~/greencube-bench/visits/visits.py. */
+(function () {
+  var E = 'https://gc-visits.greencube.workers.dev';
+  if (!navigator.sendBeacon || !window.JSON || !window.Blob) return;
+  var pv = Math.random().toString(36).slice(2, 12);
+  var pg = location.hostname.replace(/^www\./, '') + (location.pathname.replace(/\/~[a-z0-9-]+$/, '').replace(/\/+$/, '') || '/');
+  function send(o) { o.pv = pv; o.p = pg; try { navigator.sendBeacon(E + '/e', new Blob([JSON.stringify(o)], { type: 'text/plain' })); } catch (e) {} }
+  var q = new URLSearchParams(location.search);
+  send({ k: 'view', r: (document.referrer || '').slice(0, 200), q: (q.get('src') || q.get('utm_source') || '').slice(0, 40), l: (document.documentElement.lang || '').slice(0, 8) });
+  window.gcTrail = function (ev) { send({ k: 'ev', e: ev }); };
+  var ms = 0, since = document.visibilityState === 'visible' ? Date.now() : 0, top = 0;
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight;
+    if (h > 0) top = Math.max(top, Math.min(100, Math.round((window.scrollY + window.innerHeight) / h * 100)));
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { if (since) { ms += Date.now() - since; since = 0; } send({ k: 'leave', ms: ms, s: top }); }
+    else since = Date.now();
+  });
+  if (/\/(buy|get)(\/[ab])?\/?$/.test(location.pathname)) {
+    fetch(E + '/v', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.v) window.GC_VISIT = j.v; }).catch(function () {});
+  }
 })();
