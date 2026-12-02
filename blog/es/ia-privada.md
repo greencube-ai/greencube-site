@@ -3,7 +3,7 @@
 > ¿Qué IA es la más privada? Comprobamos ChatGPT, Gemini, Claude, Copilot, Perplexity, NotebookLM, Mistral, DeepSeek, Meta AI y una IA local: quién entrena con tus chats por defecto, quién los guarda, quién puede leerlos, y la única opción en la que nada sale de tu PC.
 
 Canonical: https://blog.greencube.app/blog/es/ia-privada  
-Published: 2026-10-23 · Updated: 2026-11-30  
+Published: 2026-10-23 · Updated: 2026-12-02  
 Author: Hector Gras
 
 - La IA más privada es la que funciona en tu propio ordenador: tus chats no llegan nunca al servidor de nadie.
@@ -13,7 +13,7 @@ Author: Hector Gras
 
 Yo hago [GreenCube](https://greencube.app/es/), uno de los asistentes que funcionan en tu PC, así que ten eso en cuenta con mis opiniones. Los datos sobre los demás salen de las páginas de ayuda y de privacidad de cada empresa, enlazadas en la tabla.
 
-## Tres niveles de "privado"
+## Qué es una IA privada: tres niveles
 
 "Privado" puede significar tres cosas bastante distintas. El nivel más flojo es un asistente que no entrena con tus chats. Está bien, pero los chats siguen guardados en los servidores de la empresa, y allí alguien puede leer algunos.
 
@@ -46,6 +46,23 @@ Desactiva el entrenamiento antes de pegar nada delicado, no después, porque lo 
 
 Si hay un modo temporal o incógnito, úsalo, sabiendo que el chat se sigue guardando un tiempo. Si tienes una cuenta del centro de estudios o del trabajo, usa esa, porque normalmente quedan fuera del entrenamiento por defecto.
 
+## IA privada para empresas
+
+Cuando una empresa pide una "IA privada", suele referirse a una de cuatro opciones. Cambia dónde funciona la IA y quién podría, en teoría, ver los datos. Comprobado el 2 de diciembre de 2026.
+
+| Opción | Ejemplos | ¿Entrena con tus datos? | Adónde van los datos |
+| --- | --- | --- | --- |
+| Plan para empresas de una app de chat | ChatGPT Business y Enterprise, Claude Team y Enterprise, Gemini en Google Workspace | No por defecto ([OpenAI](https://openai.com/business-data/), [Anthropic](https://www.anthropic.com/legal/commercial-terms), [Google](https://support.google.com/a/answer/15706919)) | Los servidores de la empresa de IA |
+| Modelos de IA en tu propia cuenta de nube | Azure OpenAI, Amazon Bedrock | No ([Microsoft](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy), [AWS](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html)) | Tu proveedor de nube; Azure puede guardar las peticiones hasta 30 días para detectar abusos |
+| Vuestros propios servidores | VMware Private AI Foundation with NVIDIA; modelos abiertos en Ollama o vLLM con una página de chat como [Open WebUI](https://blog.greencube.app/blog/openwebui-alternatives) | No | Vuestra oficina o centro de datos |
+| El PC de cada persona | [GreenCube](https://greencube.app/es/), LM Studio, Jan, GPT4All | No | A ningún sitio, se quedan en el PC |
+
+Las dos primeras se apoyan en un contrato: los datos siguen saliendo de vuestra red, así que mira cuánto tiempo los guardan, no solo si entrenan con ellos. Las dos últimas los mantienen en casa, a cambio de comprar y mantener servidores, o de usar los modelos más pequeños que puede mover un PC normal. Una oficina pequeña sin informáticos suele acabar en planes para empresas o apps locales; un equipo que necesita un asistente compartido sobre los archivos de la empresa es el caso de un servidor propio.
+
+**IA con datos propios.** Para que una IA responda sobre tus documentos no hace falta entrenarla con ellos: basta con que los lea. Una IA local lo hace en tu PC; [GreenCube](https://greencube.app/es/) lee PDF y fotos sin subirlos a ningún sitio.
+
+**IA privada para reuniones.** Las apps de notas de reuniones en la nube graban la llamada y la envían a sus servidores. La opción privada es grabar tú (con permiso de quienes participan) y transcribir en local: [GreenCube](https://greencube.app/es/) acepta grabaciones mp3, m4a o wav, transcribe los primeros 10 minutos de cada archivo y hace un resumen en tu PC, sin internet. No se une a videollamadas en directo.
+
 ## Un asistente de IA privado en tu propio PC
 
 Una IA que funciona en local es un archivo en tu ordenador. Tus preguntas las responde tu propia tarjeta gráfica o tu procesador, sin ninguna empresa en medio. Lo que pierdes es velocidad, que depende de tu PC. Medimos [GreenCube](https://greencube.app/es/) en 10 PCs reales:
@@ -59,8 +76,6 @@ Una IA que funciona en local es un archivo en tu ordenador. Tus preguntas las re
 Si la quieres gratis, LM Studio, Jan, Ollama y GPT4All funcionan en local y no cuestan nada, aunque el modelo lo eliges y lo descargas tú ([12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). [GreenCube](https://greencube.app/es/) es la que hago yo para quien prefiere saltarse ese paso: es para Windows, cuesta 19,99 € una vez, elige el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes.
 
 Un asistente privado ya no solo chatea: también hace cosas por ti. [GreenCube](https://greencube.app/es/) se conecta a tu Gmail, iCloud o Yahoo y encuentra, resume y responde tus emails (solo envía cuando pulsas Enviar), te enseña las suscripciones que aparecen en tus recibos y ordena una carpeta como Descargas con un botón de Deshacer. Tu PC habla directamente con tu proveedor de correo, como una app de correo, y la IA que lee tus emails está en tu PC: ninguno de tus datos nos llega a nosotros. Más en [un asistente de email con IA privado](https://blog.greencube.app/blog/es/asistente-email-ia-privado).
-
-Para un equipo, una página de chat alojada en vuestro propio servidor mantiene los chats en casa; [Open WebUI y sus alternativas](https://blog.greencube.app/blog/openwebui-alternatives) trata esas opciones.
 
 Instales lo que instales, hay una prueba fácil. Apaga el wifi y pregúntale algo. Si sigue respondiendo, la IA está de verdad en tu PC ([más sobre cómo comprobarlo en Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows)).
 
@@ -77,6 +92,10 @@ De los 9 asistentes en la nube que comprobamos para una cuenta personal gratis e
 ### ¿Es privada una IA si desactivo el entrenamiento?
 
 No del todo. Las valoraciones que envías pueden seguir usándose, algunos servicios guardan chats para revisión humana (Gemini guarda los chats revisados hasta 3 años) y los datos ya usados no se borran. Desactivarlo solo cubre lo que envías a partir de entonces.
+
+### ¿Qué es una IA privada para empresas?
+
+Una forma de usar IA en la que lo que escribe y sube la empresa no se usa para entrenar y sigue bajo su control. Va desde los planes para empresas de ChatGPT, Claude o Gemini (no entrenan por defecto, pero los datos se guardan en sus servidores), pasando por modelos en vuestra cuenta de Azure o AWS, hasta la IA en vuestros servidores o en el PC de cada persona, donde los datos no salen.
 
 ### ¿Hay una IA privada gratis?
 

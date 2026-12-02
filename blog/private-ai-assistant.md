@@ -3,7 +3,7 @@
 > Which AI keeps your chats private? We checked ChatGPT, Gemini, Claude, Copilot, Perplexity and five more: who trains on your chats, who keeps them, and how to keep them on your own PC.
 
 Canonical: https://blog.greencube.app/blog/private-ai-assistant  
-Published: 2026-07-21 · Updated: 2026-11-30  
+Published: 2026-07-21 · Updated: 2026-12-02  
 Author: Hector Gras
 
 - The most private AI assistant runs on your own computer: your chats never reach anyone's server.
@@ -13,7 +13,7 @@ Author: Hector Gras
 
 I build [GreenCube](https://greencube.app/), one of the assistants that runs on your PC, so weigh my opinions with that in mind. The facts about the others come from each company's own help and privacy pages, linked in the table.
 
-## Three levels of "private"
+## What "private AI" means: three levels
 
 "Private" can mean three quite different things. The weakest is an assistant that doesn't train on your chats. That's good, but the chats are still stored on the company's servers, and people there may read some of them.
 
@@ -48,6 +48,19 @@ Where there's a temporary or incognito mode, use it, knowing the chat is still k
 
 If your work comes with confidentiality rules, ask before you paste anything in. We went through [which AI tools lawyers can use with client files](https://blog.greencube.app/blog/best-ai-for-lawyers), and the same questions fit any job with private records.
 
+## Private AI platforms for a business
+
+When a company asks for a "private AI platform", it usually means one of four setups. They differ in where the AI runs and who could, in principle, see the data. Checked on 2 December 2026.
+
+| Setup | Examples | Trains on your data? | Where the data goes |
+| --- | --- | --- | --- |
+| Business plan of a chat app | ChatGPT Business and Enterprise, Claude Team and Enterprise, Gemini in Google Workspace | Not by default ([OpenAI](https://openai.com/business-data/), [Anthropic](https://www.anthropic.com/legal/commercial-terms), [Google](https://support.google.com/a/answer/15706919)) | The AI company's servers |
+| AI models in your own cloud account | Azure OpenAI, Amazon Bedrock | No ([Microsoft](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy), [AWS](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html)) | Your cloud provider; Azure can keep prompts up to 30 days for abuse checks |
+| Your own servers | VMware Private AI Foundation with NVIDIA; open models on Ollama or vLLM with a chat page like [Open WebUI](https://blog.greencube.app/blog/openwebui-alternatives) | No | Your office or data centre |
+| Each person's PC | [GreenCube](https://greencube.app/), LM Studio, Jan, GPT4All | No | Nowhere, it stays on the PC |
+
+The first two rest on a contract: the data still leaves your network, so read how long it is kept, not only whether it is trained on. The last two keep it in house, at the cost of buying and running servers, or of the smaller models a normal PC can run. A small office without IT staff usually ends up with business plans or local apps; a team that needs one shared assistant over company files is the case for its own server.
+
 ## A private AI assistant on your own PC
 
 An AI that runs locally is a file on your computer. Your questions are answered by your own graphics card or processor, with no company in the middle. What you give up is speed, which depends on your PC. We measured [GreenCube](https://greencube.app/) on 10 real PCs:
@@ -61,8 +74,6 @@ An AI that runs locally is a file on your computer. Your questions are answered 
 If you want it free, LM Studio, Jan, Ollama and GPT4All run locally and cost nothing, though you pick and download a model yourself ([12 offline AI apps compared](https://blog.greencube.app/blog/best-offline-ai-chatbot)). [GreenCube](https://greencube.app/) is the one I make for people who'd rather skip that step: it's for Windows, costs €19.99 once, picks the model that fits your PC, reads PDFs and photos and makes pictures.
 
 A private assistant can also do things for you now, not just chat. [GreenCube](https://greencube.app/) connects to your Gmail, iCloud or Yahoo inbox and finds, sums up and answers your email (it only sends when you press Send), lists the subscriptions in your receipts, and tidies a folder like Downloads with an Undo button. Your PC talks to your email provider directly, the way a mail app does, and the AI reading your mail is on your PC: none of your data goes to us. More on that in [a private AI email assistant](https://blog.greencube.app/blog/private-ai-email-assistant).
-
-For a team, a self-hosted chat page on your own server keeps chats in-house; [Open WebUI and its alternatives](https://blog.greencube.app/blog/openwebui-alternatives) covers those.
 
 Whatever you install, there's an easy test. Turn the Wi-Fi off and ask it something. If it still answers, the AI really is on your PC ([more on checking this on Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows)).
 
@@ -79,6 +90,10 @@ One that runs on your own computer, so your chats never reach a company server: 
 ### Is a private AI assistant really private if I turn off training?
 
 Not fully. Feedback can still be used, some services keep chats for human review (Gemini keeps reviewed ones up to 3 years), and data already used isn't removed. Switching training off only covers what you send afterwards.
+
+### What is a private AI platform?
+
+A setup where an organisation's prompts and files are not used to train the AI and stay under its control. It ranges from business plans of ChatGPT, Claude or Gemini (not trained on by default, but kept on their servers), through models in your own Azure or AWS account, to AI on your own servers or on each person's PC, where the data never leaves.
 
 ### Is there a free private AI assistant?
 

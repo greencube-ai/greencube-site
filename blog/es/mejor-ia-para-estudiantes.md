@@ -3,7 +3,7 @@
 > La mejor IA para estudiar depende de la tarea: ChatGPT gratis para dudas rápidas, NotebookLM para citar tus apuntes, el año gratis de AI Plus de Google para universitarios, y una IA en tu propio PC para PDF sin límite, flashcards y estudiar sin internet. Límites comprobados y tiempos medidos.
 
 Canonical: https://blog.greencube.app/blog/es/mejor-ia-para-estudiantes  
-Published: 2026-10-23 · Updated: 2026-11-30  
+Published: 2026-10-23 · Updated: 2026-12-02  
 Author: Hector Gras
 
 No hay una mejor IA para estudiar, hay una mejor para cada tarea. Para dudas rápidas, usa ChatGPT gratis, que tiene texto ilimitado desde agosto de 2026. Para estudiar con tus propios apuntes y que cite la fuente, NotebookLM es gratis y te enseña de dónde sale cada respuesta. Si estás en la universidad, pide el año gratis de AI Plus de Google. Para muchos PDF, flashcards, imágenes, estudiar sin internet o apuntes que prefieres no subir, una IA en tu propio PC hace el trabajo.
@@ -22,6 +22,16 @@ Esto último es lo que hago yo, [GreenCube](https://greencube.app/es/), así que
 | Estudiar sin internet | Solo funciona sin conexión una IA en tu PC | No sabe las noticias de hoy |
 
 Los límites salen de las páginas de cada empresa: [ChatGPT gratis](https://blog.greencube.app/blog/es/limite-chatgpt-gratis), [NotebookLM](https://support.google.com/notebooklm/answer/16213268?hl=en), [Google AI Plus para estudiantes](https://gemini.google/students/).
+
+## Las IA más usadas por estudiantes, una a una
+
+- **ChatGPT**: la más versátil para dudas y explicaciones. La versión gratis tiene chats de texto ilimitados pero pocas subidas de archivos al día ([límites de ChatGPT gratis](https://blog.greencube.app/blog/es/limite-chatgpt-gratis)).
+- **NotebookLM**: la mejor para estudiar con tus propios apuntes, porque cada respuesta cita de qué parte sale. También convierte tus fuentes en un resumen en audio.
+- **Gemini**: cómoda si ya trabajas en Google Docs y Drive. Si estás en la universidad, mira el año gratis de AI Plus (abajo).
+- **Claude**: explica y redacta textos largos con claridad, aunque la versión gratis se queda antes sin mensajes que ChatGPT.
+- **Perplexity**: para buscar en internet con las fuentes enlazadas al lado. Útil para trabajos, siempre que abras y compruebes cada fuente.
+- **Microsoft Copilot**: gratis con una cuenta de Microsoft; si tu centro usa Microsoft 365, mira si tu cuenta del centro lo incluye.
+- **Una IA en tu propio PC** ([GreenCube](https://greencube.app/es/), LM Studio, Jan): sin límites de mensajes ni de archivos, funciona sin internet y tus apuntes no salen del ordenador. Va más lenta en un portátil (tiempos abajo).
 
 ## Cómo estudiar con IA, paso a paso
 
