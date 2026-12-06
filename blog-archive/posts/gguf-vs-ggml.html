@@ -1,6 +1,10 @@
-<div class="answer"><p>Use GGUF. It's the file format llama.cpp and the apps built on it use today: one file that holds the model's weights, its tokenizer and typed metadata, so tools can add new model types without breaking old files. GGML files are the older format it replaced. You'll still find them in old archives, but current tools don't load them, so look for a GGUF version of the same model instead.</p></div>
+<div class="answer"><p>Use GGUF. It's the file format llama.cpp and the apps built on it use today: one file that holds the model's weights, its tokenizer and typed metadata, so tools can add new model types without breaking old files. GGML files are the older format it replaced. You'll still find them in old archives, but current tools don't load them, so look for a GGUF version of the same model instead. If you're choosing between GGUF files of one model, Q4_K_M is the usual pick for a laptop.</p></div>
 
 <p>One thing that confuses people: "GGML" is also the name of the C library that llama.cpp runs on (<a href="https://github.com/ggml-org/ggml" rel="noopener">ggml-org/ggml</a>). That library is very much alive. What's obsolete is the old GGML <em>file format</em>.</p>
+
+<h2>What is GGUF?</h2>
+<p>GGUF is a single file that holds everything a program needs to run a language model on your own computer: the weights, the tokenizer, and metadata such as the model's architecture, context length and prompt template. The llama.cpp project introduced it in August 2023 to replace GGML files, and it's now the standard way local models are shared. On Hugging Face, any model with "GGUF" in its name can be downloaded and run in llama.cpp, Ollama, LM Studio or similar apps.</p>
+<p>The file name usually tells you what's inside. In <code>Llama-3.1-8B-Instruct-Q4_K_M.gguf</code>, "8B" is the size (8 billion parameters), "Instruct" means it's tuned to chat and follow instructions, and "Q4_K_M" is the quantization: how much the weights were compressed.</p>
 
 <h2>How the two formats differ</h2>
 <p>Both formats package a model so it can run on an ordinary computer. The difference is in how they describe the model.</p>
@@ -21,6 +25,20 @@
 <p>Not in itself. There are few honest head-to-head benchmarks of the two formats, and they wouldn't tell you much. How fast a model runs and how much memory it takes depend almost entirely on its size and on the quantization level (how many bits each weight is squeezed into), not on the container. A 4-bit build of a model needs much less memory than an 8-bit one, at some cost in quality. Our <a href="/blog/llm-quantization">guide to quantization</a> explains the trade-off.</p>
 <p>Where GGUF does help is loading: one aligned file with everything inside opens quicker and with fewer surprises than a folder of separate config, tokenizer and weight files.</p>
 <p>GGUF is built for running models, not training them. When Hugging Face Transformers loads a GGUF file, it turns the weights back into full 32-bit precision (<a href="https://huggingface.co/docs/transformers/gguf" rel="noopener">Transformers docs</a>), so the memory savings disappear if you fine-tune.</p>
+
+<h2>Which GGUF file should I download?</h2>
+<p>Model pages on Hugging Face often list ten or more GGUF files of the same model. They differ only in quantization. For an 8-billion-parameter model, roughly:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Type</th><th>Size (8B model)</th><th>Quality</th><th>Pick it when</th></tr></thead>
+<tbody>
+<tr><td>Q4_K_M</td><td>About 5 GB</td><td>Small loss, hard to notice in chat</td><td>Most laptops; the usual default</td></tr>
+<tr><td>Q5_K_M</td><td>About 5.7 GB</td><td>Closer to the original</td><td>You have a little memory to spare</td></tr>
+<tr><td>Q8_0</td><td>About 8.5 GB</td><td>Nearly the same as the original</td><td>Plenty of RAM or a big graphics card</td></tr>
+<tr><td>F16 / BF16</td><td>About 16 GB</td><td>The original</td><td>Converting or quantizing it yourself</td></tr>
+</tbody>
+</table></div>
+<p>Below 4 bits (Q3 and Q2 types) the model gets noticeably worse, so use those only when nothing bigger fits. Types starting with IQ ("i-quants") squeeze more quality into the same size, but can run slower on some hardware. Whatever you pick, the file has to fit in memory with some room left for the conversation: in your graphics card's memory to run fast, or in RAM if it runs on the processor.</p>
+<p>Big models are often split into parts named like <code>-00001-of-00003.gguf</code>. Download every part into one folder and open the first; llama.cpp finds the rest.</p>
 
 <h2>Which tools read GGUF</h2>
 <p>llama.cpp, Ollama, LM Studio, Jan and GPT4All all run GGUF files, and Hugging Face shows GGUF files directly on model pages. If a local AI app doesn't list GGUF support, that's a sign it isn't keeping up with current local models. GreenCube runs on llama.cpp too, so its models are GGUF files (Cube 2B, built on Gemma 4 E2B, and Cube 4B, built on Gemma 4 E4B); the app downloads the right one for your PC on first launch, so you never handle the file yourself.</p>
