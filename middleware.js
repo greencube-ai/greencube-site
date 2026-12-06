@@ -24,6 +24,7 @@ export const config = { matcher: ['/((?!blog|.*\\.).*)'] };
 
 export default async function middleware(request) {
   const url = new URL(request.url);
+  if (url.pathname === '/remind') return remind(url);
   const page = PRICED.exec(url.pathname);
   const country = request.headers.get('x-vercel-ip-country') || '';
   const local = LOCAL_CURRENCY[country];
@@ -41,6 +42,29 @@ export default async function middleware(request) {
   } catch {
     return next();  // the page as written, in euros
   }
+}
+
+// /remind?at=<ms>&l=<lang>&u=<link>: a calendar file for the phone's "remind me" button (send-to-pc.js). Built from the
+// address alone, nothing stored. Only greencube.app links go in, so nobody can use it to hand out other links.
+const REMIND = {
+  en: ['Open GreenCube on your PC', 'GreenCube runs on your Windows PC. Open this link on your computer:'],
+  es: ['Abre GreenCube en tu PC', 'GreenCube funciona en tu PC con Windows. Abre este enlace en tu ordenador:'],
+};
+function remind(url) {
+  const now = Date.now();
+  let at = Number(url.searchParams.get('at'));
+  if (!(at > now - 3600e3 && at < now + 31 * 86400e3)) at = now + 3600e3;
+  let link = url.searchParams.get('u') || 'https://greencube.app';
+  if (!/^https:\/\/(blog\.)?greencube\.app(\/[\w\-./#?=&%]*)?$/.test(link)) link = 'https://greencube.app';
+  const [title, text] = REMIND[url.searchParams.get('l')] || REMIND.en;
+  const t = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const e = (s) => s.replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => '\\' + c);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GreenCube//Reminder//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    `UID:${at}-${Math.random().toString(36).slice(2)}@greencube.app`, `DTSTAMP:${t(now)}`, `DTSTART:${t(at)}`, `DTEND:${t(at + 15 * 60e3)}`,
+    `SUMMARY:${e(title)}`, `DESCRIPTION:${e(text + ' ' + link)}`, `URL:${link}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${e(title)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  return new Response(ics, { headers: { 'content-type': 'text/calendar; charset=utf-8',
+    'content-disposition': 'inline; filename="greencube-reminder.ics"', 'cache-control': 'no-store' } });
 }
 
 function next() {
