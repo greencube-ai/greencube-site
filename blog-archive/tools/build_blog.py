@@ -81,7 +81,8 @@ NOINDEX = {'ollama-vs-greencube', 'claude-vs-greencube', 'greencube-vs-claude', 
            'chatgpt-vs-greencube-offline-privacy-for-students-and-professionals', 'gemini-vs-greencube',
            # off-topic for gamer students, written by BabyLoveGrowth, ~0 clicks (Hector, 2026-10-25: "do A and B");
            # none of them is among the topics Copilot cites us for (Bing AI Performance, 25 Oct)
-           'best-ai-for-lawyers', 'best-ai-for-researchers', 'best-ai-for-teachers', 'teacher-prompts-for-ai',
+           # lawyers, researchers and teachers rewritten and back in search 6 Dec 2026 (Hector: 'yes remove the no index')
+           'teacher-prompts-for-ai',
            'school-ai-policy', 'ferpa-compliant-ai', 'hipaa-compliant-ai', 'gdpr-compliant-ai', 'offline-ai-for-business',
            'air-gapped-ai', 'rag-vs-fine-tuning', 'llm-quantization', 'ai-for-homeschooling', 'best-ai-for-freelancers'}
 # Old posts merged into a stronger page on the same search (2026-10-23): not built, out of the sitemap and lists;
