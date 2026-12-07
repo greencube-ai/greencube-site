@@ -9,9 +9,9 @@ Author: Hector Gras
 - Para un chat de equipo en tu propio servidor, LibreChat es el sustituto más cercano de Open WebUI; Onyx añade búsqueda en los documentos de la empresa.
 - ¿Solo tú en un PC? LM Studio, Jan y text-generation-webui ejecutan los modelos ellos mismos, sin Docker.
 - Msty junta motores locales y modelos en la nube en una sola app.
-- [GreenCube](https://greencube.app/es/), que hago yo, elige y descarga el modelo que le va a tu PC con Windows y lee PDF y fotos. 19,99 € una vez.
+- ¿Harto de Docker y de un motor aparte? [GreenCube](https://greencube.app/es/) se instala como una app normal de Windows y luego elige y descarga el modelo que le va a tu PC.
 
-Yo hago [GreenCube](https://greencube.app/es/), que es una de las once, así que no las he ordenado de mejor a peor. Cada dato sale de la web, la documentación, la página de precios o la licencia del propio proyecto, leídas el 21 de octubre de 2026 y enlazadas en cada fila. Cuando una página no dice algo, hemos puesto "no lo dice", y no hemos comparado el rendimiento de las apps entre sí.
+Las once no están ordenadas de mejor a peor. Cada dato sale de la web, la documentación, la página de precios o la licencia del propio proyecto, leídas el 21 de octubre de 2026 y enlazadas en cada fila. Cuando una página no dice algo, hemos puesto "no lo dice", y no hemos comparado el rendimiento de las apps entre sí.
 
 ## Por qué la gente busca una alternativa a Open WebUI
 
@@ -47,7 +47,7 @@ LibreChat es el cambio más directo. Tiene licencia MIT, funciona en Docker, tra
 
 ### Solo tú, en un ordenador, sin Docker
 
-LM Studio y Jan se instalan como apps normales y ejecutan los modelos ellas mismas, y las dos pueden servir una API local al estilo de OpenAI para otras herramientas. Msty mezcla motores locales y modelos en la nube. [GreenCube](https://greencube.app/es/), la que hago yo, es para Windows: elige y descarga el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes, por 19,99 € una vez.
+LM Studio y Jan se instalan como apps normales y ejecutan los modelos ellas mismas, y las dos pueden servir una API local al estilo de OpenAI para otras herramientas. Msty mezcla motores locales y modelos en la nube. [GreenCube](https://greencube.app/es/) es para Windows: elige y descarga el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes, por 19,99 € una vez.
 
 ### Te gusta trastear y quieres control total
 

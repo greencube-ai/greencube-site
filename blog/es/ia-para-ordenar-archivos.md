@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/ia-para-ordenar-archivos
 Published: 2026-11-25  
 Author: Hector Gras
 
-Una IA puede ordenarte las Descargas o el Escritorio, y la forma segura de dejarla es sencilla: debe enseñarte el plan antes de mover nada, no borrar ni sobrescribir nunca un archivo y poder dejarlo todo como estaba con un clic. Los agentes en la nube pueden hacerlo, pero tus archivos pasan por sus servidores. Las apps que funcionan en tu propio PC, como [GreenCube](https://greencube.app/es/) (que hago yo), lo hacen sin que nada salga de tu ordenador.
+- Una IA puede ordenarte las Descargas o el Escritorio.
+- La forma segura: te enseña el plan antes de mover nada, nunca borra ni sobrescribe un archivo y puede dejarlo todo como estaba con un clic.
+- Los agentes en la nube pueden hacerlo, pero tus archivos pasan por sus servidores.
+- ¿Quieres ordenarlos sin subirlos a ningún sitio? Las apps que funcionan en tu propio PC, como [GreenCube](https://greencube.app/es/), los ordenan donde están y te enseñan el plan primero.
 
 Casi todos tenemos una carpeta de Descargas con cientos de archivos: PDF de hace tres años, cinco copias del mismo instalador, capturas de pantalla, un CV llamado "CV_final_DEFINITIVO2.docx". Ordenarla a mano lleva una tarde que nadie tiene. Es justo el tipo de tarea aburrida que una IA debería quitarte de encima. La pregunta es cuánto te fías de ella con tus archivos.
 

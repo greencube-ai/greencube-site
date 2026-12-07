@@ -9,9 +9,9 @@ Author: Hector Gras
 - Apple Intelligence solo funciona sin internet en parte en el Mac.
 - En un Mac con chip de Apple, LM Studio, Jan, Ollama, GPT4All, Msty y AnythingLLM funcionan sin conexión cuando ya has descargado un modelo.
 - LM Studio y Jan son los más fáciles para empezar; en un Mac Intel antiguo, la lista se queda en Ollama con el procesador.
-- [GreenCube](https://greencube.app/es/), la IA sin internet que hago yo, no tiene versión para Mac: funciona en Windows.
+- [GreenCube](https://greencube.app/es/), otra IA sin internet, no tiene versión para Mac: funciona en Windows.
 
-Yo mismo hago una app de IA sin internet, [GreenCube](https://greencube.app/es/), pero es solo para Windows, así que no es una de las opciones de aquí. Todo lo de abajo sale de las propias páginas de cada app, que leímos el 21 y el 23 de octubre de 2026.
+[GreenCube](https://greencube.app/es/), una app de IA sin internet, es solo para Windows, así que no es una de las opciones de aquí. Todo lo de abajo sale de las propias páginas de cada app, que leímos el 21 y el 23 de octubre de 2026.
 
 ## Apps de IA sin internet para Mac, comprobadas
 

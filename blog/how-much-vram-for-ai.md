@@ -9,9 +9,9 @@ Author: Hector Gras
 - You need enough VRAM to hold the whole model plus about 1.5 GB for the chat and Windows.
 - A model that fits entirely on the graphics card is fast; one that spills over can be slower than not using the card at all, and can crash.
 - Smaller and fully on the card beats bigger and half on.
-- [GreenCube](https://greencube.app/) reads your graphics card and picks a model that fits with room to spare. €19.99 once.
+- Rather not do the maths? [GreenCube](https://greencube.app/) reads your graphics card and picks a model that fits with room to spare.
 
-We didn't take that from a spec sheet. We measured it on a real gaming PC while building [GreenCube](https://greencube.app/), the app I make, and the results changed how GreenCube picks a model.
+We didn't take that from a spec sheet. We measured it on a real gaming PC with [GreenCube](https://greencube.app/), and the results changed how GreenCube picks a model.
 
 ## The test
 

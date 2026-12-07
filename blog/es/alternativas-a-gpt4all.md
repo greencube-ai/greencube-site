@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/alternativas-a-gpt4all
 Published: 2026-10-23  
 Author: Hector Gras
 
-La última versión de escritorio de GPT4All, la v3.10.0, salió el 25 de febrero de 2025, y cuando lo comprobamos en octubre de 2026 no había salido nada más nuevo. Sigue funcionando, pero no le llegan modelos nuevos ni correcciones. El sustituto de código abierto más parecido es Jan. Si sobre todo usabas LocalDocs para chatear con tus archivos, mira AnythingLLM. En Windows, si prefieres no elegir modelos, está [GreenCube](https://greencube.app/es/) (19,99 € una vez).
+- La última versión de escritorio de GPT4All, la v3.10.0, salió el 25 de febrero de 2025, y cuando lo comprobamos en octubre de 2026 no había salido nada más nuevo.
+- Sigue funcionando, pero no le llegan modelos nuevos ni correcciones.
+- El sustituto de código abierto más parecido es Jan. Si sobre todo usabas LocalDocs para chatear con tus archivos, mira AnythingLLM.
+- ¿Prefieres no elegir modelos? En Windows, [GreenCube](https://greencube.app/es/) elige el que le va a tu PC y funciona sin internet.
 
-Yo hago [GreenCube](https://greencube.app/es/), así que ten eso en cuenta al leer mi opinión. Todo lo que digo de las demás apps sale de sus propias webs, documentación y páginas de GitHub, y no las hemos medido unas contra otras.
+Todo lo que digo de las demás apps sale de sus propias webs, documentación y páginas de GitHub, y no las hemos medido unas contra otras.
 
 ## Qué pasa con GPT4All
 

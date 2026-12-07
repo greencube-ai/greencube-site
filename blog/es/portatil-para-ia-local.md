@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/portatil-para-ia-local
 Published: 2026-11-16  
 Author: Hector Gras
 
-Para usar IA en un portátil sin tarjeta gráfica, lo que más cuenta es la RAM: con 8 GB funciona pero va justo, y con 16 GB vas cómodo. En nuestro portátil de 16 GB, Cube 2B (Gemma 4 E2B) escribía 14–18 tokens por segundo, más rápido de lo que lees; en el de 8 GB, 5–7. Una tarjeta NVIDIA lo hace todo mucho más rápido, pero para chatear y estudiar no necesitas un portátil caro.
+- Para usar IA en un portátil sin tarjeta gráfica, lo que más cuenta es la RAM: con 8 GB funciona pero va justo, y con 16 GB vas cómodo.
+- En nuestro portátil de 16 GB, Cube 2B (Gemma 4 E2B) escribía 14–18 tokens por segundo, más rápido de lo que lees; en el de 8 GB, 5–7.
+- Una tarjeta NVIDIA lo hace todo mucho más rápido, pero para chatear y estudiar no necesitas un portátil caro.
+- ¿Quieres probarlo en el portátil que ya tienes? [GreenCube](https://greencube.app/es/) mira su RAM y elige el modelo que puede mover.
 
-Todas las velocidades de este artículo son nuestras: las medimos en portátiles reales mientras construíamos [GreenCube](https://greencube.app/es/), la app que hago, que pone la IA a funcionar dentro de tu propio ordenador. Solo hemos medido dos portátiles, los dos sin tarjeta gráfica, y lo que no hemos probado te lo digo. Tampoco te voy a prometer descuentos de Black Friday: este año la memoria está cara y los portátiles lo notan.
+Todas las velocidades de este artículo son nuestras: las medimos en portátiles reales con [GreenCube](https://greencube.app/es/), la app que pone la IA a funcionar dentro de tu propio ordenador. Solo hemos medido dos portátiles, los dos sin tarjeta gráfica, y lo que no hemos probado te lo digo. Tampoco te voy a prometer descuentos de Black Friday: este año la memoria está cara y los portátiles lo notan.
 
 ## Lo corto
 

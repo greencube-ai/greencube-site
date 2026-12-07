@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/ia-en-gtx-1650
 Published: 2026-10-01  
 Author: Hector Gras
 
-**Sí.** En un sobremesa con una NVIDIA GTX 1650 (4 GB) y 16 GB de RAM, Cube 4B (Gemma 4 E4B) escribía unos 20 tokens por segundo. Más rápido de lo que lees.
+- **Sí.** En un sobremesa con una NVIDIA GTX 1650 (4 GB) y 16 GB de RAM, Cube 4B (Gemma 4 E4B) escribía unos 20 tokens por segundo. Más rápido de lo que lees.
+- ¿Puede una GTX 1650 crear imágenes con IA? Muy probablemente, pero aún no hemos cronometrado una imagen con esta tarjeta. Cuando lo hagamos, el número irá aquí.
+- ¿Puede una GTX 1650 ejecutar Gemma 4 12B? No con holgura. [GreenCube](https://greencube.app/es/) solo propone la más grande, Cube 12B (Gemma 4 12B), con tarjetas de 10 GB de VRAM o más, y esta tiene 4. En una AMD RX 5700 XT de 8 GB respondió preguntas cortas y luego se colgó en un chat largo.
+- [GreenCube](https://greencube.app/es/) usa estos modelos: mira tu PC y elige el que le va, así que no tienes que adivinar.
 
 - **unos 20** tokens por segundo con Cube 4B (Gemma 4 E4B)
 

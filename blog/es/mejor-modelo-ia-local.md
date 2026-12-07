@@ -9,9 +9,9 @@ Author: Hector Gras
 - El mejor modelo local es el más grande que cabe entero en tu tarjeta gráfica, con 1,5 GB de margen más o menos.
 - ¿Sin tarjeta gráfica? Elige un modelo pequeño que funcione en la RAM.
 - Un modelo más pequeño que cabe gana a uno más grande que se desborda: medimos el desbordado 6 veces más lento.
-- [GreenCube](https://greencube.app/es/) lee tu tarjeta gráfica y tu RAM y elige un modelo que cabe con margen. 19,99 € una vez.
+- ¿Prefieres no hacer tú las cuentas? [GreenCube](https://greencube.app/es/) lee tu tarjeta gráfica y tu RAM y elige un modelo que cabe con margen.
 
-Abajo está la elección para cada tipo de PC, con velocidades que medimos en 10 PCs reales. Algo que conviene saber antes: solo hemos cronometrado los modelos Gemma 4 que trae [GreenCube](https://greencube.app/es/) (yo hago GreenCube), así que son los únicos modelos de los que doy velocidades. La regla del tamaño vale para cualquier familia de modelos.
+Abajo está la elección para cada tipo de PC, con velocidades que medimos en 10 PCs reales. Algo que conviene saber antes: solo hemos cronometrado los modelos Gemma 4 que trae [GreenCube](https://greencube.app/es/), así que son los únicos modelos de los que doy velocidades. La regla del tamaño vale para cualquier familia de modelos.
 
 ## El mejor modelo para tu PC
 

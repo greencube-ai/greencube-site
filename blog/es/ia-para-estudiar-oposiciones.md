@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/ia-para-estudiar-oposiciones
 Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-**Respuesta corta:** la IA sirve para tres cosas en una oposición: **preguntarle dudas concretas sobre tu temario**, **resumir temas** y **sacar preguntas y flashcards para repasar**. Lo que decide cuál usar es dónde quieres tener el temario: **NotebookLM** es gratis y cita de dónde sale cada respuesta, pero lo subes a Google; una **IA en tu propio PC** lee todos los temas que quieras sin subirlos a ningún sitio. Lo medimos: 11 de 12 preguntas bien, unos 15 segundos cada una, en un portátil normal.
+- La IA sirve para tres cosas en una oposición: **preguntarle dudas concretas sobre tu temario**, **resumir temas** y **sacar preguntas y flashcards para repasar**.
+- Lo que decide cuál usar es dónde quieres tener el temario.
+- **NotebookLM** es gratis y cita de dónde sale cada respuesta, pero el temario lo subes a Google.
+- Una **IA en tu propio PC** lee todos los temas que quieras sin subirlos a ningún sitio. Lo medimos con [GreenCube](https://greencube.app/es/): 11 de 12 preguntas bien, unos 15 segundos cada una, en un portátil normal.
 
 - **11/12** preguntas concretas sobre documentos largos, bien respondidas, unos 15 s cada una
 - **~15 min** para una guía de estudio completa de un tema de 5.000 palabras, en un portátil de 16 GB

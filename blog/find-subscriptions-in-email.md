@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/find-subscriptions-in-email
 Published: 2026-11-25  
 Author: Hector Gras
 
-To find all your subscriptions, check three places: the receipts in your email, the repeating charges on your bank or card statement, and your phone's app store subscriptions page. You can do it by hand in about half an hour, link your bank to an app like Rocket Money, or let an AI read your email receipts for you. [GreenCube](https://greencube.app/), which I make, does that last one on your own PC, then opens the page to cancel the ones you don't want.
+- To find all your subscriptions, check three places: the receipts in your email, the repeating charges on your bank or card statement, and your phone's app store subscriptions page.
+- By hand it takes about half an hour.
+- Or link your bank to an app like Rocket Money, which then sees your transactions.
+- Rather not hand your bank or inbox to another company? An AI on your own PC can read the receipts for you. [GreenCube](https://greencube.app/) does that, then opens the page to cancel the ones you don't want.
 
 Subscriptions are designed to be forgotten. A free trial turns into €9.99 a month, an app you used once renews every year, and the price creeps up by a euro without anyone telling you. The only fix is to look at all of them in one place, every few months.
 

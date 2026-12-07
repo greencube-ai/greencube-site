@@ -9,7 +9,7 @@ Author: Hector Gras
 - With a decent graphics card, a local AI makes a picture in about half a minute.
 - On an ordinary 16 GB laptop it takes 2 to 3 minutes.
 - On an 8 GB laptop it doesn't work: the picture AI needs about 7 GB free.
-- [GreenCube](https://greencube.app/) makes pictures offline on PCs with 12 GB of RAM or more, and checks there's room first. €19.99 once.
+- [GreenCube](https://greencube.app/) makes pictures offline on PCs with 12 GB of RAM or more, and checks there's room first, so nothing you make is uploaded.
 
 We timed the same picture on three kinds of PC, and the gap is bigger than most people expect: from 28 seconds to more than 11 minutes.
 

@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/ia-para-hacer-esquemas
 Published: 2026-12-01  
 Author: Hector Gras
 
-- [GreenCube](https://greencube.app/es/) dibuja el esquema en tu PC sin subir tus apuntes: con un PDF del Título I de la Constitución, un mapa conceptual en 66 segundos y sin internet. 19,99 € una vez.
+- [GreenCube](https://greencube.app/es/) dibuja el esquema en tu PC sin subir tus apuntes: con un PDF del Título I de la Constitución, un mapa conceptual en 66 segundos y sin internet.
 - Cualquier chat de IA gratis te escribe un esquema en texto; el límite es cuánto te deja subir.
 - Gemini Notebook (antes NotebookLM) hace mapas mentales gratis con tus fuentes, con un límite de uso y no en la app del móvil.
 - Ninguna se libra de errores: compara el esquema con tus apuntes antes de estudiarlo.

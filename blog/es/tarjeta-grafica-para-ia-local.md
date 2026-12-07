@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/tarjeta-grafica-para-ia-local
 Published: 2026-11-16  
 Author: Hector Gras
 
-Para usar IA en tu PC, lo primero que decide la tarjeta es qué modelo cabe, y eso lo marca la VRAM: con 8 GB vas bien para los modelos que funcionan cómodos en local. De las tarjetas que hemos medido y que todavía se venden nuevas, la RTX 3060 de 12 GB y la RTX 5060 de 8 GB escribían entre 53 y 56 tokens por segundo, más de diez veces lo que lees. Pero si solo quieres chatear y estudiar, puede que no necesites comprar nada.
+- Para usar IA en tu PC, lo primero que decide la tarjeta es qué modelo cabe, y eso lo marca la VRAM: con 8 GB vas bien para los modelos que funcionan cómodos en local.
+- De las tarjetas que hemos medido y que todavía se venden nuevas, la RTX 3060 de 12 GB y la RTX 5060 de 8 GB escribían entre 53 y 56 tokens por segundo, más de diez veces lo que lees.
+- Si solo quieres chatear y estudiar, puede que no necesites comprar nada.
+- ¿Quieres saber qué puede mover tu PC antes de gastar? [GreenCube](https://greencube.app/es/) lo comprueba y elige el modelo que le cabe a tu tarjeta, o a tu RAM si no tienes.
 
-Todas las velocidades de este artículo son nuestras: las medimos en PCs reales mientras construíamos [GreenCube](https://greencube.app/es/), la app que hago, que pone la IA a funcionar dentro de tu propio ordenador. Si una tarjeta no la hemos medido, lo digo. Y aviso desde ya: este año las gráficas están caras, así que no des por hecho que el Black Friday las vaya a dejar baratas.
+Todas las velocidades de este artículo son nuestras: las medimos en PCs reales con [GreenCube](https://greencube.app/es/), la app que pone la IA a funcionar dentro de tu propio ordenador. Si una tarjeta no la hemos medido, lo digo. Y aviso desde ya: este año las gráficas están caras, así que no des por hecho que el Black Friday las vaya a dejar baratas.
 
 ## Lo corto
 

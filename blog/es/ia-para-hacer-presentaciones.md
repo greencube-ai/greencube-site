@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/ia-para-hacer-presentaciones
 Published: 2026-12-01  
 Author: Hector Gras
 
-- [GreenCube](https://greencube.app/es/) hace la presentación en tu propio PC, sin subir tus apuntes: con un PDF de apuntes, 11 diapositivas en menos de 2 minutos en un portátil normal. 19,99 € una vez.
+- [GreenCube](https://greencube.app/es/) hace la presentación en tu propio PC, sin subir tus apuntes: con un PDF de apuntes, 11 diapositivas en menos de 2 minutos en un portátil normal.
 - ¿Rápida y vistosa? Gamma o Canva. ¿Un PowerPoint para clase con tus plantillas? Copilot dentro de PowerPoint, desde 10 € al mes.
 - Gratis con límites: el complemento ChatGPT for PowerPoint. Gamma da 400 créditos una vez y pone su marca en lo que exportas gratis.
 - Gemini en Presentaciones de Google crea presentaciones enteras solo en inglés y en ordenador, por ahora.

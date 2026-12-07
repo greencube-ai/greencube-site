@@ -6,7 +6,9 @@ Canonical: https://blog.greencube.app/blog/ai-on-intel-core-ultra-5-laptop
 Published: 2026-10-14  
 Author: Hector Gras
 
-**Yes.** On a laptop with no graphics card (Intel Core Ultra 5 125U) and 16 GB of RAM, Cube 2B (Gemma 4 E2B) wrote 14–18 tokens a second. You read about 5, so answers come out faster than you can read them.
+- **Yes.** On a laptop with no graphics card (Intel Core Ultra 5 125U) and 16 GB of RAM, Cube 2B (Gemma 4 E2B) wrote 14–18 tokens a second. You read about 5, so answers come out faster than you can read them.
+- Can an Intel Core Ultra 5 laptop make AI pictures? Yes. One picture (512×512) took 2:02–2:38 min on the built-in Intel graphics, and 11:27–13:32 min on the processor alone.
+- [GreenCube](https://greencube.app/) runs these models: it checks your PC and picks the one that fits, so you don't have to guess.
 
 - **14–18** tokens a second with Cube 2B (Gemma 4 E2B)
 - **2:02–2:38 min** to make a picture

@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/offline-ai-for-students
 Published: 2026-07-28 · Updated: 2026-10-18  
 Author: Hector Gras
 
-Yes, an AI on your own laptop works as a study tool with the Wi-Fi off. It answers questions about your PDFs, writes study guides, makes flashcards and explains things step by step, all on your computer. What changes from one laptop to the next is speed, and we measured it: about reading speed on an 8 GB laptop, many times faster on a gaming PC. The one thing it can't do offline is anything that needs today's news.
+- Yes, an AI on your own laptop works as a study tool with the Wi-Fi off.
+- It answers questions about your PDFs, writes study guides, makes flashcards and explains things step by step, all on your computer.
+- What changes from one laptop to the next is speed, and we measured it: about reading speed on an 8 GB laptop, many times faster on a gaming PC. The one thing it can't do offline is anything that needs today's news.
+- Studying on a train or in a library with bad Wi-Fi? [GreenCube](https://greencube.app/) is an AI like this: it picks the model your laptop can run and works offline.
 
-I build one of these apps, [GreenCube](https://greencube.app/), and the times below come from it, so weigh my opinion with that in mind. Where we haven't timed something on a machine, the table says so instead of guessing.
+The times below come from [GreenCube](https://greencube.app/), one of these apps. Where we haven't timed something on a machine, the table says so instead of guessing.
 
 ## What you can do offline, and how long it takes
 

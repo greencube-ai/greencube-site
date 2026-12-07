@@ -9,9 +9,9 @@ Author: Hector Gras
 - Gemma 4 E2B funciona en un portátil de 8 GB sin tarjeta gráfica.
 - Gemma 4 E4B pide 16 GB de RAM, o cualquier tarjeta gráfica de 6 GB o más, donde va rápido.
 - Gemma 4 12B necesita al menos 10 GB de VRAM para mantener una conversación de verdad.
-- [GreenCube](https://greencube.app/es/) funciona con Gemma 4 y elige el tamaño que le va a tu PC, así que no tienes que elegir. 19,99 € una vez.
+- [GreenCube](https://greencube.app/es/) funciona con Gemma 4 y elige el tamaño que le va a tu PC, así que no tienes que elegir.
 
-Estos números salen de nuestras propias pruebas. [GreenCube](https://greencube.app/es/), la app que hago, funciona con Gemma 4 (Cube 2B está basado en Gemma 4 E2B y Cube 4B en Gemma 4 E4B), así que hemos cronometrado estos modelos en 10 PCs reales, en septiembre y octubre de 2026. Gemma 4 en sí es gratis: Google lo publicó con licencia Apache 2.0, que permite el uso comercial.
+Estos números salen de nuestras propias pruebas. [GreenCube](https://greencube.app/es/) funciona con Gemma 4 (Cube 2B está basado en Gemma 4 E2B y Cube 4B en Gemma 4 E4B), así que hemos cronometrado estos modelos en 10 PCs reales, en septiembre y octubre de 2026. Gemma 4 en sí es gratis: Google lo publicó con licencia Apache 2.0, que permite el uso comercial.
 
 ## Requisitos de Gemma 4 de un vistazo
 

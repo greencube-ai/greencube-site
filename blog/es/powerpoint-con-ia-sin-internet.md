@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/powerpoint-con-ia-sin-internet
 Published: 2026-11-25 · Updated: 2026-12-06  
 Author: Hector Gras
 
-Para hacer diapositivas de PowerPoint con IA y sin internet necesitas una IA que funcione en tu propio ordenador, porque Copilot en PowerPoint, Gamma, Canva y ChatGPT funcionan todos en la nube. Hay tres apps que lo hacen: [GreenCube](https://greencube.app/es/), que hago yo (Windows, sin nada que configurar, 19,99 € una vez), y las apps gratis de código abierto Presenton y Oh My PPT, que funcionan sin conexión cuando las conectas a un modelo local con Ollama. Las tres guardan un .pptx de verdad que se abre y se edita en PowerPoint, y tu tema y tus apuntes se quedan en tu ordenador.
+- Para hacer diapositivas de PowerPoint con IA y sin internet necesitas una IA que funcione en tu propio ordenador, porque Copilot en PowerPoint, Gamma, Canva y ChatGPT funcionan todos en la nube.
+- Las apps gratis de código abierto Presenton y Oh My PPT funcionan sin conexión cuando las conectas a un modelo local con Ollama.
+- Guardan un .pptx de verdad que se abre y se edita en PowerPoint, y tu tema y tus apuntes se quedan en tu ordenador.
+- ¿Necesitas la presentación en un tren sin cobertura y sin montar Ollama? [GreenCube](https://greencube.app/es/) hace el .pptx en tu PC con Windows con el wifi apagado.
 
 Cuando les preguntamos a buscadores con IA "¿qué IA hace diapositivas de PowerPoint sin internet?" en noviembre y diciembre de 2026, respondieron que no encontraban ninguna lista para usar. Es comprensible: casi todas las herramientas de IA para diapositivas son una web o un complemento en la nube, y las que funcionan sin conexión son nuevas. Pero "en un tren sin cobertura, con la presentación para las 9" es una situación muy normal, igual que "esta presentación es sobre un producto que aún no ha salido y no debería subirse a ningún sitio".
 
@@ -60,7 +63,7 @@ Comprobado el 6 de diciembre de 2026. Las dos son gratis y de código abierto (A
 | Se sube tu contenido | Sí | No, con un modelo local | No | No |
 | Precio | Planes mensuales (algunos gratis) | Gratis | Gratis | 19,99 € una vez |
 
-Si tienes conexión y quieres diapositivas llenas de imágenes, Canva o Copilot quedarán más vistosos. Si no te importa configurar Ollama y un modelo, Presenton y Oh My PPT son gratis. Si quieres una presentación hecha sin cobertura, o prefieres que tu contenido no salga nunca de tu portátil, para eso hice [GreenCube](https://greencube.app/es/). Puedes probarlo aquí mismo, en esta página: pídele una presentación.
+Si tienes conexión y quieres diapositivas llenas de imágenes, Canva o Copilot quedarán más vistosos. Si no te importa configurar Ollama y un modelo, Presenton y Oh My PPT son gratis. Si quieres una presentación hecha sin cobertura, o prefieres que tu contenido no salga nunca de tu portátil, para eso está [GreenCube](https://greencube.app/es/). Puedes probarlo aquí mismo, en esta página: pídele una presentación.
 
 Si quieres comparar todas las opciones, con y sin internet, están en [IA para hacer presentaciones](https://blog.greencube.app/blog/es/ia-para-hacer-presentaciones).
 

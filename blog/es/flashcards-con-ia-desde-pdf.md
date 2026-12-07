@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/flashcards-con-ia-desde-pdf
 Published: 2026-10-19  
 Author: Hector Gras
 
-Sí, puedes hacer flashcards con IA desde un PDF sin internet, en unos 5 minutos por tema en un portátil normal. Le dimos a [GreenCube](https://greencube.app/es/) dos temas largos y le pedimos tarjetas para el examen, y de cada uno salieron 18 tarjetas y una guía de estudio. Luego revisamos las 36 tarjetas una a una contra el texto original. La mayoría estaban bien, pero no todas, y los errores se amontonaron justo donde uno de los temas salta de una época a otra.
+- Sí, puedes hacer flashcards con IA desde un PDF sin internet, en unos 5 minutos por tema en un portátil normal.
+- Le dimos a [GreenCube](https://greencube.app/es/) dos temas largos y le pedimos tarjetas para el examen; de cada uno salieron 18 tarjetas y una guía de estudio, hechas en el portátil sin subir nada.
+- Luego revisamos las 36 tarjetas una a una contra el texto original.
+- La mayoría estaban bien, pero no todas, y los errores se amontonaron justo donde uno de los temas salta de una época a otra.
 
-[GreenCube](https://greencube.app/es/) es la app que hago yo, así que ten eso en cuenta al leer mi opinión. Abajo están los resultados, las tarjetas que hizo mal y las alternativas gratis.
+Abajo están los resultados, las tarjetas que hizo mal y las alternativas gratis.
 
 ## La prueba
 

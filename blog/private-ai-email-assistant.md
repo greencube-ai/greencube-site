@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/private-ai-email-assistant
 Published: 2026-11-25  
 Author: Hector Gras
 
-A private AI email assistant is one where the AI reads your email on your own computer instead of on a company's servers. Most AI email tools (Gemini in Gmail, Copilot in Outlook, Superhuman, Shortwave) do the work in the cloud. [GreenCube](https://greencube.app/), which I make, runs the AI on your Windows PC: it finds and sums up your email and writes the reply, and nothing is sent until you press Send.
+- A private AI email assistant is one where the AI reads your email on your own computer instead of on a company's servers.
+- Most AI email tools (Gemini in Gmail, Copilot in Outlook, Superhuman, Shortwave) do the work in the cloud.
+- Whatever the tool, check that nothing is sent until you press Send.
+- Want your inbox read on your own PC? [GreenCube](https://greencube.app/) runs the AI on Windows: it finds and sums up your email and writes the reply, and nothing goes out until you press Send.
 
 Email is where the most private parts of life end up: medical appointments, bank letters, school messages about your kids, contracts, arguments. It's also where AI helps the most, because so much of it is reading long threads and writing polite replies. That's a hard combination: the inbox you most want help with is the one you'd least like to hand to a server.
 

@@ -9,7 +9,7 @@ Author: Hector Gras
 - Claude has two limits: one resets every 5 hours, one every week. Free, Pro and Max have both; the $200 Ultra plan has only the weekly one once your account is verified.
 - Anthropic doesn't say how many messages you get: long chats, big files and the strongest models use the limit up faster.
 - Hit it? Start a new chat, send smaller files, use a lighter model for simple questions, or wait for the reset shown in your Usage settings.
-- [GreenCube](https://greencube.app/) runs the AI on your own PC with no 5-hour or weekly limit, even with no internet. €19.99 once.
+- Hit the 5-hour or weekly limit again? An AI on your own PC has no counter, because there's no server to pay for. [GreenCube](https://greencube.app/) is one, and it works even with no internet.
 
 ## The limits, plan by plan
 
@@ -55,7 +55,7 @@ Anthropic also says it "may adjust usage limits at our discretion to manage capa
 
 Usage limits exist because every message runs on Anthropic's servers, and someone pays for those. An AI that runs on your own computer has no counter, because there's no server to pay for.
 
-That's what [GreenCube](https://greencube.app/) does, and since I build it, weigh this part with that in mind. You download it once, and it chats, reads your PDFs and makes pictures (those need 12 GB of RAM) with no 5-hour or weekly limit, even with no internet.
+That's what [GreenCube](https://greencube.app/) does. You download it once, and it chats, reads your PDFs and makes pictures (those need 12 GB of RAM) with no 5-hour or weekly limit, even with no internet.
 
 |  | Claude Pro | AI on your own PC (GreenCube) |
 | --- | --- | --- |

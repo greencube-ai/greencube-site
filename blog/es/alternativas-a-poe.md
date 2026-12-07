@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/alternativas-a-poe
 Published: 2026-10-28  
 Author: Hector Gras
 
-La alternativa a Poe que te conviene depende de para qué usabas Poe. Para muchos modelos en una sola app, Msty y Jan mezclan modelos online con modelos que funcionan en tu propio ordenador. Para un único asistente potente, ve directamente a ChatGPT, Claude o Gemini. Y si quieres que no salga nada de tu PC, usa una app local como LM Studio, Jan, Ollama o [GreenCube](https://greencube.app/es/).
+- Para muchos modelos en una sola app, Msty y Jan mezclan modelos online con modelos que funcionan en tu propio ordenador.
+- Para un único asistente potente, ve directamente a ChatGPT, Claude o Gemini.
+- La propia política de privacidad de Poe dice que las empresas detrás de sus bots pueden recibir tus chats.
+- ¿Quieres que no salga nada de tu PC? Una app local como LM Studio, Jan, Ollama o [GreenCube](https://greencube.app/es/) ejecuta la IA ahí, así que ningún creador de bots ve tus chats.
 
-Poe, de Quora, es práctica: muchos bots de IA en un solo sitio. La pega está en su propia política de privacidad, que dice que los proveedores de modelos y los desarrolladores que hay detrás de esos bots pueden recibir tus chats, y que algunos pueden guardarlos para entrenar sus modelos. Yo hago [GreenCube](https://greencube.app/es/), una de las apps locales de abajo, así que ten eso en cuenta al leer mi opinión.
+Poe, de Quora, es práctica: muchos bots de IA en un solo sitio. La pega está en su propia política de privacidad, que dice que los proveedores de modelos y los desarrolladores que hay detrás de esos bots pueden recibir tus chats, y que algunos pueden guardarlos para entrenar sus modelos.
 
 ## Qué dice la política de privacidad de Poe sobre tus chats
 

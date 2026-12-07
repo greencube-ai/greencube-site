@@ -6,12 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet
 Published: 2026-10-21 · Updated: 2026-11-30  
 Author: Hector Gras
 
-- ¿En Windows y sin ganas de elegir modelos? [GreenCube](https://greencube.app/es/) elige la IA que le va a tu PC y funciona sin internet: chat, PDF, tarjetas de estudio e imágenes, 19,99 € una vez.
 - Gratis en el ordenador: LM Studio, Jan, Ollama y GPT4All funcionan sin internet en cuanto descargas tú un modelo.
 - En el móvil: PocketPal AI y Atomic Chat ejecutan modelos en el propio teléfono.
 - Todas necesitan internet una vez, para la primera descarga. Después, la velocidad depende más de tu ordenador que de la app.
+- ¿En Windows y sin ganas de elegir modelos? [GreenCube](https://greencube.app/es/) elige la IA que le va a tu PC y funciona sin internet: chat, PDF, tarjetas de estudio e imágenes.
 
-[GreenCube](https://greencube.app/es/) también está en esta lista, y la hago yo, así que no he puesto las apps en ningún orden de mejor a peor. Cada dato de abajo sale de la web, la documentación o la página de GitHub de la propia app, leídas el 21 de octubre de 2026 y enlazadas en cada fila. Cuando las páginas de una app no dicen algo, la tabla pone "no lo dice". No hemos cronometrado las demás apps en nuestros PCs de prueba, así que aquí nada compara su velocidad ni la calidad de sus respuestas.
+Las apps no están en ningún orden de mejor a peor. Cada dato de abajo sale de la web, la documentación o la página de GitHub de la propia app, leídas el 21 de octubre de 2026 y enlazadas en cada fila. Cuando las páginas de una app no dicen algo, la tabla pone "no lo dice". No hemos cronometrado las demás apps en nuestros PCs de prueba, así que aquí nada compara su velocidad ni la calidad de sus respuestas.
 
 ## Las 12 apps, una al lado de otra
 
@@ -60,7 +60,7 @@ Esto sale de la página de privacidad o la documentación de cada app, resumido 
 
 ### Usas Windows y no quieres elegir modelos
 
-Esta es la persona para la que hice [GreenCube](https://greencube.app/es/). Mira tu tarjeta gráfica y tu memoria y descarga la IA que encaja, así que no hay nada que elegir. Lee PDF y fotos, hace tarjetas de estudio y guías de estudio, y genera imágenes, por 19,99 € una vez. Si prefieres no pagar y no te importa elegir un modelo de una lista, LM Studio, Jan y [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) son apps de escritorio gratuitas. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+Esta es la persona para la que está hecho [GreenCube](https://greencube.app/es/). Mira tu tarjeta gráfica y tu memoria y descarga la IA que encaja, así que no hay nada que elegir. Lee PDF y fotos, hace tarjetas de estudio y guías de estudio, y genera imágenes, por 19,99 € una vez. Si prefieres no pagar y no te importa elegir un modelo de una lista, LM Studio, Jan y [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) son apps de escritorio gratuitas. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ### Usas Mac
 

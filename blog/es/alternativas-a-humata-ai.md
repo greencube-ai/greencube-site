@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/alternativas-a-humata-ai
 Published: 2026-10-21 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Si no te importa subir tus PDF, la mejor alternativa gratis a Humata es NotebookLM. Si prefieres que nunca salgan de tu ordenador, usa una app que ejecute la IA en tu propio PC. El plan gratis de Humata se queda en 60 páginas al mes, y a partir de ahí Expert cuesta 9,99 $ al mes. NotebookLM es gratis, admite hasta 50 fuentes por cuaderno y te enseña de dónde sale cada respuesta. Las apps locales ([GreenCube](https://greencube.app/es/) por 19,99 € una vez, o las gratuitas LM Studio, Jan, GPT4All y AnythingLLM) leen los PDF en tu PC sin límite de páginas.
+- El plan gratis de Humata se queda en 60 páginas al mes, y a partir de ahí Expert cuesta 9,99 $ al mes.
+- Si no te importa subir tus PDF, la mejor alternativa gratis es NotebookLM: admite hasta 50 fuentes por cuaderno y te enseña de dónde sale cada respuesta.
+- Si prefieres que nunca salgan de tu ordenador, las apps gratuitas LM Studio, Jan, GPT4All y AnythingLLM ejecutan la IA en tu propio PC.
+- ¿Te quedas sin páginas cada mes? [GreenCube](https://greencube.app/es/) lee tus PDF en tu PC sin límite de páginas y sin configurar ningún modelo.
 
-Yo hago [GreenCube](https://greencube.app/es/), una de las apps locales de esta lista, así que ten eso en cuenta al leer mi opinión. Por eso mismo la tabla de abajo se limita a datos que puedes comprobar en las páginas de cada herramienta, y por eso no las hemos ordenado de mejor a peor.
+La tabla de abajo se limita a datos que puedes comprobar en las páginas de cada herramienta, y no las hemos ordenado de mejor a peor.
 
 ## Qué es Humata y por qué la gente busca alternativas
 

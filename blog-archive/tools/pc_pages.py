@@ -317,7 +317,11 @@ def pages(lang):
         meta = {'title': title[0].upper() + title[1:], 'description': desc, 'date': latest, 'lang': lang, 'kind': 'pc',
                 'alt': pc['slug']['en'], 'faq': faq}
         first, rest = ans.split(' ', 1) if ' ' in ans else (ans, '')
-        body = f'<div class="answer"><p><strong>{esc(first)}</strong> {esc(rest)}</p></div>\n'
+        # Key points first (Hector 7 Dec, every post): the answer, pictures, the 12B, then how GreenCube ties in.
+        kp = [f'<strong>{esc(first)}</strong> {esc(rest)}', esc(L['q_pic'].format(a=a) + ' ' + pic)]
+        if big_sentence(pc, lang): kp.append(esc(L['q_big'].format(a=a) + ' ' + big_sentence(pc, lang)))
+        kp.append(esc(tx(lang, 'kp_bridge')))
+        body = '<div class="answer"><ul>\n' + ''.join(f'<li>{x}</li>\n' for x in kp) + '</ul></div>\n'
         st = [('g', sp, tx(lang, 'stat_tps', eng=eng))]
         if cv: st.append(('b', times_x(cv, lang) + '×', tx(lang, 'stat_x')))
         if pictures(pc): st.append(('p', secs(pictures(pc)[0]['picture'], lang), tx(lang, 'stat_pic')))

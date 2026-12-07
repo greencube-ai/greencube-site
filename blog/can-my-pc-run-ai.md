@@ -11,7 +11,7 @@ Author: Hector Gras
 - What changes from PC to PC is speed, and VRAM isn't everything: four 8 GB cards ranged from 11 to 72 tokens a second.
 - [GreenCube](https://greencube.app/) checks your PC and picks an AI that fits. Type your graphics card below to see your speed.
 
-We ran every test with [GreenCube](https://greencube.app/), the app I build, because it's the one we can measure in detail. The speeds depend on the hardware far more than on the app. Type your graphics card below to see what we found for it.
+We ran every test with [GreenCube](https://greencube.app/), because it's the app we can measure in detail. The speeds depend on the hardware far more than on the app. Type your graphics card below to see what we found for it.
 
 ## Will AI run on your PC?
 

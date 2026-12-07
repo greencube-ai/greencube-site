@@ -6,7 +6,9 @@ Canonical: https://blog.greencube.app/blog/es/ia-en-portatil-intel-core-ultra-5
 Published: 2026-10-14  
 Author: Hector Gras
 
-**Sí.** En un portátil sin tarjeta gráfica (Intel Core Ultra 5 125U) y 16 GB de RAM, Cube 2B (Gemma 4 E2B) escribía 14–18 tokens por segundo. Más rápido de lo que lees.
+- **Sí.** En un portátil sin tarjeta gráfica (Intel Core Ultra 5 125U) y 16 GB de RAM, Cube 2B (Gemma 4 E2B) escribía 14–18 tokens por segundo. Más rápido de lo que lees.
+- ¿Puede un portátil con Intel Core Ultra 5 crear imágenes con IA? Sí. Una imagen (512×512) tardó 2:02–2:38 min con los gráficos Intel integrados, y 11:27–13:32 min con solo el procesador.
+- [GreenCube](https://greencube.app/es/) usa estos modelos: mira tu PC y elige el que le va, así que no tienes que adivinar.
 
 - **14–18** tokens por segundo con Cube 2B (Gemma 4 E2B)
 - **2:02–2:38 min** para crear una imagen

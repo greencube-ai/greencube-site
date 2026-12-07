@@ -11,7 +11,7 @@ Author: Hector Gras
 - Lo que cambia de un PC a otro es la velocidad, y la VRAM no lo es todo: cuatro tarjetas de 8 GB fueron de 11 a 72 tokens por segundo.
 - [GreenCube](https://greencube.app/es/) revisa tu PC y elige una IA que le va. Escribe tu tarjeta gráfica más abajo para ver tu velocidad.
 
-Hicimos todas las pruebas con [GreenCube](https://greencube.app/es/), la app que hago yo, porque es la que podemos medir al detalle. La velocidad depende mucho más del hardware que de la app. Escribe tu tarjeta gráfica aquí abajo para ver lo que encontramos con ella.
+Hicimos todas las pruebas con [GreenCube](https://greencube.app/es/), porque es la app que podemos medir al detalle. La velocidad depende mucho más del hardware que de la app. Escribe tu tarjeta gráfica aquí abajo para ver lo que encontramos con ella.
 
 ## ¿Funcionará la IA en tu PC?
 

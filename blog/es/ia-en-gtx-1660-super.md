@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/ia-en-gtx-1660-super
 Published: 2026-10-14  
 Author: Hector Gras
 
-**Sí.** En un sobremesa con una NVIDIA GTX 1660 Super (6 GB) y 16 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 37–38 tokens por segundo. Más rápido de lo que lees.
+- **Sí.** En un sobremesa con una NVIDIA GTX 1660 Super (6 GB) y 16 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 37–38 tokens por segundo. Más rápido de lo que lees.
+- ¿Puede una GTX 1660 Super crear imágenes con IA? Sí. Una imagen (512×512) tardó 89 s con la tarjeta gráfica.
+- ¿Puede una GTX 1660 Super ejecutar Gemma 4 12B? No con holgura. [GreenCube](https://greencube.app/es/) solo propone la más grande, Cube 12B (Gemma 4 12B), con tarjetas de 10 GB de VRAM o más, y esta tiene 6. En una AMD RX 5700 XT de 8 GB respondió preguntas cortas y luego se colgó en un chat largo.
+- [GreenCube](https://greencube.app/es/) usa estos modelos: mira tu PC y elige el que le va, así que no tienes que adivinar.
 
 - **37–38** tokens por segundo con Cube 4B (Gemma 4 E4B)
 - **5,7×** más rápido en la tarjeta que en el procesador

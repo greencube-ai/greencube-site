@@ -7,11 +7,11 @@ Published: 2026-08-05 · Updated: 2026-11-30
 Author: Hector Gras
 
 - None of the big cloud AIs sells a one-time purchase: ChatGPT, Claude, Gemini and Perplexity all bill you every month or year.
-- [GreenCube](https://greencube.app/) is an AI you buy once, for €19.99: it runs on your own PC, works offline and has no usage limits.
-- The other ways to skip a monthly fee: a free plan with its limits, or a student offer.
-- The trade-off of an AI on your PC is speed, which depends on your computer.
+- The ways to skip a monthly fee in the cloud: a free plan with its limits, or a student offer.
+- An AI that runs on your PC has no server to pay for every month; the trade-off is speed, which depends on your computer.
+- Want to pay once? [GreenCube](https://greencube.app/) is an AI like that: it runs on your own PC, works offline and has no usage limits.
 
-I make [GreenCube](https://greencube.app/), one of the pay-once options, so read my opinion with that in mind. The prices below come from each company's own site, checked on 18 October 2026.
+The prices below come from each company's own site, checked on 18 October 2026.
 
 ## What each one costs
 

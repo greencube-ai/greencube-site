@@ -9,9 +9,9 @@ Author: Hector Gras
 - NotebookLM es gratis, cita de dónde sale cada frase y no entrena con tus apuntes, pero los subes a Google.
 - ChatGPT y Gemini gratis sirven para un resumen rápido, pero limitan los archivos y entrenan con lo que subes si no lo desactivas.
 - Si tus apuntes no deben salir de tu ordenador, necesitas una IA que funcione en tu propio PC.
-- [GreenCube](https://greencube.app/es/) hace eso: en un portátil normal, unos 15 minutos por un capítulo entero y 15 segundos por pregunta, sin límite de archivos. 19,99 € una vez.
+- [GreenCube](https://greencube.app/es/) hace eso: en un portátil normal, unos 15 minutos por un capítulo entero y 15 segundos por pregunta, sin límite de archivos, y tus apuntes no salen del portátil.
 
-Yo hago una de esas, [GreenCube](https://greencube.app/es/), así que ten eso en cuenta al leer mi opinión. Medimos cuánto tarda en un portátil normal: unos 15 minutos para un tema entero, y unos 15 segundos para una sola pregunta.
+[GreenCube](https://greencube.app/es/) es una de esas. Medimos cuánto tarda en un portátil normal: unos 15 minutos para un tema entero, y unos 15 segundos para una sola pregunta.
 
 ## Las opciones, según sus propias páginas de ayuda (octubre de 2026)
 

@@ -7,11 +7,11 @@ Published: 2026-10-18 · Updated: 2026-11-30
 Author: Hector Gras
 
 - Ninguna de las grandes IAs en la nube vende un pago único: ChatGPT, Claude, Gemini y Perplexity te cobran cada mes o cada año.
-- [GreenCube](https://greencube.app/es/) es una IA que compras una vez, por 19,99 €: funciona en tu propio PC, sin internet y sin límites de uso.
-- Las otras formas de evitar la cuota mensual: un plan gratis con sus límites, o una oferta de estudiante.
-- Lo que cuesta una IA en tu PC es velocidad, que depende de tu ordenador.
+- Las formas de evitar la cuota mensual en la nube: un plan gratis con sus límites, o una oferta de estudiante.
+- Una IA que funciona en tu PC no tiene un servidor que pagar cada mes; lo que cuesta es velocidad, que depende de tu ordenador.
+- ¿Quieres pagar una sola vez? [GreenCube](https://greencube.app/es/) es una IA así: funciona en tu propio PC, sin internet y sin límites de uso.
 
-Yo hago [GreenCube](https://greencube.app/es/), una de las opciones de pago único, así que ten eso en cuenta al leer mi opinión. Los precios de abajo salen de la web de cada empresa, comprobados el 18 de octubre de 2026.
+Los precios de abajo salen de la web de cada empresa, comprobados el 18 de octubre de 2026.
 
 ## Cuánto cuesta cada una
 

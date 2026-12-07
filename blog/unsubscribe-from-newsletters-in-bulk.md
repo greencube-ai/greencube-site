@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/unsubscribe-from-newsletters-in-bulk
 Published: 2026-12-06  
 Author: Hector Gras
 
-The fastest free way to unsubscribe from lots of newsletters is your email's own unsubscribe page. In Gmail, open Manage subscriptions (under More on the web, in the menu in the app) and press Unsubscribe next to each sender. In Outlook.com it's Settings, Mail, Subscriptions. In Apple Mail, a newsletter shows an Unsubscribe button at the top. Be careful with free "unsubscribe" apps: they read your whole inbox, and some pay for themselves with your data.
+- The fastest free way to unsubscribe from lots of newsletters is your email's own unsubscribe page.
+- In Gmail, open Manage subscriptions (under More on the web, in the menu in the app) and press Unsubscribe next to each sender. In Outlook.com it's Settings, Mail, Subscriptions. In Apple Mail, a newsletter shows an Unsubscribe button at the top.
+- Be careful with free "unsubscribe" apps: they read your whole inbox, and some pay for themselves with your data.
+- Want help without handing your inbox to one of those? [GreenCube](https://greencube.app/) reads your mail on your own PC, so no company in between gets a copy, and helps you unsubscribe from there.
 
 Newsletters pile up one "yes, send me offers" at a time, until the inbox is mostly shops, apps and services you used once. Clicking the tiny link at the bottom of each one works, but with fifty senders it takes an evening. Here's the quicker route in each email app, and what to watch out for.
 
@@ -43,7 +46,7 @@ Apps that promise to clear all your subscriptions in one go need permission to r
 
 ## Doing it from your PC with GreenCube
 
-[GreenCube](https://greencube.app/), which I make, is an AI that runs on your Windows PC. Once your inbox is connected, it reads your mail on your computer, so no company in between gets a copy. To unsubscribe:
+[GreenCube](https://greencube.app/) is an AI that runs on your Windows PC. Once your inbox is connected, it reads your mail on your computer, so no company in between gets a copy. To unsubscribe:
 
 1. Connect your inbox in Settings, Connections. Gmail, iCloud, Yahoo and other IMAP mail work with an app password. Outlook, Hotmail and Microsoft 365 can't be connected yet.
 2. Ask in plain words: "unsubscribe me from the Zara emails", "I don't want the LinkedIn newsletters any more".

@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/ia-en-rtx-3060
 Published: 2026-10-06  
 Author: Hector Gras
 
-**Sí.** En un sobremesa con una NVIDIA RTX 3060 (12 GB) y 32 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 53–55 tokens por segundo. Más rápido de lo que lees.
+- **Sí.** En un sobremesa con una NVIDIA RTX 3060 (12 GB) y 32 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 53–55 tokens por segundo. Más rápido de lo que lees.
+- ¿Puede una RTX 3060 crear imágenes con IA? Sí. Una imagen (512×512) tardó 28 s con la tarjeta gráfica.
+- ¿Puede una RTX 3060 ejecutar Gemma 4 12B? Debería. Cube 12B (Gemma 4 12B) ocupa 6,4 GB y esta tarjeta tiene 12, así que queda sitio también para una conversación larga. Aún no la hemos medido con esta tarjeta.
+- [GreenCube](https://greencube.app/es/) usa estos modelos: mira tu PC y elige el que le va, así que no tienes que adivinar.
 
 - **53–55** tokens por segundo con Cube 4B (Gemma 4 E4B)
 - **7,5×** más rápido en la tarjeta que en el procesador

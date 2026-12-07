@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/ai-on-laptop-without-gpu
 Published: 2026-10-18  
 Author: Hector Gras
 
-Yes, you can run AI on a laptop with no graphics card, and a 16 GB laptop writes faster than you read. The Intel graphics built into the chip barely help with chatting, help a little with reading long text, and help a lot with pictures, which came out over 4 times faster.
+- Yes, you can run AI on a laptop with no graphics card, and a 16 GB laptop writes faster than you read.
+- The Intel graphics built into the chip barely help with chatting and help a little with reading long text.
+- They help a lot with pictures, which came out over 4 times faster.
+- Not sure which is faster on your laptop? [GreenCube](https://greencube.app/) tests it and uses whichever wins, so you don't have to guess from the specs.
 
 We wanted to know whether the graphics built into most laptops are worth using for AI, so we ran the same tasks on the processor and on the Intel graphics of one ordinary laptop.
 

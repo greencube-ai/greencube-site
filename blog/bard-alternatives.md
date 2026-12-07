@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/bard-alternatives
 Published: 2026-07-20 · Updated: 2026-10-24  
 Author: Hector Gras
 
-Bard hasn't existed under that name since 8 February 2024, when Google renamed it Gemini. If you liked Bard, Gemini is the same service. Outside Google, the main alternatives are ChatGPT, Claude, Microsoft Copilot and Perplexity. If you'd rather your chats never left your computer, apps like LM Studio, Jan, Ollama or [GreenCube](https://greencube.app/) run the AI offline on your own PC.
+- Bard hasn't existed under that name since 8 February 2024, when Google renamed it Gemini. If you liked Bard, Gemini is the same service.
+- Outside Google, the main alternatives are ChatGPT, Claude, Microsoft Copilot and Perplexity.
+- All of those answer from the company's servers, so what you type goes there.
+- Rather your chats never left your computer? Apps like LM Studio, Jan, Ollama or [GreenCube](https://greencube.app/) run the AI offline on your own PC.
 
-I build [GreenCube](https://greencube.app/), so weigh my opinion with that in mind. The rules for the other assistants come from their own help pages, and I've tried to stick to facts anyone can check.
+The rules for the other assistants come from their own help pages, and I've tried to stick to facts anyone can check.
 
 ## What happened to Bard
 

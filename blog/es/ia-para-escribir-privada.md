@@ -9,9 +9,9 @@ Author: Hector Gras
 - La IA para escribir más privada es la que funciona en tu propio PC: tus borradores no llegan nunca a una empresa.
 - En la nube depende de tu plan: en una cuenta personal gratis, 5 de 9 IAs populares entrenan con tu texto por defecto.
 - Algunas guardan tu texto hasta 5 años.
-- [GreenCube](https://greencube.app/es/) redacta emails, trabajos y documentos y hace presentaciones de PowerPoint sin internet, por 19,99 € una vez.
+- ¿Quieres que tus borradores no salgan nunca de tu PC? [GreenCube](https://greencube.app/es/) redacta emails, trabajos y documentos y hace presentaciones de PowerPoint sin internet, así que no se envía nada.
 
-Yo hago [GreenCube](https://greencube.app/es/), una IA que funciona en tu PC, así que ten eso en cuenta al leer mi opinión. Los datos sobre los demás asistentes salen de sus propias páginas de ayuda, enlazadas abajo.
+Los datos sobre los asistentes en la nube salen de sus propias páginas de ayuda, enlazadas abajo.
 
 ## Qué significa "privado" en un asistente de escritura
 

@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/darse-de-baja-de-correos-publicita
 Published: 2026-12-06  
 Author: Hector Gras
 
-La forma gratis más rápida de darte de baja de muchas newsletters es la página de bajas de tu propio correo. En Gmail, abre Gestionar suscripciones (en Más en el ordenador, en el menú en la app) y pulsa darte de baja junto a cada remitente. En Outlook.com está en Configuración, Correo, Suscripciones. En Apple Mail, una newsletter muestra un botón para cancelar la suscripción arriba del todo. Cuidado con las apps gratis para darse de baja: leen todo tu correo, y algunas se pagan con tus datos.
+- La forma gratis más rápida de darte de baja de muchas newsletters es la página de bajas de tu propio correo.
+- En Gmail, abre Gestionar suscripciones (en Más en el ordenador, en el menú en la app) y pulsa darte de baja junto a cada remitente. En Outlook.com está en Configuración, Correo, Suscripciones. En Apple Mail, una newsletter muestra un botón para cancelar la suscripción arriba del todo.
+- Cuidado con las apps gratis para darse de baja: leen todo tu correo, y algunas se pagan con tus datos.
+- ¿Quieres ayuda sin darle tu correo a una de esas? [GreenCube](https://greencube.app/es/) lee tu correo en tu propio PC, así que ninguna empresa intermedia se queda con una copia, y te ayuda a darte de baja desde ahí.
 
 Las newsletters se acumulan un "sí, mándame ofertas" cada vez, hasta que la bandeja de entrada es casi todo tiendas, apps y servicios que usaste una vez. Pulsar el enlacito del final de cada una funciona, pero con cincuenta remitentes se va una tarde. Aquí tienes el camino rápido en cada app de correo, y con qué tener cuidado.
 
@@ -43,7 +46,7 @@ Las apps que prometen quitarte todas las suscripciones de golpe necesitan permis
 
 ## Hacerlo desde tu PC con GreenCube
 
-[GreenCube](https://greencube.app/es/), que hago yo, es una IA que funciona en tu PC con Windows. Con tu bandeja conectada, lee tu correo en tu ordenador, así que ninguna empresa intermedia se queda con una copia. Para darte de baja:
+[GreenCube](https://greencube.app/es/) es una IA que funciona en tu PC con Windows. Con tu bandeja conectada, lee tu correo en tu ordenador, así que ninguna empresa intermedia se queda con una copia. Para darte de baja:
 
 1. Conecta tu correo en Ajustes, Conexiones. Gmail, iCloud, Yahoo y otros correos IMAP funcionan con una contraseña de aplicación. Outlook, Hotmail y Microsoft 365 todavía no se pueden conectar.
 2. Pídelo con palabras normales: "dame de baja de los correos de Zara", "no quiero más newsletters de LinkedIn".

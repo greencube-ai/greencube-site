@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/ai-on-rx-580
 Published: 2026-10-01  
 Author: Hector Gras
 
-**Yes.** On a desktop with an AMD RX 580 (8 GB) and 16 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 10–11 tokens a second. You read about 5, so answers come out faster than you can read them.
+- **Yes.** On a desktop with an AMD RX 580 (8 GB) and 16 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 10–11 tokens a second. You read about 5, so answers come out faster than you can read them.
+- Can an RX 580 make AI pictures? Very likely, but we haven't timed a picture on this card yet. When we do, the number goes here.
+- Can an RX 580 run Gemma 4 12B? Not comfortably. [GreenCube](https://greencube.app/) suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 8. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
+- [GreenCube](https://greencube.app/) runs these models: it checks your PC and picks the one that fits, so you don't have to guess.
 
 - **10–11** tokens a second with Cube 4B (Gemma 4 E4B)
 - **2.7×** faster on the card than on the processor

@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/ai-on-rtx-3060
 Published: 2026-10-06  
 Author: Hector Gras
 
-**Yes.** On a desktop with an NVIDIA RTX 3060 (12 GB) and 32 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 53–55 tokens a second. You read about 5, so answers come out faster than you can read them.
+- **Yes.** On a desktop with an NVIDIA RTX 3060 (12 GB) and 32 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 53–55 tokens a second. You read about 5, so answers come out faster than you can read them.
+- Can an RTX 3060 make AI pictures? Yes. One picture (512×512) took 28 s on the graphics card.
+- Can an RTX 3060 run Gemma 4 12B? It should. Cube 12B (Gemma 4 12B) is a 6.4 GB file and this card has 12 GB, which leaves room for a long conversation too. We haven't measured it on this card yet.
+- [GreenCube](https://greencube.app/) runs these models: it checks your PC and picks the one that fits, so you don't have to guess.
 
 - **53–55** tokens a second with Cube 4B (Gemma 4 E4B)
 - **7.5×** faster on the card than on the processor

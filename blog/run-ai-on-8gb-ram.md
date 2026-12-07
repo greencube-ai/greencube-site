@@ -9,7 +9,7 @@ Author: Hector Gras
 - Yes, you can run AI with 8 GB of RAM, slowly: a small AI writes at about the speed you read.
 - A full reply takes 30 to 40 seconds.
 - The real catch is free memory, so close your other apps first.
-- [GreenCube](https://greencube.app/) picks a small AI for an 8 GB laptop and works with no internet and no limits. €19.99 once.
+- Not sure which model fits 8 GB? [GreenCube](https://greencube.app/) picks a small AI for your laptop and works with no internet and no limits.
 
 We tried it on the weakest PC we've measured, because "will it run on my old laptop?" is one of the first questions people ask about local AI. It does run. Here's what that looks like.
 

@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/gemma-4-e2b-vs-e4b
 Published: 2026-10-18  
 Author: Hector Gras
 
-On a laptop with no graphics card, Gemma 4 E2B is the better choice: in our test it gave a good answer in 20 seconds, while E4B took almost 2 minutes for a slightly better one. With a graphics card, take E4B, because it's fast there too.
+- On a laptop with no graphics card, Gemma 4 E2B is the better choice.
+- In our test it gave a good answer in 20 seconds, while E4B took almost 2 minutes for a slightly better one.
+- With a graphics card, take E4B, because it's fast there too.
+- Rather not choose? [GreenCube](https://greencube.app/) makes this call for you: it checks for a graphics card and runs the version that fits.
 
 These are the two models [GreenCube](https://greencube.app/) runs. Cube 2B is built on Gemma 4 E2B and Cube 4B on Gemma 4 E4B, so we had good reason to time them properly. We added Phi-4 Mini, an older small model, for comparison.
 

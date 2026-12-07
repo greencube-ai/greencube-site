@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/ia-en-rx-5700-xt
 Published: 2026-09-22  
 Author: Hector Gras
 
-**Sí.** En un sobremesa con una AMD RX 5700 XT (8 GB) y 48 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 63–72 tokens por segundo. Más rápido de lo que lees.
+- **Sí.** En un sobremesa con una AMD RX 5700 XT (8 GB) y 48 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 63–72 tokens por segundo. Más rápido de lo que lees.
+- ¿Puede una RX 5700 XT crear imágenes con IA? Muy probablemente, pero aún no hemos cronometrado una imagen con esta tarjeta. Cuando lo hagamos, el número irá aquí.
+- ¿Puede una RX 5700 XT ejecutar Gemma 4 12B? Solo para chats cortos. La más grande, Cube 12B (Gemma 4 12B) (6,4 GB), escribía 20–36 tokens por segundo con una pregunta corta, pero cuando el chat llegó a 8.192 tokens (una conversación larga) se colgó, con la tarjeta casi llena. Por eso [GreenCube](https://greencube.app/es/) solo propone la 12B con tarjetas de 10 GB o más.
+- [GreenCube](https://greencube.app/es/) usa estos modelos: mira tu PC y elige el que le va, así que no tienes que adivinar.
 
 - **63–72** tokens por segundo con Cube 4B (Gemma 4 E4B)
 - **14×** más rápido en la tarjeta que en el procesador

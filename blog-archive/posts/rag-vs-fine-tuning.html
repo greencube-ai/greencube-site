@@ -1,4 +1,9 @@
-<div class="answer"><p>Use RAG (retrieval-augmented generation) when the model needs to know things: facts that change often, private documents, answers that must cite a source. Use fine-tuning when the model needs to behave differently: a fixed format, a consistent tone, a narrow task done the same way every time. If you're not sure which problem you have, start with plain prompts, add RAG for the knowledge gaps, and fine-tune only what's still wrong after that.</p></div>
+<div class="answer"><ul>
+<li>Use RAG (retrieval-augmented generation) when the model needs to know things: facts that change often, private documents, answers that must cite a source.</li>
+<li>Use fine-tuning when the model needs to behave differently: a fixed format, a consistent tone, a narrow task done the same way every time.</li>
+<li>Not sure which problem you have? Start with plain prompts, add RAG for the knowledge gaps, and fine-tune only what's still wrong after that.</li>
+<li>Just want a private assistant that reads your own files? You may not need a pipeline at all: a local app like GreenCube reads your PDFs and Word files on your PC directly.</li>
+</ul></div>
 
 <p>Below is what each one does, how they compare, and an afternoon's worth of measuring that tells you which you need.</p>
 
@@ -64,4 +69,4 @@
 <p>The two also combine well. In an AWS case study with Amazon Nova models, customising the model and adding RAG each improved answers, and using both together helped most, though results varied by dataset (<a href="https://aws.amazon.com/blogs/machine-learning/model-customization-rag-or-both-a-case-study-with-amazon-nova/" rel="noopener">AWS Machine Learning Blog</a>).</p>
 
 <h2>When you need neither</h2>
-<p>If what you actually want is a private assistant that reads your own files, you may not need to build a pipeline at all. Local AI apps run a ready-made model on your computer and let you hand it documents directly; <a href="/blog/how-does-local-ai-work">how local AI works</a> explains the pieces. I build one, GreenCube, so weigh my opinion with that in mind: it reads your PDFs, Word files and photos on your PC, works offline after the first download, and costs &euro;19.99 once for Windows. It won't match the big cloud models on the hardest problems, and it isn't a platform for building your own retrieval system. For a team that needs RAG over thousands of documents, the workflow above is still the way. For more on fitting long documents into a model, see <a href="/blog/context-window-llm">context windows explained</a>.</p>
+<p>If what you actually want is a private assistant that reads your own files, you may not need to build a pipeline at all. Local AI apps run a ready-made model on your computer and let you hand it documents directly; <a href="/blog/how-does-local-ai-work">how local AI works</a> explains the pieces. GreenCube is one: it reads your PDFs, Word files and photos on your PC, works offline after the first download, and costs &euro;19.99 once for Windows. It won't match the big cloud models on the hardest problems, and it isn't a platform for building your own retrieval system. For a team that needs RAG over thousands of documents, the workflow above is still the way. For more on fitting long documents into a model, see <a href="/blog/context-window-llm">context windows explained</a>.</p>

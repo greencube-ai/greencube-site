@@ -9,9 +9,9 @@ Author: Hector Gras
 - Necesitas VRAM suficiente para el modelo entero más unos 1,5 GB para la conversación y Windows.
 - Un modelo que cabe entero en la tarjeta gráfica va rápido; uno que se desborda puede ir más lento que sin usar la tarjeta, y puede colgarse.
 - Más pequeño y entero en la tarjeta gana a más grande y a medias.
-- [GreenCube](https://greencube.app/es/) lee tu tarjeta gráfica y elige un modelo que cabe con margen. 19,99 € una vez.
+- ¿Prefieres no hacer tú las cuentas? [GreenCube](https://greencube.app/es/) lee tu tarjeta gráfica y elige un modelo que cabe con margen.
 
-No lo sacamos de una ficha técnica. Lo medimos en un PC gaming real mientras construíamos [GreenCube](https://greencube.app/es/), la app que hago, y los resultados cambiaron cómo GreenCube elige el modelo.
+No lo sacamos de una ficha técnica. Lo medimos en un PC gaming real con [GreenCube](https://greencube.app/es/), y los resultados cambiaron cómo GreenCube elige el modelo.
 
 ## La prueba
 

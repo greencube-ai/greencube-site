@@ -6,7 +6,9 @@ Canonical: https://blog.greencube.app/blog/ai-on-intel-iris-xe-laptop
 Published: 2026-10-04  
 Author: Hector Gras
 
-**Yes.** On a laptop with no graphics card (Intel processor with Iris Xe graphics) and 8 GB of RAM, Cube 2B (Gemma 4 E2B) wrote 5–7 tokens a second. You read about 5, so answers come out at about reading speed.
+- **Yes.** On a laptop with no graphics card (Intel processor with Iris Xe graphics) and 8 GB of RAM, Cube 2B (Gemma 4 E2B) wrote 5–7 tokens a second. You read about 5, so answers come out at about reading speed.
+- Can an Intel Iris Xe laptop make AI pictures? No. The picture AI needs about 7 GB of memory to itself, more than an 8 GB laptop can free up. Chat and study work fine.
+- [GreenCube](https://greencube.app/) runs these models: it checks your PC and picks the one that fits, so you don't have to guess.
 
 - **5–7** tokens a second with Cube 2B (Gemma 4 E2B)
 

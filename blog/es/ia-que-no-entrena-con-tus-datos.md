@@ -9,9 +9,9 @@ Author: Hector Gras
 - La mayoría de IAs entrenan con tus chats si no lo desactivas: 5 de las 9 que comprobamos lo hacen por defecto en una cuenta personal gratis.
 - Esas 5 son ChatGPT, Perplexity, Mistral, DeepSeek y Meta AI; Gemini y Claude dependen de un ajuste.
 - Desactivar el entrenamiento ayuda, pero tus chats siguen yendo a la empresa.
-- [GreenCube](https://greencube.app/es/) funciona en tu propio PC y nunca recibe tus chats, archivos ni imágenes. 19,99 € una vez.
+- La única forma de que nadie entrene con tus chats es que no salgan de tu PC. [GreenCube](https://greencube.app/es/) funciona ahí y nunca recibe tus chats, archivos ni imágenes.
 
-Merece la pena desactivar el entrenamiento, pero eso no hace privado un chat, por motivos que explico más abajo. Yo hago [GreenCube](https://greencube.app/es/), una IA que funciona en tu propio PC, así que ten eso en cuenta al leer mi opinión. Todo lo que digo de los demás servicios sale de sus propias páginas de ayuda, enlazadas en la tabla.
+Merece la pena desactivar el entrenamiento, pero eso no hace privado un chat, por motivos que explico más abajo. Todo lo que digo de los demás servicios sale de sus propias páginas de ayuda, enlazadas en la tabla.
 
 ## Qué dice cada una (comprobado el 18 de octubre de 2026)
 

@@ -9,9 +9,9 @@ Author: Hector Gras
 - Gemma 4 E2B runs on an 8 GB laptop with no graphics card.
 - Gemma 4 E4B wants 16 GB of RAM, or any graphics card with 6 GB or more, where it's fast.
 - Gemma 4 12B needs at least 10 GB of VRAM for a real conversation.
-- [GreenCube](https://greencube.app/) runs on Gemma 4 and picks the right size for your PC, so you don't have to choose. €19.99 once.
+- [GreenCube](https://greencube.app/) runs on Gemma 4 and picks the right size for your PC, so you don't have to choose.
 
-These numbers come from our own tests. [GreenCube](https://greencube.app/), the app I build, runs on Gemma 4 (Cube 2B is built on Gemma 4 E2B and Cube 4B on Gemma 4 E4B), so we've timed these models on 10 real PCs, in September and October 2026. Gemma 4 itself is free: Google released it under the Apache 2.0 licence, which allows commercial use.
+These numbers come from our own tests. [GreenCube](https://greencube.app/) runs on Gemma 4 (Cube 2B is built on Gemma 4 E2B and Cube 4B on Gemma 4 E4B), so we've timed these models on 10 real PCs, in September and October 2026. Gemma 4 itself is free: Google released it under the Apache 2.0 licence, which allows commercial use.
 
 ## Gemma 4 requirements at a glance
 

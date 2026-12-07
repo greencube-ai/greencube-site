@@ -6,7 +6,9 @@ Canonical: https://blog.greencube.app/blog/es/ia-en-portatil-intel-iris-xe
 Published: 2026-10-04  
 Author: Hector Gras
 
-**Sí.** En un portátil sin tarjeta gráfica (procesador Intel con gráficos Iris Xe) y 8 GB de RAM, Cube 2B (Gemma 4 E2B) escribía 5–7 tokens por segundo. Más o menos a tu ritmo de lectura.
+- **Sí.** En un portátil sin tarjeta gráfica (procesador Intel con gráficos Iris Xe) y 8 GB de RAM, Cube 2B (Gemma 4 E2B) escribía 5–7 tokens por segundo. Más o menos a tu ritmo de lectura.
+- ¿Puede un portátil con Intel Iris Xe crear imágenes con IA? No. La IA de imágenes necesita unos 7 GB de memoria para ella sola, más de lo que puede liberar un portátil de 8 GB. Chatear y estudiar sí funcionan.
+- [GreenCube](https://greencube.app/es/) usa estos modelos: mira tu PC y elige el que le va, así que no tienes que adivinar.
 
 - **5–7** tokens por segundo con Cube 2B (Gemma 4 E2B)
 

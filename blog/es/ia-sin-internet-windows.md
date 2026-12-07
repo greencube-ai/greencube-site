@@ -9,9 +9,9 @@ Author: Hector Gras
 - Cualquier PC con Windows 10 u 11 y 8 GB de RAM puede usar un chatbot de IA sin internet; con 16 GB o una tarjeta gráfica gaming va cómodo.
 - Descargas la app y el modelo una vez; después funciona con el wifi apagado.
 - En los 10 PCs con Windows que medimos, la velocidad fue de leer a tu ritmo en un portátil de 8 GB a muchas veces más rápido en un PC gaming.
-- Las apps gratis te dejan elegir el modelo; [GreenCube](https://greencube.app/es/) lo elige por ti. 19,99 € una vez.
+- Las apps gratis te dejan elegir el modelo. ¿Prefieres no adivinar qué puede mover tu PC? [GreenCube](https://greencube.app/es/) lo comprueba y elige el modelo por ti.
 
-Yo hago [GreenCube](https://greencube.app/es/), una de las apps de abajo, así que ten eso en cuenta al leer mi opinión. Todas las velocidades de aquí son de GreenCube, porque es con lo que hacemos las pruebas; las otras apps se comparan según lo que dicen sus propias webs.
+Todas las velocidades de aquí son de [GreenCube](https://greencube.app/es/), porque es con lo que hacemos las pruebas; las otras apps se comparan según lo que dicen sus propias webs.
 
 ## Qué necesita tu PC con Windows
 

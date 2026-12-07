@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/ia-portatil-sin-tarjeta-grafica
 Published: 2026-10-18  
 Author: Hector Gras
 
-Sí, puedes usar IA en un portátil sin tarjeta gráfica, y un portátil de 16 GB escribe más rápido de lo que lees. Los gráficos Intel integrados en el chip apenas ayudan al chatear, ayudan un poco al leer textos largos y ayudan mucho con las imágenes, que salieron más de 4 veces más rápido.
+- Sí, puedes usar IA en un portátil sin tarjeta gráfica, y un portátil de 16 GB escribe más rápido de lo que lees.
+- Los gráficos Intel integrados en el chip apenas ayudan al chatear y ayudan un poco al leer textos largos.
+- Ayudan mucho con las imágenes, que salieron más de 4 veces más rápido.
+- ¿No sabes qué va más rápido en tu portátil? [GreenCube](https://greencube.app/es/) lo prueba y usa lo que gane, así que no tienes que adivinarlo por las especificaciones.
 
 Queríamos saber si merece la pena usar para la IA los gráficos que lleva integrados casi cualquier portátil, así que hicimos las mismas tareas con el procesador y con los gráficos Intel de un portátil normal.
 

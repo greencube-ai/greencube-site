@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/ia-sin-internet-para-estudiantes
 Published: 2026-10-18  
 Author: Hector Gras
 
-Sí, una IA en tu propio portátil sirve para estudiar con el wifi apagado. Responde preguntas sobre tus PDFs, hace guías de estudio y tarjetas, y te explica las cosas paso a paso, todo dentro de tu ordenador. Lo que cambia de un portátil a otro es la velocidad, y la hemos medido: más o menos tu ritmo de lectura en un portátil de 8 GB, muchas veces más rápido en un PC gaming. Lo único que no puede hacer sin conexión es todo lo que dependa de las noticias de hoy.
+- Sí, una IA en tu propio portátil sirve para estudiar con el wifi apagado.
+- Responde preguntas sobre tus PDFs, hace guías de estudio y tarjetas, y te explica las cosas paso a paso, todo dentro de tu ordenador.
+- Lo que cambia de un portátil a otro es la velocidad, y la hemos medido: más o menos tu ritmo de lectura en un portátil de 8 GB, muchas veces más rápido en un PC gaming. Lo único que no puede hacer sin conexión es lo que dependa de las noticias de hoy.
+- ¿Estudias en el tren o en una biblioteca con mal wifi? [GreenCube](https://greencube.app/es/) es una IA así: elige el modelo que puede mover tu portátil y funciona sin conexión.
 
-Yo hago una de estas apps, [GreenCube](https://greencube.app/es/), y los tiempos de abajo salen de ella, así que ten eso en cuenta al leer mi opinión. Donde no hemos cronometrado algo en una máquina, la tabla lo dice en vez de inventárselo.
+Los tiempos de abajo salen de [GreenCube](https://greencube.app/es/), una de estas apps. Donde no hemos cronometrado algo en una máquina, la tabla lo dice en vez de inventárselo.
 
 ## Qué puedes hacer sin internet, y cuánto tarda
 

@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/ai-on-rtx-5060
 Published: 2026-10-01  
 Author: Hector Gras
 
-**Yes.** On a desktop with an NVIDIA RTX 5060 (8 GB) and 32 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 56 tokens a second. You read about 5, so answers come out faster than you can read them.
+- **Yes.** On a desktop with an NVIDIA RTX 5060 (8 GB) and 32 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 56 tokens a second. You read about 5, so answers come out faster than you can read them.
+- Can an RTX 5060 make AI pictures? Very likely, but we haven't timed a picture on this card yet. When we do, the number goes here.
+- Can an RTX 5060 run Gemma 4 12B? Not comfortably. [GreenCube](https://greencube.app/) suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 8. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
+- [GreenCube](https://greencube.app/) runs these models: it checks your PC and picks the one that fits, so you don't have to guess.
 
 - **56** tokens a second with Cube 4B (Gemma 4 E4B)
 - **4.6×** faster on the card than on the processor

@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/ai-on-rx-6600
 Published: 2026-10-09  
 Author: Hector Gras
 
-**Yes.** On a desktop with an AMD RX 6600 (8 GB) and 16 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 42–44 tokens a second. You read about 5, so answers come out faster than you can read them.
+- **Yes.** On a desktop with an AMD RX 6600 (8 GB) and 16 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 42–44 tokens a second. You read about 5, so answers come out faster than you can read them.
+- Can an RX 6600 make AI pictures? Yes. One picture (512×512) took 59 s on the graphics card.
+- Can an RX 6600 run Gemma 4 12B? Not comfortably. [GreenCube](https://greencube.app/) suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 8. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
+- [GreenCube](https://greencube.app/) runs these models: it checks your PC and picks the one that fits, so you don't have to guess.
 
 - **42–44** tokens a second with Cube 4B (Gemma 4 E4B)
 - **6.1×** faster on the card than on the processor

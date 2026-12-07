@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/ai-to-write-whatsapp-messages
 Published: 2026-12-06  
 Author: Hector Gras
 
-To have an AI write a WhatsApp message, you have four safe options: WhatsApp's own Private Writing Help in the phone app, the AI in your phone's keyboard, copying from a chatbot, or an app on your PC. [GreenCube](https://greencube.app/), which I make, does the last one on Windows: you say who and what, it writes the message, opens WhatsApp with it already typed, and you press Enter. Avoid bots that log in to your WhatsApp to send for you: WhatsApp bans numbers that are automated that way.
+- To have an AI write a WhatsApp message, you have four safe options: WhatsApp's own Private Writing Help in the phone app, the AI in your phone's keyboard, copying from a chatbot, or an app on your PC.
+- Avoid bots that log in to your WhatsApp to send for you: WhatsApp bans numbers that are automated that way.
+- The safe options all leave the final send to you.
+- Writing from your PC? [GreenCube](https://greencube.app/) does it on Windows: you say who and what, it writes the message, opens WhatsApp with it already typed, and you press Enter.
 
 Some messages are easy. Others take ten minutes: telling your landlord the heating is broken again without sounding rude, cancelling on a friend, writing to a teacher in a language you don't speak well. That's where an AI helps. The question is which one, because a WhatsApp chat is about as personal as data gets.
 

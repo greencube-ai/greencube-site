@@ -64,7 +64,7 @@ This is from each app's own privacy page or docs, summarised in their words. We 
 
 ### You're on Windows and don't want to choose models
 
-This is the person I built [GreenCube](https://greencube.app/) for. It looks at your graphics card and memory and downloads the AI that fits, so there's nothing to pick. It reads PDFs and photos, makes flashcards and study guides, and generates pictures, for €19.99 once. If you'd rather not pay and don't mind choosing a model from a list, LM Studio, Jan and [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) are free desktop apps. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+This is the person [GreenCube](https://greencube.app/) is for. It looks at your graphics card and memory and downloads the AI that fits, so there's nothing to pick. It reads PDFs and photos, makes flashcards and study guides, and generates pictures, for €19.99 once. If you'd rather not pay and don't mind choosing a model from a list, LM Studio, Jan and [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) are free desktop apps. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ### You're on a Mac
 

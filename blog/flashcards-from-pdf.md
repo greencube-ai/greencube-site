@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/flashcards-from-pdf
 Published: 2026-08-22 · Updated: 2026-10-19  
 Author: Hector Gras
 
-Yes, you can make AI flashcards from a PDF offline, in about 5 minutes per chapter on a normal laptop. We gave [GreenCube](https://greencube.app/) two long chapters and asked for exam flashcards, and each came back with 18 cards and a study guide. Then we checked all 36 cards one by one against the original text. Most were right, but not all, and the mistakes bunched up exactly where one chapter jumps between periods.
+- Yes, you can make AI flashcards from a PDF offline, in about 5 minutes per chapter on a normal laptop.
+- We gave [GreenCube](https://greencube.app/) two long chapters and asked for exam flashcards; each came back with 18 cards and a study guide, made on the laptop with nothing uploaded.
+- Then we checked all 36 cards one by one against the original text.
+- Most were right, but not all, and the mistakes bunched up exactly where one chapter jumps between periods.
 
-[GreenCube](https://greencube.app/) is the app I build, so weigh my opinion with that in mind. Below are the results, the cards it got wrong, and the free alternatives.
+Below are the results, the cards it got wrong, and the free alternatives.
 
 ## The test
 

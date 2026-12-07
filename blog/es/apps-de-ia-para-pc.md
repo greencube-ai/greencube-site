@@ -9,9 +9,9 @@ Author: Hector Gras
 - Las apps de IA para Windows son de dos tipos: de la nube y locales.
 - Las de la nube (ChatGPT, Claude, Gemini, Perplexity, Copilot) tienen los modelos más potentes, pero necesitan internet y tus chats van a la empresa.
 - Las locales (LM Studio, Jan, GPT4All, [GreenCube](https://greencube.app/es/)) ejecutan la IA en tu propio PC: funcionan sin internet, no tienen límites de uso y tus chats se quedan en tu máquina.
-- [GreenCube](https://greencube.app/es/) es la local que no hay que configurar: elige la IA para tu PC, 19,99 € una vez.
+- ¿Quieres una local sin configurar nada? [GreenCube](https://greencube.app/es/) elige la IA que le va a tu PC y la pone a funcionar ahí.
 
-Yo hago [GreenCube](https://greencube.app/es/), una de las apps locales, así que ten eso en cuenta con mi opinión. La última en llegar al lado de la nube es Gemini, que Google lanzó para Windows el 10 de septiembre de 2026.
+La última en llegar al lado de la nube es Gemini, que Google lanzó para Windows el 10 de septiembre de 2026.
 
 ## Apps de IA en la nube para Windows
 

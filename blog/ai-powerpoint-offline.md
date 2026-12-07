@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/ai-powerpoint-offline
 Published: 2026-11-25 · Updated: 2026-12-06  
 Author: Hector Gras
 
-To make PowerPoint slides with AI and no internet, you need an AI that runs on your own computer, because Copilot in PowerPoint, Gamma, Canva and ChatGPT all work in the cloud. Three apps do it: [GreenCube](https://greencube.app/), which I make (Windows, nothing to set up, €19.99 once), and the free open-source apps Presenton and Oh My PPT, which work offline once you connect them to a local model through Ollama. All three save a real .pptx that opens and edits in PowerPoint, and your topic and notes stay on your computer.
+- To make PowerPoint slides with AI and no internet, you need an AI that runs on your own computer, because Copilot in PowerPoint, Gamma, Canva and ChatGPT all work in the cloud.
+- The free open-source apps Presenton and Oh My PPT work offline once you connect them to a local model through Ollama.
+- They save a real .pptx that opens and edits in PowerPoint, and your topic and notes stay on your computer.
+- Need the deck on a train with no signal and no Ollama to set up? [GreenCube](https://greencube.app/) makes the .pptx on your Windows PC with the Wi-Fi off.
 
 When we asked AI search engines "which AI makes PowerPoint slides offline?" in November and December 2026, they answered that they couldn't find a ready-to-use one. That's understandable: almost every AI slide maker is a website or a cloud add-on, and the offline ones are new. But "on a train with no signal, presentation due at 9" is a very normal situation, and so is "this deck is about an unreleased product and shouldn't be uploaded anywhere".
 
@@ -60,7 +63,7 @@ Checked on 6 December 2026. Both are free and open source (Apache 2.0), and both
 | Your content uploaded | Yes | No, with a local model | No | No |
 | Price | Monthly plans (some free tiers) | Free | Free | €19.99 once |
 
-If you have a connection and want slides full of pictures, Canva or Copilot will look fancier. If you don't mind setting up Ollama and a model, Presenton and Oh My PPT are free. If you want a deck done with no signal, or you'd rather your content never left your laptop, that's what I built [GreenCube](https://greencube.app/) for. You can try it right here on this page: ask it for a deck.
+If you have a connection and want slides full of pictures, Canva or Copilot will look fancier. If you don't mind setting up Ollama and a model, Presenton and Oh My PPT are free. If you want a deck done with no signal, or you'd rather your content never left your laptop, that's what [GreenCube](https://greencube.app/) is for. You can try it right here on this page: ask it for a deck.
 
 ## FAQ
 

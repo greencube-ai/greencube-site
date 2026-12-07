@@ -9,9 +9,9 @@ Author: Hector Gras
 - Ollama es de código abierto y está pensado para programadores: línea de comandos, API local y una ventana de chat sencilla.
 - LM Studio es una app de escritorio gratis, de código cerrado, con chat completo, buscador de modelos y servidor local.
 - La velocidad depende de tu hardware y de si el modelo cabe en la tarjeta gráfica, no de cuál de los dos elijas.
-- ¿No quieres elegir modelos? [GreenCube](https://greencube.app/es/) mira tu PC y elige uno que quepa. Windows, 19,99 € una vez.
+- ¿No quieres elegir modelos? [GreenCube](https://greencube.app/es/) mira tu PC con Windows y elige uno que quepa, así que no hay nada que comparar ni configurar.
 
-Los datos de abajo salen de la web, la documentación y la página de privacidad de cada app, comprobadas el 21 y el 23 de octubre de 2026. Yo hago [GreenCube](https://greencube.app/es/), que aparece al final como tercera opción, así que ten eso en cuenta con mi opinión.
+Los datos de abajo salen de la web, la documentación y la página de privacidad de cada app, comprobadas el 21 y el 23 de octubre de 2026.
 
 ## Ollama frente a LM Studio, uno al lado del otro
 

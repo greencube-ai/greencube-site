@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/alternativas-a-claude-cowork
 Published: 2026-11-25  
 Author: Hector Gras
 
-Si quieres un agente que haga tareas largas de oficina con tus archivos, tu email y la web, y no te importa que el trabajo se haga en la nube de una empresa, Claude con Cowork y ChatGPT Work son las opciones más potentes. Si lo que tienes de verdad es ordenar carpetas, encontrar archivos y despachar el email, y prefieres que tus documentos se queden en tu ordenador, un asistente que funciona en tu PC lo hace sin la nube. [GreenCube](https://greencube.app/es/) es uno. Lo hago yo, así que valora mi opinión con eso en mente.
+- Para un agente que haga tareas largas de oficina con tus archivos, tu email y la web, Claude con Cowork y ChatGPT Work son las opciones más potentes.
+- Los dos hacen el trabajo en la nube de una empresa, así que tus documentos van allí.
+- Si lo que tienes de verdad es ordenar carpetas, encontrar archivos y despachar el email, un asistente que funciona en tu PC lo hace sin la nube.
+- [GreenCube](https://greencube.app/es/) es uno: ordena tus carpetas, encuentra archivos por su nombre y despacha el email en tu propio ordenador, así que los documentos se quedan ahí.
 
 Cowork empezó como el "compañero de trabajo con IA" de Anthropic para tareas que no son programar: le señalas una carpeta, describes el resultado que quieres y lee, ordena, renombra y escribe archivos por ti. Anthropic dice ahora que "Claude Cowork is now just Claude": las mismas capacidades forman parte de la app normal de Claude en los planes Pro, Max y Ultra ([Anthropic](https://claude.com/product/cowork)).
 

@@ -6,10 +6,10 @@ Canonical: https://blog.greencube.app/blog/chatgpt-offline
 Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-- [GreenCube](https://greencube.app/) is an AI that runs on your own PC, so it works with no internet: on a plane, somewhere remote, or when the Wi-Fi drops.
-- It chats, writes and answers questions, makes slides and reads your PDFs, and nothing goes online. €19.99 once, for Windows.
-- ChatGPT itself can't work offline: every message goes to OpenAI's servers.
-- Prefer free? LM Studio, Jan and Ollama also run offline if you set up a model yourself.
+- ChatGPT can't work offline: every message goes to OpenAI's servers.
+- An AI that runs on your own PC does work with no internet: on a plane, somewhere remote, or when the Wi-Fi drops.
+- Prefer free? LM Studio, Jan and Ollama run offline if you set up a model yourself.
+- And with nothing to set up? [GreenCube](https://greencube.app/) picks the AI that fits your Windows PC, then chats, makes slides and reads your PDFs with the Wi-Fi off.
 
 ## Why ChatGPT needs internet
 
@@ -19,7 +19,7 @@ The ChatGPT apps are a window onto OpenAI's servers, not a copy of the AI. The m
 
 ### GreenCube
 
-[GreenCube](https://greencube.app/) is the app I make, for people who want an offline AI without any setup. You install it, it picks the right AI for your PC, and from then on it works with the Wi-Fi off: chat, slides, flashcards, quizzes, images, and your PDFs and photos. Your chats stay on your computer. It's for Windows and costs €19.99 once; you sign in once to activate it.
+[GreenCube](https://greencube.app/) is for people who want an offline AI without any setup. You install it, it picks the right AI for your PC, and from then on it works with the Wi-Fi off: chat, slides, flashcards, quizzes, images, and your PDFs and photos. Your chats stay on your computer. It's for Windows and costs €19.99 once; you sign in once to activate it.
 
 ### Free local AI apps
 

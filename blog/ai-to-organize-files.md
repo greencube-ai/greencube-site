@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/ai-to-organize-files
 Published: 2026-11-25  
 Author: Hector Gras
 
-An AI can tidy your Downloads or Desktop for you, and the safe way to let it is simple: it should show you the plan before anything moves, never delete or overwrite a file, and be able to put everything back with one click. Cloud agents can do it, but your files pass through their servers. Apps that run on your own PC, like [GreenCube](https://greencube.app/) (which I make), do it without anything leaving your computer.
+- An AI can tidy your Downloads or Desktop for you.
+- The safe way: it shows you the plan before anything moves, never deletes or overwrites a file, and can put everything back with one click.
+- Cloud agents can do it, but your files pass through their servers.
+- Want the tidy-up without uploading your files? Apps that run on your own PC, like [GreenCube](https://greencube.app/), sort them where they are and show the plan first.
 
 Most of us have a Downloads folder that's a few hundred files deep: PDFs from three years ago, five copies of the same installer, screenshots, a CV called "CV_final_FINAL2.docx". Sorting it by hand takes an afternoon nobody has. This is exactly the kind of boring job an AI should take off your hands. The question is how much you trust it with your files.
 

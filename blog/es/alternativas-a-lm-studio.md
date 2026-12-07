@@ -9,9 +9,9 @@ Author: Hector Gras
 - Si buscas código abierto, Jan es el sustituto más cercano de LM Studio (Apache 2.0, en Windows, Mac y Linux), y Ollama (MIT) es el otro grande.
 - En un Mac Intel, Ollama es el que todavía lista soporte para Intel en su documentación.
 - En el móvil, prueba PocketPal AI o Atomic Chat.
-- ¿Quieres que elija el modelo por ti? [GreenCube](https://greencube.app/es/) mira tu PC y descarga la IA que le va. Windows, 19,99 € una vez.
+- ¿Cansado de la lista de modelos de LM Studio? [GreenCube](https://greencube.app/es/) mira tu PC con Windows y descarga la IA que le va, así que no hay nada que elegir.
 
-Yo hago [GreenCube](https://greencube.app/es/), una de las nueve, así que ten eso en cuenta con mi opinión; no las he ordenado de mejor a peor. Los datos salen de la web, la documentación o la página de GitHub de cada app, leídas el 21 de octubre de 2026, y el 23 de octubre volvimos a comprobar la compatibilidad con Mac en las páginas de instalación de Jan y de Ollama. "No lo dice" significa que las páginas de esa app no lo indican. No hemos comparado el rendimiento de estas apps entre sí.
+Las nueve no están ordenadas de mejor a peor. Los datos salen de la web, la documentación o la página de GitHub de cada app, leídas el 21 de octubre de 2026, y el 23 de octubre volvimos a comprobar la compatibilidad con Mac en las páginas de instalación de Jan y de Ollama. "No lo dice" significa que las páginas de esa app no lo indican. No hemos comparado el rendimiento de estas apps entre sí.
 
 ## Por qué la gente busca una alternativa a LM Studio
 
@@ -37,7 +37,7 @@ PocketPal AI (iPhone y Android, MIT) y Atomic Chat (iPhone y Android, Apache 2.0
 
 ### Usas Windows y no quieres elegir modelos
 
-Este es el caso para el que hice [GreenCube](https://greencube.app/es/). Lee tu tarjeta gráfica y tu RAM y descarga la IA que encaja, y luego chatea, lee PDF y fotos, hace tarjetas de estudio y genera imágenes, sin internet. Cuesta 19,99 € una vez y funciona en Windows 10 y 11. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+Este es el caso para el que está hecho [GreenCube](https://greencube.app/es/). Lee tu tarjeta gráfica y tu RAM y descarga la IA que encaja, y luego chatea, lee PDF y fotos, hace tarjetas de estudio y genera imágenes, sin internet. Cuesta 19,99 € una vez y funciona en Windows 10 y 11. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## Las 9 alternativas, una al lado de otra
 

@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/gemma-4-e2b-vs-e4b
 Published: 2026-10-18  
 Author: Hector Gras
 
-En un portátil sin tarjeta gráfica, Gemma 4 E2B es la mejor opción: en nuestra prueba dio una buena respuesta en 20 segundos, mientras que E4B tardó casi 2 minutos en dar una algo mejor. Con tarjeta gráfica, quédate con E4B, porque ahí también va rápido.
+- En un portátil sin tarjeta gráfica, Gemma 4 E2B es la mejor opción.
+- En nuestra prueba dio una buena respuesta en 20 segundos, mientras que E4B tardó casi 2 minutos en dar una algo mejor.
+- Con tarjeta gráfica, quédate con E4B, porque ahí también va rápido.
+- ¿Prefieres no elegir? [GreenCube](https://greencube.app/es/) decide por ti: mira si hay tarjeta gráfica y usa la versión que le va.
 
 Estos son los dos modelos que usa [GreenCube](https://greencube.app/es/). Cube 2B está basado en Gemma 4 E2B y Cube 4B en Gemma 4 E4B, así que teníamos buenos motivos para cronometrarlos bien. Añadimos Phi-4 Mini, un modelo pequeño más antiguo, para comparar.
 

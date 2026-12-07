@@ -9,7 +9,7 @@ Author: Hector Gras
 - Sí, puedes usar IA con 8 GB de RAM, despacio: una IA pequeña escribe más o menos a la velocidad a la que lees.
 - Una respuesta completa tarda de 30 a 40 segundos.
 - El problema de verdad es la memoria libre, así que cierra antes las demás apps.
-- [GreenCube](https://greencube.app/es/) elige una IA pequeña para un portátil de 8 GB y funciona sin internet y sin límites. 19,99 € una vez.
+- ¿No sabes qué modelo cabe en 8 GB? [GreenCube](https://greencube.app/es/) elige una IA pequeña para tu portátil y funciona sin internet y sin límites.
 
 Lo probamos en el PC más flojo que hemos medido, porque "¿funcionará en mi portátil viejo?" es una de las primeras preguntas que se hace la gente sobre la IA local. Funciona. Así es como va.
 

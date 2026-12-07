@@ -6,7 +6,10 @@ Canonical: https://blog.greencube.app/blog/ai-on-rx-5700-xt
 Published: 2026-09-22  
 Author: Hector Gras
 
-**Yes.** On a desktop with an AMD RX 5700 XT (8 GB) and 48 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 63–72 tokens a second. You read about 5, so answers come out faster than you can read them.
+- **Yes.** On a desktop with an AMD RX 5700 XT (8 GB) and 48 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 63–72 tokens a second. You read about 5, so answers come out faster than you can read them.
+- Can an RX 5700 XT make AI pictures? Very likely, but we haven't timed a picture on this card yet. When we do, the number goes here.
+- Can an RX 5700 XT run Gemma 4 12B? Only for short chats. The bigger Cube 12B (Gemma 4 12B) (6.4 GB) wrote 20–36 tokens a second on a short question, but once the chat reached 8,192 tokens (a long conversation) it crashed, with the card almost full. That is why [GreenCube](https://greencube.app/) only suggests the 12B on cards with 10 GB or more.
+- [GreenCube](https://greencube.app/) runs these models: it checks your PC and picks the one that fits, so you don't have to guess.
 
 - **63–72** tokens a second with Cube 4B (Gemma 4 E4B)
 - **14×** faster on the card than on the processor

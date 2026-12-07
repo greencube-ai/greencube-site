@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/alternativas-a-notebooklm
 Published: 2026-10-23  
 Author: Hector Gras
 
-Es difícil superar a NotebookLM gratis: hasta 50 fuentes por cuaderno, respuestas que citan tus apuntes y nada de entrenar con lo que subes salvo que envíes valoraciones. Merece la pena buscar otra cosa si te topas con sus límites, si no quieres tus apuntes en los servidores de Google o si estudias sin internet. Entonces tus opciones son una IA en tu propio PC ([GreenCube](https://greencube.app/es/), o AnythingLLM, que es gratis), Open Notebook, de código abierto, o herramientas de PDF que citan la página, como Humata y el AI Assistant de Adobe Acrobat.
+- Es difícil superar a NotebookLM gratis: hasta 50 fuentes por cuaderno, respuestas que citan tus apuntes y nada de entrenar con lo que subes salvo que envíes valoraciones.
+- Merece la pena buscar otra cosa si te topas con sus límites, si no quieres tus apuntes en los servidores de Google o si estudias sin internet.
+- Entonces tus opciones son Open Notebook, de código abierto, herramientas de PDF que citan la página como Humata y el AI Assistant de Adobe Acrobat, o una IA en tu propio PC como AnythingLLM, que es gratis.
+- ¿Quieres tus apuntes fuera de los servidores de Google sin configurar nada? [GreenCube](https://greencube.app/es/) lee tus PDF y fotos en tu propio PC y te hace flashcards y tests con ellos, incluso sin internet.
 
-Yo hago [GreenCube](https://greencube.app/es/), así que ten eso en cuenta al leer mi opinión. Abajo me he ceñido a lo que dicen las propias páginas de cada herramienta, más lo que medimos nosotros.
+Abajo me he ceñido a lo que dicen las propias páginas de cada herramienta, más lo que medimos nosotros.
 
 ## Qué hace bien NotebookLM, y por qué la gente se cambia
 

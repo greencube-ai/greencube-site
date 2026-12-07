@@ -9,7 +9,7 @@ Author: Hector Gras
 - Con una tarjeta gráfica decente, una IA local hace una imagen en medio minuto más o menos.
 - En un portátil normal de 16 GB tarda de 2 a 3 minutos.
 - En un portátil de 8 GB no funciona: la IA de imágenes necesita unos 7 GB libres.
-- [GreenCube](https://greencube.app/es/) hace imágenes sin internet en PCs con 12 GB de RAM o más, y comprueba antes que haya sitio. 19,99 € una vez.
+- [GreenCube](https://greencube.app/es/) hace imágenes sin internet en PCs con 12 GB de RAM o más, y comprueba antes que haya sitio, así que no se sube nada de lo que creas.
 
 Cronometramos la misma imagen en tres tipos de PC, y la diferencia es mayor de lo que casi todo el mundo espera: de 28 segundos a más de 11 minutos.
 

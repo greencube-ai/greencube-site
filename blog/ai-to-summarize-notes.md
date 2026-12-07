@@ -9,9 +9,9 @@ Author: Hector Gras
 - NotebookLM is free, cites where each sentence comes from and doesn't train on your notes, but you upload them to Google.
 - Free ChatGPT and Gemini are fine for a quick summary, but they cap your files and train on uploads unless you switch it off.
 - If your notes shouldn't leave your computer, you need an AI that runs on your own PC.
-- [GreenCube](https://greencube.app/) does that: on a normal laptop, about 15 minutes for a whole chapter and 15 seconds per question, with no file limits. €19.99 once.
+- [GreenCube](https://greencube.app/) does that: on a normal laptop, about 15 minutes for a whole chapter and 15 seconds per question, with no file limits, and your notes never leave the laptop.
 
-I build one of those, [GreenCube](https://greencube.app/), so weigh my opinion with that in mind. We measured how long it takes on a normal laptop: about 15 minutes for a whole chapter, and about 15 seconds for a single question.
+[GreenCube](https://greencube.app/) is one of those. We measured how long it takes on a normal laptop: about 15 minutes for a whole chapter, and about 15 seconds for a single question.
 
 ## The options, from their own help pages (October 2026)
 

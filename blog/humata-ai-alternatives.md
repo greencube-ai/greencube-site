@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/humata-ai-alternatives
 Published: 2026-08-01 · Updated: 2026-11-30  
 Author: Hector Gras
 
-If you're happy to upload your PDFs, the best free swap for Humata is NotebookLM. If you'd rather they never left your computer, use an app that runs the AI on your own PC. Humata's free plan stops at 60 pages a month, and Expert costs $9.99 a month after that. NotebookLM is free, takes up to 50 sources per notebook and shows where each answer comes from. Local apps ([GreenCube](https://greencube.app/) for €19.99 once, or the free LM Studio, Jan, GPT4All and AnythingLLM) read PDFs on your PC with no page limit.
+- Humata's free plan stops at 60 pages a month, and Expert costs $9.99 a month after that.
+- If you're happy to upload your PDFs, the best free swap is NotebookLM: it takes up to 50 sources per notebook and shows where each answer comes from.
+- If you'd rather they never left your computer, the free LM Studio, Jan, GPT4All and AnythingLLM run the AI on your own PC.
+- Running out of pages every month? [GreenCube](https://greencube.app/) reads your PDFs on your PC with no page limit and no model to set up.
 
-I build [GreenCube](https://greencube.app/), one of the local apps on this list, so weigh my opinion with that in mind. That's also why the table below sticks to facts you can check on each tool's own pages, and why we haven't ranked them.
+The table below sticks to facts you can check on each tool's own pages, and we haven't ranked them.
 
 ## What Humata is, and why people look for alternatives
 
