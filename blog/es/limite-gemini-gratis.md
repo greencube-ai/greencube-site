@@ -9,9 +9,9 @@ Author: Hector Gras
 - Ya no hay un número fijo de preguntas: desde mayo de 2026, Gemini gratis mide cuánto cálculo gasta cada una.
 - Tu cupo se recarga cada 5 horas, hasta un tope semanal. Los chats largos, los PDFs grandes, Deep Research y las imágenes lo gastan antes.
 - El plan gratis lee unas 50 páginas a la vez; Google AI Pro lee unas 1.500, por 19,99 $ al mes en EE. UU.
-- [GreenCube](https://greencube.app/es/), que hago yo, funciona en tu propio PC sin límites de uso, por 19,99 € un solo pago.
+- ¿Te topas con el tope semanal? Una IA que funciona en tu propio PC no tiene contador, porque nada se calcula en los servidores de Google. [GreenCube](https://greencube.app/es/) es una.
 
-Yo hago [GreenCube](https://greencube.app/es/), una IA que funciona en tu propio PC, así que no soy neutral en esto de los límites. Todo lo que cuento de Gemini sale de las páginas de ayuda de la propia Google, leídas el 7 de diciembre de 2026 y enlazadas donde las uso.
+Todo lo que cuento de Gemini sale de las páginas de ayuda de la propia Google, leídas el 7 de diciembre de 2026 y enlazadas donde las uso.
 
 ## Qué cambió en mayo de 2026
 

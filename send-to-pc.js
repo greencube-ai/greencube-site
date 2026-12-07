@@ -145,7 +145,8 @@
   // returns true when the link was handed off (shared, copied, sent)
   const sendToPC = async (link) => {
     let url = typeof link === 'string' ? link : T.url;  // it is also used as a click listener
-    try { const u = new URL(url); if (!u.searchParams.has('src')) u.searchParams.set('src', 'send-pc'); url = u.href; } catch (e) {}
+    // keep where the visitor came from (a partner link like ?src=jack must survive the phone-to-PC hop); else tag send-pc
+    try { const u = new URL(url); if (!u.searchParams.has('src')) u.searchParams.set('src', (window.GC_SRC && window.GC_SRC.src) || 'send-pc'); url = u.href; } catch (e) {}
     mark('send-pc');  // src=send-pc: a visit or a sale that came through the phone shows in the trails and in Stripe
     return T.hi ? openCard(url) : share(url);
   };

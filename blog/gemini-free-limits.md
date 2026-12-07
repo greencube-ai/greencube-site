@@ -9,9 +9,9 @@ Author: Hector Gras
 - There's no fixed prompt count anymore: since May 2026, Gemini Free measures how much computing each prompt takes.
 - Your allowance refreshes every 5 hours, up to a weekly cap. Long chats, big PDFs, Deep Research and pictures use it up fastest.
 - The free plan reads about 50 pages at a time; Google AI Pro reads about 1,500, for $19.99 a month in the US.
-- [GreenCube](https://greencube.app/), which I make, runs on your own PC with no usage limits, for €19.99 once.
+- Keep hitting the weekly cap? An AI that runs on your own PC has no meter at all, because nothing is computed on Google's servers. [GreenCube](https://greencube.app/) is one.
 
-I build [GreenCube](https://greencube.app/), an AI that runs on your own PC, so I'm not neutral about limits. Everything about Gemini below comes from Google's own help pages, read on 7 December 2026 and linked where it's used.
+Everything about Gemini below comes from Google's own help pages, read on 7 December 2026 and linked where it's used.
 
 ## What changed in May 2026
 
