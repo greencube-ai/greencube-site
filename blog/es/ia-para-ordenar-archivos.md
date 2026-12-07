@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/ia-para-ordenar-archivos
 Published: 2026-11-25  
 Author: Hector Gras
 
-Una IA puede ordenarte las Descargas o el Escritorio, y la forma segura de dejarla es sencilla: debe enseñarte el plan antes de mover nada, no borrar ni sobrescribir nunca un archivo y poder dejarlo todo como estaba con un clic. Los agentes en la nube pueden hacerlo, pero tus archivos pasan por sus servidores. Las apps que funcionan en tu propio PC, como GreenCube (que hago yo), lo hacen sin que nada salga de tu ordenador.
+Una IA puede ordenarte las Descargas o el Escritorio, y la forma segura de dejarla es sencilla: debe enseñarte el plan antes de mover nada, no borrar ni sobrescribir nunca un archivo y poder dejarlo todo como estaba con un clic. Los agentes en la nube pueden hacerlo, pero tus archivos pasan por sus servidores. Las apps que funcionan en tu propio PC, como [GreenCube](https://greencube.app/es/) (que hago yo), lo hacen sin que nada salga de tu ordenador.
 
 Casi todos tenemos una carpeta de Descargas con cientos de archivos: PDF de hace tres años, cinco copias del mismo instalador, capturas de pantalla, un CV llamado "CV_final_DEFINITIVO2.docx". Ordenarla a mano lleva una tarde que nadie tiene. Es justo el tipo de tarea aburrida que una IA debería quitarte de encima. La pregunta es cuánto te fías de ella con tus archivos.
 
@@ -24,22 +24,22 @@ Si una herramienta no puede prometer las cinco, pruébala primero con una copia 
 
 ## Cómo ordena GreenCube una carpeta
 
-En GreenCube solo tienes que pedirlo: «ordena mis Descargas», «ordena mi escritorio», o con tus palabras, como «arregla el caos de cosas que me descargo». Esto es lo que pasa:
+En [GreenCube](https://greencube.app/es/) solo tienes que pedirlo: «ordena mis Descargas», «ordena mi escritorio», o con tus palabras, como «arregla el caos de cosas que me descargo». Esto es lo que pasa:
 
 - Lee la carpeta y te enseña un plan en una tarjeta: cuántos archivos van a qué carpetas nuevas, qué archivos son copias y qué instaladores parecen viejos.
 - No se mueve nada hasta que pulsas el botón. También puedes decir «vale, hazlo» en el chat.
 - Los archivos se colocan por tipo en carpetas como Documentos (aquí van los PDF y los Word), Imágenes, Hojas de cálculo, Presentaciones, Vídeos, Música, Comprimidos e Instaladores. Ordena por tipo, no por fecha.
-- Las copias y los instaladores viejos van a sus propias carpetas, para que los revises y los borres tú si quieres. GreenCube nunca borra nada.
+- Las copias y los instaladores viejos van a sus propias carpetas, para que los revises y los borres tú si quieres. [GreenCube](https://greencube.app/es/) nunca borra nada.
 - Ningún archivo se sobrescribe, y solo mueve los archivos que están sueltos en esa carpeta, nunca lo que hay dentro de las carpetas que ya existen.
 - Cada movimiento queda apuntado en una pequeña nota dentro de la carpeta, así que Deshacer (o simplemente decir «deshazlo») devuelve cada archivo a su sitio.
 
-Hay un detalle que importa más de lo que parece: quien mueve los archivos es el propio código de GreenCube, no la IA. La IA entiende lo que pediste; la app hace el plan y mueve los archivos con reglas fijas. Así que un archivo no puede desaparecer porque a una IA se le ocurriera algo creativo.
+Hay un detalle que importa más de lo que parece: quien mueve los archivos es el propio código de [GreenCube](https://greencube.app/es/), no la IA. La IA entiende lo que pediste; la app hace el plan y mueve los archivos con reglas fijas. Así que un archivo no puede desaparecer porque a una IA se le ocurriera algo creativo.
 
 Todo pasa en tu PC. Ordenar funciona con el wifi apagado, y ninguno de tus archivos ni sus nombres nos llegan a nosotros.
 
 ## Cómo encontrar un solo archivo
 
-A veces no quieres ordenar, quieres un archivo. Pregunta «encuentra las facturas de este año» o «¿dónde está mi contrato de alquiler?» y GreenCube busca por nombre de archivo en tus Documentos, Escritorio y Descargas, lee lo que encuentra y te enseña los archivos con un botón para mostrar cada uno en su carpeta. Los lee; no los mueve ni los cambia.
+A veces no quieres ordenar, quieres un archivo. Pregunta «encuentra las facturas de este año» o «¿dónde está mi contrato de alquiler?» y [GreenCube](https://greencube.app/es/) busca por nombre de archivo en tus Documentos, Escritorio y Descargas, lee lo que encuentra y te enseña los archivos con un botón para mostrar cada uno en su carpeta. Los lee; no los mueve ni los cambia.
 
 ## Otras formas de ordenar tus archivos
 
@@ -69,7 +69,7 @@ En el Explorador de archivos, ordena la carpeta por Tipo, selecciona un bloque d
 
 No renombra tus archivos, no ordena por fecha ni por proyecto y no vigila una carpeta para ordenarla sola cada día: tú se lo pides y ordena. No vacía la Papelera de reciclaje ni borra duplicados por ti. Y solo funciona en Windows 10 y 11.
 
-Si lo que buscas es una carpeta ordenada y un botón de Deshacer, puedes probar GreenCube aquí mismo, en esta página.
+Si lo que buscas es una carpeta ordenada y un botón de Deshacer, puedes probar [GreenCube](https://greencube.app/es/) aquí mismo, en esta página.
 
 ## FAQ
 

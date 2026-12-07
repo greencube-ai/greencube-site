@@ -6,9 +6,9 @@ Canonical: https://blog.greencube.app/blog/notebooklm-alternatives
 Published: 2026-08-18 · Updated: 2026-10-23  
 Author: Hector Gras
 
-NotebookLM is hard to beat for free: up to 50 sources per notebook, answers that cite your notes, and no training on your uploads unless you send feedback. It's worth looking elsewhere if you hit its limits, if you don't want your notes on Google's servers, or if you study offline. Then your options are an AI on your own PC (GreenCube, or the free AnythingLLM), the open-source Open Notebook, or PDF tools that cite the page, like Humata and Adobe Acrobat's AI Assistant.
+NotebookLM is hard to beat for free: up to 50 sources per notebook, answers that cite your notes, and no training on your uploads unless you send feedback. It's worth looking elsewhere if you hit its limits, if you don't want your notes on Google's servers, or if you study offline. Then your options are an AI on your own PC ([GreenCube](https://greencube.app/), or the free AnythingLLM), the open-source Open Notebook, or PDF tools that cite the page, like Humata and Adobe Acrobat's AI Assistant.
 
-I build GreenCube, so weigh my opinion with that in mind. Below I've stuck to what each tool's own pages say, plus what we measured ourselves.
+I build [GreenCube](https://greencube.app/), so weigh my opinion with that in mind. Below I've stuck to what each tool's own pages say, plus what we measured ourselves.
 
 ## What NotebookLM does well, and why people switch
 
@@ -29,7 +29,7 @@ From each tool's own pages, checked on 21 and 23 October 2026. We haven't compar
 | **ChatGPT** / **Claude** | File uploads capped on free plans | Not built around citing pages | OpenAI's / Anthropic's cloud | No |
 | **Open Notebook** ([GitHub](https://github.com/lfnovo/open-notebook)) | Yes, MIT, self-hosted | Not stated | Your own server; can use local models via Ollama or LM Studio | With local models |
 | **AnythingLLM** ([GitHub](https://github.com/Mintplex-Labs/anything-llm)) | Yes, MIT, desktop app | Not stated | Your PC (you pick a model) | Yes |
-| **GreenCube** ([site](https://greencube.app)) | No: €19.99 once, no limits | Answers from the paragraphs that match your question | **Your PC**: nothing is uploaded | Yes |
+| **[GreenCube](https://greencube.app/)** ([site](https://greencube.app)) | No: €19.99 once, no limits | Answers from the paragraphs that match your question | **Your PC**: nothing is uploaded | Yes |
 
 More PDF tools with their exact limits are in [Humata AI alternatives](https://blog.greencube.app/blog/humata-ai-alternatives), and what each AI does with your uploads is in [which AI doesn't train on your chats](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
@@ -41,7 +41,7 @@ Stay on NotebookLM if uploading is fine. Otherwise Humata and Acrobat's AI Assis
 
 ### Your notes shouldn't leave your PC
 
-An AI on your own computer reads files straight from your disk. GreenCube (Windows, €19.99 once) picks the AI for your PC and also makes study guides and flashcards. AnythingLLM is free if you're happy choosing a model yourself.
+An AI on your own computer reads files straight from your disk. [GreenCube](https://greencube.app/) (Windows, €19.99 once) picks the AI for your PC and also makes study guides and flashcards. AnythingLLM is free if you're happy choosing a model yourself.
 
 ### You want NotebookLM, but open source
 
@@ -57,7 +57,7 @@ Only a local AI works with no connection. There's more on that in [what offline 
 
 ## What we measured on our own PC
 
-GreenCube with its small AI, on a normal 16 GB laptop with no graphics card, on long study documents ([the full test](https://blog.greencube.app/blog/ai-to-study-from-pdf)):
+[GreenCube](https://greencube.app/) with its small AI, on a normal 16 GB laptop with no graphics card, on long study documents ([the full test](https://blog.greencube.app/blog/ai-to-study-from-pdf)):
 
 | What you ask for | Time | Result |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ With a graphics card it's much faster: [check your PC](https://blog.greencube.ap
 
 ## How we checked
 
-We read each tool's own website, pricing, help and GitHub pages on 21 and 23 October 2026 and linked them. Where a page doesn't say, we write "not stated". Times and accuracy come from our own tests. Because we make GreenCube, we've kept to facts anyone can check and haven't ranked the tools.
+We read each tool's own website, pricing, help and GitHub pages on 21 and 23 October 2026 and linked them. Where a page doesn't say, we write "not stated". Times and accuracy come from our own tests. Because we make [GreenCube](https://greencube.app/), we've kept to facts anyone can check and haven't ranked the tools.
 
 ## FAQ
 

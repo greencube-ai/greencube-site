@@ -46,7 +46,6 @@
 <article>
 
 <div class="answer"><p>Use GGUF. It's the file format llama.cpp and the apps built on it use today: one file that holds the model's weights, its tokenizer and typed metadata, so tools can add new model types without breaking old files. GGML files are the older format it replaced. You'll still find them in old archives, but current tools don't load them, so look for a GGUF version of the same model instead. If you're choosing between GGUF files of one model, Q4_K_M is the usual pick for a laptop.</p></div>
-<aside class="bridge-top"><img src="https://greencube.app/icon-512.png" alt="" width="44" height="44"/><div class="bt-text"><b>Will it run on your PC? GreenCube sets up the AI that fits it.</b><span>No terminal, no settings: it looks at your PC and picks the model for you. &euro;19.99 (US$19.99), paid once.</span></div><div class="bt-btns"><a class="cta" href="#try">Try it right here <span aria-hidden="true">&rarr;</span></a><a class="bridge-2" href="https://greencube.app/buy">Get GreenCube</a></div><p class="send-pc" data-send-pc="https://greencube.app/buy?src=sendpc"></p></aside>
 
 <p>One thing that confuses people: "GGML" is also the name of the C library that llama.cpp runs on (<a href="https://github.com/ggml-org/ggml" rel="nofollow noopener">ggml-org/ggml</a>). That library is very much alive. What's obsolete is the old GGML <em>file format</em>.</p>
 
@@ -54,7 +53,6 @@
 <p>GGUF is a single file that holds everything a program needs to run a language model on your own computer: the weights, the tokenizer, and metadata such as the model's architecture, context length and prompt template. The llama.cpp project introduced it in August 2023 to replace GGML files, and it's now the standard way local models are shared. On Hugging Face, any model with "GGUF" in its name can be downloaded and run in llama.cpp, Ollama, LM Studio or similar apps.</p>
 <p>The file name usually tells you what's inside. In <code>Llama-3.1-8B-Instruct-Q4_K_M.gguf</code>, "8B" is the size (8 billion parameters), "Instruct" means it's tuned to chat and follow instructions, and "Q4_K_M" is the quantization: how much the weights were compressed.</p>
 
-<p class="bridge-mid">Not sure your PC is up to it? <a href="https://greencube.app/what-you-get">Check what runs on yours <span aria-hidden="true">&rarr;</span></a></p>
 <h2 id="how-the-two-formats-differ">How the two formats differ</h2>
 <p>Both formats package a model so it can run on an ordinary computer. The difference is in how they describe the model.</p>
 <p>GGML files stored the model's settings as a fixed, untyped list of values. That was fine for the first simple models, but every new architecture or tokenizer meant changing the list, and older files and newer code often stopped understanding each other. <a href="https://www.ibm.com/think/topics/gguf-versus-ggml" rel="nofollow noopener">IBM's explainer</a> names this as the reason GGML kept causing breaking changes.</p>
@@ -90,7 +88,7 @@
 <p>Big models are often split into parts named like <code>-00001-of-00003.gguf</code>. Download every part into one folder and open the first; llama.cpp finds the rest.</p>
 
 <h2 id="which-tools-read-gguf">Which tools read GGUF</h2>
-<p>llama.cpp, Ollama, LM Studio, Jan and GPT4All all run GGUF files, and Hugging Face shows GGUF files directly on model pages. If a local AI app doesn't list GGUF support, that's a sign it isn't keeping up with current local models. GreenCube runs on llama.cpp too, so its models are GGUF files (Cube 2B, built on Gemma 4 E2B, and Cube 4B, built on Gemma 4 E4B); the app downloads the right one for your PC on first launch, so you never handle the file yourself.</p>
+<p>llama.cpp, Ollama, LM Studio, Jan and GPT4All all run GGUF files, and Hugging Face shows GGUF files directly on model pages. If a local AI app doesn't list GGUF support, that's a sign it isn't keeping up with current local models. <a class="gc-try" href="https://greencube.app/">GreenCube</a> runs on llama.cpp too, so its models are GGUF files (Cube 2B, built on Gemma 4 E2B, and Cube 4B, built on Gemma 4 E4B); the app downloads the right one for your PC on first launch, so you never handle the file yourself.</p>
 
 <h2 id="converting-a-model-to-gguf">Converting a model to GGUF</h2>
 <p>Most people never need to: popular models are published already converted, in several quantization levels, on Hugging Face. If you do want to convert one yourself:</p>

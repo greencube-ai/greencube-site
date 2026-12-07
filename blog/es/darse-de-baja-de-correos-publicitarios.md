@@ -39,20 +39,20 @@ Las apps que prometen quitarte todas las suscripciones de golpe necesitan permis
 | Suscripciones de Outlook | Gratis | Microsoft, que ya tiene tu correo | Sí, en una lista |
 | Botón de Apple Mail | Gratis | Tu dispositivo | No, de una en una |
 | Apps para darse de baja | Gratis o de pago | La empresa de la app | Sí |
-| GreenCube | 19,99 € una vez | Tu propio PC | Los remitentes que le digas |
+| [GreenCube](https://greencube.app/es/) | 19,99 € una vez | Tu propio PC | Los remitentes que le digas |
 
 ## Hacerlo desde tu PC con GreenCube
 
-GreenCube, que hago yo, es una IA que funciona en tu PC con Windows. Con tu bandeja conectada, lee tu correo en tu ordenador, así que ninguna empresa intermedia se queda con una copia. Para darte de baja:
+[GreenCube](https://greencube.app/es/), que hago yo, es una IA que funciona en tu PC con Windows. Con tu bandeja conectada, lee tu correo en tu ordenador, así que ninguna empresa intermedia se queda con una copia. Para darte de baja:
 
 1. Conecta tu correo en Ajustes, Conexiones. Gmail, iCloud, Yahoo y otros correos IMAP funcionan con una contraseña de aplicación. Outlook, Hotmail y Microsoft 365 todavía no se pueden conectar.
 2. Pídelo con palabras normales: "dame de baja de los correos de Zara", "no quiero más newsletters de LinkedIn".
 3. Una tarjeta te enseña exactamente qué remitente y qué correos ha encontrado. No pasa nada hasta que pulsas Confirmar.
-4. Se da de baja como lo ofrece el propio remitente en las cabeceras ocultas del correo, incluido el estándar de un clic que Gmail exige a los grandes remitentes. Nunca pulsa un enlace del texto de un correo, que es donde se esconden los enlaces de phishing. Si un remitente solo ofrece una página web, GreenCube te da esa página para que la abras tú.
+4. Se da de baja como lo ofrece el propio remitente en las cabeceras ocultas del correo, incluido el estándar de un clic que Gmail exige a los grandes remitentes. Nunca pulsa un enlace del texto de un correo, que es donde se esconden los enlaces de phishing. Si un remitente solo ofrece una página web, [GreenCube](https://greencube.app/es/) te da esa página para que la abras tú.
 
 También puedes pedirle que archive o mueva los antiguos, y eso se puede deshacer. Nunca borra un correo.
 
-Un límite, con sinceridad: GreenCube va por los remitentes que le dices. Si quieres quitarte cincuenta de golpe y no te importa que Google vea tu correo (ya lo ve), la página Gestionar suscripciones de Gmail es más rápida. GreenCube es para hacerlo sin que una tercera app lea tu correo, y para todo lo demás que le preguntarías a tu correo, como qué tienes que pagar esta semana o una respuesta que escribir.
+Un límite, con sinceridad: [GreenCube](https://greencube.app/es/) va por los remitentes que le dices. Si quieres quitarte cincuenta de golpe y no te importa que Google vea tu correo (ya lo ve), la página Gestionar suscripciones de Gmail es más rápida. GreenCube es para hacerlo sin que una tercera app lea tu correo, y para todo lo demás que le preguntarías a tu correo, como qué tienes que pagar esta semana o una respuesta que escribir.
 
 ## ¿Darse de baja o marcar como spam?
 

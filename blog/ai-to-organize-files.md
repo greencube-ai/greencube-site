@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/ai-to-organize-files
 Published: 2026-11-25  
 Author: Hector Gras
 
-An AI can tidy your Downloads or Desktop for you, and the safe way to let it is simple: it should show you the plan before anything moves, never delete or overwrite a file, and be able to put everything back with one click. Cloud agents can do it, but your files pass through their servers. Apps that run on your own PC, like GreenCube (which I make), do it without anything leaving your computer.
+An AI can tidy your Downloads or Desktop for you, and the safe way to let it is simple: it should show you the plan before anything moves, never delete or overwrite a file, and be able to put everything back with one click. Cloud agents can do it, but your files pass through their servers. Apps that run on your own PC, like [GreenCube](https://greencube.app/) (which I make), do it without anything leaving your computer.
 
 Most of us have a Downloads folder that's a few hundred files deep: PDFs from three years ago, five copies of the same installer, screenshots, a CV called "CV_final_FINAL2.docx". Sorting it by hand takes an afternoon nobody has. This is exactly the kind of boring job an AI should take off your hands. The question is how much you trust it with your files.
 
@@ -24,22 +24,22 @@ If a tool can't promise all five, test it on a copy of a folder first.
 
 ## How GreenCube tidies a folder
 
-In GreenCube you just ask: "clean up my Downloads", "tidy my desktop", or in your own words, like "sort out the mess of stuff I download". Here's what happens:
+In [GreenCube](https://greencube.app/) you just ask: "clean up my Downloads", "tidy my desktop", or in your own words, like "sort out the mess of stuff I download". Here's what happens:
 
 - It reads the folder and shows you a plan on a card: how many files go into which new folders, which files are copies, which installers look old.
 - Nothing moves until you press the button. You can also say "ok, do it" in the chat.
 - Files are sorted by kind into folders like Documents (PDFs and Word files go here), Images, Spreadsheets, Presentations, Videos, Music, Archives and Installers. It sorts by kind, not by date.
-- Copies and old installers go to their own folders, so you can check them and delete them yourself if you want. GreenCube itself never deletes anything.
+- Copies and old installers go to their own folders, so you can check them and delete them yourself if you want. [GreenCube](https://greencube.app/) itself never deletes anything.
 - No file is overwritten, and it only moves the files sitting in that folder, never what's inside the folders already there.
 - Every move is written down in a small note in the folder, so Undo (or just saying "undo that") puts every file back.
 
-One detail matters more than it sounds: the moving is done by GreenCube's own code, not by the AI. The AI understands what you asked; the app then makes the plan and moves the files by fixed rules. So a file can't vanish because an AI got creative.
+One detail matters more than it sounds: the moving is done by [GreenCube](https://greencube.app/)'s own code, not by the AI. The AI understands what you asked; the app then makes the plan and moves the files by fixed rules. So a file can't vanish because an AI got creative.
 
 Everything happens on your PC. Tidying works with the wifi off, and none of your files or file names go to us.
 
 ## How to find one file instead
 
-Sometimes you don't want a tidy, you want one file. Ask "find this year's invoices" or "where's my rental contract" and GreenCube looks by file name in your Documents, Desktop and Downloads, reads what it finds, and lists the files with a Show in folder button next to each one. It reads them; it doesn't move or change them.
+Sometimes you don't want a tidy, you want one file. Ask "find this year's invoices" or "where's my rental contract" and [GreenCube](https://greencube.app/) looks by file name in your Documents, Desktop and Downloads, reads what it finds, and lists the files with a Show in folder button next to each one. It reads them; it doesn't move or change them.
 
 ## Other ways to organize your files
 
@@ -69,7 +69,7 @@ In File Explorer, sort the folder by Type, select a block of the same kind and d
 
 It doesn't rename your files, doesn't sort by date or by project, and doesn't watch a folder and tidy it on its own every day: you ask, it tidies. It doesn't empty your Recycle Bin or delete duplicates for you. And it runs on Windows 10 and 11 only.
 
-If a tidy folder and an Undo button are what you're after, you can try GreenCube right here on this page.
+If a tidy folder and an Undo button are what you're after, you can try [GreenCube](https://greencube.app/) right here on this page.
 
 ## FAQ
 

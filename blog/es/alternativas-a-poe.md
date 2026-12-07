@@ -6,9 +6,9 @@ Canonical: https://blog.greencube.app/blog/es/alternativas-a-poe
 Published: 2026-10-28  
 Author: Hector Gras
 
-La alternativa a Poe que te conviene depende de para qué usabas Poe. Para muchos modelos en una sola app, Msty y Jan mezclan modelos online con modelos que funcionan en tu propio ordenador. Para un único asistente potente, ve directamente a ChatGPT, Claude o Gemini. Y si quieres que no salga nada de tu PC, usa una app local como LM Studio, Jan, Ollama o GreenCube.
+La alternativa a Poe que te conviene depende de para qué usabas Poe. Para muchos modelos en una sola app, Msty y Jan mezclan modelos online con modelos que funcionan en tu propio ordenador. Para un único asistente potente, ve directamente a ChatGPT, Claude o Gemini. Y si quieres que no salga nada de tu PC, usa una app local como LM Studio, Jan, Ollama o [GreenCube](https://greencube.app/es/).
 
-Poe, de Quora, es práctica: muchos bots de IA en un solo sitio. La pega está en su propia política de privacidad, que dice que los proveedores de modelos y los desarrolladores que hay detrás de esos bots pueden recibir tus chats, y que algunos pueden guardarlos para entrenar sus modelos. Yo hago GreenCube, una de las apps locales de abajo, así que ten eso en cuenta al leer mi opinión.
+Poe, de Quora, es práctica: muchos bots de IA en un solo sitio. La pega está en su propia política de privacidad, que dice que los proveedores de modelos y los desarrolladores que hay detrás de esos bots pueden recibir tus chats, y que algunos pueden guardarlos para entrenar sus modelos. Yo hago [GreenCube](https://greencube.app/es/), una de las apps locales de abajo, así que ten eso en cuenta al leer mi opinión.
 
 ## Qué dice la política de privacidad de Poe sobre tus chats
 
@@ -39,7 +39,7 @@ Usar ChatGPT, Claude o Gemini directamente significa los modelos de una sola emp
 
 ### Que no salga nada de tu ordenador
 
-Una app local descarga un modelo una vez y lo ejecuta en tu propia tarjeta gráfica o procesador, así que nadie más recibe tus chats y funciona sin internet. **LM Studio**, **Jan** y **Ollama** son gratis y te dejan elegir los modelos. **GreenCube** (Windows, 19,99 € una vez) elige el modelo para tu PC, y además lee PDFs y fotos y hace imágenes. Hay una lista más larga en [12 apps de IA sin internet, comprobadas](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+Una app local descarga un modelo una vez y lo ejecuta en tu propia tarjeta gráfica o procesador, así que nadie más recibe tus chats y funciona sin internet. **LM Studio**, **Jan** y **Ollama** son gratis y te dejan elegir los modelos. **[GreenCube](https://greencube.app/es/)** (Windows, 19,99 € una vez) elige el modelo para tu PC, y además lee PDFs y fotos y hace imágenes. Hay una lista más larga en [12 apps de IA sin internet, comprobadas](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 ## Comparadas
 
@@ -49,11 +49,11 @@ Una app local descarga un modelo una vez y lo ejecuta en tu propia tarjeta gráf
 | **Msty Studio** | Sí, online y locales | Sí (Ollama, llama.cpp, MLX) | Gratis; Aurum 149 $/año o 349 $ una vez | La empresa del modelo online, o a ningún sitio con modelos locales |
 | **Jan** | Sí, online y locales | Sí | Gratis, código abierto | La empresa del modelo online, o a ningún sitio con modelos locales |
 | **ChatGPT / Claude / Gemini** | Los modelos de una sola empresa | No | Planes gratis; planes de pago en sus webs | Esa empresa |
-| **GreenCube** | No, elige un modelo que encaje con tu PC | Sí, solo eso | 19,99 € una vez | A ningún sitio: tu PC |
+| **[GreenCube](https://greencube.app/es/)** | No, elige un modelo que encaje con tu PC | Sí, solo eso | 19,99 € una vez | A ningún sitio: tu PC |
 
 ## Lo rápida que es una IA local en un PC normal
 
-Ejecutar tú los modelos te cuesta velocidad en lugar de privacidad. Medimos GreenCube en 10 PCs reales:
+Ejecutar tú los modelos te cuesta velocidad en lugar de privacidad. Medimos [GreenCube](https://greencube.app/es/) en 10 PCs reales:
 
 | Tu PC | Escribe |
 | --- | --- |

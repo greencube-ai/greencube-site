@@ -6,9 +6,9 @@ Canonical: https://blog.greencube.app/blog/chatgpt-free-limits
 Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Since August 2026, ChatGPT Free lets you chat as much as you like. What's still capped is the heavier work: uploading files and PDFs, making pictures, voice and data analysis. If you study from your own notes and slides, those are exactly the parts that run out. An AI that runs on your own PC has none of these limits: GreenCube is one, and you can see what it does [further down this page](https://blog.greencube.app/blog/chatgpt-free-limits#gd).
+Since August 2026, ChatGPT Free lets you chat as much as you like. What's still capped is the heavier work: uploading files and PDFs, making pictures, voice and data analysis. If you study from your own notes and slides, those are exactly the parts that run out. An AI that runs on your own PC has none of these limits: [GreenCube](https://greencube.app/) is one, and you can see what it does [further down this page](https://blog.greencube.app/blog/chatgpt-free-limits#gd).
 
-I build GreenCube, an AI that runs on your own PC, so I'm not neutral about limits. Everything about ChatGPT below comes from OpenAI's own help pages, linked where it's used.
+I build [GreenCube](https://greencube.app/), an AI that runs on your own PC, so I'm not neutral about limits. Everything about ChatGPT below comes from OpenAI's own help pages, linked where it's used.
 
 ## What changed in August 2026
 
@@ -42,7 +42,7 @@ If you mostly chat and rarely upload files, stay on ChatGPT Free. Unlimited text
 
 Plus is worth it if you need the strongest models, voice or deep research every day, and $20 a month doesn't bother you.
 
-An AI on your own PC suits people who study from PDFs and slides a lot, want pictures without a counter, often have bad Wi-Fi, or don't want another subscription. GreenCube is one: €19.99 once, no caps on chats, files or pictures, and it works offline after the first download. There are free apps that run AI on your PC too, which I've listed in [which AIs have no limits at all](https://blog.greencube.app/blog/unlimited-ai).
+An AI on your own PC suits people who study from PDFs and slides a lot, want pictures without a counter, often have bad Wi-Fi, or don't want another subscription. [GreenCube](https://greencube.app/) is one: €19.99 once, no caps on chats, files or pictures, and it works offline after the first download. There are free apps that run AI on your PC too, which I've listed in [which AIs have no limits at all](https://blog.greencube.app/blog/unlimited-ai).
 
 Plenty of people mix the two: ChatGPT for quick questions, and an AI on their own PC for the heavy, repetitive work, like summarising a whole semester of PDFs.
 

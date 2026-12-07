@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/como-medimos-la-velocidad-de-la-ia
 Published: 2026-10-14  
 Author: Hector Gras
 
-Cada velocidad de este blog sale de un PC real con GreenCube: 10 PCs hasta ahora, medidos entre el 22 de septiembre de 2026 y el 14 de octubre de 2026. No estimamos velocidades de tarjetas que no hemos medido: cuando probamos a estimar las que sí tenemos, la estimación típica fallaba un 19% y la peor un 239%.
+Cada velocidad de este blog sale de un PC real con [GreenCube](https://greencube.app/es/): 10 PCs hasta ahora, medidos entre el 22 de septiembre de 2026 y el 14 de octubre de 2026. No estimamos velocidades de tarjetas que no hemos medido: cuando probamos a estimar las que sí tenemos, la estimación típica fallaba un 19% y la peor un 239%.
 
 - **10** PCs reales medidos, sobremesas y portátiles
 - **34** mediciones, todas en el CSV de abajo
@@ -20,7 +20,7 @@ Tres cosas, porque son lo que notas al usar una IA en tu propio PC:
 - **Velocidad de lectura:** lo rápido que asimila lo que le das: tu pregunta, un texto pegado o un PDF. Siempre es mucho más rápida que la escritura, porque la IA lee muchos tokens a la vez pero los escribe de uno en uno.
 - **Tiempo por imagen:** lo que tarda una imagen de 512×512, desde el clic hasta la imagen terminada.
 
-Medimos las IAs que trae GreenCube, los mismos archivos que descarga cualquier usuario: Cube 2B (Gemma 4 E2B) (2,6 GB), Cube 4B (Gemma 4 E4B) (4,2 GB) y Cube 12B (Gemma 4 12B) (6,4 GB) de Google para chatear, y Z-Image Turbo para las imágenes. Otra IA, o la misma comprimida de otra forma, daría otros números, así que solo comparamos lo comparable.
+Medimos las IAs que trae [GreenCube](https://greencube.app/es/), los mismos archivos que descarga cualquier usuario: Cube 2B (Gemma 4 E2B) (2,6 GB), Cube 4B (Gemma 4 E4B) (4,2 GB) y Cube 12B (Gemma 4 12B) (6,4 GB) de Google para chatear, y Z-Image Turbo para las imágenes. Otra IA, o la misma comprimida de otra forma, daría otros números, así que solo comparamos lo comparable.
 
 ## Cómo medimos
 
@@ -28,25 +28,25 @@ De cuatro formas, y cada número del blog dice de cuál sale:
 
 ### Chats reales
 
-Chats reales en GreenCube: la velocidad de cada respuesta de 100 tokens o más, sacada del registro de la app. El rango deja fuera la décima parte más lenta y la más rápida.
+Chats reales en [GreenCube](https://greencube.app/es/): la velocidad de cada respuesta de 100 tokens o más, sacada del registro de la app. El rango deja fuera la décima parte más lenta y la más rápida.
 
 Usado en: [RTX 2080 Ti](https://blog.greencube.app/blog/es/ia-en-rtx-2080-ti), [RTX 3060](https://blog.greencube.app/blog/es/ia-en-rtx-3060), [RX 6600](https://blog.greencube.app/blog/es/ia-en-rx-6600), [GTX 1660 Super](https://blog.greencube.app/blog/es/ia-en-gtx-1660-super), [GTX 1650](https://blog.greencube.app/blog/es/ia-en-gtx-1650), [RX 580](https://blog.greencube.app/blog/es/ia-en-rx-580), [portátil con Intel Iris Xe](https://blog.greencube.app/blog/es/ia-en-portatil-intel-iris-xe).
 
 ### La prueba de arranque de GreenCube
 
-La prueba de velocidad de GreenCube, que hace al arrancar para elegir entre la tarjeta gráfica y el procesador: una respuesta corta escrita una vez en cada uno.
+La prueba de velocidad de [GreenCube](https://greencube.app/es/), que hace al arrancar para elegir entre la tarjeta gráfica y el procesador: una respuesta corta escrita una vez en cada uno.
 
 Usado en: [RTX 2080 Ti](https://blog.greencube.app/blog/es/ia-en-rtx-2080-ti), [RTX 5060](https://blog.greencube.app/blog/es/ia-en-rtx-5060), [RTX 3060](https://blog.greencube.app/blog/es/ia-en-rtx-3060), [RX 6600](https://blog.greencube.app/blog/es/ia-en-rx-6600), [GTX 1660 Super](https://blog.greencube.app/blog/es/ia-en-gtx-1660-super), [RX 580](https://blog.greencube.app/blog/es/ia-en-rx-580), [portátil con Intel Iris Xe](https://blog.greencube.app/blog/es/ia-en-portatil-intel-iris-xe).
 
 ### La prueba de velocidad de llama.cpp
 
-La prueba de velocidad de llama.cpp (llama-bench), el motor sobre el que funciona GreenCube, con los mismos archivos de IA: escribe 128 tokens y lee un texto de 512.
+La prueba de velocidad de llama.cpp (llama-bench), el motor sobre el que funciona [GreenCube](https://greencube.app/es/), con los mismos archivos de IA: escribe 128 tokens y lee un texto de 512.
 
 Usado en: [RX 5700 XT](https://blog.greencube.app/blog/es/ia-en-rx-5700-xt), [portátil con Intel Core Ultra 5](https://blog.greencube.app/blog/es/ia-en-portatil-intel-core-ultra-5).
 
 ### Prueba de imágenes
 
-El motor de imágenes de GreenCube (Z-Image Turbo), 512×512 píxeles y 8 pasos, cronometrado desde el clic hasta la imagen terminada.
+El motor de imágenes de [GreenCube](https://greencube.app/es/) (Z-Image Turbo), 512×512 píxeles y 8 pasos, cronometrado desde el clic hasta la imagen terminada.
 
 Usado en: [RTX 2080 Ti](https://blog.greencube.app/blog/es/ia-en-rtx-2080-ti), [RTX 3060](https://blog.greencube.app/blog/es/ia-en-rtx-3060), [RX 6600](https://blog.greencube.app/blog/es/ia-en-rx-6600), [GTX 1660 Super](https://blog.greencube.app/blog/es/ia-en-gtx-1660-super), [portátil con Intel Core Ultra 5](https://blog.greencube.app/blog/es/ia-en-portatil-intel-core-ultra-5).
 
@@ -60,7 +60,7 @@ Los PCs de testers reales, usados como los usan siempre, no máquinas de laborat
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [RTX 2080 Ti](https://blog.greencube.app/blog/es/ia-en-rtx-2080-ti) | Sobremesa | 11 GB | 128 GB | Chats reales | 0.1.44 | 14 de octubre de 2026 | **65–71** |
 | [RX 5700 XT](https://blog.greencube.app/blog/es/ia-en-rx-5700-xt) | Sobremesa | 8 GB | 48 GB | La prueba de velocidad de llama.cpp | – | 22 de septiembre de 2026 | **63–72** |
-| [RTX 5060](https://blog.greencube.app/blog/es/ia-en-rtx-5060) | Sobremesa | 8 GB | 32 GB | La prueba de arranque de GreenCube | 0.1.42 | 1 de octubre de 2026 | **56** |
+| [RTX 5060](https://blog.greencube.app/blog/es/ia-en-rtx-5060) | Sobremesa | 8 GB | 32 GB | La prueba de arranque de [GreenCube](https://greencube.app/es/) | 0.1.42 | 1 de octubre de 2026 | **56** |
 | [RTX 3060](https://blog.greencube.app/blog/es/ia-en-rtx-3060) | Sobremesa | 12 GB | 32 GB | Chats reales | 0.1.42–0.1.43 | 6 de octubre de 2026 | **53–55** |
 | [RX 6600](https://blog.greencube.app/blog/es/ia-en-rx-6600) | Sobremesa | 8 GB | 16 GB | Chats reales | 0.1.42–0.1.44 | 9 de octubre de 2026 | **42–44** |
 | [GTX 1660 Super](https://blog.greencube.app/blog/es/ia-en-gtx-1660-super) | Sobremesa | 6 GB | 16 GB | Chats reales | 0.1.42 | 1 de octubre de 2026 | **37–38** |
@@ -101,15 +101,15 @@ La estimación típica falló un 19%. La peor fue la [RX 580](https://blog.green
 - Un portátil con tarjeta gaming.
 - Cube 12B (Gemma 4 12B) en una tarjeta de 10 GB o más.
 - Imágenes en la [RX 5700 XT](https://blog.greencube.app/blog/es/ia-en-rx-5700-xt), la [RTX 5060](https://blog.greencube.app/blog/es/ia-en-rtx-5060), la [GTX 1650](https://blog.greencube.app/blog/es/ia-en-gtx-1650), la [RX 580](https://blog.greencube.app/blog/es/ia-en-rx-580).
-- Otras IAs aparte de las que trae GreenCube, y Linux o Mac (GreenCube es para Windows).
+- Otras IAs aparte de las que trae [GreenCube](https://greencube.app/es/), y Linux o Mac (GreenCube es para Windows).
 
 ## Descarga los datos
 
-Todas las mediciones de esta página, una por fila, están en [greencube-ai-speeds.csv](https://blog.greencube.app/blog/greencube-ai-speeds.csv): el PC, la IA, dónde funcionó, velocidades de escritura y lectura, tiempos por imagen, cómo se midió, la versión de GreenCube y la fecha. Si lo usas, cita "GreenCube, mediciones de velocidad de IA en PCs reales, 2026" y enlaza a esta página.
+Todas las mediciones de esta página, una por fila, están en [greencube-ai-speeds.csv](https://blog.greencube.app/blog/greencube-ai-speeds.csv): el PC, la IA, dónde funcionó, velocidades de escritura y lectura, tiempos por imagen, cómo se midió, la versión de [GreenCube](https://greencube.app/es/) y la fecha. Si lo usas, cita "GreenCube, mediciones de velocidad de IA en PCs reales, 2026" y enlaza a esta página.
 
 ## Añade tu PC
 
-¿Ya usas GreenCube? Mándanos tu registro a [support@greencube.app](mailto:support@greencube.app). Añadimos tu PC a las pruebas, sin tu nombre, y una tarjeta nueva tiene su propia página. ¿No sabes qué tiene tu PC? [Míralo aquí](https://blog.greencube.app/blog/es/ia-en-mi-pc#checker).
+¿Ya usas [GreenCube](https://greencube.app/es/)? Mándanos tu registro a [support@greencube.app](mailto:support@greencube.app). Añadimos tu PC a las pruebas, sin tu nombre, y una tarjeta nueva tiene su propia página. ¿No sabes qué tiene tu PC? [Míralo aquí](https://blog.greencube.app/blog/es/ia-en-mi-pc#checker).
 
 ## FAQ
 

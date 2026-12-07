@@ -6,9 +6,9 @@ Canonical: https://blog.greencube.app/blog/humata-ai-alternatives
 Published: 2026-08-01 · Updated: 2026-11-30  
 Author: Hector Gras
 
-If you're happy to upload your PDFs, the best free swap for Humata is NotebookLM. If you'd rather they never left your computer, use an app that runs the AI on your own PC. Humata's free plan stops at 60 pages a month, and Expert costs $9.99 a month after that. NotebookLM is free, takes up to 50 sources per notebook and shows where each answer comes from. Local apps (GreenCube for €19.99 once, or the free LM Studio, Jan, GPT4All and AnythingLLM) read PDFs on your PC with no page limit.
+If you're happy to upload your PDFs, the best free swap for Humata is NotebookLM. If you'd rather they never left your computer, use an app that runs the AI on your own PC. Humata's free plan stops at 60 pages a month, and Expert costs $9.99 a month after that. NotebookLM is free, takes up to 50 sources per notebook and shows where each answer comes from. Local apps ([GreenCube](https://greencube.app/) for €19.99 once, or the free LM Studio, Jan, GPT4All and AnythingLLM) read PDFs on your PC with no page limit.
 
-I build GreenCube, one of the local apps on this list, so weigh my opinion with that in mind. That's also why the table below sticks to facts you can check on each tool's own pages, and why we haven't ranked them.
+I build [GreenCube](https://greencube.app/), one of the local apps on this list, so weigh my opinion with that in mind. That's also why the table below sticks to facts you can check on each tool's own pages, and why we haven't ranked them.
 
 ## What Humata is, and why people look for alternatives
 
@@ -29,7 +29,7 @@ Every fact comes from the tool's own website or help pages, linked in each row. 
 | **ChatGPT** | 3 file uploads a day ([OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)) | Go $8, Plus $20 a month | Yes by default; can be turned off ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | OpenAI's cloud |
 | **Claude** | Up to 20 files per chat, 500 MB each, PDFs up to 1,000 pages ([Anthropic](https://support.claude.com/en/articles/8241126-upload-files-to-claude)) | Pro $20 a month, or $17 a month paid yearly ([pricing](https://claude.com/pricing)) | Only if you allow it | Anthropic's cloud |
 | **Gemini** | Up to 10 files per message, limits refresh every 5 hours ([Google](https://support.google.com/gemini/answer/14903178?hl=en)) | Google AI Plus €4.99, AI Pro €21.99 a month | Yes, while Keep Activity is on ([Google](https://support.google.com/gemini/answer/13594961?hl=en)) | Google's cloud |
-| **GreenCube** ([site](https://greencube.app)) | No free version | €19.99 (US$19.99) once, no limits on files or pages | No: your files never reach us ([privacy](https://legal.greencube.app/privacy)) | Stays on your PC. Windows 10 and 11. Works offline |
+| **[GreenCube](https://greencube.app/)** ([site](https://greencube.app)) | No free version | €19.99 (US$19.99) once, no limits on files or pages | No: your files never reach us ([privacy](https://legal.greencube.app/privacy)) | Stays on your PC. Windows 10 and 11. Works offline |
 | **LM Studio** | Free | None | No: "none of your messages, chat histories, and documents are ever transmitted" ([privacy](https://lmstudio.ai/app-privacy)) | Stays on your computer. PDF, DOCX, TXT ([docs](https://lmstudio.ai/docs/app/basics/rag)). Windows, Mac, Linux |
 | **Jan** | Free, open source | None | No: conversations "stay on your computer" ([privacy](https://jan.ai/docs/privacy)) | Stays on your computer. PDF and Office files ([docs](https://docs.jan.ai/desktop/file-upload)) |
 | **GPT4All** | Free, open source | None | No; sharing chats is opt-in and off by default | Stays on your computer. PDFs with LocalDocs ([docs](https://docs.gpt4all.io/gpt4all_desktop/localdocs.html)). Last release February 2025 |
@@ -53,15 +53,15 @@ ChatGPT, Claude and Gemini all read PDFs too. They're general chatbots rather th
 
 ### You don't want to upload your files, or you keep hitting page limits
 
-An app that runs the AI on your own computer reads PDFs from your disk, so nothing is uploaded and nothing counts pages. What it costs you is your computer's time. GreenCube (Windows, €19.99 once) picks the AI that fits your PC by itself. LM Studio, Jan and AnythingLLM are free, and there you choose a model yourself. GPT4All is free as well, but its last release was in February 2025. There's more on all of them in [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+An app that runs the AI on your own computer reads PDFs from your disk, so nothing is uploaded and nothing counts pages. What it costs you is your computer's time. [GreenCube](https://greencube.app/) (Windows, €19.99 once) picks the AI that fits your PC by itself. LM Studio, Jan and AnythingLLM are free, and there you choose a model yourself. GPT4All is free as well, but its last release was in February 2025. There's more on all of them in [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 ### What a year costs
 
-Humata Expert at $9.99 a month comes to $119.88 a year. Acrobat Studio on the yearly plan is $299.88. ChatGPT Plus and Claude Pro are $20 a month. A local app is free or paid once; GreenCube is €19.99 once.
+Humata Expert at $9.99 a month comes to $119.88 a year. Acrobat Studio on the yearly plan is $299.88. ChatGPT Plus and Claude Pro are $20 a month. A local app is free or paid once; [GreenCube](https://greencube.app/) is €19.99 once.
 
 ## How fast is a PDF AI on your own PC? What we measured
 
-We measured GreenCube on a normal 16 GB laptop with no graphics card, using its small AI, on long study documents ([the full test](https://blog.greencube.app/blog/ai-to-study-from-pdf)). We haven't measured the other apps on the same laptop.
+We measured [GreenCube](https://greencube.app/) on a normal 16 GB laptop with no graphics card, using its small AI, on long study documents ([the full test](https://blog.greencube.app/blog/ai-to-study-from-pdf)). We haven't measured the other apps on the same laptop.
 
 | What you ask for | Measured time |
 | --- | --- |
@@ -72,7 +72,7 @@ With a graphics card it's much faster: see your card's measured speed in [Can my
 
 ## What to watch for, whichever you pick
 
-Check what matters. Every AI here can misread a document, and in our test GreenCube got 1 question in 12 wrong. Anything you'll quote or be graded on is worth checking against the PDF.
+Check what matters. Every AI here can misread a document, and in our test [GreenCube](https://greencube.app/) got 1 question in 12 wrong. Anything you'll quote or be graded on is worth checking against the PDF.
 
 Read the limits before a deadline, because free plans count in different ways. Humata counts pages a month, ChatPDF documents a day, Gemini files per message.
 
@@ -80,7 +80,7 @@ If the PDF belongs to your school, your employer or a client, check whether you'
 
 ## How we checked
 
-On 21 October 2026 we read each tool's own website, pricing page, help center and privacy or security page, not reviews or other lists, and linked the page each fact comes from. Some pages couldn't be read (ChatPDF's pricing and privacy policy), so there we say "not stated" rather than borrow other sites' numbers. GreenCube's times come from our own tests. We'll check again every month and update the date at the top.
+On 21 October 2026 we read each tool's own website, pricing page, help center and privacy or security page, not reviews or other lists, and linked the page each fact comes from. Some pages couldn't be read (ChatPDF's pricing and privacy policy), so there we say "not stated" rather than borrow other sites' numbers. [GreenCube](https://greencube.app/)'s times come from our own tests. We'll check again every month and update the date at the top.
 
 ## FAQ
 

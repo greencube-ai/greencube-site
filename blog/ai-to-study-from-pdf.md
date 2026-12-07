@@ -8,7 +8,7 @@ Author: Hector Gras
 
 Yes, an AI on your own laptop can study from a PDF with you, as long as you ask specific questions. Asked things like "who financed Watt?" about three long documents, it got 11 out of 12 right, in about 15 seconds each. A full study guide of a whole chapter is slower: about 15 minutes on the same laptop.
 
-The AI we tested is the one inside GreenCube, the app I build. We ran the same questions before and after rebuilding the way it reads PDFs, so you can see both.
+The AI we tested is the one inside [GreenCube](https://greencube.app/), the app I build. We ran the same questions before and after rebuilding the way it reads PDFs, so you can see both.
 
 ## The test
 
@@ -25,7 +25,7 @@ It ran in October 2026 on a 16 GB laptop with no graphics card, using the small 
 
 ### Specific questions work best
 
-The old version skimmed the document and often said "the document doesn't mention it" when it did. Now GreenCube finds the paragraphs that hold the rarest words in your question and answers from those. With the same AI, that gave more than twice as many right answers, 5 times faster. The question asked in Spanish about the English text was answered correctly too.
+The old version skimmed the document and often said "the document doesn't mention it" when it did. Now [GreenCube](https://greencube.app/) finds the paragraphs that hold the rarest words in your question and answers from those. With the same AI, that gave more than twice as many right answers, 5 times faster. The question asked in Spanish about the English text was answered correctly too.
 
 ### It still slips sometimes
 

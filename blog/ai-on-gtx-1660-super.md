@@ -36,9 +36,9 @@ Worked out from the speeds measured on this PC: time is length divided by speed,
 
 How each number was measured: [More on how we measure](https://blog.greencube.app/blog/how-we-measure-ai-speed)
 
-1. Real chats in GreenCube 0.1.42 and 0.1.42–0.1.45: the speed of every answer of 100 tokens or more, read from the app's log. The range leaves out the slowest and the fastest tenth.
-2. GreenCube 0.1.42's own speed test, which it runs at startup to choose between the graphics card and the processor: a short answer written once on each.
-3. GreenCube's picture engine (Z-Image Turbo), 512×512 pixels, 8 steps, timed from the click to the finished picture.
+1. Real chats in [GreenCube](https://greencube.app/) 0.1.42 and 0.1.42–0.1.45: the speed of every answer of 100 tokens or more, read from the app's log. The range leaves out the slowest and the fastest tenth.
+2. [GreenCube](https://greencube.app/) 0.1.42's own speed test, which it runs at startup to choose between the graphics card and the processor: a short answer written once on each.
+3. [GreenCube](https://greencube.app/)'s picture engine (Z-Image Turbo), 512×512 pixels, 8 steps, timed from the click to the finished picture.
 
 Where we have several runs we show the range: speeds move a little between runs on the same PC.
 
@@ -46,7 +46,7 @@ Where we have several runs we show the range: speeds move a little between runs 
 
 ### The graphics card does the work
 
-Same PC, same AI (Cube 4B (Gemma 4 E4B)): 8.1 tokens a second on the processor alone, 46.1 on the graphics card, about **5.7 times faster**. A graphics card is built to do thousands of small sums at once for games, and running an AI is mostly that same kind of maths. GreenCube times both when it starts and uses the faster one.
+Same PC, same AI (Cube 4B (Gemma 4 E4B)): 8.1 tokens a second on the processor alone, 46.1 on the graphics card, about **5.7 times faster**. A graphics card is built to do thousands of small sums at once for games, and running an AI is mostly that same kind of maths. [GreenCube](https://greencube.app/) times both when it starts and uses the faster one.
 
 ### The whole AI fits on the card
 
@@ -54,11 +54,11 @@ Cube 4B (Gemma 4 E4B) is a 4.2 GB file and the card has 6 GB of its own memory (
 
 ### A second PC with the same card
 
-Another tester's GTX 1660 Super ran Cube 2B (Gemma 4 E2B) in GreenCube 0.1.42–0.1.45: it wrote 41.8–70.3 tokens a second, and read at 945–1,101.
+Another tester's GTX 1660 Super ran Cube 2B (Gemma 4 E2B) in [GreenCube](https://greencube.app/) 0.1.42–0.1.45: it wrote 41.8–70.3 tokens a second, and read at 945–1,101.
 
 ### The bigger Cube 12B (Gemma 4 12B)
 
-Not comfortably. GreenCube suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 6. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
+Not comfortably. [GreenCube](https://greencube.app/) suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 6. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
 
 ### Pictures
 

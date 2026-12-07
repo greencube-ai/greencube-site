@@ -36,9 +36,9 @@ Calculado a partir de las velocidades medidas en este PC: el tiempo es la longit
 
 Cómo se midió cada número: [Más sobre cómo medimos](https://blog.greencube.app/blog/es/como-medimos-la-velocidad-de-la-ia)
 
-1. Chats reales en GreenCube 0.1.42 y 0.1.42–0.1.45: la velocidad de cada respuesta de 100 tokens o más, sacada del registro de la app. El rango deja fuera la décima parte más lenta y la más rápida.
-2. La prueba de velocidad de GreenCube 0.1.42, que hace al arrancar para elegir entre la tarjeta gráfica y el procesador: una respuesta corta escrita una vez en cada uno.
-3. El motor de imágenes de GreenCube (Z-Image Turbo), 512×512 píxeles y 8 pasos, cronometrado desde el clic hasta la imagen terminada.
+1. Chats reales en [GreenCube](https://greencube.app/es/) 0.1.42 y 0.1.42–0.1.45: la velocidad de cada respuesta de 100 tokens o más, sacada del registro de la app. El rango deja fuera la décima parte más lenta y la más rápida.
+2. La prueba de velocidad de [GreenCube](https://greencube.app/es/) 0.1.42, que hace al arrancar para elegir entre la tarjeta gráfica y el procesador: una respuesta corta escrita una vez en cada uno.
+3. El motor de imágenes de [GreenCube](https://greencube.app/es/) (Z-Image Turbo), 512×512 píxeles y 8 pasos, cronometrado desde el clic hasta la imagen terminada.
 
 Cuando tenemos varias pruebas damos el rango: la velocidad varía un poco entre pruebas en el mismo PC.
 
@@ -46,7 +46,7 @@ Cuando tenemos varias pruebas damos el rango: la velocidad varía un poco entre 
 
 ### La tarjeta gráfica hace el trabajo
 
-Mismo PC, misma IA (Cube 4B (Gemma 4 E4B)): 8,1 tokens por segundo solo con el procesador y 46,1 con la tarjeta gráfica, unas **5,7 veces más rápido**. Una gráfica está hecha para hacer miles de cuentas pequeñas a la vez para los juegos, y una IA es sobre todo ese mismo tipo de cálculo. GreenCube cronometra las dos al arrancar y usa la más rápida.
+Mismo PC, misma IA (Cube 4B (Gemma 4 E4B)): 8,1 tokens por segundo solo con el procesador y 46,1 con la tarjeta gráfica, unas **5,7 veces más rápido**. Una gráfica está hecha para hacer miles de cuentas pequeñas a la vez para los juegos, y una IA es sobre todo ese mismo tipo de cálculo. [GreenCube](https://greencube.app/es/) cronometra las dos al arrancar y usa la más rápida.
 
 ### La IA entera cabe en la tarjeta
 
@@ -54,11 +54,11 @@ Cube 4B (Gemma 4 E4B) ocupa 4,2 GB y la tarjeta tiene 6 GB de memoria propia (VR
 
 ### Un segundo PC con la misma tarjeta
 
-La GTX 1660 Super de otro tester usó Cube 2B (Gemma 4 E2B) en GreenCube 0.1.42–0.1.45: escribía 41,8–70,3 tokens por segundo y leía a 945–1.101.
+La GTX 1660 Super de otro tester usó Cube 2B (Gemma 4 E2B) en [GreenCube](https://greencube.app/es/) 0.1.42–0.1.45: escribía 41,8–70,3 tokens por segundo y leía a 945–1.101.
 
 ### La más grande, Cube 12B (Gemma 4 12B)
 
-No con holgura. GreenCube solo propone la más grande, Cube 12B (Gemma 4 12B), con tarjetas de 10 GB de VRAM o más, y esta tiene 6. En una AMD RX 5700 XT de 8 GB respondió preguntas cortas y luego se colgó en un chat largo.
+No con holgura. [GreenCube](https://greencube.app/es/) solo propone la más grande, Cube 12B (Gemma 4 12B), con tarjetas de 10 GB de VRAM o más, y esta tiene 6. En una AMD RX 5700 XT de 8 GB respondió preguntas cortas y luego se colgó en un chat largo.
 
 ### Imágenes
 

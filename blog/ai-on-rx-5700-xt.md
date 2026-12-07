@@ -33,7 +33,7 @@ Worked out from the speeds measured on this PC: time is length divided by speed,
 
 How each number was measured: [More on how we measure](https://blog.greencube.app/blog/how-we-measure-ai-speed)
 
-1. llama.cpp's own speed test (llama-bench), the engine GreenCube runs on, with the same AI files: 128 tokens written, a 512-token text read.
+1. llama.cpp's own speed test (llama-bench), the engine [GreenCube](https://greencube.app/) runs on, with the same AI files: 128 tokens written, a 512-token text read.
 
 Where we have several runs we show the range: speeds move a little between runs on the same PC.
 
@@ -41,7 +41,7 @@ Where we have several runs we show the range: speeds move a little between runs 
 
 ### The graphics card does the work
 
-Same PC, same AI (Cube 4B (Gemma 4 E4B)): 5 tokens a second on the processor alone, 63–72 on the graphics card, about **14 times faster**. A graphics card is built to do thousands of small sums at once for games, and running an AI is mostly that same kind of maths. GreenCube times both when it starts and uses the faster one.
+Same PC, same AI (Cube 4B (Gemma 4 E4B)): 5 tokens a second on the processor alone, 63–72 on the graphics card, about **14 times faster**. A graphics card is built to do thousands of small sums at once for games, and running an AI is mostly that same kind of maths. [GreenCube](https://greencube.app/) times both when it starts and uses the faster one.
 
 ### The whole AI fits on the card
 
@@ -49,7 +49,7 @@ Cube 4B (Gemma 4 E4B) is a 4.2 GB file and the card has 8 GB of its own memory (
 
 ### The bigger Cube 12B (Gemma 4 12B)
 
-Only for short chats. The bigger Cube 12B (Gemma 4 12B) (6.4 GB) wrote 20–36 tokens a second on a short question, but once the chat reached 8,192 tokens (a long conversation) it crashed, with the card almost full. That is why GreenCube only suggests the 12B on cards with 10 GB or more.
+Only for short chats. The bigger Cube 12B (Gemma 4 12B) (6.4 GB) wrote 20–36 tokens a second on a short question, but once the chat reached 8,192 tokens (a long conversation) it crashed, with the card almost full. That is why [GreenCube](https://greencube.app/) only suggests the 12B on cards with 10 GB or more.
 
 ### Pictures
 

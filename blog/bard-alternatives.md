@@ -6,9 +6,9 @@ Canonical: https://blog.greencube.app/blog/bard-alternatives
 Published: 2026-07-20 · Updated: 2026-10-24  
 Author: Hector Gras
 
-Bard hasn't existed under that name since 8 February 2024, when Google renamed it Gemini. If you liked Bard, Gemini is the same service. Outside Google, the main alternatives are ChatGPT, Claude, Microsoft Copilot and Perplexity. If you'd rather your chats never left your computer, apps like LM Studio, Jan, Ollama or GreenCube run the AI offline on your own PC.
+Bard hasn't existed under that name since 8 February 2024, when Google renamed it Gemini. If you liked Bard, Gemini is the same service. Outside Google, the main alternatives are ChatGPT, Claude, Microsoft Copilot and Perplexity. If you'd rather your chats never left your computer, apps like LM Studio, Jan, Ollama or [GreenCube](https://greencube.app/) run the AI offline on your own PC.
 
-I build GreenCube, so weigh my opinion with that in mind. The rules for the other assistants come from their own help pages, and I've tried to stick to facts anyone can check.
+I build [GreenCube](https://greencube.app/), so weigh my opinion with that in mind. The rules for the other assistants come from their own help pages, and I've tried to stick to facts anyone can check.
 
 ## What happened to Bard
 
@@ -28,7 +28,7 @@ These are the rules for a free personal account, from each company's own help an
 | **Mistral Le Chat** | Mistral (France) | Yes, by default; feedback is used whatever you choose | No |
 | **DeepSeek** | DeepSeek (China) | Yes, by default (de-identified) | No |
 | **Meta AI** | Meta | Yes; in the EU you can object with Meta's form | No |
-| **AI on your own PC** (LM Studio, Jan, Ollama, GreenCube) | Various | No, your chats stay on your computer | Yes, after one download |
+| **AI on your own PC** (LM Studio, Jan, Ollama, [GreenCube](https://greencube.app/)) | Various | No, your chats stay on your computer | Yes, after one download |
 
 Each row with its source link and how to switch training off is in [the most private AI assistant, 10 checked](https://blog.greencube.app/blog/private-ai-assistant).
 
@@ -40,7 +40,7 @@ An AI on your own PC has no message, file or picture limits, because no server i
 
 ## The offline option: AI that runs on your own computer
 
-Every cloud assistant above, Gemini included, needs internet and sends your chats to the company. A local app downloads an AI model once and runs it on your own graphics card or processor. What you pay instead is speed, which depends on your PC. We measured GreenCube on 10 real PCs:
+Every cloud assistant above, Gemini included, needs internet and sends your chats to the company. A local app downloads an AI model once and runs it on your own graphics card or processor. What you pay instead is speed, which depends on your PC. We measured [GreenCube](https://greencube.app/) on 10 real PCs:
 
 | Your PC | Writes |
 | --- | --- |
@@ -48,7 +48,7 @@ Every cloud assistant above, Gemini included, needs internet and sends your chat
 | 16 GB laptop, no graphics card | **14–18** tokens/s |
 | Gaming PC with a 6 GB+ card | **37–76** tokens/s on most cards |
 
-LM Studio, Jan and Ollama are free, and you pick the model. GreenCube (Windows, €19.99 once) picks the model for your PC and also reads PDFs and photos and makes pictures.
+LM Studio, Jan and Ollama are free, and you pick the model. [GreenCube](https://greencube.app/) (Windows, €19.99 once) picks the model for your PC and also reads PDFs and photos and makes pictures.
 
 The trade-off is real. Models small enough for a PC are good for studying, writing and everyday questions, but the biggest cloud models are still stronger on the hardest problems, and an offline AI doesn't know today's news. You can compare the apps in [12 offline AI chatbots, checked](https://blog.greencube.app/blog/best-offline-ai-chatbot), and see what your card can do in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
 

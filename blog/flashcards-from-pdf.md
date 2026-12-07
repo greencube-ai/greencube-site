@@ -6,15 +6,15 @@ Canonical: https://blog.greencube.app/blog/flashcards-from-pdf
 Published: 2026-08-22 · Updated: 2026-10-19  
 Author: Hector Gras
 
-Yes, you can make AI flashcards from a PDF offline, in about 5 minutes per chapter on a normal laptop. We gave GreenCube two long chapters and asked for exam flashcards, and each came back with 18 cards and a study guide. Then we checked all 36 cards one by one against the original text. Most were right, but not all, and the mistakes bunched up exactly where one chapter jumps between periods.
+Yes, you can make AI flashcards from a PDF offline, in about 5 minutes per chapter on a normal laptop. We gave [GreenCube](https://greencube.app/) two long chapters and asked for exam flashcards, and each came back with 18 cards and a study guide. Then we checked all 36 cards one by one against the original text. Most were right, but not all, and the mistakes bunched up exactly where one chapter jumps between periods.
 
-GreenCube is the app I build, so weigh my opinion with that in mind. Below are the results, the cards it got wrong, and the free alternatives.
+[GreenCube](https://greencube.app/) is the app I build, so weigh my opinion with that in mind. Below are the results, the cards it got wrong, and the free alternatives.
 
 ## The test
 
 We used two long chapters of the kind that come up in exams: Spain's Second Republic (in Spanish, about 4,800 words) and the Industrial Revolution (in English, about 4,700 words). For each, we typed what a student would type: "make me flashcards of this topic for the exam", in Spanish. For the English chapter we added "in Spanish".
 
-It ran on 19 October 2026 in the real GreenCube app (a test copy of its current version), on a 16 GB laptop with an Intel Core Ultra 5 and its built-in graphics, no graphics card, plugged in and offline. We used the small AI, Gemma 4 E2B, which runs comfortably on a laptop like this.
+It ran on 19 October 2026 in the real [GreenCube](https://greencube.app/) app (a test copy of its current version), on a 16 GB laptop with an Intel Core Ultra 5 and its built-in graphics, no graphics card, plugged in and offline. We used the small AI, Gemma 4 E2B, which runs comfortably on a laptop like this.
 
 ## The results
 
@@ -23,7 +23,7 @@ It ran on 19 October 2026 in the real GreenCube app (a test copy of its current 
 | Second Republic (Spanish) | **4 min 57 s** | 18 | **10** | 2 | 5 | 1 |
 | Industrial Revolution (English → Spanish) | **4 min 52 s** | 18 | **11** | 4 | 0 | 3 |
 
-The bigger AI does better. We repeated the test with Gemma 4 E4B, the bigger AI GreenCube offers on 16 GB laptops, and got 30 of 36 cards right, 4 partly right, 2 wrong and no repeats.
+The bigger AI does better. We repeated the test with Gemma 4 E4B, the bigger AI [GreenCube](https://greencube.app/) offers on 16 GB laptops, and got 30 of 36 cards right, 4 partly right, 2 wrong and no repeats.
 
 | Chapter | AI | Right | Partly | Wrong | Repeats |
 | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ All of these run online, so you upload your PDF to their site. The facts are fro
 | **NotebookLM** (Google) | Yes: flashcards and quizzes from your documents, exportable as CSV, citing the original text ([Google](https://support.google.com/notebooklm/answer/16958963?hl=en)) | Yes, to Google |
 | **SlideSpeak** | Yes, PDFs up to 50 pages, no account, exports to Anki or Quizlet ([SlideSpeak](https://slidespeak.co/free-tools/create-flashcards-from-pdf)) | Yes |
 | **Flashcards.world** | Up to 10 cards without signing up ([Flashcards.world](https://flashcards.world/pdf-to-flashcards/)) | Yes |
-| **GreenCube** (on your PC) | €19.99 once, no limits; it also chats, summarizes and answers questions about the chapter | **No**: everything stays on your computer |
+| **[GreenCube](https://greencube.app/)** (on your PC) | €19.99 once, no limits; it also chats, summarizes and answers questions about the chapter | **No**: everything stays on your computer |
 
 If you don't mind uploading your notes to Google, NotebookLM is a very complete free option. If you'd rather they never left your computer, don't want limits, or study without a good connection, you need an AI on your own PC. We checked what each AI does with your uploads in [Which AI doesn't train on your chats?](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data)
 

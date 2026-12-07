@@ -33,7 +33,7 @@ Calculado a partir de las velocidades medidas en este PC: el tiempo es la longit
 
 Cómo se midió cada número: [Más sobre cómo medimos](https://blog.greencube.app/blog/es/como-medimos-la-velocidad-de-la-ia)
 
-1. La prueba de velocidad de llama.cpp (llama-bench), el motor sobre el que funciona GreenCube, con los mismos archivos de IA: escribe 128 tokens y lee un texto de 512.
+1. La prueba de velocidad de llama.cpp (llama-bench), el motor sobre el que funciona [GreenCube](https://greencube.app/es/), con los mismos archivos de IA: escribe 128 tokens y lee un texto de 512.
 
 Cuando tenemos varias pruebas damos el rango: la velocidad varía un poco entre pruebas en el mismo PC.
 
@@ -41,7 +41,7 @@ Cuando tenemos varias pruebas damos el rango: la velocidad varía un poco entre 
 
 ### La tarjeta gráfica hace el trabajo
 
-Mismo PC, misma IA (Cube 4B (Gemma 4 E4B)): 5 tokens por segundo solo con el procesador y 63–72 con la tarjeta gráfica, unas **14 veces más rápido**. Una gráfica está hecha para hacer miles de cuentas pequeñas a la vez para los juegos, y una IA es sobre todo ese mismo tipo de cálculo. GreenCube cronometra las dos al arrancar y usa la más rápida.
+Mismo PC, misma IA (Cube 4B (Gemma 4 E4B)): 5 tokens por segundo solo con el procesador y 63–72 con la tarjeta gráfica, unas **14 veces más rápido**. Una gráfica está hecha para hacer miles de cuentas pequeñas a la vez para los juegos, y una IA es sobre todo ese mismo tipo de cálculo. [GreenCube](https://greencube.app/es/) cronometra las dos al arrancar y usa la más rápida.
 
 ### La IA entera cabe en la tarjeta
 
@@ -49,7 +49,7 @@ Cube 4B (Gemma 4 E4B) ocupa 4,2 GB y la tarjeta tiene 8 GB de memoria propia (VR
 
 ### La más grande, Cube 12B (Gemma 4 12B)
 
-Solo para chats cortos. La más grande, Cube 12B (Gemma 4 12B) (6,4 GB), escribía 20–36 tokens por segundo con una pregunta corta, pero cuando el chat llegó a 8.192 tokens (una conversación larga) se colgó, con la tarjeta casi llena. Por eso GreenCube solo propone la 12B con tarjetas de 10 GB o más.
+Solo para chats cortos. La más grande, Cube 12B (Gemma 4 12B) (6,4 GB), escribía 20–36 tokens por segundo con una pregunta corta, pero cuando el chat llegó a 8.192 tokens (una conversación larga) se colgó, con la tarjeta casi llena. Por eso [GreenCube](https://greencube.app/es/) solo propone la 12B con tarjetas de 10 GB o más.
 
 ### Imágenes
 

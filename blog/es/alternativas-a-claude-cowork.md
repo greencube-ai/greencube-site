@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/alternativas-a-claude-cowork
 Published: 2026-11-25  
 Author: Hector Gras
 
-Si quieres un agente que haga tareas largas de oficina con tus archivos, tu email y la web, y no te importa que el trabajo se haga en la nube de una empresa, Claude con Cowork y ChatGPT Work son las opciones más potentes. Si lo que tienes de verdad es ordenar carpetas, encontrar archivos y despachar el email, y prefieres que tus documentos se queden en tu ordenador, un asistente que funciona en tu PC lo hace sin la nube. GreenCube es uno. Lo hago yo, así que valora mi opinión con eso en mente.
+Si quieres un agente que haga tareas largas de oficina con tus archivos, tu email y la web, y no te importa que el trabajo se haga en la nube de una empresa, Claude con Cowork y ChatGPT Work son las opciones más potentes. Si lo que tienes de verdad es ordenar carpetas, encontrar archivos y despachar el email, y prefieres que tus documentos se queden en tu ordenador, un asistente que funciona en tu PC lo hace sin la nube. [GreenCube](https://greencube.app/es/) es uno. Lo hago yo, así que valora mi opinión con eso en mente.
 
 Cowork empezó como el "compañero de trabajo con IA" de Anthropic para tareas que no son programar: le señalas una carpeta, describes el resultado que quieres y lee, ordena, renombra y escribe archivos por ti. Anthropic dice ahora que "Claude Cowork is now just Claude": las mismas capacidades forman parte de la app normal de Claude en los planes Pro, Max y Ultra ([Anthropic](https://claude.com/product/cowork)).
 
@@ -30,7 +30,7 @@ Cowork no se vende por separado. Anthropic lo incluye en sus planes de pago: Pro
 
 ### 1. GreenCube: tareas de archivos y email, hechas en tu PC
 
-GreenCube es una app para Windows que ejecuta su IA en tu propio ordenador. No intenta ser un agente general capaz de hacer cualquier cosa en la web. Hace las tareas del día a día, en tu equipo:
+[GreenCube](https://greencube.app/es/) es una app para Windows que ejecuta su IA en tu propio ordenador. No intenta ser un agente general capaz de hacer cualquier cosa en la web. Hace las tareas del día a día, en tu equipo:
 
 - **Ordenar una carpeta.** «Ordena mis Descargas» te enseña primero un plan: qué va dónde, qué archivos son copias, qué instaladores son viejos. No se mueve nada hasta que haces clic. Los archivos se colocan en carpetas por tipo (documentos, imágenes, instaladores, etc.), las copias y los instaladores viejos van a sus propias carpetas para que los revises, nunca se borra ni se sobrescribe nada, y un clic en Deshacer lo deja todo como estaba. La ordenación la hace el propio código de la app, no la IA adivinando, así que un archivo no se puede perder por un capricho.
 - **Encontrar archivos.** Pide «las facturas de este año» y busca por nombre en Documentos, Escritorio y Descargas, lee lo que encuentra y pone a cada archivo un botón para mostrarlo en su carpeta.
@@ -39,7 +39,7 @@ GreenCube es una app para Windows que ejecuta su IA en tu propio ordenador. No i
 
 Dónde van tus archivos: a ningún sitio. La IA funciona en tu PC, así que ninguno de tus datos nos llega a nosotros, y ordenar, encontrar y leer archivos funciona con el wifi apagado.
 
-Lo que pierdes frente a Cowork: GreenCube no hace proyectos largos y abiertos con muchas herramientas, no navega por webs por ti y no sigue trabajando cuando lo cierras. Su IA es más pequeña que la de Claude, porque tiene que caber en un PC normal, así que en razonamientos difíciles o textos largos un modelo grande en la nube es mejor. Funciona en Windows 10 y 11, y un PC más lento da respuestas más lentas.
+Lo que pierdes frente a Cowork: [GreenCube](https://greencube.app/es/) no hace proyectos largos y abiertos con muchas herramientas, no navega por webs por ti y no sigue trabajando cuando lo cierras. Su IA es más pequeña que la de Claude, porque tiene que caber en un PC normal, así que en razonamientos difíciles o textos largos un modelo grande en la nube es mejor. Funciona en Windows 10 y 11, y un PC más lento da respuestas más lentas.
 
 Cuesta 19,99 € una vez, sin suscripción, con 15 días de reembolso si cambias de opinión.
 
@@ -71,7 +71,7 @@ Si tus archivos siguen patrones sencillos (todos los PDF en un sitio, todas las 
 
 Si tu trabajo son proyectos grandes y abiertos (investigar un mercado, montar una hoja de cálculo con veinte fuentes y luego redactar el informe), Claude con Cowork o ChatGPT Work están hechos para eso, y una IA del tamaño de un PC no.
 
-Si lo que necesitas es una carpeta de Descargas limpia, la factura que no encuentras y tu bandeja de entrada respondida, esas tareas no necesitan un agente en la nube ni un plan mensual. Eso es lo que hace GreenCube, y tus archivos nunca salen de tu PC mientras lo hace. Puedes probar la app aquí mismo, en esta página.
+Si lo que necesitas es una carpeta de Descargas limpia, la factura que no encuentras y tu bandeja de entrada respondida, esas tareas no necesitan un agente en la nube ni un plan mensual. Eso es lo que hace [GreenCube](https://greencube.app/es/), y tus archivos nunca salen de tu PC mientras lo hace. Puedes probar la app aquí mismo, en esta página.
 
 ## FAQ
 

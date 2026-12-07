@@ -8,7 +8,7 @@ Author: Hector Gras
 
 En un portátil sin tarjeta gráfica, Gemma 4 E2B es la mejor opción: en nuestra prueba dio una buena respuesta en 20 segundos, mientras que E4B tardó casi 2 minutos en dar una algo mejor. Con tarjeta gráfica, quédate con E4B, porque ahí también va rápido.
 
-Estos son los dos modelos que usa GreenCube. Cube 2B está basado en Gemma 4 E2B y Cube 4B en Gemma 4 E4B, así que teníamos buenos motivos para cronometrarlos bien. Añadimos Phi-4 Mini, un modelo pequeño más antiguo, para comparar.
+Estos son los dos modelos que usa [GreenCube](https://greencube.app/es/). Cube 2B está basado en Gemma 4 E2B y Cube 4B en Gemma 4 E4B, así que teníamos buenos motivos para cronometrarlos bien. Añadimos Phi-4 Mini, un modelo pequeño más antiguo, para comparar.
 
 ## La prueba
 
@@ -28,7 +28,7 @@ También le hicimos cinco preguntas rápidas de datos sobre cálculo, conversió
 
 ### Su punto débil es contar
 
-Dos veces, el modelo pequeño dijo "aquí tienes 5" y luego enumeró otro número. Ahora GreenCube le indica que cuente antes de escribir el número. En pequeños despistes como este es donde un modelo más grande es más seguro.
+Dos veces, el modelo pequeño dijo "aquí tienes 5" y luego enumeró otro número. Ahora [GreenCube](https://greencube.app/es/) le indica que cuente antes de escribir el número. En pequeños despistes como este es donde un modelo más grande es más seguro.
 
 ### Una tarjeta gráfica lo cambia todo
 
@@ -40,7 +40,7 @@ En un portátil sin tarjeta gráfica, usa el modelo pequeño. Sus respuestas lle
 
 En un PC gaming, usa el grande. Las respuestas son mejores, y aun así escribe más rápido de lo que puedes leer.
 
-Si prefieres no pensarlo, GreenCube revisa tu PC y elige por ti. Para ver lo rápido que va cada tipo de PC, [aquí medimos 10 PCs](https://blog.greencube.app/blog/can-my-pc-run-ai).
+Si prefieres no pensarlo, [GreenCube](https://greencube.app/es/) revisa tu PC y elige por ti. Para ver lo rápido que va cada tipo de PC, [aquí medimos 10 PCs](https://blog.greencube.app/blog/can-my-pc-run-ai).
 
 ## FAQ
 

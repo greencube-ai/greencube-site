@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/chatgpt-agent-alternatives
 Published: 2026-11-25  
 Author: Hector Gras
 
-ChatGPT agent has been replaced: OpenAI now sends people to ChatGPT Work. If you want an agent that browses websites and fills in forms for you, the alternatives are other cloud agents: ChatGPT Work and dots, Claude, or Meta Muse. If most of what you wanted was help with your inbox, your files and your documents, you don't need a cloud computer for that, and an assistant on your own PC can do it for one payment. GreenCube is one. I make it, so keep that in mind as you read.
+ChatGPT agent has been replaced: OpenAI now sends people to ChatGPT Work. If you want an agent that browses websites and fills in forms for you, the alternatives are other cloud agents: ChatGPT Work and dots, Claude, or Meta Muse. If most of what you wanted was help with your inbox, your files and your documents, you don't need a cloud computer for that, and an assistant on your own PC can do it for one payment. [GreenCube](https://greencube.app/) is one. I make it, so keep that in mind as you read.
 
 ## What happened to ChatGPT agent?
 
@@ -36,7 +36,7 @@ Meta's personal agent, which you talk to in its own app or in WhatsApp. It can s
 
 ### 4. GreenCube: does the work on your PC
 
-GreenCube is a Windows app that runs its AI on your computer. It's built for the jobs most people actually wanted an agent for:
+[GreenCube](https://greencube.app/) is a Windows app that runs its AI on your computer. It's built for the jobs most people actually wanted an agent for:
 
 - **Your email.** Connect Gmail, iCloud or Yahoo. Ask "what did Laura send me?" and it finds the email, sums it up and writes the reply, or a new email. You see it on a card, edit it if you want, and it only goes out when you press Send. It archives, moves or unsubscribes from senders after you say yes, and you can let it always handle one sender without asking.
 - **Your subscriptions.** It reads the receipts in your inbox and lists what you pay for, what each costs, when it charges next and the monthly total. Ask it to stop one and it opens that service's own cancel page for you to press the last button.
@@ -64,7 +64,7 @@ The price is €19.99 once. No subscription, no usage limits, and a 15-day refun
 
 ## Which one should you pick?
 
-If you want an agent to book the flight, compare ten shops and fill in the forms, pick a cloud agent. That's what they're for, and GreenCube doesn't do it.
+If you want an agent to book the flight, compare ten shops and fill in the forms, pick a cloud agent. That's what they're for, and [GreenCube](https://greencube.app/) doesn't do it.
 
 If you mostly wanted an agent to get through your inbox, find the subscription you forgot, tidy your folders and make the slides for Monday, an assistant on your PC does all of that, privately, without a monthly bill. That's the one I built. You can try it right here on this page.
 

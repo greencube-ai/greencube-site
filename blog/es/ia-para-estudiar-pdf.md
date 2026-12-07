@@ -8,7 +8,7 @@ Author: Hector Gras
 
 Sí, una IA en tu propio portátil puede estudiar contigo a partir de un PDF, siempre que le hagas preguntas concretas. Con preguntas como "¿quién financió a Watt?" sobre tres documentos largos, acertó 11 de 12, en unos 15 segundos cada una. Una guía de estudio completa de un tema entero va más lenta: unos 15 minutos en el mismo portátil.
 
-La IA que probamos es la que lleva GreenCube, la app que hago yo. Pasamos las mismas preguntas antes y después de rehacer la forma en que lee los PDF, así que puedes ver las dos.
+La IA que probamos es la que lleva [GreenCube](https://greencube.app/es/), la app que hago yo. Pasamos las mismas preguntas antes y después de rehacer la forma en que lee los PDF, así que puedes ver las dos.
 
 ## La prueba
 
@@ -25,7 +25,7 @@ La hicimos en octubre de 2026 en un portátil de 16 GB sin tarjeta gráfica, con
 
 ### Las preguntas concretas funcionan mejor
 
-La versión antigua leía el documento por encima y a menudo decía "el documento no lo menciona" cuando sí lo hacía. Ahora GreenCube busca los párrafos que contienen las palabras menos comunes de tu pregunta y responde a partir de ellos. Con la misma IA, eso dio más del doble de respuestas correctas, 5 veces más rápido. La pregunta en español sobre el texto en inglés también la respondió bien.
+La versión antigua leía el documento por encima y a menudo decía "el documento no lo menciona" cuando sí lo hacía. Ahora [GreenCube](https://greencube.app/es/) busca los párrafos que contienen las palabras menos comunes de tu pregunta y responde a partir de ellos. Con la misma IA, eso dio más del doble de respuestas correctas, 5 veces más rápido. La pregunta en español sobre el texto en inglés también la respondió bien.
 
 ### Aún falla a veces
 

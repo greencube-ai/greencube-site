@@ -35,9 +35,9 @@ Calculado a partir de las velocidades medidas en este PC: el tiempo es la longit
 
 Cómo se midió cada número: [Más sobre cómo medimos](https://blog.greencube.app/blog/es/como-medimos-la-velocidad-de-la-ia)
 
-1. Chats reales en GreenCube 0.1.42–0.1.43: la velocidad de cada respuesta de 100 tokens o más, sacada del registro de la app. El rango deja fuera la décima parte más lenta y la más rápida.
-2. La prueba de velocidad de GreenCube 0.1.42–0.1.43, que hace al arrancar para elegir entre la tarjeta gráfica y el procesador: una respuesta corta escrita una vez en cada uno.
-3. El motor de imágenes de GreenCube (Z-Image Turbo), 512×512 píxeles y 8 pasos, cronometrado desde el clic hasta la imagen terminada.
+1. Chats reales en [GreenCube](https://greencube.app/es/) 0.1.42–0.1.43: la velocidad de cada respuesta de 100 tokens o más, sacada del registro de la app. El rango deja fuera la décima parte más lenta y la más rápida.
+2. La prueba de velocidad de [GreenCube](https://greencube.app/es/) 0.1.42–0.1.43, que hace al arrancar para elegir entre la tarjeta gráfica y el procesador: una respuesta corta escrita una vez en cada uno.
+3. El motor de imágenes de [GreenCube](https://greencube.app/es/) (Z-Image Turbo), 512×512 píxeles y 8 pasos, cronometrado desde el clic hasta la imagen terminada.
 
 Cuando tenemos varias pruebas damos el rango: la velocidad varía un poco entre pruebas en el mismo PC.
 
@@ -45,7 +45,7 @@ Cuando tenemos varias pruebas damos el rango: la velocidad varía un poco entre 
 
 ### La tarjeta gráfica hace el trabajo
 
-Mismo PC, misma IA (Cube 4B (Gemma 4 E4B)): 6,7–7,3 tokens por segundo solo con el procesador y 49,6–55,4 con la tarjeta gráfica, unas **7,5 veces más rápido**. Una gráfica está hecha para hacer miles de cuentas pequeñas a la vez para los juegos, y una IA es sobre todo ese mismo tipo de cálculo. GreenCube cronometra las dos al arrancar y usa la más rápida.
+Mismo PC, misma IA (Cube 4B (Gemma 4 E4B)): 6,7–7,3 tokens por segundo solo con el procesador y 49,6–55,4 con la tarjeta gráfica, unas **7,5 veces más rápido**. Una gráfica está hecha para hacer miles de cuentas pequeñas a la vez para los juegos, y una IA es sobre todo ese mismo tipo de cálculo. [GreenCube](https://greencube.app/es/) cronometra las dos al arrancar y usa la más rápida.
 
 ### La IA entera cabe en la tarjeta
 

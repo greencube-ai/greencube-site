@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/alternativas-a-chatgpt-agent
 Published: 2026-11-25  
 Author: Hector Gras
 
-ChatGPT agent ha sido sustituido: OpenAI ahora manda a la gente a ChatGPT Work. Si quieres un agente que navegue por webs y rellene formularios por ti, las alternativas son otros agentes en la nube: ChatGPT Work y dots, Claude o Meta Muse. Si lo que más querías era ayuda con tu bandeja de entrada, tus archivos y tus documentos, no necesitas un ordenador en la nube para eso, y un asistente en tu propio PC lo hace por un solo pago. GreenCube es uno. Lo hago yo, así que tenlo en cuenta al leer.
+ChatGPT agent ha sido sustituido: OpenAI ahora manda a la gente a ChatGPT Work. Si quieres un agente que navegue por webs y rellene formularios por ti, las alternativas son otros agentes en la nube: ChatGPT Work y dots, Claude o Meta Muse. Si lo que más querías era ayuda con tu bandeja de entrada, tus archivos y tus documentos, no necesitas un ordenador en la nube para eso, y un asistente en tu propio PC lo hace por un solo pago. [GreenCube](https://greencube.app/es/) es uno. Lo hago yo, así que tenlo en cuenta al leer.
 
 ## ¿Qué pasó con ChatGPT agent?
 
@@ -36,7 +36,7 @@ El agente personal de Meta, con el que hablas en su propia app o en WhatsApp. Pu
 
 ### 4. GreenCube: hace el trabajo en tu PC
 
-GreenCube es una app para Windows que ejecuta su IA en tu ordenador. Está hecha para las tareas para las que la mayoría de la gente quería un agente:
+[GreenCube](https://greencube.app/es/) es una app para Windows que ejecuta su IA en tu ordenador. Está hecha para las tareas para las que la mayoría de la gente quería un agente:
 
 - **Tu email.** Conecta Gmail, iCloud o Yahoo. Pregunta «¿qué me ha mandado Laura?» y encuentra el email, te lo resume y escribe la respuesta, o un email nuevo. Lo ves en una tarjeta, lo cambias si quieres, y solo sale cuando pulsas Enviar. Archiva, mueve o te da de baja de remitentes cuando le dices que sí, y puedes dejar que se encargue siempre de un remitente sin preguntar.
 - **Tus suscripciones.** Lee los recibos de tu bandeja de entrada y te dice qué pagas, cuánto cuesta cada cosa, cuándo te cobra la próxima vez y el total al mes. Pídele que deje de pagar una y abre la página de cancelación de ese servicio para que pulses tú el último botón.
@@ -64,7 +64,7 @@ El precio es 19,99 € una vez. Sin suscripción, sin límites de uso y con 15 d
 
 ## ¿Cuál deberías elegir?
 
-Si quieres que un agente reserve el vuelo, compare diez tiendas y rellene los formularios, elige un agente en la nube. Para eso están, y GreenCube no lo hace.
+Si quieres que un agente reserve el vuelo, compare diez tiendas y rellene los formularios, elige un agente en la nube. Para eso están, y [GreenCube](https://greencube.app/es/) no lo hace.
 
 Si lo que más querías era un agente que despache tu bandeja de entrada, encuentre la suscripción que olvidaste, ordene tus carpetas y haga las diapositivas del lunes, un asistente en tu PC hace todo eso, en privado y sin factura mensual. Ese es el que he hecho yo. Puedes probarlo aquí mismo, en esta página.
 

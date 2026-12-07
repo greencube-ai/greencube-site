@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/how-we-measure-ai-speed
 Published: 2026-10-14  
 Author: Hector Gras
 
-Every speed on this blog comes from a real PC running GreenCube: 10 PCs so far, measured between 22 September 2026 and 14 October 2026. We don't estimate speeds for cards we haven't measured: when we tested estimates on the cards we have, the typical one was off by 19% and the worst by 239%.
+Every speed on this blog comes from a real PC running [GreenCube](https://greencube.app/): 10 PCs so far, measured between 22 September 2026 and 14 October 2026. We don't estimate speeds for cards we haven't measured: when we tested estimates on the cards we have, the typical one was off by 19% and the worst by 239%.
 
 - **10** real PCs measured, desktops and laptops
 - **34** measurements, all in the CSV below
@@ -20,7 +20,7 @@ Three things, because they are what you feel when you use an AI on your own PC:
 - **Reading speed:** how fast it takes in what you give it: your question, a pasted text or a PDF. It is always much faster than writing, because the AI reads many tokens at once but writes them one by one.
 - **Picture time:** how long one 512×512 picture takes, from the click to the finished image.
 
-We measure the AIs GreenCube ships, the same files every user downloads: Google's Cube 2B (Gemma 4 E2B) (2.6 GB), Cube 4B (Gemma 4 E4B) (4.2 GB) and Cube 12B (Gemma 4 12B) (6.4 GB) for chat, and Z-Image Turbo for pictures. A different AI, or the same one compressed differently, would give different numbers, so we only compare like with like.
+We measure the AIs [GreenCube](https://greencube.app/) ships, the same files every user downloads: Google's Cube 2B (Gemma 4 E2B) (2.6 GB), Cube 4B (Gemma 4 E4B) (4.2 GB) and Cube 12B (Gemma 4 12B) (6.4 GB) for chat, and Z-Image Turbo for pictures. A different AI, or the same one compressed differently, would give different numbers, so we only compare like with like.
 
 ## How we measure
 
@@ -28,25 +28,25 @@ Four ways, and every number on the blog says which one it came from:
 
 ### Real chats
 
-Real chats in GreenCube: the speed of every answer of 100 tokens or more, read from the app's log. The range leaves out the slowest and the fastest tenth.
+Real chats in [GreenCube](https://greencube.app/): the speed of every answer of 100 tokens or more, read from the app's log. The range leaves out the slowest and the fastest tenth.
 
 Used for: [RTX 2080 Ti](https://blog.greencube.app/blog/ai-on-rtx-2080-ti), [RTX 3060](https://blog.greencube.app/blog/ai-on-rtx-3060), [RX 6600](https://blog.greencube.app/blog/ai-on-rx-6600), [GTX 1660 Super](https://blog.greencube.app/blog/ai-on-gtx-1660-super), [GTX 1650](https://blog.greencube.app/blog/ai-on-gtx-1650), [RX 580](https://blog.greencube.app/blog/ai-on-rx-580), [Intel Iris Xe laptop](https://blog.greencube.app/blog/ai-on-intel-iris-xe-laptop).
 
 ### GreenCube's startup test
 
-GreenCube's own speed test, which it runs at startup to choose between the graphics card and the processor: a short answer written once on each.
+[GreenCube](https://greencube.app/)'s own speed test, which it runs at startup to choose between the graphics card and the processor: a short answer written once on each.
 
 Used for: [RTX 2080 Ti](https://blog.greencube.app/blog/ai-on-rtx-2080-ti), [RTX 5060](https://blog.greencube.app/blog/ai-on-rtx-5060), [RTX 3060](https://blog.greencube.app/blog/ai-on-rtx-3060), [RX 6600](https://blog.greencube.app/blog/ai-on-rx-6600), [GTX 1660 Super](https://blog.greencube.app/blog/ai-on-gtx-1660-super), [RX 580](https://blog.greencube.app/blog/ai-on-rx-580), [Intel Iris Xe laptop](https://blog.greencube.app/blog/ai-on-intel-iris-xe-laptop).
 
 ### llama.cpp's speed test
 
-llama.cpp's own speed test (llama-bench), the engine GreenCube runs on, with the same AI files: 128 tokens written, a 512-token text read.
+llama.cpp's own speed test (llama-bench), the engine [GreenCube](https://greencube.app/) runs on, with the same AI files: 128 tokens written, a 512-token text read.
 
 Used for: [RX 5700 XT](https://blog.greencube.app/blog/ai-on-rx-5700-xt), [Intel Core Ultra 5 laptop](https://blog.greencube.app/blog/ai-on-intel-core-ultra-5-laptop).
 
 ### Picture test
 
-GreenCube's picture engine (Z-Image Turbo), 512×512 pixels, 8 steps, timed from the click to the finished picture.
+[GreenCube](https://greencube.app/)'s picture engine (Z-Image Turbo), 512×512 pixels, 8 steps, timed from the click to the finished picture.
 
 Used for: [RTX 2080 Ti](https://blog.greencube.app/blog/ai-on-rtx-2080-ti), [RTX 3060](https://blog.greencube.app/blog/ai-on-rtx-3060), [RX 6600](https://blog.greencube.app/blog/ai-on-rx-6600), [GTX 1660 Super](https://blog.greencube.app/blog/ai-on-gtx-1660-super), [Intel Core Ultra 5 laptop](https://blog.greencube.app/blog/ai-on-intel-core-ultra-5-laptop).
 
@@ -60,7 +60,7 @@ Real testers' own PCs, used the way they normally use them, not lab machines. We
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [RTX 2080 Ti](https://blog.greencube.app/blog/ai-on-rtx-2080-ti) | Desktop | 11 GB | 128 GB | Real chats | 0.1.44 | 14 October 2026 | **65–71** |
 | [RX 5700 XT](https://blog.greencube.app/blog/ai-on-rx-5700-xt) | Desktop | 8 GB | 48 GB | llama.cpp's speed test | – | 22 September 2026 | **63–72** |
-| [RTX 5060](https://blog.greencube.app/blog/ai-on-rtx-5060) | Desktop | 8 GB | 32 GB | GreenCube's startup test | 0.1.42 | 1 October 2026 | **56** |
+| [RTX 5060](https://blog.greencube.app/blog/ai-on-rtx-5060) | Desktop | 8 GB | 32 GB | [GreenCube](https://greencube.app/)'s startup test | 0.1.42 | 1 October 2026 | **56** |
 | [RTX 3060](https://blog.greencube.app/blog/ai-on-rtx-3060) | Desktop | 12 GB | 32 GB | Real chats | 0.1.42–0.1.43 | 6 October 2026 | **53–55** |
 | [RX 6600](https://blog.greencube.app/blog/ai-on-rx-6600) | Desktop | 8 GB | 16 GB | Real chats | 0.1.42–0.1.44 | 9 October 2026 | **42–44** |
 | [GTX 1660 Super](https://blog.greencube.app/blog/ai-on-gtx-1660-super) | Desktop | 6 GB | 16 GB | Real chats | 0.1.42 | 1 October 2026 | **37–38** |
@@ -101,15 +101,15 @@ The typical estimate was off by 19%. The worst was the [RX 580](https://blog.gre
 - A laptop with a gaming card.
 - Cube 12B (Gemma 4 12B) on a card with 10 GB or more.
 - Pictures on the [RX 5700 XT](https://blog.greencube.app/blog/ai-on-rx-5700-xt), the [RTX 5060](https://blog.greencube.app/blog/ai-on-rtx-5060), the [GTX 1650](https://blog.greencube.app/blog/ai-on-gtx-1650), the [RX 580](https://blog.greencube.app/blog/ai-on-rx-580).
-- Other AIs than the ones GreenCube ships, and Linux or Mac (GreenCube is for Windows).
+- Other AIs than the ones [GreenCube](https://greencube.app/) ships, and Linux or Mac (GreenCube is for Windows).
 
 ## Get the data
 
-Every measurement on this page, one row each, is in [greencube-ai-speeds.csv](https://blog.greencube.app/blog/greencube-ai-speeds.csv): the PC, the AI, where it ran, writing and reading speeds, picture times, how it was measured, the GreenCube version and the date. If you use it, please cite "GreenCube, AI speed measurements on real PCs, 2026" and link to this page.
+Every measurement on this page, one row each, is in [greencube-ai-speeds.csv](https://blog.greencube.app/blog/greencube-ai-speeds.csv): the PC, the AI, where it ran, writing and reading speeds, picture times, how it was measured, the [GreenCube](https://greencube.app/) version and the date. If you use it, please cite "GreenCube, AI speed measurements on real PCs, 2026" and link to this page.
 
 ## Add your PC
 
-Already using GreenCube? Send your log to [support@greencube.app](mailto:support@greencube.app). We add your PC to the tests, without your name, and a new card gets its own page. Not sure what your PC has? [Check it here](https://blog.greencube.app/blog/can-my-pc-run-ai#checker).
+Already using [GreenCube](https://greencube.app/)? Send your log to [support@greencube.app](mailto:support@greencube.app). We add your PC to the tests, without your name, and a new card gets its own page. Not sure what your PC has? [Check it here](https://blog.greencube.app/blog/can-my-pc-run-ai#checker).
 
 ## FAQ
 

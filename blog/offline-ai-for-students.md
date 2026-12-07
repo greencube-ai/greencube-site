@@ -8,11 +8,11 @@ Author: Hector Gras
 
 Yes, an AI on your own laptop works as a study tool with the Wi-Fi off. It answers questions about your PDFs, writes study guides, makes flashcards and explains things step by step, all on your computer. What changes from one laptop to the next is speed, and we measured it: about reading speed on an 8 GB laptop, many times faster on a gaming PC. The one thing it can't do offline is anything that needs today's news.
 
-I build one of these apps, GreenCube, and the times below come from it, so weigh my opinion with that in mind. Where we haven't timed something on a machine, the table says so instead of guessing.
+I build one of these apps, [GreenCube](https://greencube.app/), and the times below come from it, so weigh my opinion with that in mind. Where we haven't timed something on a machine, the table says so instead of guessing.
 
 ## What you can do offline, and how long it takes
 
-We ran these on ordinary student-type machines, with the AIs GreenCube uses: Cube 2B (built on Google's Gemma 4 E2B) on smaller laptops, and Cube 4B (built on Gemma 4 E4B) on PCs with a graphics card.
+We ran these on ordinary student-type machines, with the AIs [GreenCube](https://greencube.app/) uses: Cube 2B (built on Google's Gemma 4 E2B) on smaller laptops, and Cube 4B (built on Gemma 4 E4B) on PCs with a graphics card.
 
 | Task | 8 GB laptop, no card | 16 GB laptop, no card | Gaming PC (6 GB+ card) |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ The train, a library with terrible Wi-Fi, a village with no signal. Once it's in
 
 ## What it's not good at
 
-It doesn't know what happened recently. An offline AI knows what it learned in training, not this week's news or today's results. GreenCube has an Online switch for that, and it starts off every time you open the app.
+It doesn't know what happened recently. An offline AI knows what it learned in training, not this week's news or today's results. [GreenCube](https://greencube.app/) has an Online switch for that, and it starts off every time you open the app.
 
 It isn't right every time. In our PDF test it missed 1 question in 12: asked where a cell stores calcium, it named the wrong part. For anything that matters in an exam, check it against your notes.
 
@@ -66,7 +66,7 @@ It depends on what you do with it and on your school's rules. Using AI to unders
 
 Free ChatGPT now allows unlimited everyday text chats, but it caps file uploads and pictures and is starting to show ads in some countries ([we checked the details](https://blog.greencube.app/blog/chatgpt-free-limits)). ChatGPT Plus is $20 a month, about 23 euros in Spain, so more than 200 euros over a school year.
 
-GreenCube is €19.99 once, with no limits on messages, files or pictures, because it all runs on your own computer. It also doesn't train on what you type. Most cloud AIs do by default, and [we checked 9 of them](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
+[GreenCube](https://greencube.app/) is €19.99 once, with no limits on messages, files or pictures, because it all runs on your own computer. It also doesn't train on what you type. Most cloud AIs do by default, and [we checked 9 of them](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
 ## FAQ
 

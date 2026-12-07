@@ -32,8 +32,8 @@ Worked out from the speeds measured on this PC: time is length divided by speed,
 
 How each number was measured: [More on how we measure](https://blog.greencube.app/blog/how-we-measure-ai-speed)
 
-1. Real chats in GreenCube 0.1.42: the speed of every answer of 100 tokens or more, read from the app's log. The range leaves out the slowest and the fastest tenth.
-2. GreenCube 0.1.42's own speed test, which it runs at startup to choose between the graphics card and the processor: a short answer written once on each.
+1. Real chats in [GreenCube](https://greencube.app/) 0.1.42: the speed of every answer of 100 tokens or more, read from the app's log. The range leaves out the slowest and the fastest tenth.
+2. [GreenCube](https://greencube.app/) 0.1.42's own speed test, which it runs at startup to choose between the graphics card and the processor: a short answer written once on each.
 
 Where we have several runs we show the range: speeds move a little between runs on the same PC. \* This tester mostly asked short questions, so answers under 100 tokens are counted too. Short answers measure a little slower.
 
@@ -41,7 +41,7 @@ Where we have several runs we show the range: speeds move a little between runs 
 
 ### The graphics card does the work
 
-Same PC, same AI (Cube 4B (Gemma 4 E4B)): 3.8 tokens a second on the processor alone, 10.1 on the graphics card, about **2.7 times faster**. A graphics card is built to do thousands of small sums at once for games, and running an AI is mostly that same kind of maths. GreenCube times both when it starts and uses the faster one.
+Same PC, same AI (Cube 4B (Gemma 4 E4B)): 3.8 tokens a second on the processor alone, 10.1 on the graphics card, about **2.7 times faster**. A graphics card is built to do thousands of small sums at once for games, and running an AI is mostly that same kind of maths. [GreenCube](https://greencube.app/) times both when it starts and uses the faster one.
 
 ### It fits, but this card is slow at AI
 
@@ -49,7 +49,7 @@ Cube 4B (Gemma 4 E4B) (4.2 GB) fits whole in the card's 8 GB, yet it writes only
 
 ### The bigger Cube 12B (Gemma 4 12B)
 
-Not comfortably. GreenCube suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 8. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
+Not comfortably. [GreenCube](https://greencube.app/) suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 8. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
 
 ### Pictures
 

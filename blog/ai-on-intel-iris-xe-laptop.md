@@ -31,8 +31,8 @@ Worked out from the speeds measured on this PC: time is length divided by speed,
 
 How each number was measured: [More on how we measure](https://blog.greencube.app/blog/how-we-measure-ai-speed)
 
-1. Real chats in GreenCube 0.1.42: the speed of every answer of 100 tokens or more, read from the app's log. The range leaves out the slowest and the fastest tenth.
-2. GreenCube 0.1.42's own speed test, which it runs at startup to choose between the graphics card and the processor: a short answer written once on each.
+1. Real chats in [GreenCube](https://greencube.app/) 0.1.42: the speed of every answer of 100 tokens or more, read from the app's log. The range leaves out the slowest and the fastest tenth.
+2. [GreenCube](https://greencube.app/) 0.1.42's own speed test, which it runs at startup to choose between the graphics card and the processor: a short answer written once on each.
 
 Where we have several runs we show the range: speeds move a little between runs on the same PC.
 
@@ -40,7 +40,7 @@ Where we have several runs we show the range: speeds move a little between runs 
 
 ### No graphics card? It still works
 
-With no graphics card, the AI runs on the processor. It is slower than on a gaming PC, but the smaller Cube 2B (Gemma 4 E2B) still writes 5–7 tokens a second, enough to study, summarise and write with. GreenCube's startup test also tried the built-in Intel graphics for writing: 5, against 9.3 on the processor, so it writes on the processor here.
+With no graphics card, the AI runs on the processor. It is slower than on a gaming PC, but the smaller Cube 2B (Gemma 4 E2B) still writes 5–7 tokens a second, enough to study, summarise and write with. [GreenCube](https://greencube.app/)'s startup test also tried the built-in Intel graphics for writing: 5, against 9.3 on the processor, so it writes on the processor here.
 
 ### Pictures
 

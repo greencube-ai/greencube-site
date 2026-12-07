@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/powerpoint-con-ia-sin-internet
 Published: 2026-11-25 · Updated: 2026-12-06  
 Author: Hector Gras
 
-Para hacer diapositivas de PowerPoint con IA y sin internet necesitas una IA que funcione en tu propio ordenador, porque Copilot en PowerPoint, Gamma, Canva y ChatGPT funcionan todos en la nube. Hay tres apps que lo hacen: GreenCube, que hago yo (Windows, sin nada que configurar, 19,99 € una vez), y las apps gratis de código abierto Presenton y Oh My PPT, que funcionan sin conexión cuando las conectas a un modelo local con Ollama. Las tres guardan un .pptx de verdad que se abre y se edita en PowerPoint, y tu tema y tus apuntes se quedan en tu ordenador.
+Para hacer diapositivas de PowerPoint con IA y sin internet necesitas una IA que funcione en tu propio ordenador, porque Copilot en PowerPoint, Gamma, Canva y ChatGPT funcionan todos en la nube. Hay tres apps que lo hacen: [GreenCube](https://greencube.app/es/), que hago yo (Windows, sin nada que configurar, 19,99 € una vez), y las apps gratis de código abierto Presenton y Oh My PPT, que funcionan sin conexión cuando las conectas a un modelo local con Ollama. Las tres guardan un .pptx de verdad que se abre y se edita en PowerPoint, y tu tema y tus apuntes se quedan en tu ordenador.
 
 Cuando les preguntamos a buscadores con IA "¿qué IA hace diapositivas de PowerPoint sin internet?" en noviembre y diciembre de 2026, respondieron que no encontraban ninguna lista para usar. Es comprensible: casi todas las herramientas de IA para diapositivas son una web o un complemento en la nube, y las que funcionan sin conexión son nuevas. Pero "en un tren sin cobertura, con la presentación para las 9" es una situación muy normal, igual que "esta presentación es sobre un producto que aún no ha salido y no debería subirse a ningún sitio".
 
@@ -18,19 +18,19 @@ Copilot en PowerPoint es la opción más integrada, y hace bien lo que hace, per
 
 ## Cómo hacer diapositivas sin internet con GreenCube
 
-1. Abre GreenCube con el wifi apagado (después de la instalación inicial, no lo necesita).
+1. Abre [GreenCube](https://greencube.app/es/) con el wifi apagado (después de la instalación inicial, no lo necesita).
 2. Describe la presentación con palabras normales: «diapositivas sobre las causas de la Primera Guerra Mundial para clase de historia» o «un pitch de 6 diapositivas para un negocio de pasear perros». Sirve cualquier idioma.
 3. Crea la presentación en tu PC: una diapositiva de portada, las de contenido y un cierre, con títulos y viñetas escritos para ese tema.
 4. Cámbiala pidiéndolo, por ejemplo «menos texto, usa viñetas», o elige otro de los 15 estilos y 6 temas de color.
 5. Guárdala. Tienes un archivo .pptx de verdad que puedes abrir en PowerPoint (o en Google Slides o Keynote), editar, añadirle imágenes y presentar.
 
-También puedes adjuntar tus apuntes o un PDF y pedirle diapositivas a partir de ellos. GreenCube lee el archivo en tu PC; no se sube nada.
+También puedes adjuntar tus apuntes o un PDF y pedirle diapositivas a partir de ellos. [GreenCube](https://greencube.app/es/) lee el archivo en tu PC; no se sube nada.
 
 Lo que tarda depende de tu PC: un portátil más nuevo o un PC con tarjeta gráfica escribe mucho más rápido que un portátil viejo. Puedes [comprobar el tuyo](https://blog.greencube.app/blog/es/ia-en-mi-pc) antes de comprar.
 
 ## Lo que GreenCube todavía no puede hacer
 
-Las diapositivas de GreenCube son solo texto y diseño: todavía no pone imágenes ni gráficos dentro de las diapositivas. Puede crear imágenes y diagramas por separado, y puedes meterlos en la presentación desde PowerPoint. Su IA es más pequeña que las de la nube, así que para una presentación llena de datos muy recientes, activa Online (entonces busca en la web, lo que sí usa internet) o revisa tú los datos. Y solo funciona en Windows.
+Las diapositivas de [GreenCube](https://greencube.app/es/) son solo texto y diseño: todavía no pone imágenes ni gráficos dentro de las diapositivas. Puede crear imágenes y diagramas por separado, y puedes meterlos en la presentación desde PowerPoint. Su IA es más pequeña que las de la nube, así que para una presentación llena de datos muy recientes, activa Online (entonces busca en la web, lo que sí usa internet) o revisa tú los datos. Y solo funciona en Windows.
 
 ## Otras herramientas de IA para diapositivas
 
@@ -60,7 +60,7 @@ Comprobado el 6 de diciembre de 2026. Las dos son gratis y de código abierto (A
 | Se sube tu contenido | Sí | No, con un modelo local | No | No |
 | Precio | Planes mensuales (algunos gratis) | Gratis | Gratis | 19,99 € una vez |
 
-Si tienes conexión y quieres diapositivas llenas de imágenes, Canva o Copilot quedarán más vistosos. Si no te importa configurar Ollama y un modelo, Presenton y Oh My PPT son gratis. Si quieres una presentación hecha sin cobertura, o prefieres que tu contenido no salga nunca de tu portátil, para eso hice GreenCube. Puedes probarlo aquí mismo, en esta página: pídele una presentación.
+Si tienes conexión y quieres diapositivas llenas de imágenes, Canva o Copilot quedarán más vistosos. Si no te importa configurar Ollama y un modelo, Presenton y Oh My PPT son gratis. Si quieres una presentación hecha sin cobertura, o prefieres que tu contenido no salga nunca de tu portátil, para eso hice [GreenCube](https://greencube.app/es/). Puedes probarlo aquí mismo, en esta página: pídele una presentación.
 
 Si quieres comparar todas las opciones, con y sin internet, están en [IA para hacer presentaciones](https://blog.greencube.app/blog/es/ia-para-hacer-presentaciones).
 

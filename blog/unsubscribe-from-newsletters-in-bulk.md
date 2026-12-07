@@ -39,20 +39,20 @@ Apps that promise to clear all your subscriptions in one go need permission to r
 | Outlook Subscriptions | Free | Microsoft, which already has your mail | Yes, one list |
 | Apple Mail Unsubscribe button | Free | Your device | No, one at a time |
 | Unsubscribe apps | Free or paid | The app's company | Yes |
-| GreenCube | €19.99 once | Your own PC | The senders you name |
+| [GreenCube](https://greencube.app/) | €19.99 once | Your own PC | The senders you name |
 
 ## Doing it from your PC with GreenCube
 
-GreenCube, which I make, is an AI that runs on your Windows PC. Once your inbox is connected, it reads your mail on your computer, so no company in between gets a copy. To unsubscribe:
+[GreenCube](https://greencube.app/), which I make, is an AI that runs on your Windows PC. Once your inbox is connected, it reads your mail on your computer, so no company in between gets a copy. To unsubscribe:
 
 1. Connect your inbox in Settings, Connections. Gmail, iCloud, Yahoo and other IMAP mail work with an app password. Outlook, Hotmail and Microsoft 365 can't be connected yet.
 2. Ask in plain words: "unsubscribe me from the Zara emails", "I don't want the LinkedIn newsletters any more".
 3. A card shows exactly which sender and which emails it found. Nothing happens until you press Confirm.
-4. It unsubscribes the way the sender itself offers in the email's hidden headers, including the one-click standard Gmail asks big senders to support. It never clicks a link from the text of an email, which is where phishing links hide. If a sender only offers a web page, GreenCube gives you that page to open yourself.
+4. It unsubscribes the way the sender itself offers in the email's hidden headers, including the one-click standard Gmail asks big senders to support. It never clicks a link from the text of an email, which is where phishing links hide. If a sender only offers a web page, [GreenCube](https://greencube.app/) gives you that page to open yourself.
 
 You can also ask it to archive or move the old ones, and that can be undone. It never deletes an email.
 
-Honest limit: GreenCube works through the senders you name. If you want to clear fifty at once and you're fine with Google seeing your mail (it already does), Gmail's Manage subscriptions page is quicker. GreenCube is for doing it without a third app reading your inbox, and for everything else you'd ask about your email, like what you have to pay this week or a reply to write.
+Honest limit: [GreenCube](https://greencube.app/) works through the senders you name. If you want to clear fifty at once and you're fine with Google seeing your mail (it already does), Gmail's Manage subscriptions page is quicker. GreenCube is for doing it without a third app reading your inbox, and for everything else you'd ask about your email, like what you have to pay this week or a reply to write.
 
 ## Unsubscribe or mark as spam?
 

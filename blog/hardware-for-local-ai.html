@@ -47,7 +47,6 @@
 
 <aside class="tested"><strong>We tested this</strong><ul><li><a href="/blog/can-my-pc-run-ai">Can my PC run AI? We measured 10 real gaming PCs and laptops</a></li><li><a href="/blog/how-much-vram-for-ai">How much VRAM do you need for AI? Why the model must fit on your GPU</a></li></ul></aside>
 <div class="answer"><p>For local AI, buy memory first and speed second. What decides which models you can run is whether your graphics card's memory (VRAM), or a Mac's unified memory, can hold the model plus the conversation it's working on. Roughly: 8 GB runs small 7B-class models, 16 GB runs 13B to 20B models comfortably, 24 GB runs 30B-class models, and 70B models need two big cards or a Mac with a lot of memory. Small models also run with no graphics card at all, just more slowly.</p></div>
-<aside class="bridge-top"><img src="https://greencube.app/icon-512.png" alt="" width="44" height="44"/><div class="bt-text"><b>Will it run on your PC? GreenCube sets up the AI that fits it.</b><span>No terminal, no settings: it looks at your PC and picks the model for you. &euro;19.99 (US$19.99), paid once.</span></div><div class="bt-btns"><a class="cta" href="#try">Try it right here <span aria-hidden="true">&rarr;</span></a><a class="bridge-2" href="https://greencube.app/buy">Get GreenCube</a></div><p class="send-pc" data-send-pc="https://greencube.app/buy?src=sendpc"></p></aside>
 
 <h2 id="the-tiers">The tiers</h2>
 <p>"Local AI" means very different things to someone summarising PDFs on a laptop and someone running a 32B coding model all day. These four tiers cover most people. All sizes assume 4-bit quantization, the usual way models are shrunk to run at home.</p>
@@ -62,7 +61,6 @@
 </table></div>
 <p>A used 24 GB card is a sensible upgrade if you're serious, because memory, not raw speed, is what lets you run the next size up. Multi-GPU builds add real complexity (drivers, PCIe lanes, software that splits a model across cards), so most people are better off with one bigger card first.</p>
 
-<p class="bridge-mid">Not sure your PC is up to it? <a href="https://greencube.app/what-you-get">Check what runs on yours <span aria-hidden="true">&rarr;</span></a></p>
 <h2 id="how-much-memory-a-model-actually-needs">How much memory a model actually needs</h2>
 <p>Start with the weights. At 16-bit precision each parameter takes 2 bytes, so a 7B model needs about 14 GB just to load. At 8-bit that halves to about 7 GB, and at 4-bit (the common <a href="/blog/gguf-vs-ggml">GGUF</a> builds) it's about 4 GB.</p>
 <div class="tbl-wrap"><table>
@@ -95,7 +93,7 @@
 <p>Before buying hardware, try these in order: shorten the context length, use a smaller quantization (4-bit instead of 8-bit), move fewer layers onto the graphics card so the rest runs from system RAM, or pick a smaller model. Read past the first line of the error log; it usually says whether loading the model or allocating the context failed. Only if none of that works is it time for a bigger card.</p>
 
 <h2 id="if-you-don-t-want-to-do-the-maths">If you don't want to do the maths</h2>
-<p>Plenty of people want an AI on their own PC without choosing cards or quantizations. That's the idea behind GreenCube, which I build, so weigh this with that in mind. It checks your Windows PC on first launch and picks the model that fits: Cube 2B on smaller PCs, Cube 4B on PCs with a graphics card, both built on Google's Gemma. Here's how fast it writes on the PCs we tested:</p>
+<p>Plenty of people want an AI on their own PC without choosing cards or quantizations. That's the idea behind <a class="gc-try" href="https://greencube.app/">GreenCube</a>, which I build, so weigh this with that in mind. It checks your Windows PC on first launch and picks the model that fits: Cube 2B on smaller PCs, Cube 4B on PCs with a graphics card, both built on Google's Gemma. Here's how fast it writes on the PCs we tested:</p>
 <div class="tbl-wrap"><table>
 <thead><tr><th>Your PC</th><th>Writes</th></tr></thead>
 <tbody>

@@ -8,7 +8,7 @@ Author: Hector Gras
 
 On a laptop with no graphics card, Gemma 4 E2B is the better choice: in our test it gave a good answer in 20 seconds, while E4B took almost 2 minutes for a slightly better one. With a graphics card, take E4B, because it's fast there too.
 
-These are the two models GreenCube runs. Cube 2B is built on Gemma 4 E2B and Cube 4B on Gemma 4 E4B, so we had good reason to time them properly. We added Phi-4 Mini, an older small model, for comparison.
+These are the two models [GreenCube](https://greencube.app/) runs. Cube 2B is built on Gemma 4 E2B and Cube 4B on Gemma 4 E4B, so we had good reason to time them properly. We added Phi-4 Mini, an older small model, for comparison.
 
 ## The test
 
@@ -28,7 +28,7 @@ We also asked five quick fact questions covering maths, unit conversion, dates a
 
 ### Its weak spot is counting
 
-Twice, the small model said "here are 5" and then listed a different number. GreenCube now tells it to count before it writes the number. Small slips like this are where a bigger model is safer.
+Twice, the small model said "here are 5" and then listed a different number. [GreenCube](https://greencube.app/) now tells it to count before it writes the number. Small slips like this are where a bigger model is safer.
 
 ### A graphics card changes the picture
 
@@ -40,7 +40,7 @@ On a laptop with no graphics card, use the small model. Its answers come fast an
 
 On a gaming PC, use the bigger one. The answers are better, and it still writes faster than you can read.
 
-If you'd rather not think about it, GreenCube checks your PC and picks for you. To see how fast each kind of PC is, [we measured 10 PCs here](https://blog.greencube.app/blog/can-my-pc-run-ai).
+If you'd rather not think about it, [GreenCube](https://greencube.app/) checks your PC and picks for you. To see how fast each kind of PC is, [we measured 10 PCs here](https://blog.greencube.app/blog/can-my-pc-run-ai).
 
 ## FAQ
 

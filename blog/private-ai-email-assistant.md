@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/private-ai-email-assistant
 Published: 2026-11-25  
 Author: Hector Gras
 
-A private AI email assistant is one where the AI reads your email on your own computer instead of on a company's servers. Most AI email tools (Gemini in Gmail, Copilot in Outlook, Superhuman, Shortwave) do the work in the cloud. GreenCube, which I make, runs the AI on your Windows PC: it finds and sums up your email and writes the reply, and nothing is sent until you press Send.
+A private AI email assistant is one where the AI reads your email on your own computer instead of on a company's servers. Most AI email tools (Gemini in Gmail, Copilot in Outlook, Superhuman, Shortwave) do the work in the cloud. [GreenCube](https://greencube.app/), which I make, runs the AI on your Windows PC: it finds and sums up your email and writes the reply, and nothing is sent until you press Send.
 
 Email is where the most private parts of life end up: medical appointments, bank letters, school messages about your kids, contracts, arguments. It's also where AI helps the most, because so much of it is reading long threads and writing polite replies. That's a hard combination: the inbox you most want help with is the one you'd least like to hand to a server.
 
@@ -18,7 +18,7 @@ For a lot of email that's fine. For the rest, there's another way to do it.
 
 ## How does a private email assistant work?
 
-GreenCube connects to your mailbox from your own PC, the same way Outlook or Thunderbird would, and the AI that reads the email runs on your PC too. Then you just ask:
+[GreenCube](https://greencube.app/) connects to your mailbox from your own PC, the same way Outlook or Thunderbird would, and the AI that reads the email runs on your PC too. Then you just ask:
 
 - "What did Laura send me?" or "anything from school this week?" It searches your email, reads what matters and sums it up. Emails from people come before receipts and offers.
 - "Reply saying I'll be there on Saturday." It writes the reply to the email you were just talking about, laid out properly with a greeting and a sign-off.
@@ -32,9 +32,9 @@ Where your email goes: your PC fetches it from your provider directly, and none 
 
 ## Which inboxes work with GreenCube?
 
-Gmail, iCloud and Yahoo work, and so do many mailboxes on your own domain. You connect them with an app password: a separate password your provider makes just for one app, so you never type your real password into GreenCube, and you can delete it at any time to cut access. Gmail asks you to turn on 2-Step Verification before it lets you make one.
+Gmail, iCloud and Yahoo work, and so do many mailboxes on your own domain. You connect them with an app password: a separate password your provider makes just for one app, so you never type your real password into [GreenCube](https://greencube.app/), and you can delete it at any time to cut access. Gmail asks you to turn on 2-Step Verification before it lets you make one.
 
-Outlook, Hotmail and Microsoft 365 mail don't work yet. They need a Microsoft sign-in that GreenCube doesn't have. If that's your main inbox, GreenCube can't help with it today.
+Outlook, Hotmail and Microsoft 365 mail don't work yet. They need a Microsoft sign-in that [GreenCube](https://greencube.app/) doesn't have. If that's your main inbox, GreenCube can't help with it today.
 
 ## Other AI email assistants
 
@@ -50,7 +50,7 @@ These all run in the cloud, which is the trade-off for being built into your inb
 | --- | --- | --- |
 | Where the AI reads your email | The company's servers | Your PC |
 | Sends without asking | Depends on the tool | Never: you press Send |
-| Works inside your inbox | Yes | No, you ask in GreenCube |
+| Works inside your inbox | Yes | No, you ask in [GreenCube](https://greencube.app/) |
 | Gmail, iCloud, Yahoo | Depends on the tool | Yes |
 | Outlook, Hotmail | Copilot does | Not yet |
 | Price | Usually monthly | €19.99 once |
@@ -63,7 +63,7 @@ These all run in the cloud, which is the trade-off for being built into your inb
 4. Does it train on your email? Read the privacy page, not the homepage.
 5. Can you disconnect it in one step, and does disconnecting remove what it kept?
 
-GreenCube's honest limits: it isn't a mail app (you read your email in your normal app and ask GreenCube for help), it doesn't attach files to emails yet, and its AI is smaller than the cloud ones, so a very long, tricky thread may need a second read from you. It can also [find your subscriptions](https://blog.greencube.app/blog/find-subscriptions-in-email) from the receipts in your inbox. You can try it right here on this page.
+[GreenCube](https://greencube.app/)'s honest limits: it isn't a mail app (you read your email in your normal app and ask GreenCube for help), it doesn't attach files to emails yet, and its AI is smaller than the cloud ones, so a very long, tricky thread may need a second read from you. It can also [find your subscriptions](https://blog.greencube.app/blog/find-subscriptions-in-email) from the receipts in your inbox. You can try it right here on this page.
 
 ## FAQ
 

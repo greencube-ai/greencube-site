@@ -35,8 +35,8 @@ Calculado a partir de las velocidades medidas en este PC: el tiempo es la longit
 
 Cómo se midió cada número: [Más sobre cómo medimos](https://blog.greencube.app/blog/es/como-medimos-la-velocidad-de-la-ia)
 
-1. La prueba de velocidad de llama.cpp (llama-bench), el motor sobre el que funciona GreenCube, con los mismos archivos de IA: escribe 128 tokens y lee un texto de 512.
-2. El motor de imágenes de GreenCube (Z-Image Turbo), 512×512 píxeles y 8 pasos, cronometrado desde el clic hasta la imagen terminada.
+1. La prueba de velocidad de llama.cpp (llama-bench), el motor sobre el que funciona [GreenCube](https://greencube.app/es/), con los mismos archivos de IA: escribe 128 tokens y lee un texto de 512.
+2. El motor de imágenes de [GreenCube](https://greencube.app/es/) (Z-Image Turbo), 512×512 píxeles y 8 pasos, cronometrado desde el clic hasta la imagen terminada.
 
 Cuando tenemos varias pruebas damos el rango: la velocidad varía un poco entre pruebas en el mismo PC.
 

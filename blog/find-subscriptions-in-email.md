@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/find-subscriptions-in-email
 Published: 2026-11-25  
 Author: Hector Gras
 
-To find all your subscriptions, check three places: the receipts in your email, the repeating charges on your bank or card statement, and your phone's app store subscriptions page. You can do it by hand in about half an hour, link your bank to an app like Rocket Money, or let an AI read your email receipts for you. GreenCube, which I make, does that last one on your own PC, then opens the page to cancel the ones you don't want.
+To find all your subscriptions, check three places: the receipts in your email, the repeating charges on your bank or card statement, and your phone's app store subscriptions page. You can do it by hand in about half an hour, link your bank to an app like Rocket Money, or let an AI read your email receipts for you. [GreenCube](https://greencube.app/), which I make, does that last one on your own PC, then opens the page to cancel the ones you don't want.
 
 Subscriptions are designed to be forgotten. A free trial turns into €9.99 a month, an app you used once renews every year, and the price creeps up by a euro without anyone telling you. The only fix is to look at all of them in one place, every few months.
 
@@ -26,7 +26,7 @@ Anything you subscribed to inside an app is usually billed by Apple or Google, n
 
 ## How GreenCube finds them in your email
 
-The email search above is exactly the kind of job an AI should do for you. In GreenCube you connect your Gmail, iCloud or Yahoo inbox and ask, in any words: "what am I paying for every month?", "how much do I pay Adobe a year?", or "cuánto pago en suscripciones".
+The email search above is exactly the kind of job an AI should do for you. In [GreenCube](https://greencube.app/) you connect your Gmail, iCloud or Yahoo inbox and ask, in any words: "what am I paying for every month?", "how much do I pay Adobe a year?", or "cuánto pago en suscripciones".
 
 It reads the receipts in your inbox and lists each service with:
 
@@ -37,7 +37,7 @@ It reads the receipts in your inbox and lists each service with:
 
 One design choice I care about: the numbers come from the app's own code reading the receipts, not from the AI. AI models are bad at copying exact prices and dates, and a made-up price is worse than no list at all. So the AI understands what you asked, and plain code does the counting.
 
-Then say "stop paying for Netflix" (or "I want to drop Spotify") and GreenCube opens that service's own cancel page, or Apple's or Google Play's page when that's where it's billed, and tells you what you were last charged. You press the final Cancel yourself. GreenCube never signs in to your accounts and never cancels or pays for anything on its own. For a few services it can only open their website, not a cancel page, and it says so.
+Then say "stop paying for Netflix" (or "I want to drop Spotify") and [GreenCube](https://greencube.app/) opens that service's own cancel page, or Apple's or Google Play's page when that's where it's billed, and tells you what you were last charged. You press the final Cancel yourself. GreenCube never signs in to your accounts and never cancels or pays for anything on its own. For a few services it can only open their website, not a cancel page, and it says so.
 
 All of it happens on your PC. Your receipts are read there, and none of your data goes to us.
 
@@ -60,9 +60,9 @@ Bank-based apps catch charges that never send an email, which is a real advantag
 
 ## What GreenCube doesn't do
 
-GreenCube only finds what has a receipt in an inbox you connected, so a subscription paid by card with no email, or one whose receipts go to another address, won't be on the list. It works with Gmail, iCloud and Yahoo, not yet with Outlook or Hotmail. And it doesn't negotiate bills or switch you to cheaper plans. For a full picture, run it once and then glance at your bank statement for anything missing.
+[GreenCube](https://greencube.app/) only finds what has a receipt in an inbox you connected, so a subscription paid by card with no email, or one whose receipts go to another address, won't be on the list. It works with Gmail, iCloud and Yahoo, not yet with Outlook or Hotmail. And it doesn't negotiate bills or switch you to cheaper plans. For a full picture, run it once and then glance at your bank statement for anything missing.
 
-You can try GreenCube right here on this page.
+You can try [GreenCube](https://greencube.app/) right here on this page.
 
 ## FAQ
 

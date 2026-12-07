@@ -26,7 +26,7 @@ Author: Hector Gras
 | **NotebookLM** | 50 fuentes por cuaderno, 100 cuadernos ([Google](https://support.google.com/notebooklm/answer/16213268?hl=es)) | Sí, a Google | No, salvo que envíes valoraciones ([Google](https://support.google.com/notebooklm/answer/17004255?hl=es)) | No |
 | **ChatGPT gratis** | 3 subidas de archivos al día ([OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)) | Sí, a OpenAI | Sí por defecto; se puede desactivar | No |
 | **Gemini gratis** | Hasta 10 archivos por mensaje; límites que se renuevan cada 5 horas | Sí, a Google | Sí, mientras "Keep Activity" esté activado | No |
-| **IA en tu PC** (GreenCube) | Sin límite: lee los archivos de tu disco | **No** | **No**: tus archivos no nos llegan | Sí |
+| **IA en tu PC** ([GreenCube](https://greencube.app/es/)) | Sin límite: lee los archivos de tu disco | **No** | **No**: tus archivos no nos llegan | Sí |
 
 ### Ojo con el temario de tu academia
 
@@ -36,7 +36,7 @@ Muchos temarios se venden para uso personal. Antes de subir el tuyo a un servici
 
 ## Lo que medimos (con documentos largos de estudio)
 
-No hemos probado aún un temario de oposición concreto; sí documentos largos de estudio del mismo tipo, en un portátil normal de 16 GB sin tarjeta gráfica, con la IA pequeña de GreenCube (Gemma 4 E2B). Todo el detalle está en [nuestra prueba con PDF](https://blog.greencube.app/blog/es/ia-para-estudiar-pdf) y en [la de flashcards](https://blog.greencube.app/blog/es/flashcards-con-ia-desde-pdf).
+No hemos probado aún un temario de oposición concreto; sí documentos largos de estudio del mismo tipo, en un portátil normal de 16 GB sin tarjeta gráfica, con la IA pequeña de [GreenCube](https://greencube.app/es/) (Gemma 4 E2B). Todo el detalle está en [nuestra prueba con PDF](https://blog.greencube.app/blog/es/ia-para-estudiar-pdf) y en [la de flashcards](https://blog.greencube.app/blog/es/flashcards-con-ia-desde-pdf).
 
 | Qué le pides | Tiempo medido | Acierto |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ Con 8 GB de RAM funciona, despacio; con 16 GB va cómodo; con una tarjeta gráfi
 
 ## Cuánto cuesta
 
-NotebookLM es gratis. ChatGPT Plus cuesta 20 $ al mes; en un año de oposición, 240 $. GreenCube cuesta 19,99 € una vez, sin límite de temas, preguntas ni imágenes, porque todo funciona en tu propio ordenador. [Qué IAs no tienen ningún límite](https://blog.greencube.app/blog/es/ia-sin-limites).
+NotebookLM es gratis. ChatGPT Plus cuesta 20 $ al mes; en un año de oposición, 240 $. [GreenCube](https://greencube.app/es/) cuesta 19,99 € una vez, sin límite de temas, preguntas ni imágenes, porque todo funciona en tu propio ordenador. [Qué IAs no tienen ningún límite](https://blog.greencube.app/blog/es/ia-sin-limites).
 
 ## FAQ
 

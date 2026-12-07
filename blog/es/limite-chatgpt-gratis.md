@@ -6,9 +6,9 @@ Canonical: https://blog.greencube.app/blog/es/limite-chatgpt-gratis
 Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Desde agosto de 2026, ChatGPT gratis te deja chatear todo lo que quieras. Lo que sigue limitado es el trabajo pesado: subir archivos y PDFs, crear imágenes, la voz y el análisis de datos. Si estudias con tus propios apuntes y diapositivas, eso es justo lo que se acaba. Una IA que funciona en tu propio PC no tiene ninguno de estos límites: GreenCube es una, y puedes ver lo que hace [más abajo en esta página](https://blog.greencube.app/blog/es/limite-chatgpt-gratis#gd).
+Desde agosto de 2026, ChatGPT gratis te deja chatear todo lo que quieras. Lo que sigue limitado es el trabajo pesado: subir archivos y PDFs, crear imágenes, la voz y el análisis de datos. Si estudias con tus propios apuntes y diapositivas, eso es justo lo que se acaba. Una IA que funciona en tu propio PC no tiene ninguno de estos límites: [GreenCube](https://greencube.app/es/) es una, y puedes ver lo que hace [más abajo en esta página](https://blog.greencube.app/blog/es/limite-chatgpt-gratis#gd).
 
-Yo hago GreenCube, una IA que funciona en tu propio PC, así que no soy neutral en esto de los límites. Todo lo que cuento de ChatGPT sale de las páginas de ayuda de la propia OpenAI, enlazadas donde las uso.
+Yo hago [GreenCube](https://greencube.app/es/), una IA que funciona en tu propio PC, así que no soy neutral en esto de los límites. Todo lo que cuento de ChatGPT sale de las páginas de ayuda de la propia OpenAI, enlazadas donde las uso.
 
 ## Qué cambió en agosto de 2026
 
@@ -42,7 +42,7 @@ Si sobre todo chateas y casi nunca subes archivos, quédate en ChatGPT gratis. E
 
 Plus merece la pena si necesitas los modelos más potentes, la voz o la investigación a fondo todos los días, y 20 $ al mes no te suponen un problema.
 
-Una IA en tu propio PC le va bien a quien estudia mucho con PDFs y diapositivas, quiere imágenes sin contador, suele tener mal wifi o no quiere otra suscripción. GreenCube es una: 19,99 € una vez, sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. También hay apps gratuitas que ejecutan IA en tu PC; las tengo en [qué IAs no tienen ningún límite](https://blog.greencube.app/blog/unlimited-ai).
+Una IA en tu propio PC le va bien a quien estudia mucho con PDFs y diapositivas, quiere imágenes sin contador, suele tener mal wifi o no quiere otra suscripción. [GreenCube](https://greencube.app/es/) es una: 19,99 € una vez, sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. También hay apps gratuitas que ejecutan IA en tu PC; las tengo en [qué IAs no tienen ningún límite](https://blog.greencube.app/blog/unlimited-ai).
 
 Mucha gente combina las dos: ChatGPT para dudas rápidas y una IA en su propio PC para el trabajo pesado y repetitivo, como resumir los PDFs de todo un cuatrimestre.
 

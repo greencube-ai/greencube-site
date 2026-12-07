@@ -8,14 +8,14 @@ Author: Hector Gras
 
 Para usar IA en un portátil sin tarjeta gráfica, lo que más cuenta es la RAM: con 8 GB funciona pero va justo, y con 16 GB vas cómodo. En nuestro portátil de 16 GB, Cube 2B (Gemma 4 E2B) escribía 14–18 tokens por segundo, más rápido de lo que lees; en el de 8 GB, 5–7. Una tarjeta NVIDIA lo hace todo mucho más rápido, pero para chatear y estudiar no necesitas un portátil caro.
 
-Todas las velocidades de este artículo son nuestras: las medimos en portátiles reales mientras construíamos GreenCube, la app que hago, que pone la IA a funcionar dentro de tu propio ordenador. Solo hemos medido dos portátiles, los dos sin tarjeta gráfica, y lo que no hemos probado te lo digo. Tampoco te voy a prometer descuentos de Black Friday: este año la memoria está cara y los portátiles lo notan.
+Todas las velocidades de este artículo son nuestras: las medimos en portátiles reales mientras construíamos [GreenCube](https://greencube.app/es/), la app que hago, que pone la IA a funcionar dentro de tu propio ordenador. Solo hemos medido dos portátiles, los dos sin tarjeta gráfica, y lo que no hemos probado te lo digo. Tampoco te voy a prometer descuentos de Black Friday: este año la memoria está cara y los portátiles lo notan.
 
 ## Lo corto
 
 - **Vas a chatear, estudiar, resumir apuntes:** un portátil con 16 GB de RAM, sin tarjeta gráfica. Es lo que mejor relación tiene entre lo que pagas y lo que notas.
 - **Presupuesto muy justo:** 8 GB funciona, despacio y sin imágenes. Si puedes estirarte a 16 GB, hazlo antes que pagar por un procesador mejor.
 - **Quieres que vuele y hacer imágenes:** un portátil con tarjeta NVIDIA de 6 u 8 GB de VRAM. No lo hemos medido en portátil, pero en sobremesa la tarjeta cambia el juego.
-- **Tienes Mac o quieres uno:** GreenCube hoy es solo para Windows.
+- **Tienes Mac o quieres uno:** [GreenCube](https://greencube.app/es/) hoy es solo para Windows.
 
 ## Los portátiles que hemos medido
 
@@ -31,11 +31,11 @@ Ninguno de los dos tiene tarjeta gráfica, solo los gráficos que vienen dentro 
 
 ### Cube 2B o Cube 4B en un portátil sin tarjeta
 
-En el portátil de 16 GB caben los dos modelos. Cube 4B es más listo, pero escribe a la mitad de velocidad: una respuesta larga pasa de unos 19 segundos a algo más de un minuto. Para estudiar, la mayoría de la gente prefiere la rapidez de Cube 2B; para un texto que quieres bien pensado, compensa esperar. GreenCube elige el modelo según lo que quepa en tu PC, y tú puedes cambiarlo ([las diferencias entre los dos](https://blog.greencube.app/blog/es/gemma-4-e2b-vs-e4b)).
+En el portátil de 16 GB caben los dos modelos. Cube 4B es más listo, pero escribe a la mitad de velocidad: una respuesta larga pasa de unos 19 segundos a algo más de un minuto. Para estudiar, la mayoría de la gente prefiere la rapidez de Cube 2B; para un texto que quieres bien pensado, compensa esperar. [GreenCube](https://greencube.app/es/) elige el modelo según lo que quepa en tu PC, y tú puedes cambiarlo ([las diferencias entre los dos](https://blog.greencube.app/blog/es/gemma-4-e2b-vs-e4b)).
 
 ## Cuánta RAM necesitas
 
-En un portátil sin tarjeta gráfica, la IA vive en la RAM, la misma memoria que usan Windows, el navegador y todo lo demás que tengas abierto. Si no cabe, no arranca. Esto es lo que llegó a ocupar cada cosa en el portátil de 16 GB, con los ajustes de GreenCube:
+En un portátil sin tarjeta gráfica, la IA vive en la RAM, la misma memoria que usan Windows, el navegador y todo lo demás que tengas abierto. Si no cabe, no arranca. Esto es lo que llegó a ocupar cada cosa en el portátil de 16 GB, con los ajustes de [GreenCube](https://greencube.app/es/):
 
 | Qué | Memoria que usa |
 | --- | --- |
@@ -55,7 +55,7 @@ Un aviso honesto: nuestro portátil de 16 GB escribía unas 2,5 veces más rápi
 
 ### 32 GB: no hace falta para esto
 
-Los modelos que usa GreenCube caben de sobra en 16 GB. Más RAM solo te sirve si quieres probar modelos más grandes, y aun así un portátil sin tarjeta los movería despacio. No hemos medido ningún portátil de 32 GB.
+Los modelos que usa [GreenCube](https://greencube.app/es/) caben de sobra en 16 GB. Más RAM solo te sirve si quieres probar modelos más grandes, y aun así un portátil sin tarjeta los movería despacio. No hemos medido ningún portátil de 32 GB.
 
 ### Mira si la RAM se puede ampliar
 
@@ -65,7 +65,7 @@ En muchos portátiles finos la memoria va soldada a la placa y no se puede ampli
 
 Al escribir, lo que frena a un portátil sin tarjeta es lo rápido que puede mover la IA por su memoria, y el procesador y los gráficos integrados comparten esa misma memoria. Por eso, en nuestro portátil de 16 GB, escribir con los gráficos Intel fue más o menos igual de rápido que con el procesador. Donde los gráficos sí ayudaron fue al leer textos largos, 1,3 veces más rápido, y sobre todo en las imágenes: de 11 minutos y medio con el procesador a unos 2 y medio ([la prueba de los gráficos integrados](https://blog.greencube.app/blog/es/ia-portatil-sin-tarjeta-grafica)).
 
-Muchos portátiles se venden ahora como "portátiles con IA" por llevar una NPU, un chip dedicado a eso. Nuestro Core Ultra 5 tiene una, y todas las pruebas de arriba corrieron en el procesador y los gráficos, no en ella. No hemos medido qué aporta la NPU, así que yo no pagaría más por esa etiqueta pensando en GreenCube.
+Muchos portátiles se venden ahora como "portátiles con IA" por llevar una NPU, un chip dedicado a eso. Nuestro Core Ultra 5 tiene una, y todas las pruebas de arriba corrieron en el procesador y los gráficos, no en ella. No hemos medido qué aporta la NPU, así que yo no pagaría más por esa etiqueta pensando en [GreenCube](https://greencube.app/es/).
 
 Una buena noticia si estudias fuera de casa: en el portátil de 16 GB, con batería y enchufado la velocidad del chat fue más o menos la misma.
 
@@ -85,7 +85,7 @@ Precios vistos el 16 de noviembre de 2026 en PcComponentes y MediaMarkt, portát
 
 Los de 8 GB estaban sobre todo entre 380 y 500 €. Los de 16 GB empezaban en unos 530 €, con procesadores Intel o AMD de gama media, y había reacondicionados de 16 GB desde unos 360 €.
 
-Mi consejo aquí es claro: si puedes, ve a por 16 GB aunque el procesador sea más modesto. Te da margen para tener el navegador abierto mientras estudias y te deja crear imágenes. Ojo con los Chromebook y los portátiles sin Windows que salen en estos precios: GreenCube no funciona en ellos.
+Mi consejo aquí es claro: si puedes, ve a por 16 GB aunque el procesador sea más modesto. Te da margen para tener el navegador abierto mientras estudias y te deja crear imágenes. Ojo con los Chromebook y los portátiles sin Windows que salen en estos precios: [GreenCube](https://greencube.app/es/) no funciona en ellos.
 
 ### De 600 a 900 €
 
@@ -97,11 +97,11 @@ Al final del rango aparecían los primeros portátiles con tarjeta NVIDIA: con R
 
 Los portátiles con RTX 5050 de 16 GB estaban entre unos 930 y 1.250 €, y los de RTX 5060, entre unos 1.000 y 1.300 €. Ninguno medido. Por VRAM, en los dos cabe Cube 4B entero con margen.
 
-Para la IA de GreenCube, gastar más que eso no hace que el chat vaya mejor. Tiene sentido si además juegas, editas vídeo o quieres modelos más grandes, pero ese es otro uso y otro presupuesto.
+Para la IA de [GreenCube](https://greencube.app/es/), gastar más que eso no hace que el chat vaya mejor. Tiene sentido si además juegas, editas vídeo o quieres modelos más grandes, pero ese es otro uso y otro presupuesto.
 
 ## ¿Y un Mac?
 
-GreenCube hoy funciona solo en Windows 10 y 11, así que no te lo puedo recomendar para un Mac. Hay otras apps de IA sin internet para Mac, y las repaso en [IA sin internet en Mac](https://blog.greencube.app/blog/es/ia-sin-internet-mac). Tampoco hemos medido portátiles Windows con chip Snapdragon (ARM), así que si te interesa uno, no puedo decirte cómo irá.
+[GreenCube](https://greencube.app/es/) hoy funciona solo en Windows 10 y 11, así que no te lo puedo recomendar para un Mac. Hay otras apps de IA sin internet para Mac, y las repaso en [IA sin internet en Mac](https://blog.greencube.app/blog/es/ia-sin-internet-mac). Tampoco hemos medido portátiles Windows con chip Snapdragon (ARM), así que si te interesa uno, no puedo decirte cómo irá.
 
 ## Si ya tienes portátil, mira primero si te basta
 
@@ -109,7 +109,7 @@ Antes de comprar nada, mira lo que tienes. Pulsa Ctrl + Mayús + Esc, entra en R
 
 Si tu portátil tiene 16 GB, lo más probable es que ya te sirva para estudiar con IA. Si tiene 8 GB, también funciona, cerrando el navegador antes. El disco casi no importa: Cube 4B ocupa 4,2 GB.
 
-GreenCube hace una prueba de velocidad al arrancar para decidir si usa el procesador, los gráficos o la tarjeta, y elige Cube 2B o Cube 4B según lo que quepa en tu portátil. Cuesta 19,99 € una vez y, después de instalarla, funciona sin internet. Si con lo que tienes se te queda corto, sabrás exactamente qué te falta antes de gastar dinero.
+[GreenCube](https://greencube.app/es/) hace una prueba de velocidad al arrancar para decidir si usa el procesador, los gráficos o la tarjeta, y elige Cube 2B o Cube 4B según lo que quepa en tu portátil. Cuesta 19,99 € una vez y, después de instalarla, funciona sin internet. Si con lo que tienes se te queda corto, sabrás exactamente qué te falta antes de gastar dinero.
 
 ## FAQ
 

@@ -8,11 +8,11 @@ Author: Hector Gras
 
 Sí, una IA en tu propio portátil sirve para estudiar con el wifi apagado. Responde preguntas sobre tus PDFs, hace guías de estudio y tarjetas, y te explica las cosas paso a paso, todo dentro de tu ordenador. Lo que cambia de un portátil a otro es la velocidad, y la hemos medido: más o menos tu ritmo de lectura en un portátil de 8 GB, muchas veces más rápido en un PC gaming. Lo único que no puede hacer sin conexión es todo lo que dependa de las noticias de hoy.
 
-Yo hago una de estas apps, GreenCube, y los tiempos de abajo salen de ella, así que ten eso en cuenta al leer mi opinión. Donde no hemos cronometrado algo en una máquina, la tabla lo dice en vez de inventárselo.
+Yo hago una de estas apps, [GreenCube](https://greencube.app/es/), y los tiempos de abajo salen de ella, así que ten eso en cuenta al leer mi opinión. Donde no hemos cronometrado algo en una máquina, la tabla lo dice en vez de inventárselo.
 
 ## Qué puedes hacer sin internet, y cuánto tarda
 
-Lo probamos en máquinas normales, como las de cualquier estudiante, con las IAs que usa GreenCube: Cube 2B (basada en Gemma 4 E2B de Google) en los portátiles más pequeños, y Cube 4B (basada en Gemma 4 E4B) en PCs con tarjeta gráfica.
+Lo probamos en máquinas normales, como las de cualquier estudiante, con las IAs que usa [GreenCube](https://greencube.app/es/): Cube 2B (basada en Gemma 4 E2B de Google) en los portátiles más pequeños, y Cube 4B (basada en Gemma 4 E4B) en PCs con tarjeta gráfica.
 
 | Tarea | Portátil de 8 GB, sin tarjeta | Portátil de 16 GB, sin tarjeta | PC gaming (tarjeta de 6 GB o más) |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ El tren, una biblioteca con un wifi horrible, un pueblo sin cobertura. Una vez i
 
 ## En qué no es buena
 
-No sabe lo que ha pasado hace poco. Una IA sin internet sabe lo que aprendió al entrenarse, no las noticias de esta semana ni los resultados de hoy. GreenCube tiene un interruptor Online para eso, y empieza apagado cada vez que abres la app.
+No sabe lo que ha pasado hace poco. Una IA sin internet sabe lo que aprendió al entrenarse, no las noticias de esta semana ni los resultados de hoy. [GreenCube](https://greencube.app/es/) tiene un interruptor Online para eso, y empieza apagado cada vez que abres la app.
 
 No acierta siempre. En nuestra prueba con PDFs falló 1 pregunta de 12: le preguntamos dónde guarda la célula el calcio y señaló la parte equivocada. Para lo que importe en un examen, compruébalo con tus apuntes.
 
@@ -66,7 +66,7 @@ Depende de lo que hagas con ella y de las normas de tu centro. Usar la IA para e
 
 ChatGPT gratis ya permite chats de texto ilimitados para el día a día, pero limita la subida de archivos y las imágenes, y está empezando a mostrar anuncios en algunos países ([miramos los detalles](https://blog.greencube.app/blog/chatgpt-free-limits)). ChatGPT Plus cuesta 20 dólares al mes, unos 23 euros en España, así que más de 200 euros en un curso.
 
-GreenCube cuesta 19,99 € una sola vez, sin límites de mensajes, archivos ni imágenes, porque todo funciona en tu propio ordenador. Además, no entrena con lo que escribes. Casi todas las IAs en la nube lo hacen por defecto, y [lo comprobamos en 9](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
+[GreenCube](https://greencube.app/es/) cuesta 19,99 € una sola vez, sin límites de mensajes, archivos ni imágenes, porque todo funciona en tu propio ordenador. Además, no entrena con lo que escribes. Casi todas las IAs en la nube lo hacen por defecto, y [lo comprobamos en 9](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
 ¿Preparas una oposición? [Cómo usar la IA con tu temario](https://blog.greencube.app/blog/es/ia-para-estudiar-oposiciones).
 

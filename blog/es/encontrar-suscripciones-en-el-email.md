@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/encontrar-suscripciones-en-el-emai
 Published: 2026-11-25  
 Author: Hector Gras
 
-Para encontrar todas tus suscripciones, mira en tres sitios: los recibos de tu email, los cargos que se repiten en el extracto del banco o de la tarjeta y la página de suscripciones de la tienda de apps de tu móvil. Puedes hacerlo a mano en una media hora, conectar tu banco a una app como Rocket Money o dejar que una IA lea los recibos de tu email por ti. GreenCube, que hago yo, hace esto último en tu propio PC, y luego abre la página para cancelar las que no quieras.
+Para encontrar todas tus suscripciones, mira en tres sitios: los recibos de tu email, los cargos que se repiten en el extracto del banco o de la tarjeta y la página de suscripciones de la tienda de apps de tu móvil. Puedes hacerlo a mano en una media hora, conectar tu banco a una app como Rocket Money o dejar que una IA lea los recibos de tu email por ti. [GreenCube](https://greencube.app/es/), que hago yo, hace esto último en tu propio PC, y luego abre la página para cancelar las que no quieras.
 
 Las suscripciones están diseñadas para que te olvides de ellas. Una prueba gratis se convierte en 9,99 € al mes, una app que usaste una vez se renueva cada año y el precio sube un euro sin que nadie te avise. La única solución es verlas todas juntas, cada pocos meses.
 
@@ -26,7 +26,7 @@ Lo que contrataste dentro de una app normalmente lo cobra Apple o Google, no el 
 
 ## Cómo las encuentra GreenCube en tu email
 
-La búsqueda en el email de arriba es justo el tipo de tarea que una IA debería hacer por ti. En GreenCube conectas tu bandeja de Gmail, iCloud o Yahoo y preguntas, con las palabras que quieras: «¿qué pago cada mes?», «¿cuánto le pago a Adobe al año?» o «cuánto pago en suscripciones».
+La búsqueda en el email de arriba es justo el tipo de tarea que una IA debería hacer por ti. En [GreenCube](https://greencube.app/es/) conectas tu bandeja de Gmail, iCloud o Yahoo y preguntas, con las palabras que quieras: «¿qué pago cada mes?», «¿cuánto le pago a Adobe al año?» o «cuánto pago en suscripciones».
 
 Lee los recibos de tu bandeja de entrada y te enseña cada servicio con:
 
@@ -37,7 +37,7 @@ Lee los recibos de tu bandeja de entrada y te enseña cada servicio con:
 
 Una decisión de diseño que me importa: los números salen del propio código de la app leyendo los recibos, no de la IA. Los modelos de IA copian mal los precios y las fechas exactas, y un precio inventado es peor que no tener lista. Así que la IA entiende lo que preguntaste y el código hace las cuentas.
 
-Después di «deja de pagar Netflix» (o «quiero quitar Spotify») y GreenCube abre la página de cancelación de ese servicio, o la de Apple o Google Play cuando se cobra ahí, y te dice cuánto te cobraron la última vez. El último botón de Cancelar lo pulsas tú. GreenCube nunca inicia sesión en tus cuentas y nunca cancela ni paga nada por su cuenta. Para algunos servicios solo puede abrir su web, no una página de cancelación, y te lo dice.
+Después di «deja de pagar Netflix» (o «quiero quitar Spotify») y [GreenCube](https://greencube.app/es/) abre la página de cancelación de ese servicio, o la de Apple o Google Play cuando se cobra ahí, y te dice cuánto te cobraron la última vez. El último botón de Cancelar lo pulsas tú. GreenCube nunca inicia sesión en tus cuentas y nunca cancela ni paga nada por su cuenta. Para algunos servicios solo puede abrir su web, no una página de cancelación, y te lo dice.
 
 Todo pasa en tu PC. Tus recibos se leen allí, y ninguno de tus datos nos llega a nosotros.
 
@@ -60,9 +60,9 @@ Las apps basadas en el banco encuentran cargos que nunca mandan email, y eso es 
 
 ## Lo que GreenCube no hace
 
-GreenCube solo encuentra lo que tiene un recibo en una bandeja de entrada que conectaste, así que una suscripción pagada con tarjeta sin email, o una cuyos recibos van a otra dirección, no estará en la lista. Funciona con Gmail, iCloud y Yahoo, todavía no con Outlook ni Hotmail. Y no negocia facturas ni te cambia a planes más baratos. Para tenerlo todo, úsalo una vez y luego échale un vistazo al extracto del banco por si falta algo.
+[GreenCube](https://greencube.app/es/) solo encuentra lo que tiene un recibo en una bandeja de entrada que conectaste, así que una suscripción pagada con tarjeta sin email, o una cuyos recibos van a otra dirección, no estará en la lista. Funciona con Gmail, iCloud y Yahoo, todavía no con Outlook ni Hotmail. Y no negocia facturas ni te cambia a planes más baratos. Para tenerlo todo, úsalo una vez y luego échale un vistazo al extracto del banco por si falta algo.
 
-Puedes probar GreenCube aquí mismo, en esta página.
+Puedes probar [GreenCube](https://greencube.app/es/) aquí mismo, en esta página.
 
 ## FAQ
 

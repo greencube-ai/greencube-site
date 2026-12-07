@@ -6,9 +6,9 @@ Canonical: https://blog.greencube.app/blog/unlimited-ai
 Published: 2026-09-05 · Updated: 2026-11-30  
 Author: Hector Gras
 
-For text chat, ChatGPT Free has been unlimited since August 2026. For files, PDFs, pictures and voice, every cloud AI we checked has a cap. The only AI with no usage limits at all is one that runs on your own PC, because there is no server counting what you do. The price of that is speed: your PC sets it. GreenCube is an AI like that: see what it does [further down this page](https://blog.greencube.app/blog/unlimited-ai#gd).
+For text chat, ChatGPT Free has been unlimited since August 2026. For files, PDFs, pictures and voice, every cloud AI we checked has a cap. The only AI with no usage limits at all is one that runs on your own PC, because there is no server counting what you do. The price of that is speed: your PC sets it. [GreenCube](https://greencube.app/) is an AI like that: see what it does [further down this page](https://blog.greencube.app/blog/unlimited-ai#gd).
 
-This page is about usage limits, meaning how many messages, files and pictures you get, not content filters. I build GreenCube, one of the PC options below, so keep that in mind when I give an opinion.
+This page is about usage limits, meaning how many messages, files and pictures you get, not content filters. I build [GreenCube](https://greencube.app/), one of the PC options below, so keep that in mind when I give an opinion.
 
 ## Which AI limits what (checked October 2026)
 
@@ -18,7 +18,7 @@ This page is about usage limits, meaning how many messages, files and pictures y
 | Gemini (free) | Limits refresh every 5 hours, up to a weekly cap | Up to 10 per message, 100 MB each | Not checked | No |
 | NotebookLM | Not checked | 50 sources per notebook, 100 notebooks | Not checked | No |
 | Free local apps (LM Studio, Jan, Ollama, GPT4All) | No limit | No limit | Not checked | Yes |
-| GreenCube (on your PC) | No limit | No limit | No limit (needs 12 GB of RAM) | Yes |
+| [GreenCube](https://greencube.app/) (on your PC) | No limit | No limit | No limit (needs 12 GB of RAM) | Yes |
 
 The cloud rows come from each company's own help pages: OpenAI ([Free tier](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [file uploads](https://help.openai.com/en/articles/8555545-file-uploads-faq)) and Google ([Gemini](https://support.google.com/gemini/answer/14903178?hl=en), [NotebookLM](https://support.google.com/notebooklm/answer/16213268?hl=en)). Where a page doesn't give a number, we wrote "not checked" rather than guess. ChatGPT gets its own page: [ChatGPT free limits in 2026](https://blog.greencube.app/blog/chatgpt-free-limits).
 
@@ -30,7 +30,7 @@ An AI on your own PC uses your graphics card or processor instead. There's nothi
 
 ## What "unlimited" costs on your own PC: time
 
-We measured GreenCube on 10 real PCs in September and October 2026. A reader gets through about 5 tokens a second, so that's the speed to beat.
+We measured [GreenCube](https://greencube.app/) on 10 real PCs in September and October 2026. A reader gets through about 5 tokens a second, so that's the speed to beat.
 
 | Your PC | Writes | One picture | A question about a long PDF |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ If you mostly chat, ChatGPT Free is fine now that text is unlimited, and its mod
 
 If you study from PDFs and slides, that's where the cloud caps bite. An AI on your PC reads as many files as you give it, and if your PC has 12 GB of RAM it can make pictures without a counter too.
 
-If you want free and unlimited, LM Studio, Jan, Ollama and GPT4All cost nothing and have no limits, but you choose and download the model yourself. GreenCube costs €19.99 once, picks the model for your PC and makes pictures. All of them are compared in [12 offline AI apps](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+If you want free and unlimited, LM Studio, Jan, Ollama and GPT4All cost nothing and have no limits, but you choose and download the model yourself. [GreenCube](https://greencube.app/) costs €19.99 once, picks the model for your PC and makes pictures. All of them are compared in [12 offline AI apps](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 Plans change often, so we re-read these help pages every month.
 

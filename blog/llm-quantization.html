@@ -47,7 +47,6 @@
 <article>
 
 <div class="answer"><p>LLM quantization stores a model's numbers with fewer bits, for example 4 or 8 instead of 16, so the model needs less memory and runs faster, at some cost in accuracy. Done well, the loss is small: 8-bit formats come close to the original, and 4-bit is the usual choice when a model has to fit on one GPU or a laptop. Most people use post-training quantization (PTQ), which takes minutes to hours, rather than retraining the model.</p></div>
-<aside class="bridge-top"><img src="https://greencube.app/icon-512.png" alt="" width="44" height="44"/><div class="bt-text"><b>Will it run on your PC? GreenCube sets up the AI that fits it.</b><span>No terminal, no settings: it looks at your PC and picks the model for you. &euro;19.99 (US$19.99), paid once.</span></div><div class="bt-btns"><a class="cta" href="#try">Try it right here <span aria-hidden="true">&rarr;</span></a><a class="bridge-2" href="https://greencube.app/buy">Get GreenCube</a></div><p class="send-pc" data-send-pc="https://greencube.app/buy?src=sendpc"></p></aside>
 
 <p>Below is how it works in plain terms, the methods worth knowing, and a six-step workflow for quantizing a model yourself. If you only want to run a quantized model, not make one, skip to the section near the end about that.</p>
 
@@ -62,7 +61,6 @@
 <p>One scale for a whole matrix is crude, so most 4-bit formats give each small group of weights its own scale. Groups of 128 are a common default; smaller groups are more accurate but store more scales.</p>
 <p>The hard part is outliers. In large models a few channels carry values far bigger than the rest, and a naive quantizer either clips them or wastes most of its few levels covering them. The usual fixes are group-wise scales, keeping a few sensitive parts at higher precision, and non-uniform formats such as NF4 (introduced with QLoRA), which place their levels where weights actually cluster.</p>
 
-<p class="bridge-mid">Not sure your PC is up to it? <a href="https://greencube.app/what-you-get">Check what runs on yours <span aria-hidden="true">&rarr;</span></a></p>
 <h2 id="post-training-quantization-or-quantization-aware-training">Post-training quantization or quantization-aware training?</h2>
 <p>Post-training quantization takes a finished model and quantizes it, usually with a small calibration set and no training. It runs in minutes to a few hours on one GPU. Quantization-aware training (QAT) simulates quantization during training or fine-tuning so the model learns to cope with it, which needs a training pipeline, data and far more compute.</p>
 <p>For most deployments PTQ is the right call. QAT earns its cost at very low bit widths (below 4 bits), on tasks that are unusually sensitive to precision, or when you're fine-tuning anyway and can fold it in.</p>
@@ -102,7 +100,7 @@
 <p>When something regresses you rarely need to start over. Try a smaller group size, then recalibrate with data closer to the failing cases, then keep the worst layers at higher precision. Switch methods or raise the bit width only if those don't help.</p>
 
 <h2 id="if-you-just-want-to-run-a-quantized-model">If you just want to run a quantized model</h2>
-<p>You don't need any of this to use one. Ollama and LM Studio download models that are already quantized, and you choose the size. GreenCube, the app I build, goes a step further and picks the model for your PC: Cube 2B (built on Gemma 4 E2B) on smaller PCs and Cube 4B (built on Gemma 4 E4B) on PCs with a graphics card. It's a Windows app that costs &euro;19.99 once and works offline after the first download. If you'd rather choose by hand, see <a href="/blog/best-small-llm">the best small LLMs</a> and <a href="/blog/how-much-vram-for-ai">how much VRAM you need</a>.</p>
+<p>You don't need any of this to use one. Ollama and LM Studio download models that are already quantized, and you choose the size. <a class="gc-try" href="https://greencube.app/">GreenCube</a>, the app I build, goes a step further and picks the model for your PC: Cube 2B (built on Gemma 4 E2B) on smaller PCs and Cube 4B (built on Gemma 4 E4B) on PCs with a graphics card. It's a Windows app that costs &euro;19.99 once and works offline after the first download. If you'd rather choose by hand, see <a href="/blog/best-small-llm">the best small LLMs</a> and <a href="/blog/how-much-vram-for-ai">how much VRAM you need</a>.</p>
 <h2 id="questions">Questions</h2>
 <div class="faq">
 <details><summary>What is LLM model quantization?</summary><p>Storing a model&#x27;s weights, and sometimes its activations, in fewer bits (8 or 4 instead of 16), so it&#x27;s smaller and faster at some cost in accuracy.</p></details>

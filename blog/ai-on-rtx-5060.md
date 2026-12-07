@@ -30,7 +30,7 @@ Worked out from the speeds measured on this PC: time is length divided by speed,
 
 How each number was measured: [More on how we measure](https://blog.greencube.app/blog/how-we-measure-ai-speed)
 
-1. GreenCube 0.1.42's own speed test, which it runs at startup to choose between the graphics card and the processor: a short answer written once on each.
+1. [GreenCube](https://greencube.app/) 0.1.42's own speed test, which it runs at startup to choose between the graphics card and the processor: a short answer written once on each.
 
 Where we have several runs we show the range: speeds move a little between runs on the same PC.
 
@@ -38,7 +38,7 @@ Where we have several runs we show the range: speeds move a little between runs 
 
 ### The graphics card does the work
 
-Same PC, same AI (Cube 4B (Gemma 4 E4B)): 12.1 tokens a second on the processor alone, 55.9 on the graphics card, about **4.6 times faster**. A graphics card is built to do thousands of small sums at once for games, and running an AI is mostly that same kind of maths. GreenCube times both when it starts and uses the faster one.
+Same PC, same AI (Cube 4B (Gemma 4 E4B)): 12.1 tokens a second on the processor alone, 55.9 on the graphics card, about **4.6 times faster**. A graphics card is built to do thousands of small sums at once for games, and running an AI is mostly that same kind of maths. [GreenCube](https://greencube.app/) times both when it starts and uses the faster one.
 
 ### The whole AI fits on the card
 
@@ -46,7 +46,7 @@ Cube 4B (Gemma 4 E4B) is a 4.2 GB file and the card has 8 GB of its own memory (
 
 ### The bigger Cube 12B (Gemma 4 12B)
 
-Not comfortably. GreenCube suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 8. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
+Not comfortably. [GreenCube](https://greencube.app/) suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 8. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
 
 ### Pictures
 

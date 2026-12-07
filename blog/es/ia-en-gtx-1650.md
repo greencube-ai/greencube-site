@@ -30,7 +30,7 @@ Calculado a partir de las velocidades medidas en este PC: el tiempo es la longit
 
 Cómo se midió cada número: [Más sobre cómo medimos](https://blog.greencube.app/blog/es/como-medimos-la-velocidad-de-la-ia)
 
-1. Chats reales en GreenCube 0.1.40 y 0.1.42: la velocidad de cada respuesta de 100 tokens o más, sacada del registro de la app. El rango deja fuera la décima parte más lenta y la más rápida.
+1. Chats reales en [GreenCube](https://greencube.app/es/) 0.1.40 y 0.1.42: la velocidad de cada respuesta de 100 tokens o más, sacada del registro de la app. El rango deja fuera la décima parte más lenta y la más rápida.
 
 Cuando tenemos varias pruebas damos el rango: la velocidad varía un poco entre pruebas en el mismo PC. \* Este tester hizo sobre todo preguntas cortas, así que también cuentan las respuestas de menos de 100 tokens. Las respuestas cortas salen algo más lentas.
 
@@ -42,11 +42,11 @@ Cube 4B (Gemma 4 E4B) ocupa 4,2 GB y la tarjeta tiene 4, así que no cabe entera
 
 ### Un segundo PC con la misma tarjeta
 
-La GTX 1650 de otro tester usó Cube 4B (Gemma 4 E4B) en GreenCube 0.1.42: escribía 8–25 tokens por segundo y leía a 32–301. La mayoría de sus respuestas fueron cortas, y las respuestas cortas salen más lentas que las largas: la más larga quedó cerca del máximo.
+La GTX 1650 de otro tester usó Cube 4B (Gemma 4 E4B) en [GreenCube](https://greencube.app/es/) 0.1.42: escribía 8–25 tokens por segundo y leía a 32–301. La mayoría de sus respuestas fueron cortas, y las respuestas cortas salen más lentas que las largas: la más larga quedó cerca del máximo.
 
 ### La más grande, Cube 12B (Gemma 4 12B)
 
-No con holgura. GreenCube solo propone la más grande, Cube 12B (Gemma 4 12B), con tarjetas de 10 GB de VRAM o más, y esta tiene 4. En una AMD RX 5700 XT de 8 GB respondió preguntas cortas y luego se colgó en un chat largo.
+No con holgura. [GreenCube](https://greencube.app/es/) solo propone la más grande, Cube 12B (Gemma 4 12B), con tarjetas de 10 GB de VRAM o más, y esta tiene 4. En una AMD RX 5700 XT de 8 GB respondió preguntas cortas y luego se colgó en un chat largo.
 
 ### Imágenes
 

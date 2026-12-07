@@ -6,9 +6,9 @@ Canonical: https://blog.greencube.app/blog/es/alternativas-a-notebooklm
 Published: 2026-10-23  
 Author: Hector Gras
 
-Es difícil superar a NotebookLM gratis: hasta 50 fuentes por cuaderno, respuestas que citan tus apuntes y nada de entrenar con lo que subes salvo que envíes valoraciones. Merece la pena buscar otra cosa si te topas con sus límites, si no quieres tus apuntes en los servidores de Google o si estudias sin internet. Entonces tus opciones son una IA en tu propio PC (GreenCube, o AnythingLLM, que es gratis), Open Notebook, de código abierto, o herramientas de PDF que citan la página, como Humata y el AI Assistant de Adobe Acrobat.
+Es difícil superar a NotebookLM gratis: hasta 50 fuentes por cuaderno, respuestas que citan tus apuntes y nada de entrenar con lo que subes salvo que envíes valoraciones. Merece la pena buscar otra cosa si te topas con sus límites, si no quieres tus apuntes en los servidores de Google o si estudias sin internet. Entonces tus opciones son una IA en tu propio PC ([GreenCube](https://greencube.app/es/), o AnythingLLM, que es gratis), Open Notebook, de código abierto, o herramientas de PDF que citan la página, como Humata y el AI Assistant de Adobe Acrobat.
 
-Yo hago GreenCube, así que ten eso en cuenta al leer mi opinión. Abajo me he ceñido a lo que dicen las propias páginas de cada herramienta, más lo que medimos nosotros.
+Yo hago [GreenCube](https://greencube.app/es/), así que ten eso en cuenta al leer mi opinión. Abajo me he ceñido a lo que dicen las propias páginas de cada herramienta, más lo que medimos nosotros.
 
 ## Qué hace bien NotebookLM, y por qué la gente se cambia
 
@@ -29,7 +29,7 @@ Sacado de las propias páginas de cada herramienta, comprobado el 21 y el 23 de 
 | **ChatGPT** / **Claude** | Subida de archivos limitada en los planes gratis | No están pensados para citar páginas | La nube de OpenAI / de Anthropic | No |
 | **Open Notebook** ([GitHub](https://github.com/lfnovo/open-notebook)) | Sí, MIT, en tu propio servidor | No lo dice | Tu propio servidor; puede usar modelos locales con Ollama o LM Studio | Con modelos locales |
 | **AnythingLLM** ([GitHub](https://github.com/Mintplex-Labs/anything-llm)) | Sí, MIT, app de escritorio | No lo dice | Tu PC (eliges tú el modelo) | Sí |
-| **GreenCube** ([web](https://greencube.app)) | No: 19,99 € una vez, sin límites | Responde a partir de los párrafos que encajan con tu pregunta | **Tu PC**: no se sube nada | Sí |
+| **[GreenCube](https://greencube.app/es/)** ([web](https://greencube.app)) | No: 19,99 € una vez, sin límites | Responde a partir de los párrafos que encajan con tu pregunta | **Tu PC**: no se sube nada | Sí |
 
 Hay más herramientas de PDF, con sus límites exactos, en [alternativas a Humata AI](https://blog.greencube.app/blog/humata-ai-alternatives), y lo que hace cada IA con lo que subes está en [qué IA no entrena con tus chats](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
@@ -41,7 +41,7 @@ Quédate con NotebookLM si no te importa subir los archivos. Si no, Humata y el 
 
 ### Tus apuntes no deberían salir de tu PC
 
-Una IA en tu propio ordenador lee los archivos directamente de tu disco. GreenCube (Windows, 19,99 € una vez) elige la IA para tu PC y además hace guías de estudio y tarjetas. AnythingLLM es gratis si no te importa elegir tú el modelo.
+Una IA en tu propio ordenador lee los archivos directamente de tu disco. [GreenCube](https://greencube.app/es/) (Windows, 19,99 € una vez) elige la IA para tu PC y además hace guías de estudio y tarjetas. AnythingLLM es gratis si no te importa elegir tú el modelo.
 
 ### Quieres NotebookLM, pero de código abierto
 
@@ -57,7 +57,7 @@ Solo una IA local funciona sin conexión. Hay más sobre eso, con tiempos medido
 
 ## Lo que medimos en nuestro propio PC
 
-GreenCube con su IA pequeña, en un portátil normal de 16 GB sin tarjeta gráfica, sobre documentos largos de estudio ([la prueba completa](https://blog.greencube.app/blog/ai-to-study-from-pdf)):
+[GreenCube](https://greencube.app/es/) con su IA pequeña, en un portátil normal de 16 GB sin tarjeta gráfica, sobre documentos largos de estudio ([la prueba completa](https://blog.greencube.app/blog/ai-to-study-from-pdf)):
 
 | Lo que pides | Tiempo | Resultado |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ Con tarjeta gráfica va mucho más rápido: [comprueba tu PC](https://blog.green
 
 ## Cómo lo comprobamos
 
-Leímos la web, los precios, la ayuda y las páginas de GitHub de cada herramienta el 21 y el 23 de octubre de 2026, y las enlazamos. Donde una página no lo dice, ponemos "no lo dice". Los tiempos y los aciertos salen de nuestras propias pruebas. Como hacemos GreenCube, nos hemos ceñido a datos que cualquiera puede comprobar y no hemos ordenado las herramientas de mejor a peor.
+Leímos la web, los precios, la ayuda y las páginas de GitHub de cada herramienta el 21 y el 23 de octubre de 2026, y las enlazamos. Donde una página no lo dice, ponemos "no lo dice". Los tiempos y los aciertos salen de nuestras propias pruebas. Como hacemos [GreenCube](https://greencube.app/es/), nos hemos ceñido a datos que cualquiera puede comprobar y no hemos ordenado las herramientas de mejor a peor.
 
 ## FAQ
 

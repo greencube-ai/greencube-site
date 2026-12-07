@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/claude-cowork-alternatives
 Published: 2026-11-25  
 Author: Hector Gras
 
-If you want one agent that does long office tasks across your files, your email and the web, and you don't mind the work running in a company's cloud, Claude with Cowork and ChatGPT Work are the strongest options. If the jobs you actually have are tidying folders, finding files and dealing with email, and you'd rather your documents stay on your own computer, an assistant that runs on your PC does them without the cloud. GreenCube is one. I make it, so weigh my opinion with that in mind.
+If you want one agent that does long office tasks across your files, your email and the web, and you don't mind the work running in a company's cloud, Claude with Cowork and ChatGPT Work are the strongest options. If the jobs you actually have are tidying folders, finding files and dealing with email, and you'd rather your documents stay on your own computer, an assistant that runs on your PC does them without the cloud. [GreenCube](https://greencube.app/) is one. I make it, so weigh my opinion with that in mind.
 
 Cowork started as Anthropic's "AI coworker" for non-coding work: point it at a folder, describe the result you want, and it reads, sorts, renames and writes files for you. Anthropic now says "Claude Cowork is now just Claude": the same abilities are part of the regular Claude app on the Pro, Max and Ultra plans ([Anthropic](https://claude.com/product/cowork)).
 
@@ -30,7 +30,7 @@ Cowork isn't sold on its own. Anthropic lists it in its paid plans: Pro at $20 a
 
 ### 1. GreenCube: file and email jobs, done on your PC
 
-GreenCube is a Windows app that runs its AI on your own computer. It doesn't try to be a general agent that can do anything on the web. It does the everyday jobs, on your machine:
+[GreenCube](https://greencube.app/) is a Windows app that runs its AI on your own computer. It doesn't try to be a general agent that can do anything on the web. It does the everyday jobs, on your machine:
 
 - **Tidy a folder.** "Clean up my Downloads" shows a plan first: what goes where, which files are copies, which installers are old. Nothing moves until you click. Files are sorted into folders by kind (documents, pictures, installers and so on), copies and old installers go to their own folders for you to look at, nothing is ever deleted or overwritten, and one click on Undo puts everything back. The tidying itself is done by the app's own code, not by the AI guessing, so a file can't be lost on a whim.
 - **Find files.** Ask for "this year's invoices" and it looks by name in Documents, Desktop and Downloads, reads what it finds, and gives each file a Show in folder button.
@@ -39,7 +39,7 @@ GreenCube is a Windows app that runs its AI on your own computer. It doesn't try
 
 Where your files go: nowhere. The AI runs on your PC, so none of your data goes to us, and tidying, finding and reading files all work with the wifi off.
 
-What you give up compared with Cowork: GreenCube won't do long open-ended projects across many tools, doesn't browse websites for you, and doesn't keep working after you close it. Its AI is smaller than Claude's, because it has to fit on a normal PC, so on hard reasoning or long writing a big cloud model is better. It runs on Windows 10 and 11, and a slower PC gives slower answers.
+What you give up compared with Cowork: [GreenCube](https://greencube.app/) won't do long open-ended projects across many tools, doesn't browse websites for you, and doesn't keep working after you close it. Its AI is smaller than Claude's, because it has to fit on a normal PC, so on hard reasoning or long writing a big cloud model is better. It runs on Windows 10 and 11, and a slower PC gives slower answers.
 
 It costs €19.99 once, no subscription, with a 15-day refund if you change your mind.
 
@@ -71,7 +71,7 @@ If your files follow simple patterns (all PDFs in one place, all pictures in ano
 
 If your work is big, open-ended projects (research a market, build a spreadsheet from twenty sources, then draft the report), Claude with Cowork or ChatGPT Work is built for that, and a PC-sized AI isn't.
 
-If what you need is a clean Downloads folder, the invoice you can't find, and your inbox answered, those jobs don't need a cloud agent or a monthly plan. That's what GreenCube does, and your files never leave your PC while it does it. You can try the app right here on this page.
+If what you need is a clean Downloads folder, the invoice you can't find, and your inbox answered, those jobs don't need a cloud agent or a monthly plan. That's what [GreenCube](https://greencube.app/) does, and your files never leave your PC while it does it. You can try the app right here on this page.
 
 ## FAQ
 

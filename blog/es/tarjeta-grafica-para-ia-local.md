@@ -8,7 +8,7 @@ Author: Hector Gras
 
 Para usar IA en tu PC, lo primero que decide la tarjeta es qué modelo cabe, y eso lo marca la VRAM: con 8 GB vas bien para los modelos que funcionan cómodos en local. De las tarjetas que hemos medido y que todavía se venden nuevas, la RTX 3060 de 12 GB y la RTX 5060 de 8 GB escribían entre 53 y 56 tokens por segundo, más de diez veces lo que lees. Pero si solo quieres chatear y estudiar, puede que no necesites comprar nada.
 
-Todas las velocidades de este artículo son nuestras: las medimos en PCs reales mientras construíamos GreenCube, la app que hago, que pone la IA a funcionar dentro de tu propio ordenador. Si una tarjeta no la hemos medido, lo digo. Y aviso desde ya: este año las gráficas están caras, así que no des por hecho que el Black Friday las vaya a dejar baratas.
+Todas las velocidades de este artículo son nuestras: las medimos en PCs reales mientras construíamos [GreenCube](https://greencube.app/es/), la app que hago, que pone la IA a funcionar dentro de tu propio ordenador. Si una tarjeta no la hemos medido, lo digo. Y aviso desde ya: este año las gráficas están caras, así que no des por hecho que el Black Friday las vaya a dejar baratas.
 
 ## Lo corto
 
@@ -19,7 +19,7 @@ Todas las velocidades de este artículo son nuestras: las medimos en PCs reales 
 
 ## Cuánta VRAM hace falta
 
-La VRAM es la memoria propia de la tarjeta gráfica. Para que la IA vaya a toda velocidad, el modelo entero tiene que caber ahí, y además tiene que sobrar sitio para la conversación y para lo que Windows ya está usando. GreenCube deja libres unos 1,5 GB por eso, y no es por exagerar: en una GTX 1650 de 4 GB, un modelo metido a presión falló en el primer mensaje.
+La VRAM es la memoria propia de la tarjeta gráfica. Para que la IA vaya a toda velocidad, el modelo entero tiene que caber ahí, y además tiene que sobrar sitio para la conversación y para lo que Windows ya está usando. [GreenCube](https://greencube.app/es/) deja libres unos 1,5 GB por eso, y no es por exagerar: en una GTX 1650 de 4 GB, un modelo metido a presión falló en el primer mensaje.
 
 Cuando no cabe, el golpe es grande. En una RX 5700 XT de 8 GB, un modelo de 12.000 millones de parámetros escribía 35,6 tokens por segundo entero en la tarjeta y 5,9 con una parte fuera: 6 veces más lento ([la prueba completa de VRAM](https://blog.greencube.app/blog/es/cuanta-vram-para-ia)).
 
@@ -33,7 +33,7 @@ La columna de la derecha es el tamaño más ese margen de 1,5 GB. Traducido: una
 
 ## Las tarjetas que hemos medido
 
-"Escribe" es lo rápido que la IA teclea su respuesta, en tokens por segundo. Una persona lee unos 5 tokens por segundo, así que todo lo que pase de ahí ya va más rápido que tus ojos. Medimos en septiembre y octubre de 2026, en chats reales y con la prueba de velocidad de la propia GreenCube. Cuando hay varias pruebas, damos el rango.
+"Escribe" es lo rápido que la IA teclea su respuesta, en tokens por segundo. Una persona lee unos 5 tokens por segundo, así que todo lo que pase de ahí ya va más rápido que tus ojos. Medimos en septiembre y octubre de 2026, en chats reales y con la prueba de velocidad de la propia [GreenCube](https://greencube.app/es/). Cuando hay varias pruebas, damos el rango.
 
 | Tarjeta | VRAM | Escribe (tokens/s) | Una imagen |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ La columna de la derecha es el tamaño más ese margen de 1,5 GB. Traducido: una
 | [AMD RX 580](https://blog.greencube.app/blog/es/ia-en-rx-580) | 8 GB | **10–11** | sin medir |
 | *[Portátil sin tarjeta, 16 GB](https://blog.greencube.app/blog/es/ia-en-portatil-intel-core-ultra-5) (Cube 2B)* | – | **14–18** | unos 2 min y medio |
 
-Todas las tarjetas, con Cube 4B (Gemma 4 E4B); el portátil, con el modelo más pequeño, Cube 2B. Las imágenes son de 512 por 512 con el motor de imágenes de GreenCube. Pulsa una tarjeta para ver su prueba completa.
+Todas las tarjetas, con Cube 4B (Gemma 4 E4B); el portátil, con el modelo más pequeño, Cube 2B. Las imágenes son de 512 por 512 con el motor de imágenes de [GreenCube](https://greencube.app/es/). Pulsa una tarjeta para ver su prueba completa.
 
 ### VRAM no es lo mismo que velocidad
 
@@ -83,13 +83,13 @@ Si te quieres ir a algo medido, mira la segunda mano: una RTX 3060 de 12 GB usad
 - **RTX 5060 de 8 GB, desde unos 600 €**; solo vimos cuatro anuncios, casi todos de otros vendedores. Escribía 56 tokens por segundo, al nivel de la 3060. A estos precios, para IA no le veo ventaja sobre ella.
 - **RTX 5060 Ti** (8 GB, unos 575–650 €; 16 GB, unos 860–950 €), **RX 9060 XT** (8 GB, unos 550–580 €; 16 GB, unos 730–800 €) y **RX 7600** (8 GB, unos 440–520 €). Sin medir.
 
-Una cosa importante: para la IA que usa GreenCube, pagar casi el doble por 16 GB no hace que el chat vaya el doble de rápido. Cube 4B ya cabe en 8 GB con margen. Los 16 GB son para quien quiera modelos más grandes, y eso es otro presupuesto y otro uso.
+Una cosa importante: para la IA que usa [GreenCube](https://greencube.app/es/), pagar casi el doble por 16 GB no hace que el chat vaya el doble de rápido. Cube 4B ya cabe en 8 GB con margen. Los 16 GB son para quien quiera modelos más grandes, y eso es otro presupuesto y otro uso.
 
 ## AMD o NVIDIA para IA local
 
-Para chatear con GreenCube, las dos valen. GreenCube usa Vulkan, que funciona con tarjetas AMD y NVIDIA, y en nuestras pruebas la marca no decidió nada: la RX 5700 XT (63–72) estuvo al nivel de la RTX 2080 Ti (65–71), y la RX 6600 (42–44) por encima de la GTX 1660 Super (37–38). La más lenta de todas fue una AMD, la RX 580, pero es una tarjeta de 2017.
+Para chatear con [GreenCube](https://greencube.app/es/), las dos valen. GreenCube usa Vulkan, que funciona con tarjetas AMD y NVIDIA, y en nuestras pruebas la marca no decidió nada: la RX 5700 XT (63–72) estuvo al nivel de la RTX 2080 Ti (65–71), y la RX 6600 (42–44) por encima de la GTX 1660 Super (37–38). La más lenta de todas fue una AMD, la RX 580, pero es una tarjeta de 2017.
 
-La diferencia está fuera de GreenCube. Muchas herramientas de IA, sobre todo las de generar imágenes y las que se instalan con Python, están hechas primero para CUDA, que es solo de NVIDIA. Con una AMD suelen funcionar, pero con más pasos o con menos opciones. Si piensas trastear con ese tipo de herramientas, NVIDIA te lo pone más fácil. Si solo vas a usar una app como GreenCube, compra la que te salga mejor de precio.
+La diferencia está fuera de [GreenCube](https://greencube.app/es/). Muchas herramientas de IA, sobre todo las de generar imágenes y las que se instalan con Python, están hechas primero para CUDA, que es solo de NVIDIA. Con una AMD suelen funcionar, pero con más pasos o con menos opciones. Si piensas trastear con ese tipo de herramientas, NVIDIA te lo pone más fácil. Si solo vas a usar una app como GreenCube, compra la que te salga mejor de precio.
 
 Las Intel Arc no las hemos probado, así que de ellas no te puedo decir nada medido.
 
@@ -99,7 +99,7 @@ Antes de gastarte 500 € en una gráfica, mira lo que tienes. Pulsa Ctrl + May�
 
 Lo más probable es que te baste. Una tarjeta de 6 GB de hace unos años ya escribe varias veces más rápido de lo que lees, y sin tarjeta un PC de 16 GB va de sobra para estudiar y escribir. Las imágenes son lo único donde una tarjeta potente cambia de verdad la experiencia: de unos 2 minutos y medio en un portátil a menos de 30 segundos en una RTX 3060 ([cuánto tarda una imagen](https://blog.greencube.app/blog/es/generar-imagenes-ia-local)).
 
-GreenCube funciona con tarjeta y sin ella. Al arrancar hace una prueba de velocidad para decidir si usa la tarjeta o el procesador, y elige Cube 2B o Cube 4B según lo que quepa en tu PC. Cuesta 19,99 € una vez y, después de instalarla, funciona sin internet. Si con lo que tienes se te queda corto, entonces sabrás qué te falta y podrás comprar con datos, no a ciegas.
+[GreenCube](https://greencube.app/es/) funciona con tarjeta y sin ella. Al arrancar hace una prueba de velocidad para decidir si usa la tarjeta o el procesador, y elige Cube 2B o Cube 4B según lo que quepa en tu PC. Cuesta 19,99 € una vez y, después de instalarla, funciona sin internet. Si con lo que tienes se te queda corto, entonces sabrás qué te falta y podrás comprar con datos, no a ciegas.
 
 ## FAQ
 

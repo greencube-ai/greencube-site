@@ -30,7 +30,7 @@ Worked out from the speeds measured on this PC: time is length divided by speed,
 
 How each number was measured: [More on how we measure](https://blog.greencube.app/blog/how-we-measure-ai-speed)
 
-1. Real chats in GreenCube 0.1.40 and 0.1.42: the speed of every answer of 100 tokens or more, read from the app's log. The range leaves out the slowest and the fastest tenth.
+1. Real chats in [GreenCube](https://greencube.app/) 0.1.40 and 0.1.42: the speed of every answer of 100 tokens or more, read from the app's log. The range leaves out the slowest and the fastest tenth.
 
 Where we have several runs we show the range: speeds move a little between runs on the same PC. \* This tester mostly asked short questions, so answers under 100 tokens are counted too. Short answers measure a little slower.
 
@@ -42,11 +42,11 @@ Cube 4B (Gemma 4 E4B) is a 4.2 GB file and the card has 4 GB, so it does not fit
 
 ### A second PC with the same card
 
-Another tester's GTX 1650 ran Cube 4B (Gemma 4 E4B) in GreenCube 0.1.42: it wrote 8–25 tokens a second, and read at 32–301. Most of its answers were short, and short answers measure slower than long ones: its longest came near the top of that range.
+Another tester's GTX 1650 ran Cube 4B (Gemma 4 E4B) in [GreenCube](https://greencube.app/) 0.1.42: it wrote 8–25 tokens a second, and read at 32–301. Most of its answers were short, and short answers measure slower than long ones: its longest came near the top of that range.
 
 ### The bigger Cube 12B (Gemma 4 12B)
 
-Not comfortably. GreenCube suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 4. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
+Not comfortably. [GreenCube](https://greencube.app/) suggests the bigger Cube 12B (Gemma 4 12B) only on cards with 10 GB or more of VRAM, and this one has 4. On an 8 GB AMD RX 5700 XT it answered short questions, then crashed in a long chat.
 
 ### Pictures
 

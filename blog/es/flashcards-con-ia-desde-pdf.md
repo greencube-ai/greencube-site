@@ -6,15 +6,15 @@ Canonical: https://blog.greencube.app/blog/es/flashcards-con-ia-desde-pdf
 Published: 2026-10-19  
 Author: Hector Gras
 
-Sí, puedes hacer flashcards con IA desde un PDF sin internet, en unos 5 minutos por tema en un portátil normal. Le dimos a GreenCube dos temas largos y le pedimos tarjetas para el examen, y de cada uno salieron 18 tarjetas y una guía de estudio. Luego revisamos las 36 tarjetas una a una contra el texto original. La mayoría estaban bien, pero no todas, y los errores se amontonaron justo donde uno de los temas salta de una época a otra.
+Sí, puedes hacer flashcards con IA desde un PDF sin internet, en unos 5 minutos por tema en un portátil normal. Le dimos a [GreenCube](https://greencube.app/es/) dos temas largos y le pedimos tarjetas para el examen, y de cada uno salieron 18 tarjetas y una guía de estudio. Luego revisamos las 36 tarjetas una a una contra el texto original. La mayoría estaban bien, pero no todas, y los errores se amontonaron justo donde uno de los temas salta de una época a otra.
 
-GreenCube es la app que hago yo, así que ten eso en cuenta al leer mi opinión. Abajo están los resultados, las tarjetas que hizo mal y las alternativas gratis.
+[GreenCube](https://greencube.app/es/) es la app que hago yo, así que ten eso en cuenta al leer mi opinión. Abajo están los resultados, las tarjetas que hizo mal y las alternativas gratis.
 
 ## La prueba
 
 Usamos dos temas largos de los que caen en los exámenes: la Segunda República española (en español, unas 4.800 palabras) y la Revolución Industrial (en inglés, unas 4.700 palabras). En cada uno escribimos lo que escribiría un estudiante: "Hazme tarjetas de estudio de este tema para el examen". En el tema en inglés añadimos "en español".
 
-La hicimos el 19 de octubre de 2026 en la app GreenCube real (una copia de prueba de su versión actual), en un portátil de 16 GB con un Intel Core Ultra 5 y sus gráficos integrados, sin tarjeta gráfica, enchufado y sin conexión. Usamos la IA pequeña, Gemma 4 E2B, que va cómoda en un portátil así.
+La hicimos el 19 de octubre de 2026 en la app [GreenCube](https://greencube.app/es/) real (una copia de prueba de su versión actual), en un portátil de 16 GB con un Intel Core Ultra 5 y sus gráficos integrados, sin tarjeta gráfica, enchufado y sin conexión. Usamos la IA pequeña, Gemma 4 E2B, que va cómoda en un portátil así.
 
 ## Los resultados
 
@@ -23,7 +23,7 @@ La hicimos el 19 de octubre de 2026 en la app GreenCube real (una copia de prueb
 | Segunda República (español) | **4 min 57 s** | 18 | **10** | 2 | 5 | 1 |
 | Revolución Industrial (inglés → español) | **4 min 52 s** | 18 | **11** | 4 | 0 | 3 |
 
-La IA grande lo hace mejor. Repetimos la prueba con Gemma 4 E4B, la IA más grande que GreenCube ofrece en portátiles de 16 GB, y sacamos 30 de 36 tarjetas bien, 4 a medias, 2 mal y ninguna repetida.
+La IA grande lo hace mejor. Repetimos la prueba con Gemma 4 E4B, la IA más grande que [GreenCube](https://greencube.app/es/) ofrece en portátiles de 16 GB, y sacamos 30 de 36 tarjetas bien, 4 a medias, 2 mal y ninguna repetida.
 
 | Tema | IA | Bien | A medias | Mal | Repetidas |
 | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Todas funcionan en línea, así que subes tu PDF a su web. Los datos salen de su
 | **NotebookLM** (Google) | Sí: flashcards y cuestionarios a partir de tus documentos, exportables en CSV, citando el texto original ([Google](https://support.google.com/notebooklm/answer/16958963?hl=en)) | Sí, a Google |
 | **SlideSpeak** | Sí, PDF de hasta 50 páginas, sin cuenta, exporta a Anki o Quizlet ([SlideSpeak](https://slidespeak.co/free-tools/create-flashcards-from-pdf)) | Sí |
 | **Flashcards.world** | Hasta 10 tarjetas sin registrarte ([Flashcards.world](https://flashcards.world/pdf-to-flashcards/)) | Sí |
-| **GreenCube** (en tu PC) | 19,99 € una vez, sin límites; además chatea, resume y responde preguntas sobre el tema | **No**: todo se queda en tu ordenador |
+| **[GreenCube](https://greencube.app/es/)** (en tu PC) | 19,99 € una vez, sin límites; además chatea, resume y responde preguntas sobre el tema | **No**: todo se queda en tu ordenador |
 
 Si no te importa subir tus apuntes a Google, NotebookLM es una opción gratis muy completa. Si prefieres que nunca salgan de tu ordenador, no quieres límites o estudias sin buena conexión, necesitas una IA en tu propio PC. Comprobamos qué hace cada IA con lo que subes en [¿Qué IA no entrena con tus chats?](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data)
 

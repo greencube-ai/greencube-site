@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/ai-powerpoint-offline
 Published: 2026-11-25 · Updated: 2026-12-06  
 Author: Hector Gras
 
-To make PowerPoint slides with AI and no internet, you need an AI that runs on your own computer, because Copilot in PowerPoint, Gamma, Canva and ChatGPT all work in the cloud. Three apps do it: GreenCube, which I make (Windows, nothing to set up, €19.99 once), and the free open-source apps Presenton and Oh My PPT, which work offline once you connect them to a local model through Ollama. All three save a real .pptx that opens and edits in PowerPoint, and your topic and notes stay on your computer.
+To make PowerPoint slides with AI and no internet, you need an AI that runs on your own computer, because Copilot in PowerPoint, Gamma, Canva and ChatGPT all work in the cloud. Three apps do it: [GreenCube](https://greencube.app/), which I make (Windows, nothing to set up, €19.99 once), and the free open-source apps Presenton and Oh My PPT, which work offline once you connect them to a local model through Ollama. All three save a real .pptx that opens and edits in PowerPoint, and your topic and notes stay on your computer.
 
 When we asked AI search engines "which AI makes PowerPoint slides offline?" in November and December 2026, they answered that they couldn't find a ready-to-use one. That's understandable: almost every AI slide maker is a website or a cloud add-on, and the offline ones are new. But "on a train with no signal, presentation due at 9" is a very normal situation, and so is "this deck is about an unreleased product and shouldn't be uploaded anywhere".
 
@@ -18,19 +18,19 @@ Copilot in PowerPoint is the most built-in option, and it's good at what it does
 
 ## How to make slides offline with GreenCube
 
-1. Open GreenCube with the wifi off (after the one-time setup, it doesn't need it).
+1. Open [GreenCube](https://greencube.app/) with the wifi off (after the one-time setup, it doesn't need it).
 2. Describe the deck in plain words: "slides on the causes of the First World War for my history class", or "a 6-slide pitch for a dog-walking business". Any language works.
 3. It builds the deck on your PC: a title slide, the content slides and an ending, with titles and bullet points written for that topic.
 4. Change it by asking, for example "less text, use bullet points", or pick another of the 15 styles and 6 colour themes.
 5. Save it. You get a real .pptx file you can open in PowerPoint (or Google Slides, or Keynote), edit, add pictures to and present.
 
-You can also attach your notes or a PDF and ask for slides from them. GreenCube reads the file on your PC; nothing is uploaded.
+You can also attach your notes or a PDF and ask for slides from them. [GreenCube](https://greencube.app/) reads the file on your PC; nothing is uploaded.
 
 How long it takes depends on your PC: a newer laptop or a PC with a graphics card writes much faster than an older laptop. You can [check yours](https://blog.greencube.app/blog/can-my-pc-run-ai) before you buy.
 
 ## What GreenCube can't do yet
 
-GreenCube's slides are text and layout only: it doesn't put pictures or charts into the slides yet. It can make pictures and diagrams separately, and you can drop them into the deck in PowerPoint. Its AI is smaller than the cloud ones, so for a deck full of very recent facts, switch Online on (it then searches the web, which does use the internet) or check the facts yourself. And it's Windows only.
+[GreenCube](https://greencube.app/)'s slides are text and layout only: it doesn't put pictures or charts into the slides yet. It can make pictures and diagrams separately, and you can drop them into the deck in PowerPoint. Its AI is smaller than the cloud ones, so for a deck full of very recent facts, switch Online on (it then searches the web, which does use the internet) or check the facts yourself. And it's Windows only.
 
 ## Other AI slide makers
 
@@ -60,7 +60,7 @@ Checked on 6 December 2026. Both are free and open source (Apache 2.0), and both
 | Your content uploaded | Yes | No, with a local model | No | No |
 | Price | Monthly plans (some free tiers) | Free | Free | €19.99 once |
 
-If you have a connection and want slides full of pictures, Canva or Copilot will look fancier. If you don't mind setting up Ollama and a model, Presenton and Oh My PPT are free. If you want a deck done with no signal, or you'd rather your content never left your laptop, that's what I built GreenCube for. You can try it right here on this page: ask it for a deck.
+If you have a connection and want slides full of pictures, Canva or Copilot will look fancier. If you don't mind setting up Ollama and a model, Presenton and Oh My PPT are free. If you want a deck done with no signal, or you'd rather your content never left your laptop, that's what I built [GreenCube](https://greencube.app/) for. You can try it right here on this page: ask it for a deck.
 
 ## FAQ
 

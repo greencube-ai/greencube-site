@@ -26,7 +26,7 @@ Lo que limita la escritura de una respuesta es lo rápido que el portátil puede
 
 ## Incluso puede ir más lento
 
-Con un modelo pequeño más antiguo, Phi-4 Mini, escribir fue un 29% más lento en los gráficos Intel. Con uno más grande, [Gemma 4 E4B](https://blog.greencube.app/blog/gemma-4-requirements), fue un 26% más rápido. Mismo portátil, resultados opuestos. No se puede adivinar por las especificaciones, así que GreenCube prueba tu portátil y usa lo que vaya más rápido.
+Con un modelo pequeño más antiguo, Phi-4 Mini, escribir fue un 29% más lento en los gráficos Intel. Con uno más grande, [Gemma 4 E4B](https://blog.greencube.app/blog/gemma-4-requirements), fue un 26% más rápido. Mismo portátil, resultados opuestos. No se puede adivinar por las especificaciones, así que [GreenCube](https://greencube.app/es/) prueba tu portátil y usa lo que vaya más rápido.
 
 ## Donde sí compensa es en las imágenes
 

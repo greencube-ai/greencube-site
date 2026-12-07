@@ -31,8 +31,8 @@ Calculado a partir de las velocidades medidas en este PC: el tiempo es la longit
 
 Cómo se midió cada número: [Más sobre cómo medimos](https://blog.greencube.app/blog/es/como-medimos-la-velocidad-de-la-ia)
 
-1. Chats reales en GreenCube 0.1.42: la velocidad de cada respuesta de 100 tokens o más, sacada del registro de la app. El rango deja fuera la décima parte más lenta y la más rápida.
-2. La prueba de velocidad de GreenCube 0.1.42, que hace al arrancar para elegir entre la tarjeta gráfica y el procesador: una respuesta corta escrita una vez en cada uno.
+1. Chats reales en [GreenCube](https://greencube.app/es/) 0.1.42: la velocidad de cada respuesta de 100 tokens o más, sacada del registro de la app. El rango deja fuera la décima parte más lenta y la más rápida.
+2. La prueba de velocidad de [GreenCube](https://greencube.app/es/) 0.1.42, que hace al arrancar para elegir entre la tarjeta gráfica y el procesador: una respuesta corta escrita una vez en cada uno.
 
 Cuando tenemos varias pruebas damos el rango: la velocidad varía un poco entre pruebas en el mismo PC.
 
@@ -40,7 +40,7 @@ Cuando tenemos varias pruebas damos el rango: la velocidad varía un poco entre 
 
 ### ¿Sin tarjeta gráfica? Funciona igual
 
-Sin tarjeta gráfica, la IA funciona en el procesador. Va más lenta que en un PC gaming, pero la pequeña, Cube 2B (Gemma 4 E2B), escribe 5–7 tokens por segundo, suficiente para estudiar, resumir y escribir. La prueba de arranque de GreenCube también probó a escribir con los gráficos Intel integrados: 5, frente a 9,3 con el procesador, así que aquí escribe con el procesador.
+Sin tarjeta gráfica, la IA funciona en el procesador. Va más lenta que en un PC gaming, pero la pequeña, Cube 2B (Gemma 4 E2B), escribe 5–7 tokens por segundo, suficiente para estudiar, resumir y escribir. La prueba de arranque de [GreenCube](https://greencube.app/es/) también probó a escribir con los gráficos Intel integrados: 5, frente a 9,3 con el procesador, así que aquí escribe con el procesador.
 
 ### Imágenes
 

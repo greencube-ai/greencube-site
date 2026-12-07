@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/es/asistente-email-ia-privado
 Published: 2026-11-25  
 Author: Hector Gras
 
-Un asistente de email con IA privado es uno en el que la IA lee tu correo en tu propio ordenador en lugar de en los servidores de una empresa. La mayoría de herramientas de email con IA (Gemini en Gmail, Copilot en Outlook, Superhuman, Shortwave) hacen el trabajo en la nube. GreenCube, que hago yo, ejecuta la IA en tu PC con Windows: encuentra y resume tus emails y escribe la respuesta, y no se envía nada hasta que pulsas Enviar.
+Un asistente de email con IA privado es uno en el que la IA lee tu correo en tu propio ordenador en lugar de en los servidores de una empresa. La mayoría de herramientas de email con IA (Gemini en Gmail, Copilot en Outlook, Superhuman, Shortwave) hacen el trabajo en la nube. [GreenCube](https://greencube.app/es/), que hago yo, ejecuta la IA en tu PC con Windows: encuentra y resume tus emails y escribe la respuesta, y no se envía nada hasta que pulsas Enviar.
 
 El email es donde acaban las partes más privadas de la vida: citas médicas, cartas del banco, mensajes del colegio sobre tus hijos, contratos, discusiones. También es donde más ayuda una IA, porque gran parte del correo es leer hilos largos y escribir respuestas educadas. Es una combinación difícil: la bandeja con la que más ayuda quieres es justo la que menos te apetece entregar a un servidor.
 
@@ -18,7 +18,7 @@ Para mucho correo eso no es un problema. Para el resto, hay otra forma de hacerl
 
 ## ¿Cómo funciona un asistente de email privado?
 
-GreenCube se conecta a tu buzón desde tu propio PC, igual que lo haría Outlook o Thunderbird, y la IA que lee el email también funciona en tu PC. Luego solo tienes que pedir:
+[GreenCube](https://greencube.app/es/) se conecta a tu buzón desde tu propio PC, igual que lo haría Outlook o Thunderbird, y la IA que lee el email también funciona en tu PC. Luego solo tienes que pedir:
 
 - «¿Qué me ha mandado Laura?» o «¿algo del colegio esta semana?». Busca en tu email, lee lo que importa y te lo resume. Los emails de personas van antes que los recibos y las ofertas.
 - «Responde que el sábado voy». Escribe la respuesta al email del que estabais hablando, bien presentada, con saludo y despedida.
@@ -32,9 +32,9 @@ A dónde va tu email: tu PC lo trae directamente de tu proveedor, y nada de eso 
 
 ## ¿Qué buzones funcionan con GreenCube?
 
-Gmail, iCloud y Yahoo funcionan, y también muchos buzones con tu propio dominio. Se conectan con una contraseña de aplicación: una contraseña aparte que tu proveedor crea solo para una app, para que nunca escribas tu contraseña real en GreenCube, y que puedes borrar cuando quieras para cortar el acceso. Gmail te pide activar la verificación en dos pasos antes de dejarte crear una.
+Gmail, iCloud y Yahoo funcionan, y también muchos buzones con tu propio dominio. Se conectan con una contraseña de aplicación: una contraseña aparte que tu proveedor crea solo para una app, para que nunca escribas tu contraseña real en [GreenCube](https://greencube.app/es/), y que puedes borrar cuando quieras para cortar el acceso. Gmail te pide activar la verificación en dos pasos antes de dejarte crear una.
 
-El correo de Outlook, Hotmail y Microsoft 365 todavía no funciona. Necesita un inicio de sesión de Microsoft que GreenCube no tiene. Si ese es tu correo principal, hoy GreenCube no puede ayudarte con él.
+El correo de Outlook, Hotmail y Microsoft 365 todavía no funciona. Necesita un inicio de sesión de Microsoft que [GreenCube](https://greencube.app/es/) no tiene. Si ese es tu correo principal, hoy GreenCube no puede ayudarte con él.
 
 ## Otros asistentes de email con IA
 
@@ -50,7 +50,7 @@ Todos estos funcionan en la nube, que es el precio de estar integrados en tu ban
 | --- | --- | --- |
 | Dónde lee la IA tu email | En los servidores de la empresa | En tu PC |
 | Envía sin preguntar | Depende de la herramienta | Nunca: pulsas Enviar tú |
-| Funciona dentro de tu bandeja de entrada | Sí | No, se lo pides en GreenCube |
+| Funciona dentro de tu bandeja de entrada | Sí | No, se lo pides en [GreenCube](https://greencube.app/es/) |
 | Gmail, iCloud, Yahoo | Depende de la herramienta | Sí |
 | Outlook, Hotmail | Copilot sí | Todavía no |
 | Precio | Normalmente mensual | 19,99 € una vez |
@@ -63,7 +63,7 @@ Todos estos funcionan en la nube, que es el precio de estar integrados en tu ban
 4. ¿Entrena con tu email? Lee la página de privacidad, no la portada.
 5. ¿Puedes desconectarla en un paso, y al desconectarla se borra lo que guardó?
 
-Los límites honestos de GreenCube: no es una app de correo (lees tu email en tu app de siempre y le pides ayuda a GreenCube), todavía no adjunta archivos a los emails y su IA es más pequeña que las de la nube, así que un hilo muy largo y complicado puede necesitar que lo repases tú. También puede [encontrar tus suscripciones](https://blog.greencube.app/blog/es/encontrar-suscripciones-en-el-email) a partir de los recibos de tu bandeja de entrada. Puedes probarlo aquí mismo, en esta página.
+Los límites honestos de [GreenCube](https://greencube.app/es/): no es una app de correo (lees tu email en tu app de siempre y le pides ayuda a GreenCube), todavía no adjunta archivos a los emails y su IA es más pequeña que las de la nube, así que un hilo muy largo y complicado puede necesitar que lo repases tú. También puede [encontrar tus suscripciones](https://blog.greencube.app/blog/es/encontrar-suscripciones-en-el-email) a partir de los recibos de tu bandeja de entrada. Puedes probarlo aquí mismo, en esta página.
 
 ## FAQ
 
