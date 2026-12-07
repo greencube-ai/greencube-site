@@ -193,6 +193,7 @@ def send_pc(lang):
 
 def bridge_mid(lang, slug, body):
     """One short line once the post has answered its question: before its second <h2>, only in posts with 3 or more."""
+    if slug in NO_MID: return body
     B = WD[lang]['post'].get('bridge')
     g = bridge_group(slug)
     if B and g == 'offline' and 'h' not in B.get(g, {}): g = 'private'
@@ -293,6 +294,7 @@ def h2_ids(body):
         return f'<h2{attrs}>{inner}</h2>'
     return re.sub(r'<h2([^>]*)>(.*?)</h2>', one, body, flags=re.S), out
 
+NO_MID = {'gemini-free-limits'}  # Hector 7 Dec: no ad line in the middle of the text (new posts first; rest after the test reads)
 DEMO_UP = set()  # posts whose clickable app sits right after the answer box (tried 30 Nov; Hector: not that high)
 # Funnel prototype (Hector 30 Nov): no "buy" strip after the answer (the side card already sells), and every mention of
 # GreenCube in the text is a link to the GreenCube site, once per paragraph. Starts on these posts (English key).
@@ -301,7 +303,7 @@ PROTO = {'chatgpt-offline', 'claude-usage-limit', 'best-offline-ai-chatbot', 'pr
          'how-much-vram-for-ai', 'offline-ai-mac', 'ai-to-summarize-notes', 'best-ai-for-students', 'local-ai-chatbot-windows',
          'best-ai-for-lawyers', 'best-ai-for-researchers',
          'lm-studio-alternatives', 'best-ai-for-writers', 'ai-that-doesnt-train-on-your-data', 'local-ai-image-generator-speed', 'run-ai-on-8gb-ram',
-         'ia-para-hacer-presentaciones', 'ia-para-hacer-esquemas'}
+         'ia-para-hacer-presentaciones', 'ia-para-hacer-esquemas', 'gemini-free-limits'}
 KEY_POINTS = {'en': 'Key points', 'es': 'Puntos clave', 'de': 'Das Wichtigste', 'fr': 'Points clés', 'it': 'Punti chiave',
               'pt': 'Pontos-chave', 'nl': 'Belangrijkste punten', 'pl': 'Najważniejsze', 'tr': 'Önemli noktalar', 'ru': 'Главное',
               'uk': 'Головне', 'ar': 'أهم النقاط', 'hi': 'मुख्य बातें', 'id': 'Poin penting', 'vi': 'Ý chính', 'th': 'ประเด็นสำคัญ',

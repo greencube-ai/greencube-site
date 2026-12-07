@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/limite-gemini-gratis
 Published: 2026-12-07  
 Author: Hector Gras
 
-Ya no hay un número fijo. Desde mayo de 2026, Gemini gratis mide cuánto cálculo gasta cada pregunta: una pregunta corta casi no cuenta, y los chats largos, los PDFs grandes, Deep Research y las imágenes gastan muchísimo más. Tu cupo se recarga cada 5 horas hasta que llegas a un límite semanal, y el plan gratis solo lee unas 50 páginas a la vez.
+- Ya no hay un número fijo de preguntas: desde mayo de 2026, Gemini gratis mide cuánto cálculo gasta cada una.
+- Tu cupo se recarga cada 5 horas, hasta un tope semanal. Los chats largos, los PDFs grandes, Deep Research y las imágenes lo gastan antes.
+- El plan gratis lee unas 50 páginas a la vez; Google AI Pro lee unas 1.500, por 19,99 $ al mes en EE. UU.
+- [GreenCube](https://greencube.app/es/), que hago yo, funciona en tu propio PC sin límites de uso, por 19,99 € un solo pago.
 
-Yo hago GreenCube, una IA que funciona en tu propio PC, así que no soy neutral en esto de los límites. Todo lo que cuento de Gemini sale de las páginas de ayuda de la propia Google, leídas el 7 de diciembre de 2026 y enlazadas donde las uso.
+Yo hago [GreenCube](https://greencube.app/es/), una IA que funciona en tu propio PC, así que no soy neutral en esto de los límites. Todo lo que cuento de Gemini sale de las páginas de ayuda de la propia Google, leídas el 7 de diciembre de 2026 y enlazadas donde las uso.
 
 ## Qué cambió en mayo de 2026
 
@@ -53,7 +56,7 @@ Si sobre todo haces preguntas cortas, Gemini gratis te da para mucho. Abre un ch
 
 Google AI Pro tiene sentido si vives en las apps de Google, necesitas darle documentos larguísimos (la ventana de 1 millón de tokens es su gran ventaja) o quieres crear vídeos, y 19,99 dólares al mes no te suponen un problema.
 
-Una IA en tu propio PC le va bien a quien trabaja con montones de PDFs y apuntes, quiere imágenes sin contador, suele tener mal wifi o no quiere otra suscripción. GreenCube es una: 19,99 € una vez, sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. No llega al nivel de los modelos más grandes de Gemini en preguntas difíciles, y no hace informes de investigación a fondo. También hay apps gratuitas que ejecutan IA en tu PC; las tengo en [qué IAs no tienen ningún límite](https://blog.greencube.app/blog/es/ia-sin-limites).
+Una IA en tu propio PC le va bien a quien trabaja con montones de PDFs y apuntes, quiere imágenes sin contador, suele tener mal wifi o no quiere otra suscripción. [GreenCube](https://greencube.app/es/) es una: 19,99 € una vez, sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. No llega al nivel de los modelos más grandes de Gemini en preguntas difíciles, y no hace informes de investigación a fondo. También hay apps gratuitas que ejecutan IA en tu PC; las tengo en [qué IAs no tienen ningún límite](https://blog.greencube.app/blog/es/ia-sin-limites).
 
 Con los otros grandes chatbots pasa algo parecido: [ChatGPT gratis](https://blog.greencube.app/blog/es/limite-chatgpt-gratis) ya tiene texto ilimitado pero limita archivos e imágenes, y [Claude](https://blog.greencube.app/blog/claude-usage-limit) también funciona con límites de 5 horas y semanales.
 
