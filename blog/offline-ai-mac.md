@@ -9,9 +9,9 @@ Author: Hector Gras
 - Apple Intelligence is only partly offline on a Mac.
 - On a Mac with an Apple chip, LM Studio, Jan, Ollama, GPT4All, Msty and AnythingLLM all work offline once you've downloaded a model.
 - LM Studio and Jan are the easiest to start with; on an older Intel Mac, the list shrinks to Ollama on the processor.
-- There's no Mac version of [GreenCube](https://greencube.app/), the offline AI I make: it runs on Windows.
+- Also have a Windows PC? [GreenCube](https://greencube.app/) runs offline there and picks the AI that fits it; there's no Mac version.
 
-I make an offline AI app myself, [GreenCube](https://greencube.app/), but it's Windows-only, so it isn't one of the options here. Everything below comes from each app's own pages, which we read on 21 and 23 October 2026.
+[GreenCube](https://greencube.app/), an offline AI app, is Windows-only, so it isn't one of the options here. Everything below comes from each app's own pages, which we read on 21 and 23 October 2026.
 
 ## Offline AI apps for Mac, checked
 
