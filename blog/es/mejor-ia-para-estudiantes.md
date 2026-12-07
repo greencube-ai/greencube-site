@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/mejor-ia-para-estudiantes
 Published: 2026-10-23 · Updated: 2026-12-02  
 Author: Hector Gras
 
-No hay una mejor IA para estudiar, hay una mejor para cada tarea. Para dudas rápidas, usa ChatGPT gratis, que tiene texto ilimitado desde agosto de 2026. Para estudiar con tus propios apuntes y que cite la fuente, NotebookLM es gratis y te enseña de dónde sale cada respuesta. Si estás en la universidad, pide el año gratis de AI Plus de Google. Para muchos PDF, flashcards, imágenes, estudiar sin internet o apuntes que prefieres no subir, una IA en tu propio PC hace el trabajo.
+- No hay una mejor IA para estudiar, hay una mejor para cada tarea. Para dudas rápidas, ChatGPT gratis tiene texto ilimitado desde agosto de 2026.
+- Para estudiar con tus propios apuntes y que cite la fuente, NotebookLM es gratis y te enseña de dónde sale cada respuesta.
+- Si estás en la universidad, pide el año gratis de AI Plus de Google.
+- Para muchos PDF, flashcards, imágenes, estudiar sin internet o apuntes que prefieres no subir, una IA en tu propio PC hace el trabajo sin límites. [GreenCube](https://greencube.app/es/) es una.
 
-Esto último es lo que hago yo, [GreenCube](https://greencube.app/es/), así que ten eso en cuenta al leer mi opinión. Los límites de abajo salen de las páginas de cada empresa, y los tiempos son de nuestras propias pruebas.
+Los límites de abajo salen de las páginas de cada empresa, y los tiempos son de nuestras propias pruebas.
 
 ## La mejor IA para cada parte del estudio
 

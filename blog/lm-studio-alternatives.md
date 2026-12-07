@@ -9,9 +9,9 @@ Author: Hector Gras
 - For open source, Jan is the closest swap for LM Studio (Apache 2.0, on Windows, Mac and Linux), and Ollama (MIT) is the other big one.
 - On an Intel Mac, Ollama is the one whose docs still list Intel support.
 - On a phone, try PocketPal AI or Atomic Chat.
-- Want it to pick the model for you? [GreenCube](https://greencube.app/) reads your PC and downloads the AI that fits. Windows, €19.99 once.
+- Tired of LM Studio's model list? [GreenCube](https://greencube.app/) reads your Windows PC and downloads the AI that fits, so there's nothing to choose.
 
-I build [GreenCube](https://greencube.app/), one of the nine, so weigh my opinion with that in mind; I haven't ranked them. The facts come from each app's own website, docs or GitHub page, read on 21 October 2026, and on 23 October we re-checked Mac support on Jan's and Ollama's install pages. "Not stated" means an app's pages don't say. We haven't benchmarked these apps against each other.
+The nine aren't ranked. The facts come from each app's own website, docs or GitHub page, read on 21 October 2026, and on 23 October we re-checked Mac support on Jan's and Ollama's install pages. "Not stated" means an app's pages don't say. We haven't benchmarked these apps against each other.
 
 ## Why people look for an LM Studio alternative
 
@@ -37,7 +37,7 @@ PocketPal AI (iPhone and Android, MIT) and Atomic Chat (iPhone and Android, Apac
 
 ### You're on Windows and don't want to choose models
 
-This is the case I built [GreenCube](https://greencube.app/) for. It reads your graphics card and RAM and downloads the AI that fits, then chats, reads PDFs and photos, makes flashcards and generates pictures, offline. It costs €19.99 once and runs on Windows 10 and 11. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+This is the case [GreenCube](https://greencube.app/) is built for. It reads your graphics card and RAM and downloads the AI that fits, then chats, reads PDFs and photos, makes flashcards and generates pictures, offline. It costs €19.99 once and runs on Windows 10 and 11. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## The 9 alternatives, side by side
 

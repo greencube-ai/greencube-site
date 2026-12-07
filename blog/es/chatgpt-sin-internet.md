@@ -6,10 +6,10 @@ Canonical: https://blog.greencube.app/blog/es/chatgpt-sin-internet
 Published: 2026-10-23 · Updated: 2026-11-30  
 Author: Hector Gras
 
-- [GreenCube](https://greencube.app/es/) es una IA que funciona en tu propio PC, así que va sin internet: en un avión, en un sitio sin cobertura o cuando se cae el wifi.
-- Chatea, escribe y responde preguntas, hace presentaciones y lee tus PDF, y no sale nada a internet. 19,99 € una vez, para Windows.
-- ChatGPT, en cambio, no funciona sin internet: cada mensaje va a los servidores de OpenAI.
-- ¿Prefieres algo gratis? LM Studio, Jan y Ollama también funcionan sin conexión si configuras tú un modelo.
+- ChatGPT no funciona sin internet: cada mensaje va a los servidores de OpenAI.
+- Una IA que funciona en tu propio PC sí va sin internet: en un avión, en un sitio sin cobertura o cuando se cae el wifi.
+- ¿Prefieres algo gratis? LM Studio, Jan y Ollama funcionan sin conexión si configuras tú un modelo.
+- ¿Y sin configurar nada? [GreenCube](https://greencube.app/es/) elige la IA que le va a tu PC y chatea, hace presentaciones y lee tus PDF con el wifi apagado.
 
 ## Por qué ChatGPT necesita internet
 
@@ -19,7 +19,7 @@ Las apps de ChatGPT son una ventana a los servidores de OpenAI, no una copia de 
 
 ### GreenCube
 
-[GreenCube](https://greencube.app/es/) es la app que hago yo, para quien quiere una IA sin internet sin configurar nada. La instalas, elige la IA que le va bien a tu PC y a partir de ahí funciona con el wifi apagado: chat, presentaciones, tarjetas de estudio, tests, imágenes, y tus PDF y fotos. Tus chats se quedan en tu ordenador. Es para Windows y cuesta 19,99 € una vez; inicias sesión una vez para activarla.
+[GreenCube](https://greencube.app/es/) es para quien quiere una IA sin internet sin configurar nada. La instalas, elige la IA que le va bien a tu PC y a partir de ahí funciona con el wifi apagado: chat, presentaciones, tarjetas de estudio, tests, imágenes, y tus PDF y fotos. Tus chats se quedan en tu ordenador. Es para Windows y cuesta 19,99 € una vez; inicias sesión una vez para activarla.
 
 ### Apps de IA local gratuitas
 

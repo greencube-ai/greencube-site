@@ -9,9 +9,9 @@ Author: Hector Gras
 - The most private AI writing assistant runs on your own PC: your drafts never reach a company.
 - In the cloud it depends on your plan: on a free personal account, 5 of 9 popular AIs train on your text by default.
 - Some keep your text for up to 5 years.
-- [GreenCube](https://greencube.app/) drafts emails, essays and documents and makes PowerPoint files offline, for €19.99 once.
+- Want your drafts to never leave your PC? [GreenCube](https://greencube.app/) writes emails, essays and documents and makes PowerPoint files offline, so nothing is sent anywhere.
 
-I build [GreenCube](https://greencube.app/), an AI that runs on your PC, so weigh my opinion with that in mind. The facts about the other assistants come from their own help pages, linked below.
+The facts about the cloud assistants come from their own help pages, linked below.
 
 ## What "private" means for a writing assistant
 

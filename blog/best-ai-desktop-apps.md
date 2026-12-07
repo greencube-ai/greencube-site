@@ -9,9 +9,9 @@ Author: Hector Gras
 - AI desktop apps for Windows come in two kinds: cloud apps and local apps.
 - Cloud apps (ChatGPT, Claude, Gemini, Perplexity, Copilot) have the strongest models, but need internet and send your chats to the company.
 - Local apps (LM Studio, Jan, GPT4All, [GreenCube](https://greencube.app/)) run the AI on your own PC: they work offline, have no usage limits and keep your chats on your machine.
-- [GreenCube](https://greencube.app/) is the local app with nothing to set up: it picks the AI for your PC, €19.99 once.
+- Want a local app with nothing to set up? [GreenCube](https://greencube.app/) picks the AI that fits your PC and runs it there.
 
-I make [GreenCube](https://greencube.app/), one of the local apps, so take my opinion with that in mind. The newest arrival on the cloud side is Gemini, which Google launched for Windows on 10 September 2026.
+The newest arrival on the cloud side is Gemini, which Google launched for Windows on 10 September 2026.
 
 ## Cloud AI desktop apps for Windows
 
@@ -37,7 +37,7 @@ Perplexity's local option is the one exception worth knowing about. It's for Pro
 | GPT4All | Windows (not ARM PCs); last release Feb 2025 | Free, open source | No |
 | Msty | Windows 10 and 11 | Free plan | No |
 
-The free ones expect you to choose and download a model from a list. [GreenCube](https://greencube.app/) does that step for you, which is the main reason I built it. For all twelve offline apps and what each one sends online, see [best offline AI chatbot](https://blog.greencube.app/blog/best-offline-ai-chatbot), and for the hardware side, [what a Windows PC needs to run AI offline](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+The free ones expect you to choose and download a model from a list. [GreenCube](https://greencube.app/) does that step for you. For all twelve offline apps and what each one sends online, see [best offline AI chatbot](https://blog.greencube.app/blog/best-offline-ai-chatbot), and for the hardware side, [what a Windows PC needs to run AI offline](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## Cloud app or local app?
 

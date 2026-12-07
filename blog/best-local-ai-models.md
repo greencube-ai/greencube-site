@@ -9,9 +9,9 @@ Author: Hector Gras
 - The best local model is the biggest one that fits whole on your graphics card, with about 1.5 GB to spare.
 - No graphics card? Pick a small model that runs in your RAM.
 - A smaller model that fits beats a bigger one that spills over: we measured spill-over running 6 times slower.
-- [GreenCube](https://greencube.app/) reads your graphics card and RAM and picks a model that fits with room to spare. €19.99 once.
+- Rather not do the sizing yourself? [GreenCube](https://greencube.app/) reads your graphics card and RAM and picks a model that fits with room to spare.
 
-Below is the pick for each kind of PC, with speeds we measured on 10 real PCs. One thing to know first: we've only timed the Gemma 4 models that [GreenCube](https://greencube.app/) ships (I build GreenCube), so those are the only models I give speeds for. The sizing rule works for any model family.
+Below is the pick for each kind of PC, with speeds we measured on 10 real PCs. One thing to know first: we've only timed the Gemma 4 models that [GreenCube](https://greencube.app/) ships, so those are the only models with speeds here. The sizing rule works for any model family.
 
 ## The best model for your PC
 

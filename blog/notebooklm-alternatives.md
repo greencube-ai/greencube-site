@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/notebooklm-alternatives
 Published: 2026-08-18 · Updated: 2026-10-23  
 Author: Hector Gras
 
-NotebookLM is hard to beat for free: up to 50 sources per notebook, answers that cite your notes, and no training on your uploads unless you send feedback. It's worth looking elsewhere if you hit its limits, if you don't want your notes on Google's servers, or if you study offline. Then your options are an AI on your own PC ([GreenCube](https://greencube.app/), or the free AnythingLLM), the open-source Open Notebook, or PDF tools that cite the page, like Humata and Adobe Acrobat's AI Assistant.
+- NotebookLM is hard to beat for free: up to 50 sources per notebook, answers that cite your notes, and no training on your uploads unless you send feedback.
+- It's worth looking elsewhere if you hit its limits, don't want your notes on Google's servers, or study offline.
+- Then your options are the open-source Open Notebook, PDF tools that cite the page like Humata and Adobe Acrobat's AI Assistant, or an AI on your own PC like the free AnythingLLM.
+- Want your notes to stay off Google's servers with nothing to set up? [GreenCube](https://greencube.app/) reads your PDFs and photos on your own PC and makes flashcards and quizzes from them, even offline.
 
-I build [GreenCube](https://greencube.app/), so weigh my opinion with that in mind. Below I've stuck to what each tool's own pages say, plus what we measured ourselves.
+Below I've stuck to what each tool's own pages say, plus what we measured ourselves.
 
 ## What NotebookLM does well, and why people switch
 

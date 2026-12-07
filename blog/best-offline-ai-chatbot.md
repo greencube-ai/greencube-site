@@ -6,12 +6,12 @@ Canonical: https://blog.greencube.app/blog/best-offline-ai-chatbot
 Published: 2026-07-22 · Updated: 2026-12-06  
 Author: Hector Gras
 
-- On Windows and don't want to choose models? [GreenCube](https://greencube.app/) picks the AI that fits your PC and works offline: chat, PDFs, slides, flashcards and pictures, €19.99 once.
 - Free on a computer: LM Studio, Jan, Ollama and GPT4All work offline once you've downloaded a model yourself.
 - On a phone: Google AI Edge Gallery, PocketPal AI and Atomic Chat run models on the phone itself, for free.
 - Every app needs internet once, for the first download. After that, speed depends on your computer more than on the app.
+- Don't want to pick and download models yourself? [GreenCube](https://greencube.app/) does that part on Windows: it chooses the AI that fits your PC, then chats, reads PDFs and makes slides and pictures with the Wi-Fi off.
 
-[GreenCube](https://greencube.app/) is on this list too, and I make it, so I haven't ranked the apps. Every fact below comes from the app's own website, documentation or GitHub page, read on 21 October 2026 and linked in each row; prices, licences and release dates were checked again on 6 December 2026. Where an app's pages don't say something, the table says "not stated". We haven't timed the other apps on our test PCs, so nothing here compares their speed or answer quality.
+The apps aren't ranked. Every fact below comes from the app's own website, documentation or GitHub page, read on 21 October 2026 and linked in each row; prices, licences and release dates were checked again on 6 December 2026. Where an app's pages don't say something, the table says "not stated". We haven't timed the other apps on our test PCs, so nothing here compares their speed or answer quality.
 
 ## The 12 apps, side by side
 

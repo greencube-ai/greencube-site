@@ -9,9 +9,9 @@ Author: Hector Gras
 - Most AIs train on your chats unless you switch it off: 5 of the 9 we checked do by default on a free personal account.
 - Those 5 are ChatGPT, Perplexity, Mistral, DeepSeek and Meta AI; Gemini and Claude depend on a setting.
 - Turning training off helps, but your chats still go to the company.
-- [GreenCube](https://greencube.app/) runs on your own PC and never receives your chats, files or images. €19.99 once.
+- The only way nobody can train on your chats is if they never leave your PC. [GreenCube](https://greencube.app/) runs there and never receives your chats, files or images.
 
-Turning training off is worth doing, but it doesn't make a chat private, for reasons I'll get to below. I build [GreenCube](https://greencube.app/), an AI that runs on your own PC, so weigh my view with that in mind. Everything about the other services comes from their own help pages, linked in the table.
+Turning training off is worth doing, but it doesn't make a chat private, for reasons I'll get to below. Everything about the other services comes from their own help pages, linked in the table.
 
 ## What each one says (checked 18 October 2026)
 

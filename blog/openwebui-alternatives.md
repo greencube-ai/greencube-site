@@ -9,9 +9,9 @@ Author: Hector Gras
 - For a self-hosted team chat, LibreChat is the closest swap for Open WebUI; Onyx adds search across company documents.
 - Just you on one PC? LM Studio, Jan and text-generation-webui run models themselves, no Docker needed.
 - Msty mixes local engines and cloud models in one desktop app.
-- [GreenCube](https://greencube.app/), which I make, picks and downloads the model that fits your Windows PC and reads PDFs and photos. €19.99 once.
+- Tired of Docker and a separate engine? [GreenCube](https://greencube.app/) installs like a normal Windows app, then picks and downloads the model that fits your PC.
 
-I make [GreenCube](https://greencube.app/), which is one of the eleven, so I haven't ranked them. Every fact comes from the project's own website, docs, pricing page or licence, first read on 21 October 2026, re-checked on 7 December 2026 and linked in each row. Where a page doesn't say, we wrote "not stated", and we haven't benchmarked the apps against each other.
+The eleven aren't ranked. Every fact comes from the project's own website, docs, pricing page or licence, first read on 21 October 2026, re-checked on 7 December 2026 and linked in each row. Where a page doesn't say, we wrote "not stated", and we haven't benchmarked the apps against each other.
 
 ## Why people look for an Open WebUI alternative
 
@@ -65,7 +65,7 @@ LibreChat is the closest swap. It has an MIT licence, runs in Docker, comes with
 
 ### Just you, on one computer, no Docker
 
-LM Studio and Jan install like normal apps and run the models themselves, and both can serve a local OpenAI-style API for other tools. AnythingLLM's desktop app can now run models with its own built-in engine too. Msty mixes local engines and cloud models. [GreenCube](https://greencube.app/), the one I make, is for Windows: it picks and downloads the model that fits your PC, reads PDFs and photos and makes pictures, for €19.99 once.
+LM Studio and Jan install like normal apps and run the models themselves, and both can serve a local OpenAI-style API for other tools. AnythingLLM's desktop app can now run models with its own built-in engine too. Msty mixes local engines and cloud models. [GreenCube](https://greencube.app/) is for Windows: it picks and downloads the model that fits your PC, reads PDFs and photos and makes pictures, for €19.99 once.
 
 ### You like tinkering and want full control
 

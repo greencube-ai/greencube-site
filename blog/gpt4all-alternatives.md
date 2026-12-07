@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/gpt4all-alternatives
 Published: 2026-09-06 · Updated: 2026-10-23  
 Author: Hector Gras
 
-GPT4All's last desktop release, v3.10.0, came out on 25 February 2025, and nothing newer had shipped when we checked in October 2026. It still works, but new models and fixes aren't arriving. The closest open-source replacement is Jan. If you mainly used LocalDocs to chat with your files, look at AnythingLLM. On Windows, if you'd rather not choose models at all, there's [GreenCube](https://greencube.app/) (€19.99 once).
+- GPT4All's last desktop release, v3.10.0, came out on 25 February 2025, and nothing newer had shipped when we checked in October 2026.
+- It still works, but new models and fixes aren't arriving.
+- The closest open-source replacement is Jan. If you mainly used LocalDocs to chat with your files, look at AnythingLLM.
+- Tired of hunting for models that still get updates? On Windows, [GreenCube](https://greencube.app/) picks the one that fits your PC and keeps working offline.
 
-I build [GreenCube](https://greencube.app/), so weigh my opinion with that in mind. Everything about the other apps below comes from their own websites, docs and GitHub pages, and we haven't benchmarked them against each other.
+Everything about the other apps below comes from their own websites, docs and GitHub pages, and we haven't benchmarked them against each other.
 
 ## What's going on with GPT4All
 

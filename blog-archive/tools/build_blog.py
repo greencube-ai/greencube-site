@@ -343,6 +343,7 @@ def frame(lang, key, title, byline, cover, body, tail):
     if tk_html and key in PROTO: tk_html = link_gc(tk_html, lang)  # funnel prototype: GreenCube in the takeaways links to the app too
     if key in PROTO:  # the opening list of main points gets a small 'Key points' heading
         body = body.replace('<div class="answer"><ul>', f'<div class="answer kp"><p class="tk-h">{KEY_POINTS.get(lang, KEY_POINTS["en"])}</p><ul>', 1)
+    if 'class="answer kp"' in body: tk_html = ''  # the post already opens with key points: no second bullet box
     toc = ''
     if len(heads) >= 3:
         toc = (f'<nav class="toc" aria-label="{U[0]}"><p class="toc-h">{U[0]}</p><ol>'

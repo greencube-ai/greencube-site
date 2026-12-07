@@ -7,11 +7,11 @@ Published: 2026-10-23 · Updated: 2026-12-02
 Author: Hector Gras
 
 - La IA más privada es la que funciona en tu propio ordenador: tus chats no llegan nunca al servidor de nadie.
-- [GreenCube](https://greencube.app/es/) es una: para Windows, 19,99 € una vez, elige el modelo que le va a tu PC y lee tus PDF y fotos.
 - Entre los asistentes en la nube, 5 de los 9 que comprobamos entrenan con tus chats por defecto en una cuenta personal gratis.
 - Desactivarlo ayuda, pero tus chats siguen viajando a la empresa.
+- ¿Quieres esa privacidad sin configurar nada? [GreenCube](https://greencube.app/es/) funciona en tu PC con Windows, elige el modelo que le va y lee ahí tus PDF y fotos, así que no viaja nada.
 
-Yo hago [GreenCube](https://greencube.app/es/), uno de los asistentes que funcionan en tu PC, así que ten eso en cuenta con mis opiniones. Los datos sobre los demás salen de las páginas de ayuda y de privacidad de cada empresa, enlazadas en la tabla.
+Los datos sobre los asistentes en la nube salen de las páginas de ayuda y de privacidad de cada empresa, enlazadas en la tabla.
 
 ## Qué es una IA privada: tres niveles
 
@@ -73,7 +73,7 @@ Una IA que funciona en local es un archivo en tu ordenador. Tus preguntas las re
 | Portátil de 16 GB, sin tarjeta gráfica | **14–18** tokens/s |
 | PC gaming con tarjeta de 6 GB o más | **37–76** tokens/s en la mayoría de tarjetas |
 
-Si la quieres gratis, LM Studio, Jan, Ollama y GPT4All funcionan en local y no cuestan nada, aunque el modelo lo eliges y lo descargas tú ([12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). [GreenCube](https://greencube.app/es/) es la que hago yo para quien prefiere saltarse ese paso: es para Windows, cuesta 19,99 € una vez, elige el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes.
+Si la quieres gratis, LM Studio, Jan, Ollama y GPT4All funcionan en local y no cuestan nada, aunque el modelo lo eliges y lo descargas tú ([12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). [GreenCube](https://greencube.app/es/) es para quien prefiere saltarse ese paso: es para Windows, cuesta 19,99 € una vez, elige el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes.
 
 Un asistente privado ya no solo chatea: también hace cosas por ti. [GreenCube](https://greencube.app/es/) se conecta a tu Gmail, iCloud o Yahoo y encuentra, resume y responde tus emails (solo envía cuando pulsas Enviar), te enseña las suscripciones que aparecen en tus recibos y ordena una carpeta como Descargas con un botón de Deshacer. Tu PC habla directamente con tu proveedor de correo, como una app de correo, y la IA que lee tus emails está en tu PC: ninguno de tus datos nos llega a nosotros. Más en [un asistente de email con IA privado](https://blog.greencube.app/blog/es/asistente-email-ia-privado).
 

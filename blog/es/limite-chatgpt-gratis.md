@@ -6,9 +6,12 @@ Canonical: https://blog.greencube.app/blog/es/limite-chatgpt-gratis
 Published: 2026-10-18 · Updated: 2026-11-30  
 Author: Hector Gras
 
-Desde agosto de 2026, ChatGPT gratis te deja chatear todo lo que quieras. Lo que sigue limitado es el trabajo pesado: subir archivos y PDFs, crear imágenes, la voz y el análisis de datos. Si estudias con tus propios apuntes y diapositivas, eso es justo lo que se acaba. Una IA que funciona en tu propio PC no tiene ninguno de estos límites: [GreenCube](https://greencube.app/es/) es una, y puedes ver lo que hace [más abajo en esta página](https://blog.greencube.app/blog/es/limite-chatgpt-gratis#gd).
+- Desde agosto de 2026, ChatGPT gratis te deja chatear todo lo que quieras.
+- Lo que sigue limitado es el trabajo pesado: subir archivos y PDFs (3 al día), crear imágenes, la voz y el análisis de datos.
+- Si estudias con tus propios apuntes y diapositivas, eso es justo lo que se acaba.
+- ¿Necesitas subir más de 3 archivos al día? Una IA que funciona en tu propio PC no tiene esos límites, porque nadie la está contando. [GreenCube](https://greencube.app/es/) es una.
 
-Yo hago [GreenCube](https://greencube.app/es/), una IA que funciona en tu propio PC, así que no soy neutral en esto de los límites. Todo lo que cuento de ChatGPT sale de las páginas de ayuda de la propia OpenAI, enlazadas donde las uso.
+Todo lo que cuento de ChatGPT sale de las páginas de ayuda de la propia OpenAI, enlazadas donde las uso.
 
 ## Qué cambió en agosto de 2026
 

@@ -9,9 +9,9 @@ Author: Hector Gras
 - Ollama is open source and made for developers: a command line, a local API and a simple chat window.
 - LM Studio is a free, closed-source desktop app with a full chat window, a model browser and a local server.
 - Speed depends on your hardware and whether the model fits on your graphics card, not on which of the two you pick.
-- Don't want to choose models at all? [GreenCube](https://greencube.app/) reads your PC and picks one that fits. Windows, €19.99 once.
+- Don't want to choose models at all? [GreenCube](https://greencube.app/) reads your Windows PC and picks one that fits, so there is nothing to compare or configure.
 
-The facts below come from each app's own website, docs and privacy page, checked on 21 and 23 October 2026. I build [GreenCube](https://greencube.app/), which comes up at the end as a third option, so weigh my opinion with that in mind.
+The facts below come from each app's own website, docs and privacy page, checked on 21 and 23 October 2026.
 
 ## Ollama vs LM Studio, side by side
 
