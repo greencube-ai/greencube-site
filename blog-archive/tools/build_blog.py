@@ -77,9 +77,8 @@ CHECKED = {
 }
 # Old "GreenCube vs X" pages written before our "test it first" rule: kept online for anyone with the link, but out of
 # search (noindex) and out of the sitemap until honest, dated fact tables replace them after 14 Nov (Hector, 2026-10-19)
-# ollama-vs-greencube rewritten honestly as our own post and back in search 8 Dec 2026 (Hector: 'ok go')
-NOINDEX = {'claude-vs-greencube', 'greencube-vs-claude', 'chatgpt-vs-greencube',
-           'chatgpt-vs-greencube-offline-privacy-for-students-and-professionals', 'gemini-vs-greencube',
+# ollama-vs-greencube and chatgpt-vs-greencube rewritten honestly as our own posts and back in search 8 Dec 2026 (Hector: 'ok go')
+NOINDEX = {'claude-vs-greencube', 'greencube-vs-claude', 'gemini-vs-greencube',
            # off-topic for gamer students, written by BabyLoveGrowth, ~0 clicks (Hector, 2026-10-25: "do A and B");
            # none of them is among the topics Copilot cites us for (Bing AI Performance, 25 Oct)
            # lawyers, researchers and teachers rewritten and back in search 6 Dec 2026 (Hector: 'yes remove the no index')
@@ -93,7 +92,9 @@ MERGED = {'offline-ai-setup-windows': 'local-ai-chatbot-windows', 'install-local
           'no-rate-limit-ai': 'unlimited-ai', 'local-ai-models-explained': 'best-local-ai-models',
           'best-private-chat-ai': 'private-ai-assistant', 'local-ai-vs-chatgpt': 'chatgpt-offline',
           # healthcare/HIPAA is not our field (trademark: we never market for health; Hector 2026-11-05)
-          'hipaa-compliant-ai': 'private-ai-assistant'}
+          'hipaa-compliant-ai': 'private-ai-assistant',
+          # the old second ChatGPT-vs-GreenCube post joins the honest rewrite (8 Dec 2026)
+          'chatgpt-vs-greencube-offline-privacy-for-students-and-professionals': 'chatgpt-vs-greencube'}
 OWN_TITLES = {}
 for fn in os.listdir(f'{SRC}/own') if os.path.isdir(f'{SRC}/own') else []:
     if fn.endswith('.html'):
