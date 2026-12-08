@@ -62,7 +62,7 @@ This comes from each app's own website, checked on 21 October 2026. We haven't t
 | **Msty** | Windows 10 and 11 | Free plan | No | Yes |
 | **KoboldCpp** | One .exe, chat in your browser | Free, open source | No | Text only |
 
-The free apps are a good fit if you like choosing models and settings yourself. [GreenCube](https://greencube.app/) is for people who'd rather it picked for them. To see what each one sends online, plus Mac and phone apps, read [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+The free apps are a good fit if you like choosing models and settings yourself. [GreenCube](https://greencube.app/) is for people who'd rather it picked for them. To see what each one sends online, plus Mac and phone apps, read [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot). GreenCube next to each free app: [Ollama](https://blog.greencube.app/blog/ollama-vs-greencube), [LM Studio](https://blog.greencube.app/blog/lm-studio-vs-greencube) and [Jan](https://blog.greencube.app/blog/jan-vs-greencube).
 
 ## Windows 10 or Windows 11?
 

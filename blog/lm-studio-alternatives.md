@@ -37,7 +37,7 @@ PocketPal AI (iPhone and Android, MIT) and Atomic Chat (iPhone and Android, Apac
 
 ### You're on Windows and don't want to choose models
 
-This is the case [GreenCube](https://greencube.app/) is built for. It reads your graphics card and RAM and downloads the AI that fits, then chats, reads PDFs and photos, makes flashcards and generates pictures, offline. It costs €19.99 once and runs on Windows 10 and 11. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+This is the case [GreenCube](https://greencube.app/) is built for. It reads your graphics card and RAM and downloads the AI that fits, then chats, reads PDFs and photos, makes flashcards and generates pictures, offline. It costs €19.99 once and runs on Windows 10 and 11. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows), and the two side by side in [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube).
 
 ## The 9 alternatives, side by side
 

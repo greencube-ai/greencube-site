@@ -31,7 +31,7 @@ AnythingLLM (MIT) is built around document chat. It reads PDF, TXT and DOCX, run
 
 ### Windows, without choosing models
 
-[GreenCube](https://greencube.app/) reads your graphics card and RAM and downloads the AI that fits. Then it answers questions about your PDFs, makes study guides and flashcards, reads photos and makes pictures, offline. It costs €19.99 once and runs on Windows 10 and 11. In [our PDF test](https://blog.greencube.app/blog/ai-to-study-from-pdf) it answered 11 of 12 questions about long documents right, in about 15 seconds each, on a 16 GB laptop.
+[GreenCube](https://greencube.app/) reads your graphics card and RAM and downloads the AI that fits. Then it answers questions about your PDFs, makes study guides and flashcards, reads photos and makes pictures, offline. It costs €19.99 once and runs on Windows 10 and 11 (what it does and doesn't do: [Why GreenCube](https://blog.greencube.app/blog/why-greencube)). In [our PDF test](https://blog.greencube.app/blog/ai-to-study-from-pdf) it answered 11 of 12 questions about long documents right, in about 15 seconds each, on a 16 GB laptop.
 
 ### A Mac with an Intel chip
 
