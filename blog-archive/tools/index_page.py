@@ -899,7 +899,7 @@ c_reports = card('reports-card', 'What owners of everyday PCs report', 'Answer s
                  f'{_no + _nm} posts checked {REP["checked"]}', [(f"Owners' own PCs ({_no})", _ro), (f'Engine makers\' claims ({_nm})', _rm)], tag='Community data',
                  desc='Found on X and checked one by one: we kept only posts with a measured number and the hardware, and wrote down only what the post says. Models, settings and engines differ from row to row, so compare a row with its own post, not with the bars above. '
                       '<strong>The smartest open model that fits a PC, Qwen4 35B-A3B, already runs at about 15 to 37 tokens a second on 8 to 16 GB cards and on built-in Radeon graphics</strong>, because only 3B of its weights work on each word and the rest can sit in system memory. '
-                      'Engine makers\' numbers are their own claims; their "plain llama.cpp" baselines are the useful part.')
+                      'Engine makers\' numbers are their own claims; their "plain llama.cpp" baselines are the useful part. <a href="https://blog.greencube.app/blog/qwen4-35b-a3b-requirements">What each PC needs to run Qwen4 35B-A3B</a>.')
 
 # ---- who runs AI at home (survey) ----
 c_selfh = card('selfhost-card', 'Who runs AI on their own hardware', 'Self-hosters who use AI, selfh.st 2026 survey', '6,221 responses', [('Share', '''<div class="big-n"><b>23%</b><span>of self-hosters who use AI run the models on their own hardware: 849 of 3,761.</span></div>''')],
@@ -955,7 +955,7 @@ _h_gpu_cols = vcol([dict(name=n.replace(' Blackwell', ''), lo=_chip[n]['tg'], hi
                     300, [0, 100, 200, 300], None, h=170)
 
 TOP3 = [('Fastest graphics cards', f'<strong>RTX 5090: {_chip["RTX 5090"]["tg"]:.0f} tokens a second</strong>RTX PRO 6000 Blackwell {_chip["RTX PRO 6000 Blackwell"]["tg"]:.0f}, on llama.cpp’s standard test. The RTX 3060, one of the two most common cards, does {_chip["RTX 3060"]["tg"]:.0f}.'),
-        ('Smartest open model for a home PC', '<strong>Qwen4 35B-A3B: 24.7</strong>on the Intelligence Index, released 4 December. It needs a 24 GB graphics card or 32 GB of shared memory.'),
+        ('Smartest open model for a home PC', '<strong>Qwen4 35B-A3B: 24.7</strong>on the Intelligence Index, released 4 December. Owners run it at 15 to 37 tokens a second on 8 to 16 GB graphics cards, with the rest in system memory.'),
         ('No graphics card', f'<strong>{rng(lap16["lo"], lap16["hi"])} tokens a second</strong>on a 16 GB laptop with a 2B model: about three times faster than you read.')]
 
 
@@ -1003,8 +1003,8 @@ QA = [
      f'A 4B model takes about {ENG["e4b"]["gb"]} GB and fit every graphics card we measured from 6 GB up; on a 4 GB card it split between card and processor and fell to about 20 tokens a second. '
      f'A 12B model ({ENG["12b"]["gb"]} GB) ran on an 8 GB card. On Steam in {SH_KEYS[-1]}, the most common amounts were {_vr[0][0]} ({_vr[0][1]:.0f}% of PCs) and {_vr[1][0]} ({_vr[1][1]:.0f}%).'),
     ('What is the smartest open AI model that runs on a home PC?', '#intelligence',
-     f'On the Artificial Analysis Intelligence Index v5.0.1, {AA_V5[0][0]} scores {AA_V5[0][2]:g}, the highest of the open models that fit a home PC (read 8 December 2026). It needs a 24 GB graphics card or 32 GB of shared memory. '
-     f'{AA_V5[1][0]} and {AA_V5[2][0]} follow at {AA_V5[1][2]:g}.'),
+     f'On the Artificial Analysis Intelligence Index v5.0.1, {AA_V5[0][0]} scores {AA_V5[0][2]:g}, the highest of the open models that fit a home PC (read 8 December 2026). It doesn’t need a big graphics card: only 3B of its weights work on each word, and owners report about 30 tokens a second on an 8 GB card with 32 GB of RAM. '
+     f'{AA_V5[1][0]} and {AA_V5[2][0]} follow at {AA_V5[1][2]:g}. <a href="https://blog.greencube.app/blog/qwen4-35b-a3b-requirements">Can your PC run Qwen4 35B-A3B?</a>'),
     ('How long does a PC take to make an AI picture?', '#pictures',
      f'One 512 × 512 picture with Z-Image Turbo (8 steps) took {_pr("RTX 2080 Ti")} seconds on an RTX 2080 Ti, {_pr("RTX 3060")} on an RTX 3060, {_pr("RX 6600")} on an RX 6600 and {_pr("GTX 1660 Super")} on a GTX 1660 Super. '
      f'A 16 GB laptop with no graphics card took {_pr("16 GB laptop")} seconds on its built-in graphics, and {rng(pic_cpu["lo"], pic_cpu["hi"])} on the processor alone.'),

@@ -1,0 +1,118 @@
+<!--meta
+{
+ "title": "Requisitos de Qwen4 35B-A3B: ¿puede tu PC ejecutarlo?",
+ "description": "Requisitos de Qwen4 35B-A3B: tamaño de la descarga, cuánta RAM y VRAM necesita y las velocidades que publican sus dueños en tarjetas gráficas de 8 y 16 GB y en gráficos integrados Radeon.",
+ "date": "2026-12-08",
+ "modified": "2026-12-08",
+ "stat": "8 GB",
+ "teaser": "Una tarjeta gráfica de 8 GB y 32 GB de RAM: unos 30 tokens por segundo.",
+ "rank": 2,
+ "lang": "es",
+ "alt": "qwen4-35b-a3b-requirements",
+ "faq": [
+  {"q": "¿Cuáles son los requisitos mínimos de Qwen4 35B-A3B?", "a": "Qwen no publica un mínimo. Hay dueños que ejecutan la versión de 4 bits en una tarjeta gráfica de 8 GB con 32 GB de RAM a unos 30 tokens por segundo, porque solo 3B de sus pesos trabajan en cada palabra y el resto puede quedarse en la memoria del sistema. Unsloth dice que su versión de 3 bits funciona con 18 GB de RAM usando su propia app."},
+  {"q": "¿Cuánta VRAM necesita Qwen4 35B-A3B?", "a": "No tiene que caber entero en la tarjeta. Sus dueños publican unos 30 tokens por segundo en una RTX 5060 de 8 GB con 32 GB de RAM y 37 en una RTX 5060 Ti de 16 GB, ambas con la versión de 4 bits y el resto del modelo en la memoria del sistema."},
+  {"q": "¿Cuánto ocupa la descarga de Qwen4 35B-A3B?", "a": "El archivo de 4 bits (Q4_K_M) ocupa 32,9 GB en la página de ggml-org, el de 2 bits 27,9 GB y el de 8 bits 49 GB. Parte de cada archivo es una gran tabla de consulta que llama.cpp lee del disco cuando la necesita, así que el modelo usa menos memoria de lo que ocupa el archivo."},
+  {"q": "¿Funciona Qwen4 35B-A3B sin tarjeta gráfica?", "a": "Con unos gráficos integrados potentes, sí: un dueño con una Radeon 780M y 64 GB de memoria publica unos 15 tokens por segundo en Ollama. Todavía no hay datos de PCs que solo usen el procesador."},
+  {"q": "¿Qwen4 35B-A3B es gratis?", "a": "Sí. Qwen lo publicó con la licencia Apache 2.0, que permite el uso comercial."}
+ ]
+}
+-->
+<div class="answer"><ul>
+<li>Qwen4 35B-A3B es el modelo abierto más inteligente que cabe en un PC de casa: 24,7 en el Intelligence Index de Artificial Analysis, por delante de Qwen3.8-27B e Inkling 2 Mini, con 20.</li>
+<li>No hace falta una tarjeta gráfica grande. Solo 3B de sus 35B pesos trabajan en cada palabra, así que hay dueños que lo usan en una tarjeta de 8 GB con 32 GB de RAM a unos 30 tokens por segundo.</li>
+<li>La descarga de 4 bits ocupa unos 33 GB. Cuenta con 32 GB de RAM y una tarjeta gráfica, o 64 GB con unos buenos gráficos integrados.</li>
+<li>Con 16 GB de RAM o menos va muy justo: la cifra más baja de Unsloth es 18 GB de RAM, con su propia app.</li>
+</ul></div>
+
+<p>Qwen4 35B-A3B es el nuevo modelo mediano del equipo Qwen de Alibaba, publicado a principios de diciembre de 2026. Su página oficial indica 35B parámetros, de los que 3B trabajan en cada palabra, más una tabla de consulta de 20B (un «n-gram embedding») y una parte de 2B que acelera la escritura. Lee hasta 1.048.576 tokens de una vez, entiende imágenes además de texto, piensa antes de responder por defecto y es gratis con la licencia Apache 2.0.</p>
+<p>Todavía no lo hemos probado en nuestros PCs. Las velocidades de abajo son las que sus dueños publicaron sobre sus propios ordenadores, cada una enlazada y leída en el original el 8 de diciembre de 2026. Los ajustes cambian de una publicación a otra, así que toma cada fila como el resultado de una persona, no como una prueba de laboratorio.</p>
+
+<h2>Requisitos de Qwen4 35B-A3B de un vistazo</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tu PC</th><th>¿Funciona?</th><th>Velocidad que publican</th></tr></thead>
+<tbody>
+<tr><td>Portátil de 8 GB</td><td>No</td><td>&ndash;</td></tr>
+<tr><td>16 GB de RAM, sin tarjeta gráfica</td><td>Muy justo: la cifra más baja de Unsloth es 18 GB de RAM</td><td>Sin datos todavía</td></tr>
+<tr><td>Tarjeta gráfica de 8 GB + 32 GB de RAM</td><td>Sí, 4 bits</td><td><b>unos 30</b> tokens por segundo (35 en el pico)</td></tr>
+<tr><td>Tarjeta gráfica de 16 GB</td><td>Sí, 4 bits</td><td><b>37</b> tokens por segundo</td></tr>
+<tr><td>Gráficos integrados Radeon 780M + 64 GB</td><td>Sí</td><td><b>unos 15</b> tokens por segundo</td></tr>
+</tbody>
+</table></div>
+<p>Un token es más o menos tres cuartos de palabra, y la mayoría de la gente lee unos 5 por segundo, así que todos estos escriben más rápido de lo que lees.</p>
+
+<h2>Por qué basta con una tarjeta de 8 GB</h2>
+<p>La mayoría de modelos tienen que caber enteros en la tarjeta gráfica para ir bien: si se salen, van varias veces más lentos (lo explicamos en <a href="/blog/es/cuanta-vram-para-ia">cuánta VRAM necesitas</a>). Qwen4 35B-A3B es distinto. Es una «mezcla de expertos»: su página oficial indica 256 pequeños bloques expertos, y solo 8 de ellos, más uno compartido, trabajan en cada palabra. Esos son los 3B parámetros activos.</p>
+<p>Así, la tarjeta gráfica puede guardar las partes que trabajan en todas las palabras, y los expertos pueden esperar en la RAM normal. La enorme tabla de consulta ni siquiera necesita RAM: la página de ggml-org dice que llama.cpp la lee del disco cuando la necesita. Por eso una tarjeta de 8 GB con 32 GB de RAM saca unos 30 tokens por segundo de un modelo cuya descarga ocupa 33 GB.</p>
+
+<h2>Lo que publican sus dueños</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>PC</th><th>Versión</th><th>App</th><th>Escribe (tokens/s)</th><th>Publicación</th></tr></thead>
+<tbody>
+<tr><td>RTX 5060 Ti (16 GB)</td><td>4 bits (UD-Q4_K_M)</td><td>llama.cpp</td><td><b>37,3</b> (una prueba, texto de 131.000 tokens)</td><td><a href="https://x.com/AIPracticalNote/status/2130272968446226876" rel="noopener nofollow">X</a></td></tr>
+<tr><td>RTX 5060 (8 GB) + 32 GB de RAM</td><td>4 bits (Q4_K_M), una versión ajustada por la comunidad</td><td>llama.cpp</td><td><b>30 constante, 35 de pico</b> (contexto de 128K)</td><td><a href="https://x.com/hiwise_aigc/status/2130294794169807320" rel="noopener nofollow">X</a></td></tr>
+<tr><td>Gráficos integrados Radeon 780M, Ryzen 9, 64 GB</td><td>no lo dice</td><td>Ollama</td><td><b>unos 15</b></td><td><a href="https://x.com/7genblogger/status/2130263129858969685" rel="noopener nofollow">X</a></td></tr>
+<tr><td>RTX 4050 (6 GB)</td><td>Qwen 4, tamaño sin indicar, 2 bits (UD-IQ2_M)</td><td>llama.cpp</td><td><b>unos 25</b></td><td><a href="https://x.com/davideca88/status/2130355037889065428" rel="noopener nofollow">X</a></td></tr>
+<tr><td>RTX 3050</td><td>Qwen 4, tamaño sin indicar, 3 bits (UD-IQ3_XXS)</td><td>llama.cpp</td><td><b>unos 20</b> (lee unos 250)</td><td><a href="https://x.com/dodecagonism/status/2130361998906921470" rel="noopener nofollow">X</a></td></tr>
+</tbody>
+</table></div>
+<p>Las dos últimas publicaciones no dicen qué Qwen4 usaron, así que puede ser una versión más pequeña.</p>
+
+<h2>Lo que publican los creadores de motores</h2>
+<p>Algunos equipos que hacen sus propios motores publicaron velocidades de Qwen4 35B-A3B. Sus cifras principales son lo que ellos dicen de su propio producto. Lo útil es la cifra con llama.cpp normal con la que Atomic se compara, porque es lo que consigues con el motor estándar gratuito.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tarjeta gráfica</th><th>Su referencia</th><th>Lo que dice su motor</th><th>Publicación</th></tr></thead>
+<tbody>
+<tr><td>RTX 4060 (8 GB)</td><td>16 (llama.cpp normal)</td><td>41,5 (Atomic Engine, 3 bits)</td><td><a href="https://x.com/KOF97AI/status/2130273959417716832" rel="noopener nofollow">X</a></td></tr>
+<tr><td>RTX 3060 (12 GB)</td><td>24,9 (llama.cpp normal)</td><td>77,8 (Atomic Engine, 3 bits)</td><td><a href="https://x.com/KOF97AI/status/2130273959417716832" rel="noopener nofollow">X</a></td></tr>
+<tr><td>RTX 4060 Ti (8 GB)</td><td>28 (llama.cpp normal)</td><td>74 (Atomic Engine, 3 bits)</td><td><a href="https://x.com/KOF97AI/status/2130273959417716832" rel="noopener nofollow">X</a></td></tr>
+<tr><td>RTX 4070 (12 GB)</td><td>39,1 (llama.cpp normal)</td><td>117,3 (Atomic Engine, 3 bits)</td><td><a href="https://x.com/KOF97AI/status/2130273959417716832" rel="noopener nofollow">X</a></td></tr>
+<tr><td>RTX 3060 (12 GB) + 32 GB de RAM</td><td>46 (su versión anterior)</td><td>77 (Magnitude 0.3.20, 4 bits)</td><td><a href="https://x.com/tomgreenwald/status/2130096388117795168" rel="noopener nofollow">X</a></td></tr>
+</tbody>
+</table></div>
+
+<h2>Tamaño de la descarga</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Versión</th><th>Tamaño del archivo</th><th>De</th></tr></thead>
+<tbody>
+<tr><td>2 bits (Q2_K)</td><td>27,9 GB</td><td><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF" rel="noopener">ggml-org</a></td></tr>
+<tr><td>4 bits (Q4_K_M)</td><td>32,9 GB</td><td>ggml-org</td></tr>
+<tr><td>8 bits (Q8_0)</td><td>49 GB</td><td>ggml-org</td></tr>
+<tr><td>La más pequeña, 1 bit (UD-IQ1_S)</td><td>21,3 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" rel="noopener">Unsloth</a></td></tr>
+<tr><td>4 bits (UD-Q4_K_M)</td><td>35,2 GB</td><td>Unsloth</td></tr>
+</tbody>
+</table></div>
+<p>Necesitas ese espacio libre en el disco, pero no esa memoria: la tabla de consulta de cada archivo se lee del disco cuando hace falta. Unsloth dice que así su propia app ejecuta la versión de 3 bits con 18 GB de RAM.</p>
+
+<h2>Qué tan inteligente es</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Modelo abierto que cabe en un PC de casa</th><th>Intelligence Index v5.0.1</th></tr></thead>
+<tbody>
+<tr><td>Qwen4 35B-A3B</td><td><b>24,7</b></td></tr>
+<tr><td>Qwen3.8-27B</td><td>20</td></tr>
+<tr><td>Inkling 2 Mini</td><td>20</td></tr>
+<tr><td>Muse Glimmer 30B</td><td>6,3</td></tr>
+</tbody>
+</table></div>
+<p>Puntuaciones de <a href="https://artificialanalysis.ai/models/open-source" rel="noopener">Artificial Analysis</a>, leídas el 8 de diciembre de 2026; solo se pueden comparar dentro de la misma versión del índice. La tabla con todos los modelos abiertos que caben en un PC está en el <a href="https://greencube.app/local-ai-index/models">Local AI Index</a>.</p>
+
+<h2>Cómo ejecutarlo</h2>
+<ul>
+<li><strong>llama.cpp</strong>: necesita una versión reciente con soporte para Qwen4 (ggml-org enlaza el cambio que lo añadió). Después, <code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</code>.</li>
+<li><strong>Ollama</strong>: <code>ollama run hf.co/ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</code></li>
+<li><strong>LM Studio</strong>: busca Qwen4-35B-A3B y elige una versión que quepa en tu memoria.</li>
+</ul>
+<p>Por defecto piensa antes de responder. La página oficial indica cuatro niveles de razonamiento, de «xhigh» a «off»; si lo apagas, las respuestas llegan antes, porque el modelo escribe mucho menos antes de empezar.</p>
+
+<h2>¿Qué configuración de Qwen4 para tu PC?</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tu PC</th><th>Qué probar</th></tr></thead>
+<tbody>
+<tr><td>Portátil de 8 GB</td><td>Este modelo no; uno pequeño como <a href="/blog/es/requisitos-gemma-4">Gemma 4 E2B</a></td></tr>
+<tr><td>16 GB, sin tarjeta gráfica</td><td>Un modelo más pequeño; Qwen4 35B-A3B solo con el truco del disco de Unsloth, y lento</td></tr>
+<tr><td>32 GB + una tarjeta gráfica de 6&ndash;8 GB</td><td>4 bits, expertos en la RAM: unos 30 tokens por segundo publicados</td></tr>
+<tr><td>Tarjeta gráfica de 16 GB</td><td>4 bits: 37 tokens por segundo publicados</td></tr>
+<tr><td>64 GB con gráficos tipo Radeon 780M</td><td>Ollama: unos 15 tokens por segundo publicados</td></tr>
+</tbody>
+</table></div>
+<p>Lo rápido que ejecutan IA 185 tarjetas gráficas y chips en la prueba estándar de llama.cpp, y lo que publican los dueños de las tarjetas que las pruebas no cubren, está en el <a href="https://greencube.app/local-ai-index/hardware">Local AI Index</a>.</p>

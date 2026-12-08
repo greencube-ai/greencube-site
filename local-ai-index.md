@@ -7,7 +7,7 @@ Published by GreenCube on 8 December 2026. Web page: https://greencube.app/local
 ## Key findings
 
 - **Fastest graphics cards**: RTX 5090: 290 tokens a second. RTX PRO 6000 Blackwell 274, on llama.cpp’s standard test. The RTX 3060, one of the two most common cards, does 76.
-- **Smartest open model for a home PC**: Qwen4 35B-A3B: 24.7 on the Intelligence Index, released 4 December. It needs a 24 GB graphics card or 32 GB of shared memory.
+- **Smartest open model for a home PC**: Qwen4 35B-A3B: 24.7 on the Intelligence Index, released 4 December. Owners run it at 15 to 37 tokens a second on 8 to 16 GB graphics cards, with the rest in system memory.
 - **No graphics card**: 14–18 tokens a second on a 16 GB laptop with a 2B model: about three times faster than you read.
 
 ## Quick answers
@@ -26,7 +26,7 @@ A 4B model takes about 4.2 GB and fit every graphics card we measured from 6 GB 
 
 ### What is the smartest open AI model that runs on a home PC?
 
-On the Artificial Analysis Intelligence Index v5.0.1, Qwen4 35B-A3B scores 24.7, the highest of the open models that fit a home PC (read 8 December 2026). It needs a 24 GB graphics card or 32 GB of shared memory. Qwen3.8-27B and Inkling 2 Mini follow at 20.
+On the Artificial Analysis Intelligence Index v5.0.1, Qwen4 35B-A3B scores 24.7, the highest of the open models that fit a home PC (read 8 December 2026). It doesn’t need a big graphics card: only 3B of its weights work on each word, and owners report about 30 tokens a second on an 8 GB card with 32 GB of RAM. Qwen3.8-27B and Inkling 2 Mini follow at 20. [Can your PC run Qwen4 35B-A3B?](https://blog.greencube.app/blog/qwen4-35b-a3b-requirements)
 
 ### How long does a PC take to make an AI picture?
 
