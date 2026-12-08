@@ -1,0 +1,75 @@
+<!--meta
+{
+ "title": "Can a Local AI Hold a Long Conversation? What We Measured on a Laptop (2026)",
+ "description": "Local AI on a normal laptop gets a small working memory, so long chats drift. What we measured in 81 messages on a 16 GB laptop with no graphics card, what we fixed in the app, and what still goes wrong.",
+ "date": "2026-12-08",
+ "modified": "2026-12-08",
+ "kind": "guide",
+ "stat": "16 → 6",
+ "teaser": "Lab notes: why long chats drift on a laptop, what we changed, and the mistakes that are still there.",
+ "rank": 24,
+ "lang": "en",
+ "alt": "local-ai-long-conversations",
+ "faq": [
+  {"q": "Can a local AI hold a long conversation?", "a": "Yes, with help from the app. On a 16 GB laptop with no graphics card the AI gets a working memory of about 4,096 tokens, so by around the tenth message only the last exchange fits word for word. In our tests, an app that brings back the right parts of the chat kept a small model on track for 12 to 15 turns; it still makes some factual mistakes."},
+  {"q": "Why do local AI models forget earlier messages?", "a": "Because everything the model reads at once has to fit in its context window, and on a laptop that shares memory with the graphics chip the window is small. When the chat outgrows it, the oldest messages fall out unless the app keeps the important parts."},
+  {"q": "What is a context window?", "a": "The amount of text, counted in tokens, that an AI model can read at once: your messages, its replies and any notes or documents. A token is roughly three quarters of an English word."},
+  {"q": "Does a bigger context window fix it?", "a": "It helps, but a bigger window needs more memory and makes every reply slower to start on a laptop. Choosing what goes into the window matters as much as its size."}
+ ]
+}
+-->
+<div class="answer"><ul>
+<li>On a normal 16 GB laptop with no graphics card, a local AI gets a small working memory: about 4,096 tokens, so long chats drift.</li>
+<li>We fixed most of the drift in the app, not in the AI. It now brings back the right parts of your notes, your first answer and facts it can check.</li>
+<li>In six long test chats (81 messages), mistakes caused by the app fell from about 16 to about 6 in one day.</li>
+<li>The AI itself still gets some facts wrong. The mistakes we found are listed below too.</li>
+</ul></div>
+
+<p>Lab notes, 7 December 2026. I make GreenCube, and these are our own tests on our own app. We wrote the test chats ourselves; an independent set is next.</p>
+
+<h2>Why long chats drift on a laptop</h2>
+<p>An AI model can only read so much at once. That limit is its context window, counted in tokens (a token is roughly three quarters of a word). Your messages, its replies and any notes you pasted all have to fit inside it.</p>
+<p>On a laptop with no graphics card, the AI shares memory with everything else that's open. On our 16 GB test laptop, the AI gets a window of 4,096 tokens, which leaves room for about 2,000 tokens of conversation. By about the tenth message, only the last exchange still fits word for word. Ask about something from the start and, on its own, the AI simply can't see it.</p>
+<p>A common answer is "use a bigger window". On this kind of laptop that costs memory you don't have, and every reply takes longer to start. So we tried the other way: put the right things in the small window.</p>
+
+<h2>What the app does now</h2>
+<ul>
+<li><strong>Your notes, cut to what matters.</strong> If you pasted notes earlier and ask a new question, the app brings back the parts that are relevant to that question, not the whole thing.</li>
+<li><strong>Documents only when they're the subject.</strong> A document you shared comes back when the question is about it, and stays out of the way when it isn't.</li>
+<li><strong>Your first answer, when you point back.</strong> When you refer back to something from the start of the chat, the app finds that first answer and gives it to the AI.</li>
+<li><strong>Facts the app can check.</strong> Some things don't need an AI's guess. For example, whether a number really solves an equation: the app works it out and hands the result to the AI.</li>
+</ul>
+<p>None of this adds instructions to ordinary messages, so normal replies don't get slower.</p>
+
+<h2>How we tested it</h2>
+<p>We wrote six long chats, 81 messages in all, of the kind people really have:</p>
+<ul>
+<li>planning a trip, then changing the budget halfway;</li>
+<li>maths revision in Spanish;</li>
+<li>editing an essay through 12 rounds of changes;</li>
+<li>fixing code over 11 turns;</li>
+<li>biology revision in Catalan;</li>
+<li>a chat that mixes several jobs.</li>
+</ul>
+<p>The app ran each chat on the 16 GB laptop with a 4B model (Qwen 3.5 4B). We read every answer in full, from the saved chats and the app's log, not from a summary score. Each mistake was marked as the app's fault (it gave the AI the wrong things or showed the answer badly) or the AI's (it had what it needed and still got it wrong).</p>
+
+<h2>What we found</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th></th><th>Before</th><th>After one day of fixes</th></tr></thead>
+<tbody>
+<tr><td>Mistakes caused by the app (6 chats, 81 messages)</td><td>about 16</td><td>about 6</td></tr>
+<tr><td>Extra instructions on ordinary messages</td><td colspan="2">none added, so no extra wait</td></tr>
+</tbody>
+</table></div>
+<p>Later builds fixed more of the remaining ones. We also ran the chats on our smallest engine, Cube 2B (Gemma 4 E2B). It kept answering in Catalan for 12 turns, carried a piece of code through 11 changes and still named the original bug at the end, and explained one question of a quiz it had made when asked casually.</p>
+
+<h2>What still goes wrong</h2>
+<ul>
+<li><strong>Factual slips by the AI.</strong> A small model sometimes states something false with confidence, like a wrong claim about how a Python function behaves or an ingredient that isn't there.</li>
+<li><strong>The smallest engine sometimes ignores what the app hands it.</strong> The app gives it the right fact and it answers from memory anyway. A fix is in progress.</li>
+<li><strong>Our test set is ours.</strong> We wrote it, so we may have missed the ways other people chat. An independent set is next, and we'll publish those results too, good or bad.</li>
+</ul>
+
+<h2>What this means if you use a local AI</h2>
+<p>Whatever app you use, a small model on a laptop holds a long chat much better when the app chooses what it reads. If your local AI loses track, try starting a new chat for a new topic, and paste only the part of your notes you're asking about. In GreenCube the app does that part for you.</p>
+<p>More from our tests: speeds on {{pcs}} real PCs in <a href="/blog/can-my-pc-run-ai#checker">Can my PC run AI?</a>, and how GreenCube compares with other apps in <a href="/blog/ollama-vs-greencube">Ollama vs GreenCube</a>. The overview is on <a href="/blog/why-greencube">Why GreenCube</a>.</p>
