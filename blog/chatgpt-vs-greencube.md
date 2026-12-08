@@ -51,7 +51,7 @@ A lot, and it's worth being plain about it. The biggest models are far stronger 
 
 If you're always online, need the strongest model, or work on your phone, use ChatGPT. If you study or work from your own files, often have bad Wi-Fi, want your chats to stay yours, or are tired of subscriptions, a local AI assistant fits better. Plenty of people use both.
 
-Comparing local apps instead? See [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube), [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube) and [Jan vs GreenCube](https://blog.greencube.app/blog/jan-vs-greencube). More on limits: [ChatGPT's free limits](https://blog.greencube.app/blog/chatgpt-free-limits).
+Other cloud AIs: [Claude vs GreenCube](https://blog.greencube.app/blog/claude-vs-greencube) and [Gemini vs GreenCube](https://blog.greencube.app/blog/gemini-vs-greencube). Comparing local apps instead? See [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube), [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube) and [Jan vs GreenCube](https://blog.greencube.app/blog/jan-vs-greencube). More on limits: [ChatGPT's free limits](https://blog.greencube.app/blog/chatgpt-free-limits).
 
 ## FAQ
 
