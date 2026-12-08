@@ -77,7 +77,8 @@ CHECKED = {
 }
 # Old "GreenCube vs X" pages written before our "test it first" rule: kept online for anyone with the link, but out of
 # search (noindex) and out of the sitemap until honest, dated fact tables replace them after 14 Nov (Hector, 2026-10-19)
-NOINDEX = {'ollama-vs-greencube', 'claude-vs-greencube', 'greencube-vs-claude', 'chatgpt-vs-greencube',
+# ollama-vs-greencube rewritten honestly as our own post and back in search 8 Dec 2026 (Hector: 'ok go')
+NOINDEX = {'claude-vs-greencube', 'greencube-vs-claude', 'chatgpt-vs-greencube',
            'chatgpt-vs-greencube-offline-privacy-for-students-and-professionals', 'gemini-vs-greencube',
            # off-topic for gamer students, written by BabyLoveGrowth, ~0 clicks (Hector, 2026-10-25: "do A and B");
            # none of them is among the topics Copilot cites us for (Bing AI Performance, 25 Oct)
