@@ -1,6 +1,6 @@
 # Jan vs GreenCube: Open-Source Chat App or Local AI Assistant? (2026)
 
-> Jan is a free, open-source app for chatting with local and cloud AI models. GreenCube is a local AI assistant for Windows that picks the model and does the work. What each does and when Jan is the better pick.
+> Jan is a free, open-source app for chatting with local and cloud AI models. GreenCube is a local AI assistant for Windows that picks the model and does the work. What each does and which one fits you.
 
 Canonical: https://blog.greencube.app/blog/jan-vs-greencube  
 Published: 2026-12-08  
@@ -8,10 +8,9 @@ Author: Hector Gras
 
 - Jan is a free, open-source desktop app for chatting with AI models on your computer, and with cloud AIs if you connect them.
 - [GreenCube](https://greencube.app/) is a local AI assistant for Windows. It picks a model that fits your PC, then chats, makes slides, flashcards and documents, and helps with your email and files.
-- Jan wins on price, open source, Mac and Linux, and mixing local and cloud models in one app.
-- [GreenCube](https://greencube.app/) wins when you want finished work with nothing to set up.
+- [GreenCube](https://greencube.app/) is for getting things done: finished slides, documents and replies, with nothing to set up.
 
-I make [GreenCube](https://greencube.app/), so read this with that in mind. Jan's facts come from its own website, docs, privacy page and GitHub, checked on 6 December 2026.
+Jan's facts come from its own website, docs, privacy page and GitHub, checked on 6 December 2026.
 
 ## What each one is
 
@@ -37,13 +36,13 @@ I make [GreenCube](https://greencube.app/), so read this with that in mind. Jan'
 
 ## Which is faster?
 
-We don't know yet, and we won't guess. Jan was part of our first side-by-side runs, but we're still checking what those numbers measure before publishing them. On one PC, with the same model file and settings, the hardware decides most of the speed in any of these apps. How fast [GreenCube](https://greencube.app/) runs on 10 real PCs is in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
+Both run engines from the open llama.cpp family, so on the same PC with the same model, your hardware decides most of the speed: above all, whether the model fits on a graphics card. We measure [GreenCube](https://greencube.app/) on 10 real PCs, from 8 GB laptops to gaming PCs, and we keep tuning it for each kind of PC. Every card is in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
 
 ## Open source and choice vs nothing to set up
 
 Jan's strengths are freedom and openness. You can read its code, pick any model it supports, and switch to a cloud AI when a question needs more power, all in one window. For people who like control, that's the point.
 
-[GreenCube](https://greencube.app/) goes the other way. Fewer choices, more finished results. It chooses the model, and it does part of the work in the app itself. For example, on a laptop with little memory it keeps long chats on track by bringing back only the parts of your notes that matter for each new question. That test and its honest limits are in [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube).
+[GreenCube](https://greencube.app/) goes the other way. Fewer choices, more finished results. It chooses the model, and it does part of the work in the app itself. For example, on a laptop with little memory it keeps long chats on track by bringing back only the parts of your notes that matter for each new question. The details are in our [lab notes on long conversations](https://blog.greencube.app/blog/local-ai-long-conversations).
 
 ## Which should you pick?
 
@@ -75,9 +74,9 @@ Yes. Jan is free and open source under the Apache 2.0 licence, for Windows 10 an
 
 Yes, you can connect cloud AIs like OpenAI's and Anthropic's to Jan. Those messages then go to that company. GreenCube runs its AI on your PC; its optional online lookup searches the web but does not send your chats to a cloud AI.
 
-### Is Jan faster than GreenCube?
+### Which is faster, Jan or GreenCube?
 
-We have run Jan in our first side-by-side tests, but we are still checking those numbers, so we don't publish a speed comparison yet.
+Both use engines from the open llama.cpp family, so on the same PC with the same model your hardware decides most of the speed, above all whether you have a graphics card. GreenCube's measured speeds on real PCs are in our Can my PC run AI? guide.
 
 ### Do Jan and GreenCube work offline?
 

@@ -8,10 +8,10 @@ Author: Hector Gras
 
 - ChatGPT is a cloud AI: it runs on OpenAI's servers, so it needs internet, and its models are much stronger than anything that fits on a PC.
 - [GreenCube](https://greencube.app/) is a local AI assistant: the AI runs on your Windows PC, works with no internet, and keeps your chats and files on your computer.
-- ChatGPT wins on the hardest questions, today's news, phones and long agent tasks.
-- [GreenCube](https://greencube.app/) wins on privacy, offline use, no caps on files and pictures, and paying once.
+- [GreenCube](https://greencube.app/) gives you privacy you can check, works offline, has no caps on files or pictures, and you pay once.
+- ChatGPT is the pick when you're always online and need the biggest model.
 
-I make [GreenCube](https://greencube.app/), so read this with that in mind. ChatGPT's facts come from OpenAI's own help pages, checked between October and early December 2026. OpenAI changes its plans often.
+ChatGPT's facts come from OpenAI's own help pages, checked between October and early December 2026. OpenAI changes its plans often.
 
 ## Cloud AI vs local AI, in one minute
 
@@ -37,7 +37,7 @@ When you type into **ChatGPT**, your message travels to OpenAI's data centres, a
 
 ## What ChatGPT does better
 
-A lot, and it's worth being plain about it. The biggest models are far stronger at hard maths, tricky code and obscure facts. ChatGPT knows today's news, works on your phone, and on paid plans it can run long tasks in a cloud computer that browses and books things for you. If you're always online and want the strongest answer, it's the better tool.
+The biggest models are far stronger at hard maths, tricky code and obscure facts. ChatGPT knows today's news, works on your phone, and on paid plans it can run long tasks in a cloud computer that browses and books things for you. If you're always online and want the strongest answer, it's the better tool.
 
 ## What GreenCube does better
 

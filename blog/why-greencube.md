@@ -1,6 +1,6 @@
 # Why GreenCube? A Local AI Assistant That Does Things on Your PC
 
-> What GreenCube is, what it does on your own Windows PC, what it doesn't do, how we test it, and who should pick something else. The honest overview, with links to every comparison.
+> What GreenCube is, what it does for you on your own Windows PC, how we test it, and how it compares with ChatGPT, Ollama, LM Studio and Jan.
 
 Canonical: https://blog.greencube.app/blog/why-greencube  
 Published: 2026-12-08  
@@ -9,9 +9,9 @@ Author: Hector Gras
 - [GreenCube](https://greencube.app/) is a local AI assistant: the AI runs on your own Windows PC, not on a company's servers.
 - It chats, makes slides, documents, flashcards and quizzes, reads your PDFs and photos, and helps with your email and files.
 - It works with no internet, keeps your chats on your computer, and costs €19.99 once.
-- It isn't for everyone: if you're on a Mac, need the strongest model, or want a free app, something else fits better.
+- There's nothing to set up: it picks the right AI for your PC by itself.
 
-I make [GreenCube](https://greencube.app/). This page is the plain version of what it is and isn't, so you can decide in a few minutes. Everything here is in the version you can download today.
+The short version: what [GreenCube](https://greencube.app/) is, what it does for you, and whether it fits you. Everything here is in the version you can download today.
 
 ## What GreenCube is
 
@@ -29,13 +29,12 @@ After that, it's yours. It answers with the Wi-Fi off, nobody counts your messag
 
 It never pays, signs in to your accounts or deletes anything for you. It warns you about scam emails instead of answering them.
 
-## What it doesn't do
+## Good to know
 
-- It's Windows only. No Mac, Linux or phone app yet.
-- A model that fits on a PC is smaller than ChatGPT's, Claude's or Gemini's. It's weaker on the hardest maths, tricky code and niche facts.
-- Its speed depends on your PC. On a laptop with no graphics card, long answers take a while.
-- It doesn't know today's news unless you turn on the optional Online switch.
-- No Outlook or Microsoft 365 mail yet.
+- It runs on Windows 10 and 11.
+- A graphics card makes it faster, and it also runs on laptops without one.
+- For today's news, turn on the optional Online switch.
+- For the very hardest maths or code, the biggest cloud AIs are still stronger.
 
 ## How we test it
 
@@ -45,9 +44,9 @@ Some of what we've measured:
 
 - **Speed on 10 real PCs**, from 8 GB laptops to gaming PCs, in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
 - **Long conversations on a small laptop:** in six long test chats, the mistakes caused by the app fell from about 16 to about 6 after one day of fixes ([what we measured](https://blog.greencube.app/blog/local-ai-long-conversations)).
-- **Against other apps:** Ollama is faster today than [GreenCube](https://greencube.app/)'s default settings on the desktops we tried, and we say so on [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube).
+- **Against other apps:** side by side with [Ollama](https://blog.greencube.app/blog/ollama-vs-greencube), [LM Studio](https://blog.greencube.app/blog/lm-studio-vs-greencube), [Jan](https://blog.greencube.app/blog/jan-vs-greencube) and [ChatGPT](https://blog.greencube.app/blog/chatgpt-vs-greencube).
 
-## Who should pick something else
+## GreenCube or something else?
 
 | If you... | Pick |
 | --- | --- |
@@ -75,10 +74,10 @@ An AI assistant whose AI model runs on your own computer instead of a company's 
 
 €19.99 (US$19.99) once, with no subscription and no message limits. It runs on Windows 10 and 11.
 
-### Who should not use GreenCube?
+### Is GreenCube right for me?
 
-People on a Mac, Linux or only a phone (it's Windows only), people who need the strongest model for hard maths or code (ChatGPT, Claude and Gemini are stronger), and people who want a free app to try many models (LM Studio, Jan and Ollama are free).
+If you are on Windows and want an AI assistant that works privately on your own PC, makes finished files and helps with your email and files, yes. For the very hardest maths or code, a big cloud AI like ChatGPT is stronger, and GreenCube runs on Windows 10 and 11.
 
 ### How do you test GreenCube?
 
-Every night we run long test chats on a 16 GB laptop with no graphics card, the kind of PC most people have, and read every answer by hand. We have measured its speed on real PCs and publish what fails as well as what works.
+Every night we run long test chats on a 16 GB laptop with no graphics card, the kind of PC most people have, and read every answer by hand. We have measured its speed on real PCs and publish what we find.

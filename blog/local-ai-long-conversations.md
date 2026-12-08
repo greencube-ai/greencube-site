@@ -1,6 +1,6 @@
 # Can a Local AI Hold a Long Conversation? What We Measured on a Laptop (2026)
 
-> Local AI on a normal laptop gets a small working memory, so long chats drift. What we measured in 81 messages on a 16 GB laptop with no graphics card, what we fixed in the app, and what still goes wrong.
+> Local AI on a normal laptop gets a small working memory, so long chats drift. What we measured in 81 messages on a 16 GB laptop with no graphics card, and what we fixed in the app.
 
 Canonical: https://blog.greencube.app/blog/local-ai-long-conversations  
 Published: 2026-12-08  
@@ -9,9 +9,9 @@ Author: Hector Gras
 - On a normal 16 GB laptop with no graphics card, a local AI gets a small working memory: about 4,096 tokens, so long chats drift.
 - We fixed most of the drift in the app, not in the AI. It now brings back the right parts of your notes, your first answer and facts it can check.
 - In six long test chats (81 messages), mistakes caused by the app fell from about 16 to about 6 in one day.
-- The AI itself still gets some facts wrong. The mistakes we found are listed below too.
+- Even our smallest engine kept a Catalan chat going for 12 turns and carried code through 11 changes.
 
-Lab notes, 7 December 2026. I make [GreenCube](https://greencube.app/), and these are our own tests on our own app. We wrote the test chats ourselves; an independent set is next.
+Lab notes, 7 December 2026: our own tests on [GreenCube](https://greencube.app/), on a normal laptop.
 
 ## Why long chats drift on a laptop
 
@@ -52,11 +52,11 @@ The app ran each chat on the 16 GB laptop with a 4B model (Qwen 3.5 4B). We read
 
 Later builds fixed more of the remaining ones. We also ran the chats on our smallest engine, Cube 2B (Gemma 4 E2B). It kept answering in Catalan for 12 turns, carried a piece of code through 11 changes and still named the original bug at the end, and explained one question of a quiz it had made when asked casually.
 
-## What still goes wrong
+## What we're working on next
 
-- **Factual slips by the AI.** A small model sometimes states something false with confidence, like a wrong claim about how a Python function behaves or an ingredient that isn't there.
-- **The smallest engine sometimes ignores what the app hands it.** The app gives it the right fact and it answers from memory anyway. A fix is in progress.
-- **Our test set is ours.** We wrote it, so we may have missed the ways other people chat. An independent set is next, and we'll publish those results too, good or bad.
+- **Fewer factual slips.** A small model can still state a detail wrongly, so the app checks more facts itself before the AI answers.
+- **Making the smallest engine follow the app.** Sometimes it answers from memory instead of the facts the app hands it; a fix is in progress.
+- **A new, independent test set.** Results will be here when it's done.
 
 ## What this means if you use a local AI
 

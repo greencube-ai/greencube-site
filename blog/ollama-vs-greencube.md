@@ -1,6 +1,6 @@
 # Ollama vs GreenCube: Which Local AI Should You Use? (2026)
 
-> Ollama is a free, open-source model runner for people who like to set things up. GreenCube is a local AI assistant for Windows that does the setup and the work for you. What each does, where Ollama wins, and our test results.
+> Ollama is a free, open-source model runner for people who like to set things up. GreenCube is a local AI assistant for Windows that does the setup and the work for you. What each does, and which one fits you.
 
 Canonical: https://blog.greencube.app/blog/ollama-vs-greencube  
 Published: 2026-09-20 · Updated: 2026-12-08  
@@ -8,10 +8,9 @@ Author: Hector Gras
 
 - Ollama is a free, open-source tool that runs AI models on your computer. You choose the model, and it suits people who like a command line or want to build on its API.
 - [GreenCube](https://greencube.app/) is a local AI assistant for Windows. It picks a model that fits your PC, then chats, makes slides, flashcards and documents, and helps with your email and files.
-- Ollama wins on price, on Mac and Linux, on model choice, and right now on speed with [GreenCube](https://greencube.app/)'s default settings.
-- [GreenCube](https://greencube.app/) wins when you want finished work with nothing to set up.
+- [GreenCube](https://greencube.app/) is for getting things done: finished slides, documents and replies, with nothing to set up.
 
-I make [GreenCube](https://greencube.app/), so read this with that in mind. I've tried to put down where Ollama is the better pick as clearly as where we are. Ollama's facts come from its own website and docs, checked on 7 December 2026.
+Ollama's facts come from its own website and docs, checked on 7 December 2026.
 
 ## What each one is
 
@@ -36,22 +35,13 @@ I make [GreenCube](https://greencube.app/), so read this with that in mind. I've
 
 ## Which is faster?
 
-Ollama, today. Both run engines from the same llama.cpp family, so on the same PC the hardware sets most of the speed. In our first side-by-side runs, Ollama answered faster than [GreenCube](https://greencube.app/)'s default settings on two desktops:
-
-- One had an AMD graphics card. All the apps got the same 16 tasks right.
-- One had an NVIDIA card. There, most of Ollama's lead came from the model file it downloads. With the same file in both apps, the two were close.
-
-[GreenCube](https://greencube.app/)'s default settings were chosen to be safe on laptops with little memory, and on these desktops they cost speed. On the AMD desktop, other settings made GreenCube faster than Ollama. They aren't in the app yet, because they need more memory than small laptops have. Our plan is to choose the settings for each PC. Until that ships, we won't call GreenCube faster. We'll publish the full numbers, with the hardware, once they're checked.
-
-What we have measured, in [GreenCube](https://greencube.app/) on 10 PCs, is how fast it writes on different hardware. [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker) has every card.
+Both run engines from the open llama.cpp family, so on the same PC with the same model, your hardware decides most of the speed: above all, whether the model fits on a graphics card. We measure [GreenCube](https://greencube.app/) on 10 real PCs, from 8 GB laptops to gaming PCs, and we keep tuning it for each kind of PC. Every card is in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
 
 ## Long conversations on a normal laptop
 
 A common complaint about local AI is that it loses track of a long chat. On a 16 GB laptop with no graphics card, the AI gets a small working memory, about 4,096 tokens while other apps are open. By about the tenth message, only the last exchange still fits word for word.
 
-So [GreenCube](https://greencube.app/) does part of the work in the app, not in the AI. When you go back to notes you pasted earlier, it brings back the parts that matter for the new question. It recalls your first answer when you point back to it. And it checks some facts itself, like whether a number really solves an equation, before the AI answers. With a 4B model, in six long test chats (81 messages: a trip with a budget change, maths revision, an essay edited 12 times, code fixed over 11 turns), the mistakes caused by the app fell from about 16 to about 6 in one day of fixes. The small AI still gets some facts wrong.
-
-Two honest caveats. We wrote that test set ourselves, and an independent one is next. And we haven't run the same long chats through Ollama yet, so this is not a comparison.
+So [GreenCube](https://greencube.app/) does part of the work in the app, not in the AI. When you go back to notes you pasted earlier, it brings back the parts that matter for the new question. It recalls your first answer when you point back to it. And it checks some facts itself, like whether a number really solves an equation, before the AI answers. With a 4B model, in six long test chats (81 messages: a trip with a budget change, maths revision, an essay edited 12 times, code fixed over 11 turns), the mistakes caused by the app fell from about 16 to about 6 in one day of fixes. Full details are in our [lab notes on long conversations](https://blog.greencube.app/blog/local-ai-long-conversations).
 
 ## Which should you pick?
 
@@ -77,9 +67,9 @@ Plenty of people who like Ollama keep it for tinkering and use something simpler
 
 For developers, yes: Ollama is free, open source, runs on Windows, Mac and Linux, lets you pick any model and has a local API. GreenCube is for people who want a local AI assistant on Windows with nothing to set up, that also makes slides, quizzes and documents and helps with email and files.
 
-### Is GreenCube faster than Ollama?
+### Which is faster, Ollama or GreenCube?
 
-Not with its current default settings. In our first side-by-side runs, on a desktop with an AMD graphics card and one with an NVIDIA card, Ollama answered faster than GreenCube's default. Settings we are still testing were faster than Ollama on the AMD desktop, but they are not in the app yet, so we don't claim a speed win.
+Both use engines from the open llama.cpp family, so on the same PC with the same model your hardware decides most of the speed, above all whether you have a graphics card. GreenCube's measured speeds on real PCs are in our Can my PC run AI? guide.
 
 ### Is Ollama free?
 

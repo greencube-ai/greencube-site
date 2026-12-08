@@ -8,10 +8,10 @@ Author: Hector Gras
 
 - Claude is one of the strongest cloud AIs for writing, reasoning and code, and it runs on Anthropic's servers with a 5-hour and a weekly usage limit.
 - [GreenCube](https://greencube.app/) is a local AI assistant: the AI runs on your Windows PC, with no usage limits, no internet needed, and your chats kept on your computer.
-- Claude wins on the hardest work and on long tasks it can run in the cloud.
-- [GreenCube](https://greencube.app/) wins on limits, privacy, offline use and paying once.
+- [GreenCube](https://greencube.app/) has no usage limits, works offline, keeps your files private, and you pay once.
+- Claude is the pick for the hardest writing and code when you're always online.
 
-I make [GreenCube](https://greencube.app/), so read this with that in mind. Claude's facts come from Anthropic's pricing and help pages, checked in November and December 2026.
+Claude's facts come from Anthropic's pricing and help pages, checked in November and December 2026.
 
 ## What each one is
 

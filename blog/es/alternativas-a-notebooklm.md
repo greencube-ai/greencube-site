@@ -72,7 +72,7 @@ Con tarjeta gráfica va mucho más rápido: [comprueba tu PC](https://blog.green
 
 ## Cómo lo comprobamos
 
-Leímos la web, los precios, la ayuda y las páginas de GitHub de cada herramienta el 21 y el 23 de octubre de 2026, y las enlazamos. Donde una página no lo dice, ponemos "no lo dice". Los tiempos y los aciertos salen de nuestras propias pruebas. Como hacemos [GreenCube](https://greencube.app/es/), nos hemos ceñido a datos que cualquiera puede comprobar y no hemos ordenado las herramientas de mejor a peor.
+Leímos la web, los precios, la ayuda y las páginas de GitHub de cada herramienta el 21 y el 23 de octubre de 2026, y las enlazamos. Donde una página no lo dice, ponemos "no lo dice". Los tiempos y los aciertos salen de nuestras propias pruebas. Nos hemos ceñido a datos que cualquiera puede comprobar y no hemos ordenado las herramientas de mejor a peor.
 
 ## FAQ
 

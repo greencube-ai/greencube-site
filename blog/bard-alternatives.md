@@ -11,7 +11,7 @@ Author: Hector Gras
 - All of those answer from the company's servers, so what you type goes there.
 - Rather your chats never left your computer? Apps like LM Studio, Jan, Ollama or [GreenCube](https://greencube.app/) run the AI offline on your own PC.
 
-The rules for the other assistants come from their own help pages, and I've tried to stick to facts anyone can check.
+The rules for the other assistants come from their own help pages, and we've kept to facts anyone can check.
 
 ## What happened to Bard
 

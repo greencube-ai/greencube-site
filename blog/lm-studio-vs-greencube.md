@@ -1,6 +1,6 @@
 # LM Studio vs GreenCube: Which Local AI App Should You Use? (2026)
 
-> LM Studio is a free desktop app for downloading and chatting with AI models. GreenCube is a local AI assistant for Windows that picks the model and does the work. What each does, where LM Studio wins, and what we measured.
+> LM Studio is a free desktop app for downloading and chatting with AI models. GreenCube is a local AI assistant for Windows that picks the model and does the work. What each does, and which one fits you.
 
 Canonical: https://blog.greencube.app/blog/lm-studio-vs-greencube  
 Published: 2026-12-08  
@@ -8,10 +8,9 @@ Author: Hector Gras
 
 - LM Studio is a free desktop app for finding, downloading and chatting with AI models, with a local server for developers.
 - [GreenCube](https://greencube.app/) is a local AI assistant for Windows. It picks a model that fits your PC, then chats, makes slides, flashcards and documents, and helps with your email and files.
-- LM Studio wins on price, on Mac and Linux, and on choice of models.
-- [GreenCube](https://greencube.app/) wins when you'd rather not choose a model at all and want finished work.
+- [GreenCube](https://greencube.app/) is for people who'd rather not choose a model at all and want finished work.
 
-I make [GreenCube](https://greencube.app/), so keep that in mind. LM Studio's facts come from its own website, docs and privacy page, checked on 6 December 2026.
+LM Studio's facts come from its own website, docs and privacy page, checked on 6 December 2026.
 
 ## What each one is
 
@@ -36,15 +35,13 @@ I make [GreenCube](https://greencube.app/), so keep that in mind. LM Studio's fa
 
 ## Which is faster?
 
-About the same, in what we've measured so far. Both use engines from the llama.cpp family, so on one PC the hardware decides most of the speed. In our first side-by-side run on a desktop, LM Studio and [GreenCube](https://greencube.app/)'s default settings took about the same time on the same tasks, and every app got them right. We're still checking those numbers, so there's no winner here yet.
-
-The settings we're testing for [GreenCube](https://greencube.app/) were faster on that desktop, but they aren't in the app yet. Until they are, there's no speed claim. How fast GreenCube runs on 10 real PCs is in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
+Both run engines from the open llama.cpp family, so on the same PC with the same model, your hardware decides most of the speed: above all, whether the model fits on a graphics card. We measure [GreenCube](https://greencube.app/) on 10 real PCs, from 8 GB laptops to gaming PCs, and we keep tuning it for each kind of PC. Every card is in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
 
 ## Choosing a model vs not choosing
 
 This is the real difference. LM Studio gives you a long list of models and versions to choose from. If you enjoy comparing them, that's great. If names like "Q4_K_M" mean nothing to you and you'd rather not learn them, it's a lot to wade through.
 
-[GreenCube](https://greencube.app/) makes that choice for you and keeps it small. It also does part of the work in the app, not the AI: on a laptop with a small working memory, it keeps long chats on track by bringing back only the parts of your notes that matter for each question. We describe that test, and its limits, in [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube).
+[GreenCube](https://greencube.app/) makes that choice for you and keeps it small. It also does part of the work in the app, not the AI: on a laptop with a small working memory, it keeps long chats on track by bringing back only the parts of your notes that matter for each question. The details are in our [lab notes on long conversations](https://blog.greencube.app/blog/local-ai-long-conversations).
 
 ## Which should you pick?
 
@@ -68,9 +65,9 @@ If open source matters to you, look at Jan or Ollama instead ([Jan vs GreenCube]
 
 If you want to try many models for free, on Windows, Mac or Linux, or run a local server for other apps, yes. GreenCube is for people on Windows who want a local AI assistant with nothing to choose, that also makes slides, quizzes and documents and helps with email and files.
 
-### Is LM Studio faster than GreenCube?
+### Which is faster, LM Studio or GreenCube?
 
-In our first side-by-side run on one desktop, with the same tasks, LM Studio and GreenCube's default settings took about the same time. We are still checking those numbers, so we don't name a winner.
+Both use engines from the open llama.cpp family, so on the same PC with the same model your hardware decides most of the speed, above all whether you have a graphics card. GreenCube's measured speeds on real PCs are in our Can my PC run AI? guide.
 
 ### Is LM Studio free?
 

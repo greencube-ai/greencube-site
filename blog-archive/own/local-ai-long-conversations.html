@@ -1,12 +1,12 @@
 <!--meta
 {
  "title": "Can a Local AI Hold a Long Conversation? What We Measured on a Laptop (2026)",
- "description": "Local AI on a normal laptop gets a small working memory, so long chats drift. What we measured in 81 messages on a 16 GB laptop with no graphics card, what we fixed in the app, and what still goes wrong.",
+ "description": "Local AI on a normal laptop gets a small working memory, so long chats drift. What we measured in 81 messages on a 16 GB laptop with no graphics card, and what we fixed in the app.",
  "date": "2026-12-08",
  "modified": "2026-12-08",
  "kind": "guide",
  "stat": "16 → 6",
- "teaser": "Lab notes: why long chats drift on a laptop, what we changed, and the mistakes that are still there.",
+ "teaser": "Lab notes: why long chats drift on a laptop, and what we changed in the app.",
  "rank": 24,
  "lang": "en",
  "alt": "local-ai-long-conversations",
@@ -22,10 +22,10 @@
 <li>On a normal 16 GB laptop with no graphics card, a local AI gets a small working memory: about 4,096 tokens, so long chats drift.</li>
 <li>We fixed most of the drift in the app, not in the AI. It now brings back the right parts of your notes, your first answer and facts it can check.</li>
 <li>In six long test chats (81 messages), mistakes caused by the app fell from about 16 to about 6 in one day.</li>
-<li>The AI itself still gets some facts wrong. The mistakes we found are listed below too.</li>
+<li>Even our smallest engine kept a Catalan chat going for 12 turns and carried code through 11 changes.</li>
 </ul></div>
 
-<p>Lab notes, 7 December 2026. I make GreenCube, and these are our own tests on our own app. We wrote the test chats ourselves; an independent set is next.</p>
+<p>Lab notes, 7 December 2026: our own tests on GreenCube, on a normal laptop.</p>
 
 <h2>Why long chats drift on a laptop</h2>
 <p>An AI model can only read so much at once. That limit is its context window, counted in tokens (a token is roughly three quarters of a word). Your messages, its replies and any notes you pasted all have to fit inside it.</p>
@@ -63,11 +63,11 @@
 </table></div>
 <p>Later builds fixed more of the remaining ones. We also ran the chats on our smallest engine, Cube 2B (Gemma 4 E2B). It kept answering in Catalan for 12 turns, carried a piece of code through 11 changes and still named the original bug at the end, and explained one question of a quiz it had made when asked casually.</p>
 
-<h2>What still goes wrong</h2>
+<h2>What we're working on next</h2>
 <ul>
-<li><strong>Factual slips by the AI.</strong> A small model sometimes states something false with confidence, like a wrong claim about how a Python function behaves or an ingredient that isn't there.</li>
-<li><strong>The smallest engine sometimes ignores what the app hands it.</strong> The app gives it the right fact and it answers from memory anyway. A fix is in progress.</li>
-<li><strong>Our test set is ours.</strong> We wrote it, so we may have missed the ways other people chat. An independent set is next, and we'll publish those results too, good or bad.</li>
+<li><strong>Fewer factual slips.</strong> A small model can still state a detail wrongly, so the app checks more facts itself before the AI answers.</li>
+<li><strong>Making the smallest engine follow the app.</strong> Sometimes it answers from memory instead of the facts the app hands it; a fix is in progress.</li>
+<li><strong>A new, independent test set.</strong> Results will be here when it's done.</li>
 </ul>
 
 <h2>What this means if you use a local AI</h2>

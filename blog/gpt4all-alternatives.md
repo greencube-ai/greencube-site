@@ -64,7 +64,7 @@ Speed comes from your PC more than the app, because the model runs on your graph
 
 ## How we checked
 
-On 21 October 2026 we read each app's own website, docs, GitHub page and privacy page. On 23 October we re-checked GPT4All's releases and the Mac support for Jan and Ollama. Third-party sites disagree on the year of GPT4All's last release, so we go by its own releases page. Because we make [GreenCube](https://greencube.app/), we've kept to facts anyone can check and haven't ranked the apps. We'll check again every month, and if GPT4All ships a new release we'll say so at the top.
+On 21 October 2026 we read each app's own website, docs, GitHub page and privacy page. On 23 October we re-checked GPT4All's releases and the Mac support for Jan and Ollama. Third-party sites disagree on the year of GPT4All's last release, so we go by its own releases page. We've kept to facts anyone can check and haven't ranked the apps. We'll check again every month, and if GPT4All ships a new release we'll say so at the top.
 
 ## FAQ
 

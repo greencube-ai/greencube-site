@@ -64,7 +64,7 @@ La velocidad depende más de tu PC que de la app, porque el modelo funciona en t
 
 ## Cómo lo comprobamos
 
-El 21 de octubre de 2026 leímos la web, la documentación, la página de GitHub y la página de privacidad de cada app. El 23 de octubre volvimos a comprobar las versiones de GPT4All y la compatibilidad con Mac de Jan y Ollama. Otras webs no se ponen de acuerdo en el año de la última versión de GPT4All, así que nos guiamos por su propia página de versiones. Como hacemos [GreenCube](https://greencube.app/es/), nos hemos ceñido a datos que cualquiera puede comprobar y no hemos ordenado las apps de mejor a peor. Lo volveremos a comprobar cada mes, y si GPT4All saca una versión nueva lo diremos arriba.
+El 21 de octubre de 2026 leímos la web, la documentación, la página de GitHub y la página de privacidad de cada app. El 23 de octubre volvimos a comprobar las versiones de GPT4All y la compatibilidad con Mac de Jan y Ollama. Otras webs no se ponen de acuerdo en el año de la última versión de GPT4All, así que nos guiamos por su propia página de versiones. Nos hemos ceñido a datos que cualquiera puede comprobar y no hemos ordenado las apps de mejor a peor. Lo volveremos a comprobar cada mes, y si GPT4All saca una versión nueva lo diremos arriba.
 
 ## FAQ
 

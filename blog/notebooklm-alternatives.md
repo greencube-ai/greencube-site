@@ -72,7 +72,7 @@ With a graphics card it's much faster: [check your PC](https://blog.greencube.ap
 
 ## How we checked
 
-We read each tool's own website, pricing, help and GitHub pages on 21 and 23 October 2026 and linked them. Where a page doesn't say, we write "not stated". Times and accuracy come from our own tests. Because we make [GreenCube](https://greencube.app/), we've kept to facts anyone can check and haven't ranked the tools.
+We read each tool's own website, pricing, help and GitHub pages on 21 and 23 October 2026 and linked them. Where a page doesn't say, we write "not stated". Times and accuracy come from our own tests. We've kept to facts anyone can check and haven't ranked the tools.
 
 ## FAQ
 

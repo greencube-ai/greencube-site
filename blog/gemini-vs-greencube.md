@@ -8,10 +8,10 @@ Author: Hector Gras
 
 - Gemini is Google's cloud AI: very capable, able to read huge documents on paid plans, with limits that refresh every 5 hours on the free plan.
 - [GreenCube](https://greencube.app/) is a local AI assistant: the AI runs on your Windows PC, with no limits, no internet needed, and your chats kept on your computer.
-- Gemini wins on the hardest questions, huge files, pictures and video, and on phones.
-- [GreenCube](https://greencube.app/) wins on limits, privacy, offline use and paying once.
+- [GreenCube](https://greencube.app/) has no limits, works offline, keeps your files private, and you pay once.
+- Gemini is the pick for huge files and video when you're always online.
 
-I make [GreenCube](https://greencube.app/), so read this with that in mind. Gemini's facts come from Google's own limits, files and privacy pages, checked on 7 December 2026, and US prices as reported after Google's June 2026 changes.
+Gemini's facts come from Google's own limits, files and privacy pages, checked on 7 December 2026, and US prices as reported after Google's June 2026 changes.
 
 ## What each one is
 
