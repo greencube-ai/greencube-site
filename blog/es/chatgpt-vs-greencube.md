@@ -51,7 +51,7 @@ Los modelos más grandes son mucho más potentes en matemáticas difíciles, có
 
 Si siempre tienes conexión, necesitas el modelo más potente o trabajas desde el móvil, usa ChatGPT. Si estudias o trabajas con tus propios archivos, a menudo tienes mal wifi, quieres que tus chats sean solo tuyos o estás harto de suscripciones, te encaja mejor un asistente de IA local. Mucha gente usa los dos.
 
-¿Comparas apps locales? Mira [Ollama vs GreenCube](https://blog.greencube.app/blog/es/ollama-vs-greencube) y [las apps de IA sin internet comparadas](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet). Más sobre límites: [los límites de ChatGPT gratis](https://blog.greencube.app/blog/es/limite-chatgpt-gratis). Todo sobre [GreenCube](https://greencube.app/es/) en [¿Por qué GreenCube?](https://blog.greencube.app/blog/es/por-que-greencube)
+Otras IAs en la nube: [Claude vs GreenCube](https://blog.greencube.app/blog/es/claude-vs-greencube) y [Gemini vs GreenCube](https://blog.greencube.app/blog/es/gemini-vs-greencube). ¿Comparas apps locales? Mira [Ollama vs GreenCube](https://blog.greencube.app/blog/es/ollama-vs-greencube), [LM Studio vs GreenCube](https://blog.greencube.app/blog/es/lm-studio-vs-greencube), [Jan vs GreenCube](https://blog.greencube.app/blog/es/jan-vs-greencube) y [las apps de IA sin internet comparadas](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet). Más sobre límites: [los límites de ChatGPT gratis](https://blog.greencube.app/blog/es/limite-chatgpt-gratis). Todo sobre [GreenCube](https://greencube.app/es/) en [¿Por qué GreenCube?](https://blog.greencube.app/blog/es/por-que-greencube)
 
 ## FAQ
 

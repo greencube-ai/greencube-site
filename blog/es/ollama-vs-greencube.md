@@ -41,7 +41,7 @@ Los dos usan motores de la familia abierta llama.cpp, así que en el mismo PC y 
 
 Una queja típica de la IA local es que pierde el hilo en un chat largo. En un portátil de 16 GB sin tarjeta gráfica, la IA tiene una memoria de trabajo pequeña, unos 4.096 tokens con otras apps abiertas. Hacia el décimo mensaje, solo el último intercambio cabe palabra por palabra.
 
-Por eso [GreenCube](https://greencube.app/es/) hace parte del trabajo en la app, no en la IA. Cuando vuelves a unos apuntes que pegaste antes, recupera las partes que importan para la nueva pregunta. Recuerda tu primera respuesta cuando haces referencia a ella. Y comprueba algunos datos por sí mismo, como si un número resuelve de verdad una ecuación, antes de que responda la IA. Con un modelo de 4B, en seis chats largos de prueba (81 mensajes: un viaje con cambio de presupuesto, repaso de matemáticas, una redacción corregida 12 veces, código arreglado en 11 turnos), los fallos de la app bajaron de unos 16 a unos 6 en un día de arreglos. Los detalles están en nuestras [notas de laboratorio](https://blog.greencube.app/blog/local-ai-long-conversations) (en inglés).
+Por eso [GreenCube](https://greencube.app/es/) hace parte del trabajo en la app, no en la IA. Cuando vuelves a unos apuntes que pegaste antes, recupera las partes que importan para la nueva pregunta. Recuerda tu primera respuesta cuando haces referencia a ella. Y comprueba algunos datos por sí mismo, como si un número resuelve de verdad una ecuación, antes de que responda la IA. Con un modelo de 4B, en seis chats largos de prueba (81 mensajes: un viaje con cambio de presupuesto, repaso de matemáticas, una redacción corregida 12 veces, código arreglado en 11 turnos), los fallos de la app bajaron de unos 16 a unos 6 en un día de arreglos. Los detalles están en nuestras [notas de laboratorio](https://blog.greencube.app/blog/es/ia-local-conversaciones-largas).
 
 ## ¿Cuál elegir?
 
@@ -59,7 +59,7 @@ Por eso [GreenCube](https://greencube.app/es/) hace parte del trabajo en la app,
 - quieres ayuda con tu correo y tus archivos, en tu propio PC;
 - prefieres pagar una vez a elegir y actualizar modelos tú mismo.
 
-Mucha gente a la que le gusta Ollama lo usa para trastear y algo más sencillo para el día a día. Más opciones en [Ollama vs LM Studio](https://blog.greencube.app/blog/es/ollama-vs-lm-studio), [las apps de IA sin internet comparadas](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet) y [¿Por qué GreenCube?](https://blog.greencube.app/blog/es/por-que-greencube)
+Mucha gente a la que le gusta Ollama lo usa para trastear y algo más sencillo para el día a día. Más opciones en [LM Studio vs GreenCube](https://blog.greencube.app/blog/es/lm-studio-vs-greencube), [Jan vs GreenCube](https://blog.greencube.app/blog/es/jan-vs-greencube), [Ollama vs LM Studio](https://blog.greencube.app/blog/es/ollama-vs-lm-studio), [las apps de IA sin internet comparadas](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet) y [¿Por qué GreenCube?](https://blog.greencube.app/blog/es/por-que-greencube)
 
 ## FAQ
 

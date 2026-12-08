@@ -43,15 +43,15 @@ Cada noche, [GreenCube](https://greencube.app/es/) hace chats largos de prueba e
 Algo de lo que hemos medido:
 
 - **Velocidad en 10 PCs reales**, de portátiles de 8 GB a PCs gaming, en [¿Puedo usar IA en mi PC?](https://blog.greencube.app/blog/es/ia-en-mi-pc#checker)
-- **Conversaciones largas en un portátil pequeño:** en seis chats largos de prueba, los fallos de la app bajaron de unos 16 a unos 6 tras un día de arreglos ([lo que medimos](https://blog.greencube.app/blog/local-ai-long-conversations), en inglés).
-- **Frente a otras apps:** comparado con [Ollama](https://blog.greencube.app/blog/es/ollama-vs-greencube) y [ChatGPT](https://blog.greencube.app/blog/es/chatgpt-vs-greencube).
+- **Conversaciones largas en un portátil pequeño:** en seis chats largos de prueba, los fallos de la app bajaron de unos 16 a unos 6 tras un día de arreglos ([lo que medimos](https://blog.greencube.app/blog/es/ia-local-conversaciones-largas)).
+- **Frente a otras apps:** comparado con [Ollama](https://blog.greencube.app/blog/es/ollama-vs-greencube), [LM Studio](https://blog.greencube.app/blog/es/lm-studio-vs-greencube), [Jan](https://blog.greencube.app/blog/es/jan-vs-greencube) y [ChatGPT](https://blog.greencube.app/blog/es/chatgpt-vs-greencube).
 
 ## ¿GreenCube u otra cosa?
 
 | Si tú... | Elige |
 | --- | --- |
 | quieres las respuestas más potentes y siempre tienes conexión | ChatGPT, Claude o Gemini ([ChatGPT vs GreenCube](https://blog.greencube.app/blog/es/chatgpt-vs-greencube)) |
-| quieres una app gratis y te gusta elegir modelos | LM Studio o Jan ([alternativas a LM Studio](https://blog.greencube.app/blog/es/alternativas-a-lm-studio)) |
+| quieres una app gratis y te gusta elegir modelos | LM Studio o Jan ([LM Studio vs GreenCube](https://blog.greencube.app/blog/es/lm-studio-vs-greencube), [Jan vs GreenCube](https://blog.greencube.app/blog/es/jan-vs-greencube)) |
 | eres desarrollador y quieres una API | Ollama ([Ollama vs GreenCube](https://blog.greencube.app/blog/es/ollama-vs-greencube)) |
 | usas Mac o Linux | Ollama, LM Studio o Jan |
 | usas Windows y quieres un asistente que haga cosas, en privado y sin configurar nada | [GreenCube](https://greencube.app/es/) |

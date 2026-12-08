@@ -1,0 +1,75 @@
+<!--meta
+{
+ "title": "¿Puede una IA local mantener una conversación larga? Lo medimos en un portátil (2026)",
+ "description": "En un portátil normal, la IA local tiene poca memoria de trabajo y los chats largos pierden el hilo. Lo que medimos en 81 mensajes en un portátil de 16 GB sin tarjeta gráfica, y lo que arreglamos en la app.",
+ "date": "2026-12-08",
+ "modified": "2026-12-08",
+ "kind": "guide",
+ "stat": "16 → 6",
+ "teaser": "Notas de laboratorio: por qué los chats largos pierden el hilo en un portátil, y qué cambiamos en la app.",
+ "rank": 24,
+ "lang": "es",
+ "alt": "local-ai-long-conversations",
+ "faq": [
+  {"q": "¿Puede una IA local mantener una conversación larga?", "a": "Sí, con ayuda de la app. En un portátil de 16 GB sin tarjeta gráfica, la IA tiene una memoria de trabajo de unos 4.096 tokens, así que hacia el décimo mensaje solo el último intercambio cabe palabra por palabra. En nuestras pruebas, una app que recupera las partes adecuadas del chat mantuvo a un modelo pequeño en el hilo durante 12 a 15 turnos."},
+  {"q": "¿Por qué los modelos de IA local olvidan los mensajes anteriores?", "a": "Porque todo lo que el modelo lee de una vez tiene que caber en su ventana de contexto, y en un portátil que comparte memoria con el chip gráfico esa ventana es pequeña. Cuando el chat la supera, los mensajes más antiguos se quedan fuera, salvo que la app guarde las partes importantes."},
+  {"q": "¿Qué es una ventana de contexto?", "a": "La cantidad de texto, contada en tokens, que un modelo de IA puede leer de una vez: tus mensajes, sus respuestas y cualquier apunte o documento. Un token es más o menos tres cuartos de una palabra en inglés."},
+  {"q": "¿Una ventana de contexto más grande lo arregla?", "a": "Ayuda, pero una ventana más grande necesita más memoria y hace que cada respuesta tarde más en empezar en un portátil. Elegir qué entra en la ventana importa tanto como su tamaño."}
+ ]
+}
+-->
+<div class="answer"><ul>
+<li>En un portátil normal de 16 GB sin tarjeta gráfica, una IA local tiene poca memoria de trabajo, unos 4.096 tokens, así que los chats largos pierden el hilo.</li>
+<li>Arreglamos casi todo en la app, no en la IA: ahora recupera las partes adecuadas de tus apuntes, tu primera respuesta y los datos que puede comprobar.</li>
+<li>En seis chats largos de prueba (81 mensajes), los fallos de la app bajaron de unos 16 a unos 6 en un día.</li>
+<li>Incluso nuestro motor más pequeño mantuvo un chat en catalán durante 12 turnos y siguió un código a lo largo de 11 cambios.</li>
+</ul></div>
+
+<p>Notas de laboratorio, 7 de diciembre de 2026: nuestras propias pruebas con GreenCube, en un portátil normal.</p>
+
+<h2>Por qué los chats largos pierden el hilo en un portátil</h2>
+<p>Un modelo de IA solo puede leer cierta cantidad de texto de una vez. Ese límite es su ventana de contexto, contada en tokens (un token es más o menos tres cuartos de una palabra). Tus mensajes, sus respuestas y cualquier apunte que hayas pegado tienen que caber dentro.</p>
+<p>En un portátil sin tarjeta gráfica, la IA comparte memoria con todo lo demás que tengas abierto. En nuestro portátil de prueba de 16 GB, la IA tiene una ventana de 4.096 tokens, que deja sitio para unos 2.000 tokens de conversación. Hacia el décimo mensaje, solo el último intercambio cabe palabra por palabra. Si preguntas algo del principio, la IA sola simplemente no lo ve.</p>
+<p>La respuesta típica es "usa una ventana más grande". En este tipo de portátil eso cuesta memoria que no tienes, y cada respuesta tarda más en empezar. Así que probamos lo contrario: meter lo adecuado en la ventana pequeña.</p>
+
+<h2>Lo que hace la app ahora</h2>
+<ul>
+<li><strong>Tus apuntes, recortados a lo que importa.</strong> Si pegaste apuntes antes y haces una pregunta nueva, la app recupera las partes que tienen que ver con esa pregunta, no todo.</li>
+<li><strong>Los documentos, solo cuando son el tema.</strong> Un documento que compartiste vuelve cuando la pregunta va sobre él, y se aparta cuando no.</li>
+<li><strong>Tu primera respuesta, cuando haces referencia a ella.</strong> Cuando mencionas algo del principio del chat, la app encuentra esa primera respuesta y se la da a la IA.</li>
+<li><strong>Los datos que la app puede comprobar.</strong> Hay cosas que no necesitan que la IA adivine. Por ejemplo, si un número resuelve de verdad una ecuación: la app lo calcula y le pasa el resultado a la IA.</li>
+</ul>
+<p>Nada de esto añade instrucciones a los mensajes normales, así que las respuestas de siempre no van más lentas.</p>
+
+<h2>Cómo lo probamos</h2>
+<p>Escribimos seis chats largos, 81 mensajes en total, del tipo que la gente tiene de verdad:</p>
+<ul>
+<li>planear un viaje y cambiar el presupuesto a mitad;</li>
+<li>repaso de matemáticas en español;</li>
+<li>corregir una redacción en 12 rondas de cambios;</li>
+<li>arreglar código a lo largo de 11 turnos;</li>
+<li>repaso de biología en catalán;</li>
+<li>un chat que mezcla varias tareas.</li>
+</ul>
+<p>La app hizo cada chat en el portátil de 16 GB con un modelo de 4B (Qwen 3.5 4B). Leímos cada respuesta entera, en los chats guardados y en el registro de la app, no en una nota resumen. Cada fallo se marcó como culpa de la app (le dio a la IA lo que no tocaba o mostró mal la respuesta) o de la IA (tenía lo necesario y aun así se equivocó).</p>
+
+<h2>Lo que encontramos</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th></th><th>Antes</th><th>Tras un día de arreglos</th></tr></thead>
+<tbody>
+<tr><td>Fallos causados por la app (6 chats, 81 mensajes)</td><td>unos 16</td><td>unos 6</td></tr>
+<tr><td>Instrucciones extra en mensajes normales</td><td colspan="2">ninguna, así que sin espera extra</td></tr>
+</tbody>
+</table></div>
+<p>Versiones posteriores arreglaron más de los que quedaban. También hicimos los chats con nuestro motor más pequeño, Cube 2B (Gemma 4 E2B). Siguió respondiendo en catalán durante 12 turnos, llevó un trozo de código a lo largo de 11 cambios y al final aún nombró el fallo original, y explicó una pregunta de un test que había hecho él mismo cuando se lo pidieron de forma informal.</p>
+
+<h2>En lo que trabajamos ahora</h2>
+<ul>
+<li><strong>Menos despistes con los datos.</strong> Un modelo pequeño aún puede decir mal algún detalle, así que la app comprueba más datos por sí misma antes de que responda la IA.</li>
+<li><strong>Que el motor más pequeño siga a la app.</strong> A veces responde de memoria en vez de con los datos que le da la app; el arreglo está en marcha.</li>
+<li><strong>Un conjunto de pruebas nuevo e independiente.</strong> Los resultados estarán aquí cuando esté listo.</li>
+</ul>
+
+<h2>Qué significa si usas una IA local</h2>
+<p>Uses la app que uses, un modelo pequeño en un portátil mantiene mucho mejor un chat largo cuando la app elige lo que lee. Si tu IA local pierde el hilo, prueba a abrir un chat nuevo para cada tema y pega solo la parte de tus apuntes sobre la que preguntas. En GreenCube, esa parte la hace la app por ti.</p>
+<p>Más de nuestras pruebas: velocidades en {{pcs}} PCs reales en <a href="/blog/es/ia-en-mi-pc#checker">¿Puedo usar IA en mi PC?</a>, y cómo se compara GreenCube con otras apps en <a href="/blog/es/ollama-vs-greencube">Ollama vs GreenCube</a>. El resumen está en <a href="/blog/es/por-que-greencube">¿Por qué GreenCube?</a></p>
