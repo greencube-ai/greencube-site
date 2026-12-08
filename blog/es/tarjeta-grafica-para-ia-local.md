@@ -1,9 +1,9 @@
-# Mejor tarjeta gráfica para IA local (Black Friday 2026)
+# Mejor tarjeta gráfica para IA local (diciembre 2026)
 
-> Qué gráfica comprar para usar IA en tu PC: cuánta VRAM hace falta, velocidades que medimos en 8 tarjetas y precios vistos en noviembre de 2026.
+> Qué gráfica comprar para usar IA en tu PC: cuánta VRAM hace falta, velocidades que medimos en 8 tarjetas, resultados de llama.cpp en 185 tarjetas y chips, y precios vistos en noviembre de 2026.
 
 Canonical: https://blog.greencube.app/blog/es/tarjeta-grafica-para-ia-local  
-Published: 2026-11-16  
+Published: 2026-11-16 · Updated: 2026-12-09  
 Author: Hector Gras
 
 - Para usar IA en tu PC, lo primero que decide la tarjeta es qué modelo cabe, y eso lo marca la VRAM: con 8 GB vas bien para los modelos que funcionan cómodos en local.
@@ -11,7 +11,7 @@ Author: Hector Gras
 - Si solo quieres chatear y estudiar, puede que no necesites comprar nada.
 - ¿Quieres saber qué puede mover tu PC antes de gastar? [GreenCube](https://greencube.app/es/) lo comprueba y elige el modelo que le cabe a tu tarjeta, o a tu RAM si no tienes.
 
-Todas las velocidades de este artículo son nuestras: las medimos en PCs reales con [GreenCube](https://greencube.app/es/), la app que pone la IA a funcionar dentro de tu propio ordenador. Si una tarjeta no la hemos medido, lo digo. Y aviso desde ya: este año las gráficas están caras, así que no des por hecho que el Black Friday las vaya a dejar baratas.
+Todas las velocidades de este artículo son nuestras: las medimos en PCs reales con [GreenCube](https://greencube.app/es/), la app que pone la IA a funcionar dentro de tu propio ordenador. Si una tarjeta no la hemos medido, lo digo, y para esas damos los resultados públicos de la prueba estándar de llama.cpp. Y aviso desde ya: este año las gráficas están caras.
 
 ## Lo corto
 
@@ -62,7 +62,20 @@ En el mismo PC y con la misma IA, la RX 5700 XT escribía 14 veces más rápido 
 
 ### Las que no hemos medido
 
-No hemos probado ni la RTX 5060 Ti, ni la RTX 5070, ni la RTX 5050, ni la RTX 4060, ni la RX 9060 XT, ni la RX 7600, ni ninguna Intel Arc. No te voy a dar números inventados para ellas. Lo que sí puedo decirte es la cuenta de la VRAM: todas las que tienen 8 GB o más mueven Cube 4B entero con margen.
+Para estas tenemos los marcadores públicos de llama.cpp en GitHub, donde sus dueños pasan la misma prueba estándar (Llama 2 7B a 4 bits). Ojo: esa prueba da cifras más altas que un chat real con nuestra app. La misma RTX 3060 hace 76 tokens por segundo en la prueba estándar y 53–55 en nuestros chats, así que compara tarjetas entre sí dentro de esta tabla.
+
+| Tarjeta | VRAM | Prueba estándar (tokens/s) |
+| --- | --- | --- |
+| RTX 5070 | 12 GB | **128** |
+| RTX 5060 Ti | 8 o 16 GB (no lo dice) | **94** |
+| RTX 3060 (de referencia) | 12 GB | **76** |
+| RX 9060 XT | 8 o 16 GB (no lo dice) | **71** |
+| Intel Arc B580 | 12 GB | **70–84**, según el PC |
+| RTX 4060 Ti | 8 GB | **64** |
+| RX 7600 | 8 GB | **58** |
+| Intel Arc B570 | 10 GB | **50–73**, según el PC |
+
+La RTX 4060, la RTX 3050 y la RTX 5050 todavía no tienen resultado público. Todas las tarjetas, 185 entre gráficas, portátiles y chips de Apple, están en el [Local AI Index](https://greencube.app/local-ai-index/hardware). Y la cuenta de la VRAM sigue valiendo: todas las que tienen 8 GB o más mueven Cube 4B entero con margen.
 
 ## Por presupuesto
 
