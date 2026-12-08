@@ -69,7 +69,7 @@ Two honest caveats. We wrote that test set ourselves, and an independent one is 
 - you want help with your email and files, done on your own PC;
 - you'd rather pay once than choose and update models yourself.
 
-Plenty of people who like Ollama keep it for tinkering and use something simpler for everyday work. For more options, see [Ollama vs LM Studio](https://blog.greencube.app/blog/ollama-vs-lm-studio) and [offline AI apps compared](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+Plenty of people who like Ollama keep it for tinkering and use something simpler for everyday work. For more options, see [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube), [Jan vs GreenCube](https://blog.greencube.app/blog/jan-vs-greencube), [Ollama vs LM Studio](https://blog.greencube.app/blog/ollama-vs-lm-studio) and [offline AI apps compared](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 ## FAQ
 
