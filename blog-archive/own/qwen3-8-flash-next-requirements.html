@@ -1,0 +1,79 @@
+<!--meta
+{
+ "title": "Qwen3.8 Flash Next requirements: can your PC run it? (RAM, file sizes, speeds)",
+ "description": "Qwen3.8 Flash Next requirements: why it needs about 128 GB of memory, the download sizes from 72 to 192 GB, and the speeds owners report on AMD Strix Halo machines.",
+ "date": "2026-12-09",
+ "modified": "2026-12-09",
+ "stat": "128 GB",
+ "teaser": "The smallest file is 72.5 GB: this one needs a 128 GB machine.",
+ "rank": 3,
+ "lang": "en",
+ "alt": "requisitos-qwen3-8-flash-next",
+ "faq": [
+  {"q": "How much RAM does Qwen3.8 Flash Next need?", "a": "In practice about 128 GB. Even the smallest file (1-bit, UD-IQ1_S) is 72.5 GB and the 4-bit one is 111 GB, so owners run it on 128 GB machines like AMD Strix Halo mini PCs or 128 GB Macs."},
+  {"q": "Can Qwen3.8 Flash Next run on a gaming PC?", "a": "Not on a typical one. A gaming PC with a 16 or 24 GB graphics card and 32 to 64 GB of RAM can't hold even the smallest file. For those PCs, Qwen4 35B-A3B or Qwen3.8-27B are the realistic choices."},
+  {"q": "How fast is Qwen3.8 Flash Next on Strix Halo?", "a": "Owners report about 30 to 58 tokens a second on 128 GB Strix Halo machines, using speed-up tricks like draft heads and multi-token prediction. Without them, about 17 tokens a second has been reported."},
+  {"q": "How many parameters does Qwen3.8 Flash Next have?", "a": "Its card lists 125B parameters with 6B active per word, plus a 51B lookup table and a 4B prediction layer: about 180B on disk. Each word uses 10 of its 512 experts plus one shared expert."},
+  {"q": "Is Qwen3.8 Flash Next free for commercial use?", "a": "It's released under the Qwen Community License 1.0, not Apache 2.0 like Qwen3.8-27B. Read the licence before using it in a product."}
+ ]
+}
+-->
+<div class="answer"><ul>
+<li>Qwen3.8 Flash Next is Alibaba's big open model from late August 2026: 125B parameters, 6B working on each word, about 180B on disk with its lookup table.</li>
+<li>It needs about 128 GB of memory. The smallest file is 72.5 GB and the 4-bit one 111 GB, so a normal gaming PC can't run it.</li>
+<li>On 128 GB AMD Strix Halo machines, owners report about 30&ndash;58 tokens a second with speed-up tricks.</li>
+<li>With a gaming PC, look at <a href="/blog/qwen4-35b-a3b-requirements">Qwen4 35B-A3B</a> or <a href="/blog/qwen3-8-27b-requirements">Qwen3.8-27B</a> instead.</li>
+</ul></div>
+
+<p>Qwen3.8 Flash Next is one of the most downloaded open models on Hugging Face (Unsloth's and ISTA-DASLab's versions together show over 15 million downloads), and plenty of people downloading it hope it runs on their PC. The honest answer: only on a machine with a lot of memory. Here's why, and what owners of those machines report.</p>
+
+<h2>Qwen3.8 Flash Next requirements at a glance</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Your PC</th><th>Will it run?</th></tr></thead>
+<tbody>
+<tr><td>8&ndash;32 GB laptop or desktop</td><td>No</td></tr>
+<tr><td>Gaming PC, 16&ndash;24 GB card + 64 GB RAM</td><td>No reports, and even the smallest file (72.5 GB) is bigger than the memory</td></tr>
+<tr><td>128 GB AMD Strix Halo mini PC</td><td>Yes: <b>30&ndash;58</b> tokens a second reported with speed-up tricks</td></tr>
+<tr><td>128 GB Mac</td><td>Yes, but few measured numbers so far</td></tr>
+</tbody>
+</table></div>
+
+<h2>What it is</h2>
+<p>It's a "mixture of experts" with 512 expert blocks: each word goes through 10 of them plus one shared block, so only about 6B of its 125B parameters work at a time. On top of that it has a 51B "n-gram" lookup table and a 4B layer that predicts several words ahead. Counted together that's about 180B parameters on disk, which is why sites quote 125B, 177B or 180B for the same model.</p>
+<p>It handles 262,144 tokens of context natively, up to 1 million with scaling. Its licence is the Qwen Community License 1.0, not the Apache 2.0 of <a href="/blog/qwen3-8-27b-requirements">Qwen3.8-27B</a>.</p>
+
+<h2>Download sizes</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>File</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td>8-bit (Q8_0)</td><td>192 GB</td></tr>
+<tr><td>4-bit (UD-Q4_K_XL)</td><td>111 GB</td></tr>
+<tr><td>2-bit (UD-Q2_K_XL)</td><td>78.9 GB</td></tr>
+<tr><td>1-bit (UD-IQ1_S), the smallest</td><td>72.5 GB</td></tr>
+</tbody>
+</table></div>
+<p>Sizes from <a href="https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF" rel="noopener nofollow">Unsloth's page</a>. Part of every file is the lookup table, which llama.cpp can leave on the SSD and read when it needs it. That trims the memory a little, but not enough to fit a 64 GB PC.</p>
+
+<h2>What owners report</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Machine</th><th>Setup</th><th>Writes (tokens/s)</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>AMD Strix Halo, 128 GB</td><td>Vulkan, with a draft head</td><td><b>30&ndash;58</b></td><td><a href="https://github.com/drluoto/flash-next-strix-halo" rel="noopener nofollow">GitHub</a></td></tr>
+<tr><td>AMD Strix Halo, 128 GB</td><td>91 GB file, 262K context</td><td><b>56</b></td><td><a href="https://github.com/julianmb/haloq38flash" rel="noopener nofollow">GitHub</a></td></tr>
+<tr><td>AMD Strix Halo, 128 GB</td><td>community engine</td><td><b>about 47</b> on code, 36 on prose</td><td><a href="https://wpnews.pro/news/looped-qwen3-8-flash-next-running-on-strix-halo-gfx1151-with-strata-47-tok-s" rel="noopener nofollow">wpnews</a></td></tr>
+<tr><td>AMD Strix Halo, 128 GB</td><td>EngramHalo.cpp</td><td><b>38</b></td><td><a href="https://sleepingrobots.com/dreams/engramhalo-qwen38-flash-next-strix-halo/" rel="noopener nofollow">Sleeping Robots</a></td></tr>
+</tbody>
+</table></div>
+<p>The top numbers come from tricks that guess several words ahead (draft heads, multi-token prediction). They help most on predictable text such as code. Without them, about 17 tokens a second has been reported on the same machines.</p>
+
+<h2>What to run instead on a normal PC</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Your PC</th><th>Try</th></tr></thead>
+<tbody>
+<tr><td>8 GB graphics card + 32 GB RAM</td><td><a href="/blog/qwen4-35b-a3b-requirements">Qwen4 35B-A3B</a>: about 30 tokens a second reported</td></tr>
+<tr><td>12 GB graphics card</td><td>Qwen4 35B-A3B, or <a href="/blog/inkling-2-mini-requirements">Inkling 2 Mini</a> at 2-bit</td></tr>
+<tr><td>16&ndash;24 GB graphics card</td><td><a href="/blog/qwen3-8-27b-requirements">Qwen3.8-27B</a></td></tr>
+<tr><td>8&ndash;16 GB laptop</td><td>A small model like <a href="/blog/gemma-4-requirements">Gemma 4</a></td></tr>
+</tbody>
+</table></div>
+<p>Every open model that fits a home PC, with how smart it is and how much memory it needs, is in the <a href="https://greencube.app/local-ai-index/models">Local AI Index</a>.</p>

@@ -1,0 +1,76 @@
+<!--meta
+{
+ "title": "Requisitos de Qwen3.8-27B: ¿puede tu PC ejecutarlo? (VRAM y velocidad por tarjeta)",
+ "description": "Requisitos de Qwen3.8-27B: tamaño de la descarga, cuánta VRAM necesita y las velocidades que publican sus dueños en RTX 3090, RTX 4090 y tarjetas de 16 GB, con y sin predicción de varios tokens.",
+ "date": "2026-12-09",
+ "modified": "2026-12-09",
+ "stat": "16 GB",
+ "teaser": "Una tarjeta de 16 GB es el mínimo; con 24 GB va holgado.",
+ "rank": 3,
+ "lang": "es",
+ "alt": "qwen3-8-27b-requirements",
+ "faq": [
+  {"q": "¿Cuánta VRAM necesita Qwen3.8-27B?", "a": "Cuenta con 24 GB para el archivo habitual de 4 bits con margen para conversaciones largas. El archivo de 4 bits de Unsloth (UD-Q4_K_XL) ocupa unos 16,4 GB, así que también se mete en tarjetas de 16 GB con ajustes finos y contextos más cortos. Por debajo de 16 GB casi todo acaba en la RAM y va lento."},
+  {"q": "¿Qué velocidad tiene Qwen3.8-27B en una RTX 3090?", "a": "Sus dueños publican unos 38 a 41 tokens por segundo a 4 bits en llama.cpp, y unos 66 con la predicción de varios tokens activada y contexto corto."},
+  {"q": "¿Funciona Qwen3.8-27B en una tarjeta de 8 o 12 GB?", "a": "No bien. Casi todo el modelo iría a la RAM, y así se publican menos de 6 tokens por segundo. En esas tarjetas es mejor Qwen4 35B-A3B: sus dueños lo ejecutan a unos 30 tokens por segundo con una tarjeta de 8 GB y 32 GB de RAM."},
+  {"q": "¿Se puede usar Qwen3.8-27B comercialmente?", "a": "Sí. Qwen3.8-27B tiene licencia Apache 2.0. Su hermano mayor, Qwen3.8 Flash Next, usa otra licencia, la Qwen Community License."},
+  {"q": "¿Qwen3.8-27B o Qwen4 35B-A3B?", "a": "Qwen4 35B-A3B puntúa más en el Intelligence Index de Artificial Analysis (24,7 frente a 20) y funciona en tarjetas más pequeñas, porque solo trabajan 3.000 millones de sus pesos en cada palabra. Qwen3.8-27B necesita una tarjeta de 16 a 24 GB, pero está muy probado y hay muchas configuraciones afinadas."}
+ ]
+}
+-->
+<div class="answer"><ul>
+<li>Qwen3.8-27B (Alibaba, 14 de agosto de 2026) saca un 20 en el Intelligence Index de Artificial Analysis y es uno de los modelos locales más descargados de 2026.</li>
+<li>Quiere estar en la tarjeta gráfica: el archivo de 4 bits de Unsloth ocupa unos 16,4 GB, así que con 24 GB de VRAM va holgado y con 16 GB funciona con ajustes finos.</li>
+<li>Sus dueños publican unos 38&ndash;49 tokens por segundo en una RTX 3090 o 4090 a 4 bits, y hasta unos 66 con predicción de varios tokens.</li>
+<li>Con una tarjeta de 8 o 12 GB, elige mejor <a href="/blog/es/requisitos-qwen4-35b-a3b">Qwen4 35B-A3B</a>: puntúa más y funciona en tarjetas más pequeñas.</li>
+</ul></div>
+
+<p>Qwen3.8-27B salió el 14 de agosto de 2026 y se convirtió en el modelo "grande pero local" de referencia para quien tiene una tarjeta de 24 GB: solo la versión de Unsloth suma unos 9 millones de descargas en Hugging Face. Aquí tienes qué necesita tu PC y lo que consiguen de verdad sus dueños.</p>
+
+<h2>Requisitos de Qwen3.8-27B de un vistazo</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tu PC</th><th>¿Funciona?</th><th>Velocidad que publican sus dueños</th></tr></thead>
+<tbody>
+<tr><td>Portátil de 8 GB sin tarjeta gráfica</td><td>No</td><td>&ndash;</td></tr>
+<tr><td>Tarjeta de 8&ndash;12 GB</td><td>Solo con casi todo en la RAM</td><td>menos de 6 tokens por segundo</td></tr>
+<tr><td>Tarjeta de 16 GB</td><td>Sí, 4 bits con ajustes finos</td><td><b>unos 26</b>; hasta 42&ndash;64 con trucos de velocidad</td></tr>
+<tr><td>RTX 3090 (24 GB)</td><td>Sí, 4 bits con margen para conversaciones largas</td><td><b>38&ndash;41</b>; unos 66 con predicción de varios tokens</td></tr>
+<tr><td>RTX 4090 (24 GB)</td><td>Sí</td><td><b>unos 49</b></td></tr>
+</tbody>
+</table></div>
+<p>Un token es más o menos tres cuartos de palabra; la mayoría leemos unos 5 por segundo. Las fuentes de cada fila están en la tabla de más abajo.</p>
+
+<h2>Por qué necesita una tarjeta gráfica grande</h2>
+<p>Qwen3.8-27B no es una "mezcla de expertos" como Qwen4 35B-A3B, donde solo trabajan unos pocos miles de millones de pesos en cada palabra y el resto puede esperar en la RAM. Aquí cada palabra pasa por los 27.000 millones de pesos, así que hay que leer el modelo entero de la memoria en cada palabra. Desde la tarjeta gráfica eso es rápido; desde la RAM es varias veces más lento, y por eso quien lo reparte entre tarjeta y RAM publica menos de 6 tokens por segundo (<a href="https://huggingface.co/Qwen/Qwen3.8-27B/discussions/36" rel="noopener nofollow">hilo de Hugging Face</a>). Más sobre esto en <a href="/blog/es/cuanta-vram-para-ia">cuánta VRAM necesitas</a>.</p>
+
+<h2>Lo que publican sus dueños</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>PC</th><th>Configuración</th><th>Escribe (tokens/s)</th><th>Fuente</th></tr></thead>
+<tbody>
+<tr><td>RTX 4090 (24 GB)</td><td>4 bits (Q4_K_M), llama.cpp</td><td><b>48,9</b></td><td><a href="https://dev.to/tps_bench_ff02724955399bc/qwen38-27b-q4km-on-an-rtx-4090-489-toks-and-our-first-scored-run-4j4d" rel="noopener nofollow">DEV</a></td></tr>
+<tr><td>RTX 3090 (24 GB)</td><td>4 bits, llama.cpp, contexto corto</td><td><b>41</b>; <b>66</b> con predicción de varios tokens</td><td><a href="https://openclawdc.com/blog/qwen-3-8-27b-rtx-3090/" rel="noopener nofollow">OpenClaw</a></td></tr>
+<tr><td>RTX 3090 (24 GB)</td><td>4 bits, llama.cpp</td><td><b>38,4</b></td><td><a href="https://llamaperf.com/model/qwen3-8" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>Tarjeta de 16 GB</td><td>llama.cpp, contexto de 8K</td><td><b>25,7</b>; 63,7 con decodificación especulativa</td><td><a href="https://github.com/arczhi/5060ti-qwen3.8-27b" rel="noopener nofollow">GitHub</a></td></tr>
+<tr><td>RX 9070 XT (16 GB)</td><td>llama.cpp, contexto de 64K, predicción de varios tokens</td><td><b>unos 42</b></td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/discussions/70" rel="noopener nofollow">Hugging Face</a></td></tr>
+<tr><td>Tarjeta + RAM DDR4, repartido</td><td>parte del modelo en la RAM</td><td><b>menos de 6</b></td><td><a href="https://huggingface.co/Qwen/Qwen3.8-27B/discussions/36" rel="noopener nofollow">Hugging Face</a></td></tr>
+</tbody>
+</table></div>
+<p>La "predicción de varios tokens" y la "decodificación especulativa" son trucos que adivinan varias palabras a la vez y las comprueban de golpe. Ayudan sobre todo con texto predecible como el código, y menos con la escritura libre. Las cifras sin trucos son las justas para comparar.</p>
+
+<h2>Tamaño de la descarga</h2>
+<p>El archivo de 4 bits de Unsloth (UD-Q4_K_XL) ocupa unos 16,4 GB (<a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF" rel="noopener nofollow">Unsloth</a>). Encima va la memoria del contexto, que crece con la longitud de la conversación: unos cuantos GB para una charla larga o un documento grande. Por eso con 24 GB va holgado y con 16 GB hacen falta contextos más cortos o un archivo más pequeño.</p>
+
+<h2>Lo listo que es</h2>
+<p>Saca un 20 en el Intelligence Index de Artificial Analysis, igual que Inkling 2 Mini y por detrás del más reciente Qwen4 35B-A3B, con 24,7. Tiene licencia Apache 2.0, así que se puede usar comercialmente. Todos los modelos abiertos que caben en un PC doméstico, con su nota y su tamaño, están en el <a href="https://greencube.app/local-ai-index/models">Local AI Index</a>.</p>
+
+<h2>¿Qwen3.8-27B, Qwen4 35B-A3B o Inkling 2 Mini?</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tu PC</th><th>El que mejor encaja</th></tr></thead>
+<tbody>
+<tr><td>Tarjeta de 8 GB + 32 GB de RAM</td><td><a href="/blog/es/requisitos-qwen4-35b-a3b">Qwen4 35B-A3B</a>: unos 30 tokens por segundo</td></tr>
+<tr><td>Tarjeta de 12 GB</td><td>Qwen4 35B-A3B, o <a href="/blog/es/requisitos-inkling-2-mini">Inkling 2 Mini</a> a 2 bits</td></tr>
+<tr><td>Tarjeta de 16 GB</td><td>Cualquiera de los tres; Qwen3.8-27B con ajustes finos</td></tr>
+<tr><td>Tarjeta de 24 GB</td><td>Qwen3.8-27B a 4 bits, con margen para conversaciones largas</td></tr>
+</tbody>
+</table></div>
+<p>Qué tarjeta gráfica es la más rápida para IA local, con velocidades de 185 tarjetas y chips, está en <a href="/blog/es/tarjeta-grafica-para-ia-local">la mejor tarjeta gráfica para IA local</a>.</p>

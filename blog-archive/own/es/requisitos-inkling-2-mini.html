@@ -1,0 +1,101 @@
+<!--meta
+{
+ "title": "Requisitos de Inkling 2 Mini: ¿puede tu PC ejecutarlo? (VRAM, RAM, velocidades)",
+ "description": "Requisitos de Inkling 2 Mini: tamaño de la descarga, cuánta VRAM y RAM necesita, qué versión de llama.cpp lo ejecuta y las velocidades que publican sus dueños en RTX 3060, RX 9070 XT y Mac.",
+ "date": "2026-12-09",
+ "modified": "2026-12-09",
+ "stat": "12 GB",
+ "teaser": "Una RTX 3060 de 12 GB ejecuta la versión de 2 bits a unos 41 tokens por segundo.",
+ "rank": 3,
+ "lang": "es",
+ "alt": "inkling-2-mini-requirements",
+ "faq": [
+  {"q": "¿Cuáles son los requisitos mínimos de Inkling 2 Mini?", "a": "Thinking Machines recomienda 32 GB de VRAM o un Mac de 32 GB para el modelo completo, y LM Studio indica 18 GB como mínimo para la versión de 4 bits. Con archivos más pequeños se puede bajar: el archivo de 2 bits de Unsloth ocupa 8,5 GB y cabe entero en una RTX 3060 de 12 GB, a unos 41 tokens por segundo, con algo menos de calidad."},
+  {"q": "¿Cuánta VRAM necesita Inkling 2 Mini?", "a": "El archivo de 4 bits de ggml-org ocupa 17,6 GB, así que cabe entero en una tarjeta de 24 GB. En tarjetas de 12 y 16 GB se usan archivos de 2 o 3 bits (de 8,5 a 11 GB) o se deja parte del modelo en la RAM. Los contextos largos suman varios GB más en llama.cpp."},
+  {"q": "¿Qué versión de llama.cpp ejecuta Inkling 2 Mini?", "a": "El soporte llegó en la build b12600, el 20 de noviembre de 2026, y una corrección para la salida errónea de algunos archivos llegó en la b12611. Usa la b12611 o una posterior. Las anteriores se paran con 'unknown architecture'."},
+  {"q": "¿Por qué Inkling 2 Mini es más lento de lo que sugieren sus 3.400 millones de parámetros activos?", "a": "Sus 12 capas centrales se ejecutan tres veces por cada palabra. Thinking Machines dice que el trabajo por palabra es mayor de lo que indica el número de parámetros activos, más cerca de un modelo de 5.400 millones. Además escribe respuestas largas: Artificial Analysis midió un 38 % más de texto que Qwen3.8-27B para las mismas tareas."},
+  {"q": "¿Inkling 2 Mini es gratis?", "a": "Sí. Se publicó con la licencia Apache 2.0, que permite el uso comercial. Thinking Machines añade además una política de uso aceptable."}
+ ]
+}
+-->
+<div class="answer"><ul>
+<li>Inkling 2 Mini, de Thinking Machines Lab, la empresa de Mira Murati (20 de noviembre de 2026), saca un 20 en el Intelligence Index de Artificial Analysis, igual que Qwen3.8-27B.</li>
+<li>El archivo habitual de 4 bits ocupa 17,6 GB: cabe entero en una tarjeta gráfica de 24 GB. LM Studio indica 18 GB como mínimo.</li>
+<li>En una tarjeta de 12 GB como la RTX 3060, sus dueños ejecutan el archivo de 2 bits (8,5 GB) a unos 41 tokens por segundo, o uno de 4 bits repartido con la RAM a unos 22.</li>
+<li>Necesitas la build b12611 de llama.cpp o una posterior. Escribe respuestas largas, así que cada respuesta tarda más de lo que sugiere la velocidad.</li>
+</ul></div>
+
+<p>Inkling 2 Mini es el segundo modelo abierto de Thinking Machines Lab, la empresa que fundó Mira Murati tras dejar OpenAI. Salió el 20 de noviembre de 2026 y desde entonces es uno de los modelos más descargados de Hugging Face: solo los archivos de Unsloth superan los 6,5 millones de descargas. Aquí tienes qué es, qué necesita tu PC y las velocidades que publican sus dueños.</p>
+
+<h2>Requisitos de Inkling 2 Mini de un vistazo</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tu PC</th><th>¿Funciona?</th><th>Velocidad que publican sus dueños</th></tr></thead>
+<tbody>
+<tr><td>Portátil de 8 GB sin tarjeta gráfica</td><td>No</td><td>&ndash;</td></tr>
+<tr><td>Tarjeta gráfica de 6 GB + RAM</td><td>Sí, con casi todo en la RAM</td><td><b>12&ndash;19</b> tokens por segundo</td></tr>
+<tr><td>Tarjeta de 12 GB (RTX 3060)</td><td>Sí: 2 bits entero en la tarjeta, o 4 bits repartido con la RAM</td><td><b>unos 41</b> (2 bits) &middot; <b>22,5</b> (4 bits, repartido)</td></tr>
+<tr><td>Tarjeta de 16 GB</td><td>Sí, 3 bits entero en la tarjeta</td><td><b>unos 21</b> (RX 9070 XT, build de la semana del lanzamiento)</td></tr>
+<tr><td>Tarjeta de 24 GB</td><td>Sí, 4 bits entero en la tarjeta</td><td>27&ndash;30 en el lanzamiento con una RX 7900 XTX</td></tr>
+<tr><td>Mac de 16 GB (M4)</td><td>Sí, 2 bits</td><td><b>unos 18</b></td></tr>
+</tbody>
+</table></div>
+<p>Un token es más o menos tres cuartos de palabra y la mayoría leemos unos 5 por segundo, así que a partir de unos 10 ya se usa con comodidad. Las fuentes de cada fila están en las tablas de más abajo.</p>
+
+<h2>Qué es Inkling 2 Mini</h2>
+<p>Sobre el papel es una "mezcla de expertos" de 26.400 millones de parámetros: cada capa elige 8 de sus 128 bloques expertos para cada palabra, así que solo trabajan 3.400 millones a la vez. La novedad es que sus capas centrales (de la 6 a la 17) se ejecutan <b>tres veces</b> por palabra, con los mismos pesos. Sus creadores dicen que el trabajo real por palabra es mayor de lo que sugiere esa cifra, más cerca de un modelo de 5.400 millones activos (<a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" rel="noopener nofollow">página de Hugging Face</a>).</p>
+<p>Lee texto e imágenes, admite hasta un millón de tokens de contexto y se publica con licencia Apache 2.0, así que se puede usar comercialmente (<a href="https://thinkingmachines.ai/model-card/inkling-2-mini/" rel="noopener nofollow">ficha del modelo</a>).</p>
+
+<h2>Lo listo que es</h2>
+<p>Artificial Analysis le da un 20 en su Intelligence Index, igual que Qwen3.8-27B, segundo de 16 modelos de su tamaño (<a href="https://artificialanalysis.ai/models/inkling-2-mini" rel="noopener nofollow">Artificial Analysis</a>). Donde más destaca es en programación, uso de herramientas y lectura de documentos largos. En las pruebas de sus creadores también se inventa respuestas mucho menos que Gemma 4 31B (evita inventar el 63 % de las veces, frente al 15 %).</p>
+<p>Sus creadores dicen claramente dónde flojea: "no es el modelo pequeño más fuerte en conversaciones de varios turnos ni con instrucciones de muchas reglas", describen su soporte de idiomas como "multilingüe general" y avisan de que puede quedarse atascado en razonamientos largos (<a href="https://thinkingmachines.ai/model-card/inkling-2-mini/" rel="noopener nofollow">ficha del modelo</a>). Además es muy hablador: Artificial Analysis midió un 38 % más de texto que Qwen3.8-27B para las mismas tareas.</p>
+<p>Cómo se compara con todos los modelos abiertos que caben en un PC doméstico está en el <a href="https://greencube.app/local-ai-index/models">Local AI Index</a>.</p>
+
+<h2>Lo que publican sus dueños</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>PC</th><th>Versión</th><th>Escribe (tokens/s)</th><th>Fuente</th></tr></thead>
+<tbody>
+<tr><td>RTX 3060 (12 GB)</td><td>2 bits, Unsloth, 8,5 GB, todo en la tarjeta, contexto de 262K</td><td><b>unos 41</b> (lee unos 170)</td><td><a href="https://x.com/DogukanUrker/status/2124072810431537504" rel="noopener nofollow">X</a></td></tr>
+<tr><td>RTX 3060 (12 GB), Windows</td><td>receta de llama.cpp, contexto de 16K, imágenes activadas</td><td><b>22,5</b> (lee 306)</td><td><a href="https://github.com/jakejharris/jjh-inkling-2-mini-12gb" rel="noopener nofollow">GitHub</a></td></tr>
+<tr><td>RTX 3060 (6 GB)</td><td>archivo compacto, en parte en la RAM</td><td><b>12&ndash;19</b> (más lento con contexto largo)</td><td><a href="https://github.com/StarredJockey/Inkling-2-Mini-3060-6GB" rel="noopener nofollow">GitHub</a></td></tr>
+<tr><td>RX 9070 XT (16 GB), Windows</td><td>3 bits (IQ3_XXS), 10,9 GB, todo en la tarjeta</td><td><b>unos 21</b> (Qwen3.8-27B: 25,6)</td><td><a href="https://github.com/ggml-org/llama.cpp/issues/32707" rel="noopener nofollow">llama.cpp</a></td></tr>
+<tr><td>Mac M4 (16 GB)</td><td>2 bits (IQ2), 8,5 GB</td><td><b>unos 18</b></td><td><a href="https://note.com/hacklog_stealth/n/n7ac9f6a29a90?hl=en" rel="noopener nofollow">Hack-Log</a></td></tr>
+<tr><td>Mac M1 Max (64 GB)</td><td>4 bits / 8 bits</td><td><b>18&ndash;20</b></td><td><a href="https://news.ycombinator.com/item?id=50581260" rel="noopener nofollow">Hacker News</a></td></tr>
+</tbody>
+</table></div>
+<p>Casi todas son pruebas de una sola persona, con builds de las primeras semanas, y la velocidad en llama.cpp sigue mejorando. Mira la versión y el contexto antes de comparar cifras.</p>
+
+<h2>Tamaño de la descarga</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Archivo</th><th>Tamaño</th><th>Dónde</th></tr></thead>
+<tbody>
+<tr><td>8 bits (Q8_0)</td><td>27,8 GB</td><td><a href="https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF" rel="noopener nofollow">ggml-org</a></td></tr>
+<tr><td>4 bits (IQ4_NL)</td><td>17,6 GB</td><td>ggml-org</td></tr>
+<tr><td>Complemento para imágenes</td><td>346&ndash;642 MB</td><td>ggml-org</td></tr>
+<tr><td>2 bits</td><td>8,5 GB</td><td><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF" rel="noopener nofollow">Unsloth</a></td></tr>
+<tr><td>Del más pequeño (1 bit) al más grande</td><td>de 7,8 a 22,9 GB</td><td>Unsloth</td></tr>
+</tbody>
+</table></div>
+<p>Cuanto más pequeño el archivo, más calidad pierde. Los 2 bits son el precio de meter el modelo entero en una tarjeta de 12 GB.</p>
+
+<h2>Por qué necesita más memoria que lo que ocupa el archivo</h2>
+<p>Encima del archivo van dos cosas. La normal es la memoria del contexto, que crece con la longitud de la conversación. La rara es un búfer de trabajo que llama.cpp necesita mientras lee tu mensaje: en este modelo crece deprisa con el contexto. Unsloth midió unos 6,5 GB con 64.000 tokens de contexto en llama.cpp estándar (<a href="https://github.com/unslothai/llama.cpp/pull/392" rel="noopener nofollow">Unsloth</a>). Con un contexto moderado (de 16K a 32K) en una tarjeta de 12 o 16 GB se mantiene a raya.</p>
+
+<h2>Cómo ejecutarlo</h2>
+<ul>
+<li><b>llama.cpp:</b> build b12611 o posterior. El soporte llegó en la b12600 (20 de noviembre) y una corrección para la salida errónea de algunos archivos, en la b12611. Las anteriores se paran con "unknown architecture".</li>
+<li><b>Apps que llevan llama.cpp dentro</b> (Ollama, LM Studio y otras): necesitan una actualización que incluya esa build. Mira sus notas de versión antes de descargar 17 GB.</li>
+<li><b>Archivos:</b> los de ggml-org funcionan en llama.cpp estándar. Unsloth tiene más tamaños; usa los que su página marca para llama.cpp estándar.</li>
+</ul>
+
+<h2>¿Qué configuración para tu PC?</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tu PC</th><th>Qué probar</th></tr></thead>
+<tbody>
+<tr><td>Portátil de 8 GB</td><td>Este modelo no; uno pequeño como <a href="/blog/es/requisitos-gemma-4">Gemma 4 E2B</a></td></tr>
+<tr><td>Tarjeta de 6&ndash;8 GB + 32 GB de RAM</td><td>Un archivo compacto con casi todo en la RAM: 12&ndash;19 tokens por segundo. <a href="/blog/es/requisitos-qwen4-35b-a3b">Qwen4 35B-A3B</a> da más en las mismas tarjetas.</td></tr>
+<tr><td>Tarjeta de 12 GB</td><td>2 bits entero en la tarjeta (unos 41), o 4 bits repartido con la RAM (unos 22) para más calidad</td></tr>
+<tr><td>Tarjeta de 16 GB</td><td>3 bits entero en la tarjeta</td></tr>
+<tr><td>Tarjeta de 24 GB o Mac de 32 GB</td><td>4 bits, lo que recomiendan sus creadores</td></tr>
+</tbody>
+</table></div>
+<p>Cuánta VRAM necesitan los modelos en general está en <a href="/blog/es/cuanta-vram-para-ia">cuánta VRAM necesitas para la IA</a>, y lo rápido que ejecutan IA 185 tarjetas gráficas y chips, en el <a href="https://greencube.app/local-ai-index/hardware">Local AI Index</a>.</p>

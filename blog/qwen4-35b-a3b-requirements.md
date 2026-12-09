@@ -3,10 +3,10 @@
 > Qwen4 35B-A3B requirements: download sizes, how much RAM and VRAM it needs, and the speeds owners report on 8 GB and 16 GB graphics cards and on Radeon built-in graphics.
 
 Canonical: https://blog.greencube.app/blog/qwen4-35b-a3b-requirements  
-Published: 2026-12-08  
+Published: 2026-12-08 · Updated: 2026-12-09  
 Author: Hector Gras
 
-- Qwen4 35B-A3B is the smartest open model that fits a home PC: 24.7 on the Artificial Analysis Intelligence Index, ahead of Qwen3.8-27B and Inkling 2 Mini at 20.
+- Qwen4 35B-A3B is the smartest open model that fits a home PC: 24.7 on the Artificial Analysis Intelligence Index, ahead of [Qwen3.8-27B](https://blog.greencube.app/blog/qwen3-8-27b-requirements) and [Inkling 2 Mini](https://blog.greencube.app/blog/inkling-2-mini-requirements) at 20.
 - You don't need a big graphics card. Only 3B of its 35B weights work on each word, so owners run it on an 8 GB card with 32 GB of RAM at about 30 tokens a second.
 - The 4-bit download is about 33 GB. Plan on 32 GB of RAM plus a graphics card, or 64 GB with strong built-in graphics.
 - With 16 GB of RAM or less it's a stretch: Unsloth's smallest figure is 18 GB of RAM, using its own app.
