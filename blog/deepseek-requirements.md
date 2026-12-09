@@ -11,7 +11,7 @@ Author: Hector Gras
 - On a normal PC, the "DeepSeek" people run is DeepSeek R1 8B: a 5.2 GB download that fits an 8 GB graphics card. It's Qwen3 8B trained on DeepSeek's reasoning, not V4.
 - In Ollama, deepseek-v4.1-flash and deepseek-v4-pro are cloud-only: they run on Ollama's servers, not your PC.
 
-DeepSeek is the most searched name in open AI, and "can I run it at home?" has two honest answers: the small DeepSeek models run on almost any PC, and the real V4 models need a machine most people don't have. Here's which DeepSeek fits your PC, the download sizes, and what owners actually get.
+DeepSeek is one of the best-known open-source AI models, and "can I run it at home?" has two honest answers: the small DeepSeek models run on almost any PC, and the real V4 models need a machine most people don't have. Here's which DeepSeek fits your PC, the download sizes, and what owners actually get.
 
 ## DeepSeek requirements at a glance
 

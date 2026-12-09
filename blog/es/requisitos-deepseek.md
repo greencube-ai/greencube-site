@@ -11,7 +11,7 @@ Author: Hector Gras
 - En un PC normal, el "DeepSeek" que se usa es DeepSeek R1 8B: una descarga de 5,2 GB que cabe en una tarjeta de 8 GB. Es Qwen3 8B entrenado con el razonamiento de DeepSeek, no V4.
 - En Ollama, deepseek-v4.1-flash y deepseek-v4-pro solo existen en la nube: funcionan en los servidores de Ollama, no en tu PC.
 
-DeepSeek es el nombre más buscado de la IA abierta, y "¿puedo usarlo en casa?" tiene dos respuestas honestas: los DeepSeek pequeños funcionan en casi cualquier PC, y los V4 de verdad necesitan una máquina que casi nadie tiene. Aquí tienes qué DeepSeek cabe en tu PC, lo que ocupa cada uno y lo que consiguen de verdad sus dueños.
+DeepSeek es uno de los modelos de IA de código abierto más conocidos, y "¿puedo usarlo en casa?" tiene dos respuestas honestas: los DeepSeek pequeños funcionan en casi cualquier PC, y los V4 de verdad necesitan una máquina que casi nadie tiene. Aquí tienes qué DeepSeek cabe en tu PC, lo que ocupa cada uno y lo que consiguen de verdad sus dueños.
 
 ## Requisitos de DeepSeek de un vistazo
 
