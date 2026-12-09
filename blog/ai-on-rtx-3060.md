@@ -66,6 +66,16 @@ Yes. One picture (512×512) took 28 s on the graphics card. A picture uses its o
 
 Of the 8 PCs we measured with Cube 4B (Gemma 4 E4B), this one is **number 4** for writing speed. The [RTX 5060](https://blog.greencube.app/blog/ai-on-rtx-5060) writes 56 (startup test), about 5% faster. The [RX 6600](https://blog.greencube.app/blog/ai-on-rx-6600) writes 42–44, so this one is about 25% faster.
 
+## What other tests say
+
+Our numbers above come from one PC. These come from other people's PCs, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index), so you can check ours against them.
+
+On llama.cpp's shared test (Llama 2 7B at 4-bit, a bigger model than the ones above), the RTX 3060 writes **76 tokens a second** (Vulkan 76, CUDA 76). That puts it at number 75 of the 185 graphics cards and chips in the [Index](https://greencube.app/local-ai-index/hardware).
+
+Just above it: RTX 3070 (79). Just below it: Intel B580 (74).
+
+In Steam's November 2026 hardware survey, 3.7% of gaming PCs had the RTX 3060: number 2 of the 96 graphics chips on that list. In July it was 3.9%.
+
 ## The test PC
 
 A real tester's own PC, used the way they normally use it, not a lab machine:

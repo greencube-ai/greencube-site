@@ -66,6 +66,16 @@ Yes. One picture (512×512) took 8–9 s on the graphics card (the first took 83
 
 Of the 8 PCs we measured with Cube 4B (Gemma 4 E4B), this one is **number 1** for writing speed. The [RX 5700 XT](https://blog.greencube.app/blog/ai-on-rx-5700-xt) writes 63–72, so this one is about as fast.
 
+## What other tests say
+
+Our numbers above come from one PC. These come from other people's PCs, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index), so you can check ours against them.
+
+On llama.cpp's shared test (Llama 2 7B at 4-bit, a bigger model than the ones above), the RTX 2080 Ti writes **108 tokens a second** (CUDA 108, Vulkan 98). That puts it at number 47 of the 185 graphics cards and chips in the [Index](https://greencube.app/local-ai-index/hardware).
+
+Just above it: RX 6900 XT (108). Just below it: Intel B70 (107).
+
+In Steam's November 2026 hardware survey, 0.2% of gaming PCs had the RTX 2080 Ti: number 85 of the 96 graphics chips on that list. In July it was 0.2%.
+
 ## The test PC
 
 A real tester's own PC, used the way they normally use it, not a lab machine:

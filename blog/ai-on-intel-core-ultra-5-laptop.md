@@ -56,6 +56,14 @@ Yes. One picture (512×512) took 2:02–2:38 min on the built-in Intel graphics,
 
 Of the 2 PCs we measured with Cube 2B (Gemma 4 E2B), this one is **number 1** for writing speed. The [Intel Iris Xe laptop](https://blog.greencube.app/blog/ai-on-intel-iris-xe-laptop) writes 5–7, so this one is about 2.5 times as fast.
 
+## What other tests say
+
+Our numbers above come from one PC. These come from other people's PCs, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index), so you can check ours against them.
+
+llama.cpp's shared test (Llama 2 7B at 4-bit, a bigger model than the ones above) lists the built-in graphics of Intel Core Ultra 100 Series chips, the family this laptop's processor belongs to, at **8 tokens a second** (Vulkan 8): number 181 of the 185 graphics cards and chips in the [Index](https://greencube.app/local-ai-index/hardware).
+
+Just above it: Ryzen 3000 Series (8).
+
 ## The test PC
 
 A real tester's own PC, used the way they normally use it, not a lab machine:

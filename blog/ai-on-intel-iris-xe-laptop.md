@@ -52,6 +52,12 @@ No. The picture AI needs about 7 GB of memory to itself, more than an 8 GB lapto
 
 Of the 2 PCs we measured with Cube 2B (Gemma 4 E2B), this one is **number 2** for writing speed. The [Intel Core Ultra 5 laptop](https://blog.greencube.app/blog/ai-on-intel-core-ultra-5-laptop) writes 14–18, about 2.5 times as fast.
 
+## What other tests say
+
+Our numbers above come from one PC. These come from other people's PCs, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index), so you can check ours against them.
+
+In Steam's November 2026 hardware survey, 1.8% of gaming PCs had Intel Iris Xe Graphics: number 16 of the 96 graphics chips on that list. In July it was 1.9%.
+
 ## The test PC
 
 A real tester's own PC, used the way they normally use it, not a lab machine:

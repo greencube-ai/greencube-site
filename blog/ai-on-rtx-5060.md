@@ -68,6 +68,18 @@ We measured 4 cards with 8 GB, and they are far apart:
 
 Memory decides which AI fits. How new the card is decides how fast it runs.
 
+## What other tests say
+
+Our numbers above come from one PC. These come from other people's PCs, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index), so you can check ours against them.
+
+llama.cpp's shared test has no result for the RTX 5060 yet.
+
+In Steam's November 2026 hardware survey, 3.2% of gaming PCs had the RTX 5060: number 6 of the 96 graphics chips on that list. In July it was 3.0%.
+
+What owners posted about their own PCs:
+
+- RTX 5060 (8 GB) + 32 GB RAM: Qwen4 35B-A3B (community fine-tune), Q4_K_M, llama.cpp, at 30 steady, 35 peak tokens a second, [their post](https://x.com/hiwise_aigc/status/2130294794169807320), 8 December 2026.
+
 ## The test PC
 
 A real tester's own PC, used the way they normally use it, not a lab machine:

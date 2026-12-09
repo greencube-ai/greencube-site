@@ -290,6 +290,85 @@ def compare(pc, lang):
         out += tx(lang, 'cmp_peers', n=len(peers), v=pc['vram'], items=items)
     return out
 
+# ---------- what other tests say about this card: the Local AI Index's outside numbers, for this card only ----------
+# Every page gets the numbers only its own card has (its place on llama.cpp's shared board, the cards just above and
+# below it, its Steam share, owners' posts), so no two PC pages are the same page with a different name. A language
+# shows this section once its words/<lang>.json has the "out" group.
+OUTSIDE = json.load(open(f'{SRC}/data/index_outside.json', encoding='utf-8'))
+REPORTS = json.load(open(f'{SRC}/data/index_reports.json', encoding='utf-8'))['rows']
+INDEX_HW = 'https://greencube.app/local-ai-index/hardware'
+OUT_NAMES = {  # where a PC's name on the board or in Steam's list is not its gpu field
+    'intel-core-ultra-5-laptop': {'board': 'Intel Core Ultra 100 Series', 'family': True, 'steam': None},
+    'intel-iris-xe-laptop': {'board': None, 'steam': 'Intel Iris Xe Graphics'},
+}
+
+def _best():
+    b = {}
+    for g in OUTSIDE['gpus']:
+        if g['name'] not in b or g['tg'] > b[g['name']]['tg']: b[g['name']] = g
+    return sorted(b.values(), key=lambda g: -g['tg'])
+BEST = _best()
+
+def board_name(pc): return OUT_NAMES.get(pc['id'], {}).get('board', pc['gpu'])
+
+def steam_row(pc):
+    want = OUT_NAMES.get(pc['id'], {}).get('steam', pc['gpu'])
+    if not want: return None
+    norm = lambda s: re.sub(r'^(nvidia geforce|amd radeon|intel)\s+', '', s.lower())
+    rows = OUTSIDE['steam_cards']['rows']
+    order = sorted(rows, key=lambda r: -r['shares'][-1])
+    for k, r in enumerate(order):
+        if r['name'] == want or norm(r['name']) == want.lower():
+            return r, k + 1, len(order)
+    return None
+
+def owner_posts(pc):
+    pat = re.compile(r'\b' + re.escape(pc['gpu']) + r'\b(?! Ti| Super| SUPER| XT)')
+    return [r for r in REPORTS if r['kind'] == 'owner' and pat.search(r['hw'])]
+
+def outside(pc, lang):
+    """The section's HTML, or '' when the language has no words for it yet or nothing outside is known."""
+    O = WD[lang].get('out')
+    if not O: return ''
+    the_name = f'{the(pc, lang)} {name(pc, lang)}'.strip()
+    parts = []
+    bn = board_name(pc)
+    rows = sorted([g for g in OUTSIDE['gpus'] if g['name'] == bn], key=lambda g: -g['tg']) if bn else []
+    if rows:
+        best = rows[0]
+        rank = next(k for k, g in enumerate(BEST) if g['name'] == bn) + 1
+        backs = WD[lang]['list_sep'].join(f'{g["backend"]} {num(round(g["tg"]), lang)}' for g in rows)
+        key = 'board_family' if OUT_NAMES.get(pc['id'], {}).get('family') else 'board'
+        parts.append(fmt(lang, O[key], name=the_name, fam=bn, tg=num(round(best['tg']), lang), backs=backs, rank=rank, n=len(BEST), url=INDEX_HW))
+        same = [g for g in BEST if g['kind'] == best['kind']]
+        i = next(k for k, g in enumerate(same) if g['name'] == bn)
+        up, dn = (same[i - 1] if i > 0 else None), (same[i + 1] if i + 1 < len(same) else None)
+        nb = []
+        if up: nb.append(fmt(lang, O['nb_up'], card=up['name'], tg=num(round(up['tg']), lang)))
+        if dn: nb.append(fmt(lang, O['nb_dn'], card=dn['name'], tg=num(round(dn['tg']), lang)))
+        if nb: parts.append(' '.join(nb))
+    elif bn:
+        parts.append(fmt(lang, O['board_none'], name=the_name))
+    st = steam_row(pc)
+    if st:
+        r, k, n = st
+        months = OUTSIDE['steam_cards']['months']
+        mi = lambda m: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'].index(m)
+        y = OUTSIDE['fetched'][:4]
+        m1 = WD[lang]['months'][mi(months[-1])]; m0 = WD[lang]['months'][mi(months[0])]
+        sname = the_name if pc['kind'] == 'desktop' else r['name']  # a laptop's graphics chip by its own name in Steam's list
+        parts.append(fmt(lang, O['steam'], name=sname, month=m1, y=y, share=num(r['shares'][-1], lang), k=k, n=n,
+                         m0=m0, share0=num(r['shares'][0], lang)))
+    posts = owner_posts(pc)
+    lst = ''
+    if posts:
+        lst = (f'<p>{O["posts_lead"]}</p>\n<ul>\n' + ''.join(
+            f'<li>{fmt(lang, O["post"], hw=esc(r["hw"]), model=esc(r["model"]), how=esc(", ".join(x for x in (r.get("quant"), r.get("engine")) if x)), tg=esc(r["tg"]), url=r["url"], d=date(r["date"], lang))}</li>\n'
+            for r in posts) + '</ul>\n')
+    if not parts and not lst: return ''
+    return (f'<h2>{O["h"]}</h2>\n<p>{fmt(lang, O["lead"], url="https://greencube.app/local-ai-index")}</p>\n'
+            + ''.join(f'<p>{x}</p>\n' for x in parts) + lst)
+
 def pages(lang):
     """[(slug, meta, body)] for every measured PC in this language."""
     L = WD[lang]['pc']
@@ -333,6 +412,7 @@ def pages(lang):
         body += f'<h2>{L["h_meas"]}</h2>\n' + measured_table(pc, lang)
         body += f'<h2>{L["h_mean"]}</h2>\n' + ''.join(f'<div class="card {t}">\n<h3>{esc(hd)}</h3>\n<p>{x}</p>\n</div>\n' for t, hd, x in insights(pc, lang))
         body += f'<h2>{L["h_cmp"]}</h2>\n' + compare(pc, lang)
+        body += outside(pc, lang)
         spec = (tx(lang, 'spec_laptop') if pc['kind'] == 'laptop' else f'{pc["vendor"]} {pc["gpu"]}',
                 L['none'] if not pc['vram'] else f'{pc["vram"]} {gb(lang)}', f'{pc["ram"]} {gb(lang)}', re.sub(r'(\d+) threads', lambda m: f"{m[1]} {after(lang, m[1], tx(lang, 'threads'))}", pc['cpu']))
         body += (f'<h2>{L["h_pc"]}</h2>\n<p>' + tx(lang, 'pc_lead')

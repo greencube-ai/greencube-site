@@ -71,6 +71,18 @@ Yes. One picture (512×512) took 89 s on the graphics card. A picture uses its o
 
 Of the 8 PCs we measured with Cube 4B (Gemma 4 E4B), this one is **number 6** for writing speed. The [RX 6600](https://blog.greencube.app/blog/ai-on-rx-6600) writes 42–44, about 15% faster. The [GTX 1650](https://blog.greencube.app/blog/ai-on-gtx-1650) writes about 20, so this one is about 90% faster.
 
+## What other tests say
+
+Our numbers above come from one PC. These come from other people's PCs, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index), so you can check ours against them.
+
+llama.cpp's shared test has no result for the GTX 1660 Super yet.
+
+In Steam's November 2026 hardware survey, 1.4% of gaming PCs had the GTX 1660 Super: number 25 of the 96 graphics chips on that list. In July it was 1.5%.
+
+What owners posted about their own PCs:
+
+- GTX 1660 Super (6 GB): Llama 3.1 8B, llama.cpp, custom build, at 49.9 tokens a second, [their post](https://x.com/Cavemtech/status/2127824645915050297), 1 December 2026.
+
 ## The test PC
 
 A real tester's own PC, used the way they normally use it, not a lab machine:
