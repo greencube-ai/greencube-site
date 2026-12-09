@@ -1,0 +1,115 @@
+<!--meta
+{
+ "title": "Requisitos de DeepSeek: ¿puedes ejecutarlo en tu PC? (V4, V4.1 Flash y R1)",
+ "description": "¿Puedes ejecutar DeepSeek en tu propio PC? Lo que ocupan DeepSeek V4 Flash, V4.1 Flash y los modelos R1 pequeños, cuánta memoria necesita cada uno y las velocidades que publican sus dueños.",
+ "date": "2026-12-09",
+ "modified": "2026-12-09",
+ "stat": "82,5 GB",
+ "teaser": "Hasta el archivo más pequeño de DeepSeek V4 ocupa 82,5 GB; casi todos los PC ejecutan los R1 pequeños.",
+ "rank": 3,
+ "lang": "es",
+ "alt": "deepseek-requirements",
+ "faq": [
+  {"q": "¿Puedo ejecutar DeepSeek en mi PC?", "a": "Los modelos pequeños de DeepSeek R1, sí: el de 8B es una descarga de 5,2 GB y cabe en una tarjeta gráfica de 8 GB o en 16 GB de RAM. Los DeepSeek V4 de verdad son mucho más grandes: el archivo más pequeño de V4 Flash ocupa 82,5 GB, así que necesita unos 128 GB de memoria, y V4 Pro (1,6 billones de pesos) no cabe en ningún PC doméstico."},
+  {"q": "¿El deepseek-r1 de Ollama es el DeepSeek de verdad?", "a": "Solo la versión 671b. Las versiones 1.5b, 7b, 8b, 14b, 32b y 70b son modelos Qwen y Llama que DeepSeek entrenó con el razonamiento de R1. La 8b, la de por defecto, es DeepSeek-R1-0528-Qwen3-8B, que según DeepSeek supera al Qwen3-8B original en el examen de matemáticas AIME (86,0 frente a 76,0)."},
+  {"q": "¿Cuánta RAM necesita DeepSeek V4?", "a": "Para V4 Flash, el archivo más pequeño (el de 1 bit de Unsloth) ocupa 82,5 GB y el de 4 bits, 155 GB. Sus dueños lo ejecutan en máquinas de 128 GB (Mac, AMD Strix Halo, DGX Spark) o en una tarjeta de 24 GB con 128 GB de RAM. V4.1 Flash es todavía más grande: unos 231 GB a 1,75 bits."},
+  {"q": "¿Puede una RTX 4090 ejecutar DeepSeek V4?", "a": "Sola, no: 24 GB no bastan ni para el archivo de 82,5 GB. Con 128 GB de RAM detrás de una tarjeta de 24 GB, los dueños de una RTX 3090 publican unos 7 a 14 tokens por segundo con V4 Flash, porque casi todo el modelo se lee desde la RAM."},
+  {"q": "¿Es privado ejecutar DeepSeek en local?", "a": "Sí, si el modelo funciona en tu propio PC: nada de lo que escribes sale de él. La app y la web de DeepSeek son otra cosa: DeepSeek entrena con lo que escribes por defecto, salvo que lo desactives. En Ollama, deepseek-v4.1-flash y deepseek-v4-pro solo existen en la nube: funcionan en los servidores de Ollama y piden una cuenta de Ollama."}
+ ]
+}
+-->
+<div class="answer"><ul>
+<li>Los DeepSeek V4 de verdad son enormes: hasta el archivo más pequeño de V4 Flash ocupa 82,5 GB, y V4 Pro (1,6 billones de pesos) no cabe en ningún PC doméstico.</li>
+<li>V4 Flash funciona en máquinas de 128 GB: sus dueños publican unos 15&ndash;36 tokens por segundo en Mac de 128 GB y AMD Strix Halo, y unos 7&ndash;14 en una RTX 3090 con 128 GB de RAM.</li>
+<li>En un PC normal, el "DeepSeek" que se usa es DeepSeek R1 8B: una descarga de 5,2 GB que cabe en una tarjeta de 8 GB. Es Qwen3 8B entrenado con el razonamiento de DeepSeek, no V4.</li>
+<li>En Ollama, deepseek-v4.1-flash y deepseek-v4-pro solo existen en la nube: funcionan en los servidores de Ollama, no en tu PC.</li>
+</ul></div>
+
+<p>DeepSeek es el nombre más buscado de la IA abierta, y "¿puedo usarlo en casa?" tiene dos respuestas honestas: los DeepSeek pequeños funcionan en casi cualquier PC, y los V4 de verdad necesitan una máquina que casi nadie tiene. Aquí tienes qué DeepSeek cabe en tu PC, lo que ocupa cada uno y lo que consiguen de verdad sus dueños.</p>
+
+<h2>Requisitos de DeepSeek de un vistazo</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tu PC</th><th>Qué DeepSeek funciona</th><th>Velocidad publicada</th></tr></thead>
+<tbody>
+<tr><td>Portátil de 8 GB sin tarjeta gráfica</td><td>R1 1.5B (1,1 GB); el 8B cabe con 16 GB de RAM, despacio</td><td>&ndash;</td></tr>
+<tr><td>Tarjeta de 8&ndash;12 GB</td><td>R1 8B (5,2 GB)</td><td>ver más abajo</td></tr>
+<tr><td>Tarjeta de 16&ndash;24 GB</td><td>R1 14B (9 GB); R1 32B (20 GB) con 24 GB</td><td>&ndash;</td></tr>
+<tr><td>Tarjeta de 24 GB + 128 GB de RAM</td><td>V4 Flash a 2&ndash;3 bits</td><td><b>unos 7&ndash;14</b> tokens por segundo</td></tr>
+<tr><td>Mac de 128 GB, AMD Strix Halo o DGX Spark</td><td>V4 Flash a 2&ndash;3 bits</td><td><b>unos 15&ndash;36</b></td></tr>
+<tr><td>Mac de 256 GB o más</td><td>V4.1 Flash</td><td><b>40&ndash;73</b> (M3 y M5 Ultra)</td></tr>
+<tr><td>Cualquier PC doméstico</td><td>V4 Pro: no (1,6 billones de pesos)</td><td>&ndash;</td></tr>
+</tbody>
+</table></div>
+<p>Un token es más o menos tres cuartos de palabra; la mayoría leemos unos 5 por segundo. Las fuentes de cada velocidad están en las tablas de más abajo.</p>
+
+<h2>Cuál es cada DeepSeek</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Modelo</th><th>Salió</th><th>Tamaño</th><th>Descarga más pequeña</th></tr></thead>
+<tbody>
+<tr><td>DeepSeek V4 Pro</td><td>abril de 2026</td><td>1,6 billones de pesos, 49.000 millones trabajando en cada palabra</td><td>solo servidores</td></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>septiembre de 2026</td><td>552.000 millones + 196.000 millones de memoria "Engram", 16.000 millones trabajando en cada palabra; también lee imágenes</td><td>unos 231 GB</td></tr>
+<tr><td>DeepSeek V4 Flash</td><td>abril de 2026</td><td>284.000 millones de pesos, 13.000 millones trabajando en cada palabra</td><td>82,5 GB</td></tr>
+<tr><td>DeepSeek R1 8B (y de 1.5B a 70B)</td><td>2025</td><td>modelos Qwen y Llama entrenados con el razonamiento de R1</td><td>1,1&ndash;5,2 GB</td></tr>
+</tbody>
+</table></div>
+<p>Todos tienen licencia MIT, así que se pueden usar comercialmente. Fuentes: las páginas de <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro" rel="noopener nofollow">V4 Pro</a>, <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" rel="noopener nofollow">V4.1 Flash</a> y <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash" rel="noopener nofollow">V4 Flash</a>, la <a href="https://build.nvidia.com/deepseek-ai/deepseek-v4.1-flash/modelcard" rel="noopener nofollow">ficha de NVIDIA</a> para la fecha de V4.1 Flash y <a href="https://ollama.com/library/deepseek-r1" rel="noopener nofollow">Ollama</a> para R1.</p>
+
+<h2>El DeepSeek pequeño: R1 8B en un PC normal</h2>
+<p>Escribe <code>ollama run deepseek-r1</code> y te llega la versión 8B, una descarga de 5,2 GB con 128K de contexto. No es DeepSeek V4 en pequeño: es Qwen3 8B, que DeepSeek entrenó con el razonamiento paso a paso de su gran modelo R1. Según DeepSeek, saca 86,0 en el examen de matemáticas AIME 2024 frente a 76,0 del Qwen3 8B original, y más o menos lo mismo en las preguntas de ciencias GPQA (61,1 frente a 62,0) (<a href="https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B" rel="noopener nofollow">DeepSeek</a>). Piensa en voz alta antes de responder, así que brilla en matemáticas y lógica y tarda más en contestar que un modelo que responde directamente.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Versión en Ollama</th><th>Descarga</th><th>Cabe en</th></tr></thead>
+<tbody>
+<tr><td>deepseek-r1:1.5b</td><td>1,1 GB</td><td>casi cualquier PC</td></tr>
+<tr><td>deepseek-r1:7b</td><td>4,7 GB</td><td>tarjeta de 8 GB, o 16 GB de RAM</td></tr>
+<tr><td>deepseek-r1:8b (la de por defecto)</td><td>5,2 GB</td><td>tarjeta de 8 GB, o 16 GB de RAM</td></tr>
+<tr><td>deepseek-r1:14b</td><td>9,0 GB</td><td>tarjeta de 12&ndash;16 GB</td></tr>
+<tr><td>deepseek-r1:32b</td><td>20 GB</td><td>tarjeta de 24 GB</td></tr>
+<tr><td>deepseek-r1:70b</td><td>43 GB</td><td>dos tarjetas grandes, o un Mac de 64 GB o más</td></tr>
+<tr><td>deepseek-r1:671b (el R1 de verdad)</td><td>404 GB</td><td>un servidor</td></tr>
+</tbody>
+</table></div>
+<p>Tamaños de <a href="https://ollama.com/library/deepseek-r1" rel="noopener nofollow">Ollama</a>. Hay pocos datos de dueños del 8B en tarjetas de gaming, pero para hacerte una idea: en la prueba estándar de llama.cpp (Llama 2 7B a 4 bits, un archivo más pequeño que este), una RTX 3060 escribe unos 76 tokens por segundo, una RTX 4060 Ti unos 64 y una RTX 3060 de portátil unos 49. El archivo de DeepSeek es más grande, así que cuenta con algo menos. La velocidad de 185 tarjetas y chips está en el <a href="https://greencube.app/local-ai-index/hardware">Local AI Index</a>.</p>
+
+<h2>El DeepSeek de verdad: V4 Flash</h2>
+<p>V4 Flash tiene 284.000 millones de pesos, pero solo trabajan 13.000 millones en cada palabra, así que casi todo el modelo puede esperar en la RAM mientras la tarjeta gráfica hace el resto. Eso es lo que lo hace posible en casa. El problema es el tamaño: los archivos de Unsloth van de 82,5 GB (1 bit) a 90,9 GB (2 bits), 103&ndash;129 GB (3 bits) y 155 GB (4 bits) (<a href="https://huggingface.co/unsloth/DeepSeek-V4-Flash-GGUF" rel="noopener nofollow">Unsloth</a>). Súmale unos GB para la conversación, y 128 GB de memoria es el mínimo práctico.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>PC</th><th>Configuración</th><th>Escribe (tokens/s)</th><th>Fuente</th></tr></thead>
+<tbody>
+<tr><td>Apple M5 Max, 128 GB</td><td>oMLX, unos 2,4 bits</td><td><b>36,1</b></td><td><a href="https://llamaperf.com/model/deepseek-v4-flash" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>Apple M4 Max, 128 GB</td><td>2 bits</td><td><b>31,7</b></td><td><a href="https://llamaperf.com/model/deepseek-v4-flash" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>AMD Strix Halo, 128 GB</td><td>varias cuantizaciones y motores</td><td><b>15,4&ndash;28,9</b></td><td><a href="https://llamaperf.com/model/deepseek-v4-flash" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>NVIDIA DGX Spark, 128 GB</td><td>parte en la memoria del sistema</td><td><b>20,6</b></td><td><a href="https://llamaperf.com/model/deepseek-v4-flash" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>RTX 3090 (24 GB) + 128 GB DDR5</td><td>3 bits (UD-IQ3_S), llama.cpp, expertos en la RAM</td><td><b>12,5</b></td><td><a href="https://kenashe.ai/blog/2026-08-02-deepseek-v4-flash-on-a-3090-shifts-the-bottleneck-to-ddr5/" rel="noopener nofollow">post de Reddit, vía KenAshe</a></td></tr>
+<tr><td>RTX 3090 + RAM del sistema</td><td>cinco informes más, 3 y 4 bits</td><td><b>6,6&ndash;13,9</b></td><td><a href="https://llamaperf.com/model/deepseek-v4-flash/rtx-3090" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>Ocho RTX 3090 (192 GB de VRAM)</td><td>8 bits, llama.cpp, contexto corto</td><td><b>31,6</b></td><td><a href="https://www.lyth.de/en/deepseek-v4-flash-on-8x3090/" rel="noopener nofollow">LYTH</a></td></tr>
+</tbody>
+</table></div>
+<p>Con una sola tarjeta gráfica, la velocidad la marca sobre todo lo rápida que es la RAM del sistema, no la tarjeta, porque casi todo el modelo se lee desde la RAM en cada palabra. Por eso los informes con la misma tarjeta van de unos 7 a 14. Más sobre esto en <a href="/blog/es/cuanta-vram-para-ia">cuánta VRAM necesitas</a>.</p>
+
+<h2>DeepSeek V4.1 Flash: todavía más grande</h2>
+<p>V4.1 Flash (septiembre de 2026, actualizado en octubre) lee imágenes además de texto y añade 196.000 millones de memoria "Engram" a sus 552.000 millones de pesos. El archivo más pequeño que hemos encontrado es el de 1,75 bits de ISTA-DASLab, de unos 231 GB, y el de 2 bits que recomiendan ocupa unos 249 GB. Necesita llama.cpp b11870 (25 de octubre de 2026) o posterior (<a href="https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF" rel="noopener nofollow">ISTA-DASLab</a>).</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>PC</th><th>Configuración</th><th>Escribe (tokens/s)</th></tr></thead>
+<tbody>
+<tr><td>Apple M5 Ultra, 256 GB</td><td>3 bits</td><td><b>73,4</b></td></tr>
+<tr><td>Apple M3 Ultra, 256 GB</td><td>3 bits</td><td><b>40,0</b></td></tr>
+<tr><td>Apple M5 Max, 128 GB</td><td>2 bits, parte en la memoria del sistema (2 pruebas)</td><td><b>27,2</b></td></tr>
+<tr><td>RTX 3090 + 126 GB DDR5</td><td>motores de la comunidad (Strata, maya-ds4), 1&ndash;2 bits</td><td><b>19,5&ndash;26,4</b>; 7,9 sin las copias en RAM</td></tr>
+<tr><td>NVIDIA DGX Spark, 128 GB</td><td>llama.cpp, pesos leídos desde el SSD</td><td><b>14,6</b></td></tr>
+</tbody>
+</table></div>
+<p>Todo de <a href="https://llamaperf.com/model/deepseek-v4-1-flash" rel="noopener nofollow">llamaperf</a>, consultado el 9 de diciembre de 2026. Los datos de la RTX 3090 usan motores experimentales hechos para este modelo, no llama.cpp ni Ollama tal cual.</p>
+
+<h2>El DeepSeek V4 de Ollama: en sus servidores, no en tu PC</h2>
+<p>Ollama tiene deepseek-v4.1-flash y deepseek-v4-pro, pero solo como modelos en la nube: el comando acaba en <code>:cloud</code>, no hay tamaño de descarga y el modelo funciona en el servicio en la nube de Ollama, con una cuenta de Ollama (<a href="https://ollama.com/library/deepseek-v4.1-flash" rel="noopener nofollow">Ollama</a>, <a href="https://docs.ollama.com/cloud" rel="noopener nofollow">documentación de Ollama</a>). Ollama dice que no entrena con lo que le envías en la nube, pero tu conversación sí sale de tu PC. La app y la web de DeepSeek también son en la nube, y DeepSeek entrena con lo que escribes por defecto salvo que lo desactives: cómo lo hace cada IA está en <a href="/blog/es/ia-que-no-entrena-con-tus-datos">qué IA no entrena con tus conversaciones</a>.</p>
+
+<h2>Qué usar en su lugar</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tu PC</th><th>Lo que mejor encaja</th></tr></thead>
+<tbody>
+<tr><td>Tarjeta de 8 GB + 32 GB de RAM</td><td>DeepSeek R1 8B para matemáticas y lógica; <a href="/blog/es/requisitos-qwen4-35b-a3b">Qwen4 35B-A3B</a> para todo lo demás (se publican unos 30 tokens por segundo)</td></tr>
+<tr><td>Tarjeta de 16&ndash;24 GB</td><td><a href="/blog/es/requisitos-qwen3-8-27b">Qwen3.8-27B</a> o <a href="/blog/es/requisitos-inkling-2-mini">Inkling 2 Mini</a></td></tr>
+<tr><td>Máquina de 128 GB</td><td>DeepSeek V4 Flash, o <a href="/blog/es/requisitos-qwen3-8-flash-next">Qwen3.8 Flash Next</a></td></tr>
+</tbody>
+</table></div>
+<p>Todos los modelos abiertos que caben en un PC doméstico, con lo listos que son y la memoria que necesitan, están en el <a href="https://greencube.app/local-ai-index/models">Local AI Index</a>. Qué tarjeta gráfica es la más rápida para IA local está en <a href="/blog/es/tarjeta-grafica-para-ia-local">la mejor tarjeta gráfica para IA local</a>.</p>

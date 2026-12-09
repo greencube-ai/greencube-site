@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DeepSeek requirements: can you run it on your PC? (V4, V4.1 Flash and R1) | GreenCube blog</title>
+  <meta name="description" content="Can you run DeepSeek on your own PC? The download sizes of DeepSeek V4 Flash, V4.1 Flash and the small R1 models, how much memory each needs, and the speeds owners report." />
+  <meta name="theme-color" content="#F5F1E8" />
+  <meta property="og:title" content="DeepSeek requirements: can you run it on your PC? (V4, V4.1 Flash and R1) | GreenCube blog" />
+  <meta property="og:description" content="Can you run DeepSeek on your own PC? The download sizes of DeepSeek V4 Flash, V4.1 Flash and the small R1 models, how much memory each needs, and the speeds owners report." />
+  <meta property="og:url" content="https://blog.greencube.app/blog/deepseek-requirements" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://greencube.app/og.jpg?v=2" />
+  <meta property="og:site_name" content="GreenCube" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://greencube.app/og.jpg?v=2" />
+  <link rel="canonical" href="https://blog.greencube.app/blog/deepseek-requirements" />
+  <link rel="alternate" hreflang="en" href="https://blog.greencube.app/blog/deepseek-requirements" />
+  <link rel="alternate" hreflang="es" href="https://blog.greencube.app/blog/es/requisitos-deepseek" />
+  <link rel="alternate" hreflang="x-default" href="https://blog.greencube.app/blog/deepseek-requirements" />
+  <link rel="alternate" type="text/markdown" href="https://blog.greencube.app/blog/deepseek-requirements.md" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/blog/blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DeepSeek requirements: can you run it on your PC? (V4, V4.1 Flash and R1)", "description": "Can you run DeepSeek on your own PC? The download sizes of DeepSeek V4 Flash, V4.1 Flash and the small R1 models, how much memory each needs, and the speeds owners report.", "image": "https://greencube.app/og.jpg?v=2", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en", "mainEntityOfPage": "https://blog.greencube.app/blog/deepseek-requirements", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I run DeepSeek on my PC?", "acceptedAnswer": {"@type": "Answer", "text": "The small DeepSeek R1 models, yes: the 8B one is a 5.2 GB download and fits an 8 GB graphics card or 16 GB of RAM. The real DeepSeek V4 models are far bigger: the smallest V4 Flash file is 82.5 GB, so it needs about 128 GB of memory, and V4 Pro (1.6 trillion weights) doesn't fit any home PC."}}, {"@type": "Question", "name": "Is deepseek-r1 in Ollama the real DeepSeek?", "acceptedAnswer": {"@type": "Answer", "text": "Only the 671b version is. The 1.5b, 7b, 8b, 14b, 32b and 70b versions are Qwen and Llama models that DeepSeek trained on R1's reasoning. The default 8b is DeepSeek-R1-0528-Qwen3-8B, which DeepSeek says beats the original Qwen3-8B on the AIME maths test (86.0 against 76.0)."}}, {"@type": "Question", "name": "How much RAM does DeepSeek V4 need?", "acceptedAnswer": {"@type": "Answer", "text": "For V4 Flash, the smallest file (Unsloth's 1-bit) is 82.5 GB and the 4-bit one is 155 GB. Owners run it on 128 GB machines (Macs, AMD Strix Halo, DGX Spark) or on a 24 GB graphics card plus 128 GB of system RAM. V4.1 Flash is bigger again: about 231 GB at 1.75 bits."}}, {"@type": "Question", "name": "Can an RTX 4090 run DeepSeek V4?", "acceptedAnswer": {"@type": "Answer", "text": "Not on its own: 24 GB can't hold even the 82.5 GB file. With 128 GB of system RAM behind a 24 GB card, RTX 3090 owners report about 7 to 14 tokens a second for V4 Flash, because most of the model is read from RAM."}}, {"@type": "Question", "name": "Is running DeepSeek locally private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the model runs on your own PC: nothing you type leaves it. The DeepSeek app and website are different: DeepSeek trains on what you type by default unless you turn it off. In Ollama, deepseek-v4.1-flash and deepseek-v4-pro are cloud-only: they run on Ollama's servers and need an Ollama account."}}]}</script>
+</head>
+<body>
+
+<header>
+  <a href="https://greencube.app/" class="brand" aria-label="GreenCube home"><span class="mark" aria-hidden="true"></span><span>GreenCube</span></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="https://greencube.app/ai-environmental-impact">AI &amp; the planet</a>
+    <a href="https://greencube.app/your-data">Your data</a>
+    <a href="https://greencube.app/mission">Our mission</a>
+    <a href="/blog" class="on">Blog</a>
+  </nav>
+  <div class="head-right"><details class="lang-pick"><summary class="lang" aria-label="Language">EN</summary><div class="lang-list"><a href="/blog/deepseek-requirements" hreflang="en" lang="en" aria-current="true">English</a><a href="/blog/es/requisitos-deepseek" hreflang="es" lang="es">Español</a></div></details><a href="https://greencube.app/buy" class="nav-cta">Get GreenCube</a></div>
+</header>
+
+<main>
+<div class="post-head no-cover"><div class="ph-in"><div class="ph-text"><p class="crumbs"><a href="/blog">GreenCube blog</a><span aria-hidden="true">&rsaquo;</span><a href="/blog#t-tools">Apps and alternatives</a></p>
+<h1>DeepSeek requirements: can you run it on your PC? (V4, V4.1 Flash and R1)</h1>
+<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>By <a href="/blog/hector-gras">Hector Gras</a> &middot; 9 December 2026</span></p></div></div></div>
+<div class="post-grid"><aside class="post-side"><nav class="toc" aria-label="Contents"><p class="toc-h">Contents</p><ol><li><a href="#deepseek-requirements-at-a-glance">DeepSeek requirements at a glance</a></li><li><a href="#which-deepseek-is-which">Which DeepSeek is which</a></li><li><a href="#the-small-deepseek-r1-8b-on-a-normal-pc">The small DeepSeek: R1 8B on a normal PC</a></li><li><a href="#the-real-deepseek-v4-flash">The real DeepSeek: V4 Flash</a></li><li><a href="#deepseek-v4-1-flash-bigger-again">DeepSeek V4.1 Flash: bigger again</a></li><li><a href="#ollama-s-deepseek-v4-on-their-servers-not-your-pc">Ollama&#x27;s DeepSeek V4: on their servers, not your PC</a></li><li><a href="#what-to-run-instead">What to run instead</a></li><li><a href="#questions">Questions</a></li></ol></nav><div class="side-card"><img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/><b>A personal AI assistant that does things for you</b><p>GreenCube writes your emails, tidies your files, checks your bookings and makes images, slides and flashcards, on your own PC. Private, and it works without internet. &euro;19.99 (US$19.99), paid once.</p><a class="cta" href="#try">Try it right here <span aria-hidden="true">&rarr;</span></a></div></aside><div class="post-main">
+<article>
+<div class="answer kp"><p class="tk-h">Key points</p><ul>
+<li>The real DeepSeek V4 models are huge: even the smallest V4 Flash file is 82.5 GB, and V4 Pro (1.6 trillion weights) doesn't fit any home PC.</li>
+<li>V4 Flash runs on 128 GB machines: owners report about 15&ndash;36 tokens a second on 128 GB Macs and AMD Strix Halo, and about 7&ndash;14 on an RTX 3090 with 128 GB of RAM.</li>
+<li>On a normal PC, the "DeepSeek" people run is DeepSeek R1 8B: a 5.2 GB download that fits an 8 GB graphics card. It's Qwen3 8B trained on DeepSeek's reasoning, not V4.</li>
+<li>In Ollama, deepseek-v4.1-flash and deepseek-v4-pro are cloud-only: they run on Ollama's servers, not your PC.</li>
+</ul></div>
+
+<p>DeepSeek is the most searched name in open AI, and "can I run it at home?" has two honest answers: the small DeepSeek models run on almost any PC, and the real V4 models need a machine most people don't have. Here's which DeepSeek fits your PC, the download sizes, and what owners actually get.</p>
+
+<h2 id="deepseek-requirements-at-a-glance">DeepSeek requirements at a glance</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Your PC</th><th>Which DeepSeek runs</th><th>Speed reported</th></tr></thead>
+<tbody>
+<tr><td>8 GB laptop, no graphics card</td><td>R1 1.5B (1.1 GB); the 8B fits with 16 GB of RAM, slowly</td><td>&ndash;</td></tr>
+<tr><td>8&ndash;12 GB graphics card</td><td>R1 8B (5.2 GB)</td><td>see below</td></tr>
+<tr><td>16&ndash;24 GB graphics card</td><td>R1 14B (9 GB); R1 32B (20 GB) on 24 GB</td><td>&ndash;</td></tr>
+<tr><td>24 GB card + 128 GB of RAM</td><td>V4 Flash at 2&ndash;3 bits</td><td><b>about 7&ndash;14</b> tokens a second</td></tr>
+<tr><td>128 GB Mac, AMD Strix Halo or DGX Spark</td><td>V4 Flash at 2&ndash;3 bits</td><td><b>about 15&ndash;36</b></td></tr>
+<tr><td>Mac with 256 GB or more</td><td>V4.1 Flash</td><td><b>40&ndash;73</b> (M3 and M5 Ultra)</td></tr>
+<tr><td>Any home PC</td><td>V4 Pro: no (1.6 trillion weights)</td><td>&ndash;</td></tr>
+</tbody>
+</table></div>
+<p>A token is about three quarters of a word; most people read about 5 a second. Sources for every speed are in the tables below.</p>
+
+<h2 id="which-deepseek-is-which">Which DeepSeek is which</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Model</th><th>Released</th><th>Size</th><th>Smallest download</th></tr></thead>
+<tbody>
+<tr><td>DeepSeek V4 Pro</td><td>April 2026</td><td>1.6T weights, 49B working per word</td><td>server only</td></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>September 2026</td><td>552B + 196B of "Engram" memory, 16B working per word; reads images too</td><td>about 231 GB</td></tr>
+<tr><td>DeepSeek V4 Flash</td><td>April 2026</td><td>284B weights, 13B working per word</td><td>82.5 GB</td></tr>
+<tr><td>DeepSeek R1 8B (and 1.5B&ndash;70B)</td><td>2025</td><td>Qwen and Llama models trained on R1's reasoning</td><td>1.1&ndash;5.2 GB</td></tr>
+</tbody>
+</table></div>
+<p>All of them are MIT-licensed, so you can use them commercially. Sources: the model pages for <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro" rel="noopener nofollow">V4 Pro</a>, <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" rel="noopener nofollow">V4.1 Flash</a> and <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash" rel="noopener nofollow">V4 Flash</a>, <a href="https://build.nvidia.com/deepseek-ai/deepseek-v4.1-flash/modelcard" rel="noopener nofollow">NVIDIA's model card</a> for the V4.1 Flash release date, and <a href="https://ollama.com/library/deepseek-r1" rel="noopener nofollow">Ollama</a> for R1.</p>
+
+<h2 id="the-small-deepseek-r1-8b-on-a-normal-pc">The small DeepSeek: R1 8B on a normal PC</h2>
+<p>Type <code>ollama run deepseek-r1</code> and you get the 8B version, a 5.2 GB download with a 128K context. It isn't DeepSeek V4 shrunk down: it's Qwen3 8B that DeepSeek trained on the step-by-step reasoning of its big R1 model. DeepSeek says it scores 86.0 on the AIME 2024 maths test against 76.0 for the original Qwen3 8B, and about the same on GPQA science questions (61.1 against 62.0) (<a href="https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B" rel="noopener nofollow">DeepSeek</a>). It thinks out loud before answering, so it's at its best on maths and logic and slower to reply than a model that answers straight away.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Ollama version</th><th>Download</th><th>Fits</th></tr></thead>
+<tbody>
+<tr><td>deepseek-r1:1.5b</td><td>1.1 GB</td><td>almost any PC</td></tr>
+<tr><td>deepseek-r1:7b</td><td>4.7 GB</td><td>8 GB graphics card, or 16 GB of RAM</td></tr>
+<tr><td>deepseek-r1:8b (the default)</td><td>5.2 GB</td><td>8 GB graphics card, or 16 GB of RAM</td></tr>
+<tr><td>deepseek-r1:14b</td><td>9.0 GB</td><td>12&ndash;16 GB graphics card</td></tr>
+<tr><td>deepseek-r1:32b</td><td>20 GB</td><td>24 GB graphics card</td></tr>
+<tr><td>deepseek-r1:70b</td><td>43 GB</td><td>two big cards, or a 64 GB+ Mac</td></tr>
+<tr><td>deepseek-r1:671b (the real R1)</td><td>404 GB</td><td>a server</td></tr>
+</tbody>
+</table></div>
+<p>Sizes from <a href="https://ollama.com/library/deepseek-r1" rel="noopener nofollow">Ollama</a>. There's little owner data for the 8B on gaming cards, but for a feel of speed: on llama.cpp's standard test (Llama 2 7B at 4-bit, a smaller file than this one), an RTX 3060 writes about 76 tokens a second, an RTX 4060 Ti about 64 and an RTX 3060 laptop about 49. The DeepSeek file is bigger, so expect somewhat less. Speeds for 185 cards and chips are in the <a href="https://greencube.app/local-ai-index/hardware">Local AI Index</a>.</p>
+
+<h2 id="the-real-deepseek-v4-flash">The real DeepSeek: V4 Flash</h2>
+<p>V4 Flash has 284B weights but only 13B work on each word, so most of the model can sit in system RAM while the graphics card does the rest. That's what makes it possible at home at all. The catch is the size: Unsloth's files run from 82.5 GB (1-bit) through 90.9 GB (2-bit) and 103&ndash;129 GB (3-bit) to 155 GB (4-bit) (<a href="https://huggingface.co/unsloth/DeepSeek-V4-Flash-GGUF" rel="noopener nofollow">Unsloth</a>). Add a few GB for the conversation, and 128 GB of memory is the practical floor.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>PC</th><th>Setup</th><th>Writes (tokens/s)</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Apple M5 Max, 128 GB</td><td>oMLX, about 2.4 bits</td><td><b>36.1</b></td><td><a href="https://llamaperf.com/model/deepseek-v4-flash" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>Apple M4 Max, 128 GB</td><td>2-bit</td><td><b>31.7</b></td><td><a href="https://llamaperf.com/model/deepseek-v4-flash" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>AMD Strix Halo, 128 GB</td><td>several quants and engines</td><td><b>15.4&ndash;28.9</b></td><td><a href="https://llamaperf.com/model/deepseek-v4-flash" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>NVIDIA DGX Spark, 128 GB</td><td>part in system memory</td><td><b>20.6</b></td><td><a href="https://llamaperf.com/model/deepseek-v4-flash" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>RTX 3090 (24 GB) + 128 GB DDR5</td><td>3-bit (UD-IQ3_S), llama.cpp, experts in RAM</td><td><b>12.5</b></td><td><a href="https://kenashe.ai/blog/2026-08-02-deepseek-v4-flash-on-a-3090-shifts-the-bottleneck-to-ddr5/" rel="noopener nofollow">Reddit post, via KenAshe</a></td></tr>
+<tr><td>RTX 3090 + system RAM</td><td>five more reports, 3- and 4-bit</td><td><b>6.6&ndash;13.9</b></td><td><a href="https://llamaperf.com/model/deepseek-v4-flash/rtx-3090" rel="noopener nofollow">llamaperf</a></td></tr>
+<tr><td>Eight RTX 3090s (192 GB of VRAM)</td><td>8-bit, llama.cpp, short context</td><td><b>31.6</b></td><td><a href="https://www.lyth.de/en/deepseek-v4-flash-on-8x3090/" rel="noopener nofollow">LYTH</a></td></tr>
+</tbody>
+</table></div>
+<p>With a single graphics card, the speed is set mostly by how fast your system RAM is, not by the card, because most of the model is read from RAM on every word. That's why reports for the same card range from about 7 to 14. More on this in <a href="/blog/how-much-vram-for-ai">how much VRAM you need</a>.</p>
+
+<h2 id="deepseek-v4-1-flash-bigger-again">DeepSeek V4.1 Flash: bigger again</h2>
+<p>V4.1 Flash (September 2026, updated in October) reads images as well as text and adds 196B of "Engram" memory on top of its 552B weights. The smallest file we found is ISTA-DASLab's 1.75-bit build at about 231 GB, and their recommended 2-bit build is about 249 GB. It needs llama.cpp b11870 (25 October 2026) or newer (<a href="https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF" rel="noopener nofollow">ISTA-DASLab</a>).</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>PC</th><th>Setup</th><th>Writes (tokens/s)</th></tr></thead>
+<tbody>
+<tr><td>Apple M5 Ultra, 256 GB</td><td>3-bit</td><td><b>73.4</b></td></tr>
+<tr><td>Apple M3 Ultra, 256 GB</td><td>3-bit</td><td><b>40.0</b></td></tr>
+<tr><td>Apple M5 Max, 128 GB</td><td>2-bit, part in system memory (2 runs)</td><td><b>27.2</b></td></tr>
+<tr><td>RTX 3090 + 126 GB DDR5</td><td>community engines (Strata, maya-ds4), 1&ndash;2 bits</td><td><b>19.5&ndash;26.4</b>; 7.9 without the RAM copies</td></tr>
+<tr><td>NVIDIA DGX Spark, 128 GB</td><td>llama.cpp, weights streamed from the SSD</td><td><b>14.6</b></td></tr>
+</tbody>
+</table></div>
+<p>All from <a href="https://llamaperf.com/model/deepseek-v4-1-flash" rel="noopener nofollow">llamaperf</a>, read 9 December 2026. The RTX 3090 numbers use experimental engines built for this model, not plain llama.cpp or Ollama.</p>
+
+<h2 id="ollama-s-deepseek-v4-on-their-servers-not-your-pc">Ollama's DeepSeek V4: on their servers, not your PC</h2>
+<p>Ollama lists deepseek-v4.1-flash and deepseek-v4-pro, but only as cloud models: the run command ends in <code>:cloud</code>, there's no download size, and "inference runs on Ollama's cloud service" with an Ollama account (<a href="https://ollama.com/library/deepseek-v4.1-flash" rel="noopener nofollow">Ollama</a>, <a href="https://docs.ollama.com/cloud" rel="noopener nofollow">Ollama docs</a>). Ollama says it doesn't train on cloud prompts, but your chat does leave your PC. The DeepSeek app and website are cloud too, and DeepSeek trains on what you type by default unless you switch it off: how each AI handles that is in <a href="/blog/ai-that-doesnt-train-on-your-data">which AI doesn't train on your chats</a>.</p>
+
+<h2 id="what-to-run-instead">What to run instead</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Your PC</th><th>Best fit</th></tr></thead>
+<tbody>
+<tr><td>8 GB graphics card + 32 GB of RAM</td><td>DeepSeek R1 8B for maths and logic; <a href="/blog/qwen4-35b-a3b-requirements">Qwen4 35B-A3B</a> for everything else (about 30 tokens a second reported)</td></tr>
+<tr><td>16&ndash;24 GB graphics card</td><td><a href="/blog/qwen3-8-27b-requirements">Qwen3.8-27B</a> or <a href="/blog/inkling-2-mini-requirements">Inkling 2 Mini</a></td></tr>
+<tr><td>128 GB machine</td><td>DeepSeek V4 Flash, or <a href="/blog/qwen3-8-flash-next-requirements">Qwen3.8 Flash Next</a></td></tr>
+</tbody>
+</table></div>
+<p>Every open model that fits a home PC, with how smart it is and how much memory it needs, is in the <a href="https://greencube.app/local-ai-index/models">Local AI Index</a>. Which graphics card is fastest for local AI is in <a href="/blog/gpu-for-local-ai">the best graphics card for local AI</a>.</p>
+<h2 id="questions">Questions</h2>
+<div class="faq">
+<details><summary>Can I run DeepSeek on my PC?</summary><p>The small DeepSeek R1 models, yes: the 8B one is a 5.2 GB download and fits an 8 GB graphics card or 16 GB of RAM. The real DeepSeek V4 models are far bigger: the smallest V4 Flash file is 82.5 GB, so it needs about 128 GB of memory, and V4 Pro (1.6 trillion weights) doesn&#x27;t fit any home PC.</p></details>
+<details><summary>Is deepseek-r1 in Ollama the real DeepSeek?</summary><p>Only the 671b version is. The 1.5b, 7b, 8b, 14b, 32b and 70b versions are Qwen and Llama models that DeepSeek trained on R1&#x27;s reasoning. The default 8b is DeepSeek-R1-0528-Qwen3-8B, which DeepSeek says beats the original Qwen3-8B on the AIME maths test (86.0 against 76.0).</p></details>
+<details><summary>How much RAM does DeepSeek V4 need?</summary><p>For V4 Flash, the smallest file (Unsloth&#x27;s 1-bit) is 82.5 GB and the 4-bit one is 155 GB. Owners run it on 128 GB machines (Macs, AMD Strix Halo, DGX Spark) or on a 24 GB graphics card plus 128 GB of system RAM. V4.1 Flash is bigger again: about 231 GB at 1.75 bits.</p></details>
+<details><summary>Can an RTX 4090 run DeepSeek V4?</summary><p>Not on its own: 24 GB can&#x27;t hold even the 82.5 GB file. With 128 GB of system RAM behind a 24 GB card, RTX 3090 owners report about 7 to 14 tokens a second for V4 Flash, because most of the model is read from RAM.</p></details>
+<details><summary>Is running DeepSeek locally private?</summary><p>Yes, if the model runs on your own PC: nothing you type leaves it. The DeepSeek app and website are different: DeepSeek trains on what you type by default unless you turn it off. In Ollama, deepseek-v4.1-flash and deepseek-v4-pro are cloud-only: they run on Ollama&#x27;s servers and need an Ollama account.</p></details>
+</div>
+</article></div></div>
+<section class="post-try gd" id="try"><h2>Click around GreenCube right here</h2><p>This is the app&rsquo;s own window. Send one of the prompts, open what it makes and change it by chatting, or make an image in Images.</p>
+<div class="gd-wrap">
+  <div class="gd-win" id="gd">
+    <aside class="gd-side">
+      <div class="gd-logo"><i></i>GreenCube</div>
+      
+      <button type="button" class="gd-new" data-tab="chat">+ New chat</button>
+      <div class="gd-nav">Search chats</div><button type="button" class="gd-nav" data-tab="images">Images</button><button type="button" class="gd-nav" data-tab="artifacts">Artifacts <span class="gd-count">0</span></button>
+      <div class="gd-rec">Recents</div>
+      <div class="gd-recents"><div class="gd-r">Photosynthesis explained</div><div class="gd-r">Email to my landlord</div><div class="gd-r">Spanish verbs quiz</div><div class="gd-r">Trip plan for Lisbon</div></div>
+      <div class="gd-nav" style="margin-top:auto">Settings</div>
+    </aside>
+    <div class="gd-main">
+      <div class="gd-chat" aria-live="polite">
+        <div class="gd-hello"><h3>Good evening.</h3><p>What do you want to make?</p></div>
+      </div>
+      <div class="gd-chips" role="group" aria-label="Example prompts">
+        <button type="button" data-job="slides">Slides</button><button type="button" data-job="quiz">Quiz</button><button type="button" data-job="cards">Flashcards</button>
+      </div>
+      <div class="gd-compose">
+        <div class="gd-input ph" role="button" tabindex="0" aria-label="Send this example prompt">Message GreenCube&hellip;</div>
+        <div class="gd-bar"><span class="gd-plus" aria-hidden="true">+</span><span class="gd-eng">Cube 2B</span><button class="gd-send" type="button" aria-label="Send">&uarr;</button></div>
+      </div>
+      <div class="gd-foot">On your computer &middot; Cube 2B</div>
+      <div class="gd-view gd-arts" hidden></div>
+      <div class="gd-view gd-imgs" hidden></div>
+      <div class="gd-panel" aria-label="Open card">
+        <div class="gd-ph"><div><small>Slides</small><b>Causes of World War I</b></div>
+          <div class="acts"><button type="button" class="gd-style">Style</button><button type="button" class="gd-save">Save as PowerPoint</button><button type="button" class="x" aria-label="Close">&times;</button></div></div>
+        <div class="gd-styles" role="group" aria-label="Slide styles"></div>
+        <div class="gd-pb"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="gd-label">Example answers to give you a feel; nothing here runs AI. In the app, Cube 2B writes its own on your PC, offline.</p>
+<link rel="stylesheet" href="/demo/app-demo.css"/><script src="/demo/app-demo.js" defer></script></section>
+<article class="after-try">
+<div class="cta-box bridge" data-group="about"><h3>An AI you own</h3><p>It runs on your PC and makes your slides, diagrams and more. Works offline once installed. &euro;19.99 (US$19.99), paid once.</p><p class="bridge-btns"><a class="cta" href="https://greencube.app/buy">Get GreenCube <span aria-hidden="true">&rarr;</span></a></p><p class="send-pc" data-send-pc="https://greencube.app/buy?src=sendpc"></p></div>
+<section class="related"><h2>Keep reading</h2><div class="rel-grid"><a class="rel-card" href="/blog/chatgpt-agent-alternatives"><img class="rel-img" src="/blog/covers/en/chatgpt-agent-alternatives.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">ChatGPT agent alternatives (2026): where it went, and agents that run on your own PC</span></a><a class="rel-card" href="/blog/claude-cowork-alternatives"><img class="rel-img" src="/blog/covers/en/claude-cowork-alternatives.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">Claude Cowork alternatives (2026): AI that works on your files, including one that never leaves your PC</span></a><a class="rel-card" href="/blog/meta-muse-alternatives"><img class="rel-img" src="/blog/covers/en/meta-muse-alternatives.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">Meta Muse alternatives (2026): personal AI agents, and one that runs on your own PC</span></a><a class="rel-card" href="/blog/gemma-4-e2b-vs-e4b"><img class="rel-img" src="/blog/covers/en/gemma-4-e2b-vs-e4b.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">Gemma 4 E2B vs E4B on a laptop: small vs big AI model, measured</span></a><a class="rel-card" href="/blog/gemma-4-requirements"><img class="rel-img" src="/blog/covers/en/gemma-4-requirements.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">Gemma 4 requirements: what PC you need to run it locally</span></a><a class="rel-card" href="/blog/notion-ai-alternatives"><img class="rel-img" src="/blog/covers/en/notion-ai-alternatives.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">Notion AI Alternatives: Pay Once for a Private Offline Assistant</span></a></div></section></article>
+
+</main>
+
+<footer>
+  <div class="f-wrap">
+    <div class="f-top">
+      <div class="f-brand"><span class="f-turtle" aria-hidden="true"><img src="https://greencube.app/img/turtle.svg" alt="" width="36" height="31" loading="lazy" /></span>
+        <a href="https://greencube.app/" class="brand-lock" aria-label="GreenCube home"><span class="mark" aria-hidden="true"></span><span>GreenCube</span></a>
+        <p class="f-note">AI that's <em>owned,</em> not rented.</p>
+        <a href="mailto:support@greencube.app" class="f-mail">support@greencube.app</a>
+      </div>
+      <nav class="f-col" aria-label="Product">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="https://greencube.app/buy">Get GreenCube</a></li>
+          <li><a href="https://greencube.app/what-you-get">Will it run on my computer?</a></li>
+        </ul>
+      </nav>
+      <nav class="f-col" aria-label="Learn">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/blog/changelog">Changelog</a></li>
+          <li><a href="https://greencube.app/your-data">Your data</a></li>
+          <li><a href="https://greencube.app/does-chatgpt-train-on-your-data">ChatGPT &amp; your data</a></li>
+          <li><a href="https://greencube.app/ai-environmental-impact">AI &amp; the planet</a></li>
+        </ul>
+      </nav>
+      <nav class="f-col" aria-label="Company">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="https://greencube.app/mission">Our mission</a></li>
+          <li><a href="mailto:support@greencube.app">Contact</a></li>
+          <li><a href="https://legal.greencube.app/privacy">Privacy policy</a></li>
+          <li><a href="https://legal.greencube.app/terms">Terms of use</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="f-bottom">
+      <div>&copy; 2026 GreenCube. Edunexis SL. Made in Spain.</div>
+    </div>
+      <pre class="f-ascii" aria-hidden="true"> ██████╗ ██████╗ ███████╗███████╗███╗   ██╗ ██████╗██╗   ██╗██████╗ ███████╗
+██╔════╝ ██╔══██╗██╔════╝██╔════╝████╗  ██║██╔════╝██║   ██║██╔══██╗██╔════╝
+██║  ███╗██████╔╝█████╗  █████╗  ██╔██╗ ██║██║     ██║   ██║██████╔╝█████╗
+██║   ██║██╔══██╗██╔══╝  ██╔══╝  ██║╚██╗██║██║     ██║   ██║██╔══██╗██╔══╝
+╚██████╔╝██║  ██║███████╗███████╗██║ ╚████║╚██████╗╚██████╔╝██████╔╝███████╗
+ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝</pre>
+    <p class="f-prompt" aria-hidden="true">C:\&gt; you are infinite <span class="cur"></span></p>
+</div>
+</footer>
+<!-- Cloudflare Web Analytics (no cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a952881922b046ed9632baede7821ad9"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="https://greencube.app/src.js" defer></script>
+<script src="https://greencube.app/magnet.js" defer></script>
+<script src="https://greencube.app/send-to-pc.js" defer></script>
+</body>
+</html>
