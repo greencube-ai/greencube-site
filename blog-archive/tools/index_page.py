@@ -1751,6 +1751,7 @@ def shell(path, title, desc, hero, content, nav, ld=None, active='', with_picker
 {GL_JS}
 {NAV_JS}
 {PICK_JS}
+<script src="/src.js" defer></script>
 {tail_scripts}
 </body>
 </html>
