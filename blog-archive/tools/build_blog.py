@@ -907,8 +907,12 @@ for i, (meta, body) in enumerate(cl):
                f'<p class="byline">{nice_date(meta["date"])}' + (f' &middot; {esc(meta["size"])}' if meta.get('size') else '')
                + f'</p>\n{cl_body(body)}\n{nav}{CL_CTA}</article>\n{CL_VIEW}')
     os.makedirs(f'{OUT}/changelog', exist_ok=True)
-    open(f'{OUT}{cl_path(v)[5:]}.html', 'w', encoding='utf-8').write(page(f'{title} | GreenCube changelog', meta['summary'], url, 'https://greencube.app/og.jpg?v=2', ld, content))
-    cl_urls.append(f'  <url><loc>{url}</loc><lastmod>{meta.get("modified", meta["date"])}</lastmod></url>')
+    html_out = page(f'{title} | GreenCube changelog', meta['summary'], url, 'https://greencube.app/og.jpg?v=2', ld, content)
+    if i > 0:  # only the newest update page is for search; older ones stay online for readers (noindex, out of the sitemap). Hector, 10 Dec 2026
+        html_out = html_out.replace('<link rel="canonical"', '<meta name="robots" content="noindex, follow" />\n  <link rel="canonical"', 1)
+    open(f'{OUT}{cl_path(v)[5:]}.html', 'w', encoding='utf-8').write(html_out)
+    if i == 0:
+        cl_urls.append(f'  <url><loc>{url}</loc><lastmod>{meta.get("modified", meta["date"])}</lastmod></url>')
 if cl:
     rows = ''
     for i, (meta, _) in enumerate(cl):
