@@ -1564,14 +1564,14 @@
     if (os === 'phone') {
       title.textContent = 'GreenCube funciona en un PC con Windows.';
       sub.textContent = "Es una app para Windows 10 y 11, no para móviles. Puedes comprarla ahora e iniciar sesión en tu PC más tarde con el mismo email.";
-      anyway.textContent = 'Comprar ahora, instalar en mi PC \\u2192';
+      anyway.textContent = 'Comprar ahora, instalar en mi PC →';
       const send = document.getElementById('os-note-send');
       send.hidden = false;
-      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/get'); });
+      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/es/buy'); });
     } else {
       title.textContent = os === 'mac' ? 'Pronto para Mac.' : 'Pronto para Linux.';
       sub.textContent = 'Por ahora, GreenCube solo funciona en Windows 10 y 11.';
-      anyway.textContent = 'Tengo un PC con Windows, enséñamelo \\u2192';
+      anyway.textContent = 'Tengo un PC con Windows, enséñamelo →';
     }
     anyway.addEventListener('click', () => { if (window.gcMark) window.gcMark('not-windows-anyway'); order.classList.remove('not-windows'); document.getElementById('buy-btn').focus(); });
     order.classList.add('not-windows');
@@ -1896,8 +1896,10 @@
   function goCheckout() {
     status.classList.remove('error');
     status.textContent = 'Abriendo el pago seguro…';
+    if (window.gcMark) window.gcMark('click-checkout');
+    const url = checkoutUrl();
     step('checkout');
-    location.href = checkoutUrl();
+    location.href = url;
   }
 
   // Each step shows in Cloudflare Web Analytics as its own page (/get/note, /get/checkout; /buy/note, /buy/checkout),

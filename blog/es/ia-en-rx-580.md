@@ -71,6 +71,16 @@ Medimos 4 tarjetas de 8 GB, y hay mucha diferencia entre ellas:
 
 La memoria decide qué IA cabe. Lo nueva que sea la tarjeta decide lo rápido que va.
 
+## Qué dicen otras pruebas
+
+Los números de arriba vienen de un solo PC. Estos vienen de los PCs de otras personas, reunidos en el [GreenCube Local AI Index](https://greencube.app/local-ai-index), para que puedas contrastar los nuestros.
+
+En la prueba compartida de llama.cpp (Llama 2 7B en 4 bits, un modelo más grande que los de arriba), la RX 580 escribe **39 tokens por segundo** (Vulkan 39). Eso la coloca en el puesto 134 de las 185 tarjetas y chips gráficos del [Index](https://greencube.app/local-ai-index/hardware).
+
+Justo por encima: RX 470 (40). Justo por debajo: RX 570 (37).
+
+En la encuesta de hardware de Steam de noviembre de 2026, un 0,6% de los PCs gaming tenía la RX 580: puesto 49 de 96 en esa lista. En julio era un 0,6%.
+
 ## El PC de la prueba
 
 El PC de un tester real, usado como lo usa siempre, no una máquina de laboratorio:

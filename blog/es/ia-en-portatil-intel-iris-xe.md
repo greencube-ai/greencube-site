@@ -52,6 +52,12 @@ No. La IA de imágenes necesita unos 7 GB de memoria para ella sola, más de lo 
 
 De los 2 PCs que medimos con Cube 2B (Gemma 4 E2B), este es el **número 2** en velocidad de escritura. El [portátil con Intel Core Ultra 5](https://blog.greencube.app/blog/es/ia-en-portatil-intel-core-ultra-5) escribe 14–18, unas 2,5 veces más rápido.
 
+## Qué dicen otras pruebas
+
+Los números de arriba vienen de un solo PC. Estos vienen de los PCs de otras personas, reunidos en el [GreenCube Local AI Index](https://greencube.app/local-ai-index), para que puedas contrastar los nuestros.
+
+En la encuesta de hardware de Steam de noviembre de 2026, un 1,8% de los PCs gaming tenía Intel Iris Xe Graphics: puesto 16 de 96 en esa lista. En julio era un 1,9%.
+
 ## El PC de la prueba
 
 El PC de un tester real, usado como lo usa siempre, no una máquina de laboratorio:

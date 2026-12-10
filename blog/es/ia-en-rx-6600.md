@@ -75,6 +75,16 @@ Medimos 4 tarjetas de 8 GB, y hay mucha diferencia entre ellas:
 
 La memoria decide qué IA cabe. Lo nueva que sea la tarjeta decide lo rápido que va.
 
+## Qué dicen otras pruebas
+
+Los números de arriba vienen de un solo PC. Estos vienen de los PCs de otras personas, reunidos en el [GreenCube Local AI Index](https://greencube.app/local-ai-index), para que puedas contrastar los nuestros.
+
+En la prueba compartida de llama.cpp (Llama 2 7B en 4 bits, un modelo más grande que los de arriba), la RX 6600 escribe **51 tokens por segundo** (Vulkan 51). Eso la coloca en el puesto 113 de las 185 tarjetas y chips gráficos del [Index](https://greencube.app/local-ai-index/hardware).
+
+Justo por encima: RX 7600 XT (53). Justo por debajo: RX Vega 56 (50).
+
+En la encuesta de hardware de Steam de noviembre de 2026, un 0,8% de los PCs gaming tenía la RX 6600: puesto 34 de 96 en esa lista. En julio era un 0,8%.
+
 ## El PC de la prueba
 
 El PC de un tester real, usado como lo usa siempre, no una máquina de laboratorio:

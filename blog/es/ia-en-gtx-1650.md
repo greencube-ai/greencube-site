@@ -59,6 +59,14 @@ Muy probablemente, pero aún no hemos cronometrado una imagen con esta tarjeta. 
 
 De los 8 PCs que medimos con Cube 4B (Gemma 4 E4B), este es el **número 7** en velocidad de escritura. La [GTX 1660 Super](https://blog.greencube.app/blog/es/ia-en-gtx-1660-super) escribe 37–38, un 90% más rápido. La [RX 580](https://blog.greencube.app/blog/es/ia-en-rx-580) escribe 10–11, así que este va un 90% más rápido.
 
+## Qué dicen otras pruebas
+
+Los números de arriba vienen de un solo PC. Estos vienen de los PCs de otras personas, reunidos en el [GreenCube Local AI Index](https://greencube.app/local-ai-index), para que puedas contrastar los nuestros.
+
+La prueba compartida de llama.cpp aún no tiene resultado para la GTX 1650.
+
+En la encuesta de hardware de Steam de noviembre de 2026, un 2,4% de los PCs gaming tenía la GTX 1650: puesto 9 de 96 en esa lista. En julio era un 2,6%.
+
 ## El PC de la prueba
 
 El PC de un tester real, usado como lo usa siempre, no una máquina de laboratorio:

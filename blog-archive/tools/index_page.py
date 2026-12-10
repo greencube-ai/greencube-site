@@ -1002,7 +1002,7 @@ QA = [
     ('How much VRAM do I need to run AI locally?', '#home-pcs',
      f'A 4B model takes about {ENG["e4b"]["gb"]} GB and fit every graphics card we measured from 6 GB up; on a 4 GB card it split between card and processor and fell to about 20 tokens a second. '
      f'A 12B model ({ENG["12b"]["gb"]} GB) ran on an 8 GB card. On Steam in {SH_KEYS[-1]}, the most common amounts were {_vr[0][0]} ({_vr[0][1]:.0f}% of PCs) and {_vr[1][0]} ({_vr[1][1]:.0f}%).'),
-    ('What is the smartest open AI model that runs on a home PC?', '#intelligence',
+    ('What is the smartest open-source model that runs on a home PC?', '#intelligence',
      f'On the Artificial Analysis Intelligence Index v5.0.1, {AA_V5[0][0]} scores {AA_V5[0][2]:g}, the highest of the open models that fit a home PC (read 8 December 2026). It doesn’t need a big graphics card: only 3B of its weights work on each word, and owners report about 30 tokens a second on an 8 GB card with 32 GB of RAM. '
      f'{AA_V5[1][0]} and {AA_V5[2][0]} follow at {AA_V5[1][2]:g}. <a href="https://blog.greencube.app/blog/qwen4-35b-a3b-requirements">Can your PC run Qwen4 35B-A3B?</a>'),
     ('How long does a PC take to make an AI picture?', '#pictures',
@@ -1752,6 +1752,7 @@ def shell(path, title, desc, hero, content, nav, ld=None, active='', with_picker
 {NAV_JS}
 {PICK_JS}
 <script src="/src.js" defer></script>
+<!-- Cloudflare Web Analytics (no cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "a952881922b046ed9632baede7821ad9"}}'></script><!-- End Cloudflare Web Analytics -->
 {tail_scripts}
 </body>
 </html>
@@ -1767,7 +1768,7 @@ PAGES = [
      hero_main(), _hub, _hub_nav, [DATASET, FAQ_LD], '', True),
     ('hardware', 'Local AI speed on graphics cards and laptops | Local AI Index', f'Answer speed on {N_GPU} graphics cards and chips and on {N_PCS} real home PCs, from laptops with no graphics card to gaming PCs, plus energy, pictures and what PCs people own.',
      hero_sub('Local AI on home hardware', f'Answer speed on {N_GPU} graphics cards and chips and on {N_PCS} real home PCs, energy and picture times, what fits in memory, and what PCs people own.'), _hw, _hw_nav, None, 'hardware', False),
-    ('models', 'How smart are open AI models that fit a PC? | Local AI Index', 'Intelligence Index, real-job scores and Spanish human-preference ranks for open models that fit a home PC, with downloads, memory, licences and sources.',
+    ('models', 'How smart are open-source models that fit a PC? | Local AI Index', 'Intelligence Index, real-job scores and Spanish human-preference ranks for open models that fit a home PC, with downloads, memory, licences and sources.',
      hero_sub('Open models that fit a home PC', 'How smart they are on the public scoreboards, how they do on real jobs, how much they write, how much memory they need, and the picture models.'), _md, _md_nav, None, 'models', True),
     ('long-chats', 'Can a small local AI hold a long conversation? | Local AI Index', 'What happens to long chats on a laptop with a small AI working memory, and what fixed most of the mistakes.',
      hero_sub('Can a small AI hold a long conversation?', 'Six long chats, 81 messages, on a 16 GB laptop with no graphics card and a 4,096-token working memory.'), _lc, _lc_nav, None, 'long-chats', False),

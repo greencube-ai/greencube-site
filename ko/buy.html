@@ -1512,6 +1512,7 @@
     </button>
     <noscript><a href="https://buy.stripe.com/4gMdRb3wh9BV2HUe4m3Nm02?locale=ko" style="display:block;text-align:center;margin-top:12px;text-decoration:underline">결제하러 가기</a></noscript>
     <p class="buy-status" id="buy-status" role="status" aria-live="polite"></p>
+    <p class="refund-line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span><strong>15일 환불 보장.</strong></span></p>
     
 
     <div class="trust">
@@ -1563,14 +1564,14 @@
     if (os === 'phone') {
       title.textContent = 'GreenCube는 Windows PC에서 실행됩니다.';
       sub.textContent = "Windows 10·11용 앱이며 휴대폰용이 아닙니다. 지금 구매하고 나중에 같은 이메일로 PC에서 로그인할 수 있어요.";
-      anyway.textContent = '지금 구매하고 내 PC에 설치하기 \\u2192';
+      anyway.textContent = '지금 구매하고 내 PC에 설치하기 →';
       const send = document.getElementById('os-note-send');
       send.hidden = false;
-      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/get'); });
+      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/ko/buy'); });
     } else {
       title.textContent = os === 'mac' ? 'Mac 버전 출시 예정.' : 'Linux 버전 출시 예정.';
       sub.textContent = '지금은 GreenCube가 Windows 10과 11에서만 실행됩니다.';
-      anyway.textContent = 'Windows PC가 있어요, 보여 주세요 \\u2192';
+      anyway.textContent = 'Windows PC가 있어요, 보여 주세요 →';
     }
     anyway.addEventListener('click', () => { if (window.gcMark) window.gcMark('not-windows-anyway'); order.classList.remove('not-windows'); document.getElementById('buy-btn').focus(); });
     order.classList.add('not-windows');
@@ -1895,8 +1896,10 @@
   function goCheckout() {
     status.classList.remove('error');
     status.textContent = '안전한 결제 페이지를 여는 중…';
+    if (window.gcMark) window.gcMark('click-checkout');
+    const url = checkoutUrl();
     step('checkout');
-    location.href = checkoutUrl();
+    location.href = url;
   }
 
   // Each step shows in Cloudflare Web Analytics as its own page (/get/note, /get/checkout; /buy/note, /buy/checkout),

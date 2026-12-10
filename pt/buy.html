@@ -1512,6 +1512,7 @@
     </button>
     <noscript><a href="https://buy.stripe.com/4gMdRb3wh9BV2HUe4m3Nm02?locale=pt-BR" style="display:block;text-align:center;margin-top:12px;text-decoration:underline">Ir para o pagamento</a></noscript>
     <p class="buy-status" id="buy-status" role="status" aria-live="polite"></p>
+    <p class="refund-line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span><strong>Reembolso garantido por 15 dias.</strong></span></p>
     
 
     <div class="trust">
@@ -1563,14 +1564,14 @@
     if (os === 'phone') {
       title.textContent = 'O GreenCube roda num PC com Windows.';
       sub.textContent = "É um app para Windows 10 e 11, não para celular. Você pode comprar agora e entrar no seu PC depois com o mesmo e-mail.";
-      anyway.textContent = 'Comprar agora, instalar no meu PC \\u2192';
+      anyway.textContent = 'Comprar agora, instalar no meu PC →';
       const send = document.getElementById('os-note-send');
       send.hidden = false;
-      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/get'); });
+      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/pt/buy'); });
     } else {
       title.textContent = os === 'mac' ? 'Em breve para Mac.' : 'Em breve para Linux.';
       sub.textContent = 'Por enquanto, o GreenCube só roda no Windows 10 e 11.';
-      anyway.textContent = 'Tenho um PC com Windows, me mostre \\u2192';
+      anyway.textContent = 'Tenho um PC com Windows, me mostre →';
     }
     anyway.addEventListener('click', () => { if (window.gcMark) window.gcMark('not-windows-anyway'); order.classList.remove('not-windows'); document.getElementById('buy-btn').focus(); });
     order.classList.add('not-windows');
@@ -1895,8 +1896,10 @@
   function goCheckout() {
     status.classList.remove('error');
     status.textContent = 'Abrindo o pagamento seguro…';
+    if (window.gcMark) window.gcMark('click-checkout');
+    const url = checkoutUrl();
     step('checkout');
-    location.href = checkoutUrl();
+    location.href = url;
   }
 
   // Each step shows in Cloudflare Web Analytics as its own page (/get/note, /get/checkout; /buy/note, /buy/checkout),

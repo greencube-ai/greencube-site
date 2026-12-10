@@ -125,6 +125,9 @@ def put_attr(tok, name, value):
 def put_js(tok, n, orig, value, raw=False):
     if not raw:
         q = orig[0]
+        # Convert literal \uXXXX escapes from dictionaries into real Unicode chars
+        # so arrows like \u2192 are never double-escaped into \\u2192 in built HTML.
+        value = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), value)
         value = q + value.replace('\\', '\\\\').replace(q, '\\' + q) + q
     for k, m in enumerate(STR.finditer(tok)):
         if k == n:

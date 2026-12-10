@@ -24,7 +24,7 @@ Yes. A 16 GB laptop with an Intel Core Ultra 5 125U ran a 2B model (Gemma 4 E2B)
 
 A 4B model takes about 4.2 GB and fit every graphics card we measured from 6 GB up; on a 4 GB card it split between card and processor and fell to about 20 tokens a second. A 12B model (6.4 GB) ran on an 8 GB card. On Steam in November 2026, the most common amounts were 8 GB (35% of PCs) and 12 GB (21%).
 
-### What is the smartest open AI model that runs on a home PC?
+### What is the smartest open-source model that runs on a home PC?
 
 On the Artificial Analysis Intelligence Index v5.0.1, Qwen4 35B-A3B scores 24.7, the highest of the open models that fit a home PC (read 8 December 2026). It doesn’t need a big graphics card: only 3B of its weights work on each word, and owners report about 30 tokens a second on an 8 GB card with 32 GB of RAM. Qwen3.8-27B and Inkling 2 Mini follow at 20. [Can your PC run Qwen4 35B-A3B?](https://blog.greencube.app/blog/qwen4-35b-a3b-requirements)
 

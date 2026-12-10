@@ -226,7 +226,7 @@ def try_box(lang, slug):
     lab = json.load(open(f'demo/i18n/{lang}.json', encoding='utf-8'))['ui']['label']
     # outside the <article> so the post's text styles (p, img, h3) don't touch the app window
     return (f'</article>\n<section class="post-try gd" id="try"><h2>{w["try_h"]}</h2><p>{w["try_p"]}</p>\n<div class="gd-wrap">\n{DEMO_WIN}</div>\n'
-            f'<p class="gd-label">{lab}</p>\n<link rel="stylesheet" href="/demo/app-demo.css"/><script src="/demo/app-demo.js" defer></script></section>\n<article class="after-try">')
+            f'<p class="gd-label">{lab}</p>\n<link rel="stylesheet" href="https://greencube.app/demo/app-demo.css"/><script src="https://greencube.app/demo/app-demo.js" defer></script></section>\n<article class="after-try">')
 
 COVERS = os.path.join(SRC, 'covers')
 def cover_of(lang, en_slug):
@@ -368,14 +368,24 @@ def frame(lang, key, title, byline, cover, body, tail):
             + body + tail + '<!--related-->' + ('</article>\n' if closed else '</article></div></div>\n'))
 
 def related_html(lang, key, entries, key_of):
-    """6 cards from the same topic, newest first, the ones with a cover first."""
+    """6 cards from the same topic, spreading links evenly (including no-cover posts like
+    comparison, model-requirement, and hardware pages) instead of starving them."""
     topic = topic_of(key)[0]
     same = [e for e in entries if key_of(e[0]) != key and e[0] not in NOINDEX and topic_of(key_of(e[0]))[0] == topic]
-    same.sort(key=lambda e: (cover_of(lang, key_of(e[0])) is None, e[3] and -int(e[3].replace('-', ''))))
+    same.sort(key=lambda e: (e[3] and -int(e[3].replace('-', '')), e[0]))
     if len(same) < 3: return ''
+    if len(same) <= 6:
+        picked = same
+    else:
+        # 3 newest + 3 deterministically rotated across the rest of the topic so
+        # every post (including warm pages & no-cover posts) receives real internal links.
+        tail = same[3:]
+        offset = sum((i + 1) * ord(c) for i, c in enumerate(key)) % len(tail)
+        rotated = tail[offset:] + tail[:offset]
+        picked = same[:3] + rotated[:3]
     base = WD[lang]['post']['home'].rstrip('/') + '/'
     cards = ''.join(f'<a class="rel-card" href="{base}{e[0]}">' + (cover_img(lang, key_of(e[0]), cls='rel-img', lazy=True) or '<span class="rel-img rel-none"></span>')
-                    + f'<span class="rel-t">{esc(e[1])}</span></a>' for e in same[:6])
+                    + f'<span class="rel-t">{esc(e[1])}</span></a>' for e in picked)
     return f'<section class="related"><h2>{UI.get(lang, UI["en"])[2]}</h2><div class="rel-grid">{cards}</div></section>'
 
 def bridge_top(lang, slug, body):
@@ -769,7 +779,8 @@ def list_page(lang, entries, url, path):
     feat = [e for e in entries if (lang, e[0]) in own_meta and own_meta[(lang, e[0])].get('kind') not in hidden]
     feat.sort(key=lambda e: own_meta[(lang, e[0])].get('rank', 99))
     # PC pages are reached from their test, not listed here; an old post we rewrote ("guide") stays in the library
-    rest = [e for e in entries if (lang, e[0]) not in own_meta or own_meta[(lang, e[0])].get('kind') == 'guide']
+    # Exclude NOINDEX pages from the blog hub so crawl equity flows only to indexable pages.
+    rest = [e for e in entries if e[0] not in NOINDEX and ((lang, e[0]) not in own_meta or own_meta[(lang, e[0])].get('kind') == 'guide')]
     cards = []
     for i, (s, t, d, pub, _) in enumerate(feat):
         m = own_meta[(lang, s)]

@@ -56,6 +56,14 @@ Sí. Una imagen (512×512) tardó 2:02–2:38 min con los gráficos Intel integr
 
 De los 2 PCs que medimos con Cube 2B (Gemma 4 E2B), este es el **número 1** en velocidad de escritura. El [portátil con Intel Iris Xe](https://blog.greencube.app/blog/es/ia-en-portatil-intel-iris-xe) escribe 5–7, así que este va unas 2,5 veces más rápido.
 
+## Qué dicen otras pruebas
+
+Los números de arriba vienen de un solo PC. Estos vienen de los PCs de otras personas, reunidos en el [GreenCube Local AI Index](https://greencube.app/local-ai-index), para que puedas contrastar los nuestros.
+
+La prueba compartida de llama.cpp (Llama 2 7B en 4 bits, un modelo más grande que los de arriba) registra los gráficos integrados de la familia Intel Core Ultra 100 Series en **8 tokens por segundo** (Vulkan 8): puesto 181 de 185 en el [Index](https://greencube.app/local-ai-index/hardware).
+
+Justo por encima: Ryzen 3000 Series (8).
+
 ## El PC de la prueba
 
 El PC de un tester real, usado como lo usa siempre, no una máquina de laboratorio:

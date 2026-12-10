@@ -1568,7 +1568,7 @@
       anyway.textContent = 'Buy now, set up on my PC \u2192';
       const send = document.getElementById('os-note-send');
       send.hidden = false;
-      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/get'); });
+      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/buy'); });
     } else {
       title.textContent = os === 'mac' ? 'Coming soon for Mac.' : 'Coming soon for Linux.';
       sub.textContent = 'For now, GreenCube only runs on Windows 10 and 11.';
@@ -1898,8 +1898,10 @@
   function goCheckout() {
     status.classList.remove('error');
     status.textContent = 'Opening secure checkout…';
+    if (window.gcMark) window.gcMark('click-checkout');
+    const url = checkoutUrl();
     step('checkout');
-    location.href = checkoutUrl();
+    location.href = url;
   }
 
   // Each step shows in Cloudflare Web Analytics as its own page (/get/note, /get/checkout; /buy/note, /buy/checkout),
