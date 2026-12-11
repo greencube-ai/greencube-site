@@ -1,12 +1,12 @@
-# Claude's limit every 5 hours and every week: when it resets, what to do (2026)
+# Claude usage limits (December 2026): the 5-hour and weekly limit, and when they reset
 
-> How Claude's usage limits work in November 2026: a limit every 5 hours and one every week on Free, Pro and Max, no 5-hour limit on verified Ultra. What uses it up, when it resets, and what to do when you hit it.
+> How Claude's usage limits work in December 2026: a 5-hour limit and a weekly limit on Free, Pro and Max, only the weekly one on verified Ultra, plus Fable's own weekly cap. What uses it up, when each resets, Claude Code, and what to do when you hit it.
 
 Canonical: https://blog.greencube.app/blog/claude-usage-limit  
-Published: 2026-11-06 · Updated: 2026-11-30  
+Published: 2026-11-06 · Updated: 2026-12-11  
 Author: Hector Gras
 
-- Claude has two limits: one resets every 5 hours, one every week. Free, Pro and Max have both; the $200 Ultra plan has only the weekly one once your account is verified.
+- Claude has two limits: one resets every 5 hours, one every week. Free, Pro and Max have both; the top Ultra plan has only the weekly one once your account is verified.
 - Anthropic doesn't say how many messages you get: long chats, big files and the strongest models use the limit up faster.
 - Hit it? Start a new chat, send smaller files, use a lighter model for simple questions, or wait for the reset shown in your Usage settings.
 - Hit the 5-hour or weekly limit again? An AI on your own PC has no counter, because there's no server to pay for. [GreenCube](https://greencube.app/) is one, and it works even with no internet.
@@ -20,7 +20,7 @@ Author: Hector Gras
 | **Max** | $100 a month | 5x Pro | 5x Pro, plus a separate weekly limit for the Fable model |
 | **Ultra** (was Max 20x) | $200 a month | None, for verified accounts | 10x Pro |
 
-This comes from Anthropic's [pricing page](https://claude.com/pricing) and its help pages on the [Pro](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan), [Max](https://support.claude.com/en/articles/11049741-what-is-the-max-plan) and [Ultra](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan) plans, checked on 6 November 2026. Prices are in US dollars, before tax. "1x" and "5x" are Anthropic's own terms: it describes the limits as multiples of Pro, never as a number of messages.
+This comes from Anthropic's [pricing page](https://claude.com/pricing) and its help pages on the [Pro](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan), [Max](https://support.claude.com/en/articles/11049741-what-is-the-max-plan) and [Ultra](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan) plans, checked again on 11 December 2026 (no change since November). Prices are in US dollars, before tax. "1x" and "5x" are Anthropic's own terms: it describes the limits as multiples of Pro, never as a number of messages.
 
 ### What changed recently
 
@@ -28,13 +28,29 @@ Max 20x is now called Ultra, at the same $200, and subscribers moved over automa
 
 Ultra also dropped the 5-hour limit, but only once Anthropic has verified your account. Until then, "a temporary limit applies" ([Anthropic Help Center](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)). The weekly limit stays on every plan.
 
+## There's no daily limit
+
+A lot of people search for Claude's daily limit, but there isn't one. There are two clocks: a session that lasts 5 hours from your first message, and a week that resets at a fixed time Anthropic assigns to your account. So waiting until tomorrow only helps if it's the 5-hour limit you hit. If it's the weekly one, the wait is until your weekly reset, whatever day that is.
+
+The 5-hour session starts with your first message, not on the hour. Send something at 9:40 and the window runs to 14:40, however much you use in between.
+
+## How many 5-hour sessions fit in a week?
+
+Anthropic doesn't give a number, and it doesn't describe either limit in messages. What it does make clear is that the weekly limit sits on top of the 5-hour one: the 5-hour window keeps resetting, but the week can still run out. If you work in Claude for hours every day, the weekly limit is likely to be the one you meet.
+
+Max and Ultra also have a separate weekly limit for the Fable model, Anthropic's strongest. You can run out of Fable for the week and still have plenty left on the other models, so switching model is often the fastest way to keep going.
+
+## Claude Code and the limit
+
+Claude Code doesn't get its own allowance. It shares one limit with the Claude app and Claude Desktop, so a long coding session on Monday can use up the week you were saving for chat. Coding with the top model and high effort uses the limit fastest, because every step re-reads your files and the conversation so far.
+
+On paid plans you can turn on usage credits to keep going after the weekly limit, including Fable's weekly limit on Ultra. They're billed at API rates, so a heavy coding day can cost more than you expect.
+
 ## What uses up your limit faster
 
 Anthropic's help page lists what counts: "the length and complexity of your conversations, the features you use, which Claude model you're chatting with, and the effort level you've selected" ([Anthropic Help Center](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits)).
 
 Long chats are the big one. Every new message is read together with the conversation before it, and long conversations that trigger Claude's automatic context management "consume more of your usage limit", in Anthropic's words. Big files work the same way: the longer the file you attach, the fewer messages you get. The strongest model and high effort settings also use more per message.
-
-Then there's Claude Code. It shares one limit with the Claude app and Claude Desktop, so a long coding session can use up the week you were saving for chat.
 
 ## When it resets
 
@@ -69,7 +85,7 @@ That's what [GreenCube](https://greencube.app/) does. You download it once, and 
 
 To be clear, for a hard bug in a big codebase or a long piece of careful reasoning, Claude is the stronger tool, and a small model on a laptop won't replace it. Where a local AI helps is the everyday volume that eats your limit: summarising notes, rewording, quick questions, quizzing yourself on a PDF. Move that to your PC and keep Claude's limit for the work that needs it.
 
-Not sure your PC can run one? [Check it here](https://blog.greencube.app/blog/can-my-pc-run-ai). For the other big chat app, see [ChatGPT's free limits](https://blog.greencube.app/blog/chatgpt-free-limits), and for every option with no limits at all, [unlimited AI, compared](https://blog.greencube.app/blog/unlimited-ai).
+Not sure your PC can run one? [Check it here](https://blog.greencube.app/blog/can-my-pc-run-ai). For the other big chat apps, see [ChatGPT's free limits](https://blog.greencube.app/blog/chatgpt-free-limits), [Gemini's](https://blog.greencube.app/blog/gemini-free-limits) and [Copilot's](https://blog.greencube.app/blog/copilot-free-limits), and for every option with no limits at all, [unlimited AI, compared](https://blog.greencube.app/blog/unlimited-ai).
 
 ## FAQ
 
@@ -88,6 +104,14 @@ Yes. Anthropic says claude.ai, Claude Code and Claude Desktop all count towards 
 ### What is Claude Ultra?
 
 The new name for the Max 20x plan: $200 a month, 10 times Pro's weekly usage and no five-hour limit for verified accounts. Max (the old Max 5x) is still $100 a month with both limits.
+
+### Does Claude have a daily limit?
+
+No. Claude's limits are a 5-hour session limit and a weekly limit, not a daily one. If you hit the weekly limit on a Tuesday, waiting until Wednesday won't help: it resets at the weekly time shown in Settings > Usage.
+
+### How many 5-hour sessions do I get per week?
+
+Anthropic doesn't say. The weekly limit sits on top of the 5-hour one: the 5-hour window keeps resetting, but the week can still run out. If you use Claude for hours every day, you'll likely meet the weekly limit first.
 
 ### Is there an AI with no usage limit at all?
 

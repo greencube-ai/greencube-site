@@ -1,9 +1,9 @@
-# ¿ChatGPT sin internet? No funciona, pero esta IA sí (2026)
+# ¿ChatGPT funciona sin internet? No. Qué IA sí funciona sin conexión (diciembre 2026)
 
-> ChatGPT necesita internet. Así puedes tener una IA que funciona con el Wi-Fi apagado: gpt-oss-20b, el modelo abierto de OpenAI, o una app de IA local. Qué necesita tu PC y velocidades medidas.
+> ChatGPT, su app del móvil y su app de escritorio para Windows necesitan internet, y no hay instalador sin conexión. Qué sí funciona con el wifi apagado: los modelos gpt-oss de OpenAI o una app de IA local, qué necesita tu PC y velocidades medidas.
 
 Canonical: https://blog.greencube.app/blog/es/chatgpt-sin-internet  
-Published: 2026-10-23 · Updated: 2026-11-30  
+Published: 2026-10-23 · Updated: 2026-12-11  
 Author: Hector Gras
 
 - ChatGPT no funciona sin internet: cada mensaje va a los servidores de OpenAI.
@@ -15,6 +15,12 @@ Author: Hector Gras
 
 Las apps de ChatGPT son una ventana a los servidores de OpenAI, no una copia de la IA. El modelo es demasiado grande para un portátil, así que sin conexión no hay nada que te conteste. Las apps de las tiendas con "ChatGPT sin internet" en el nombre no son de OpenAI: si alguna funciona sin conexión, usa otro modelo más pequeño.
 
+## ¿Y la app de escritorio de ChatGPT?
+
+Tampoco funciona sin conexión, y aquí es donde más gente se confunde. Desde julio de 2026 la app de ChatGPT para Windows junta Chat, Work y Codex en una sola ventana, en todos los planes, también el gratuito, y parece un programa instalado en tu PC. Pero no es la IA en sí: cada mensaje sigue yendo a los servidores de OpenAI. La [página de ayuda de la app de Windows](https://help.openai.com/en/articles/9982051-using-the-chatgpt-windows-app) dice qué necesita (Windows 10 o posterior) y no menciona ningún modo sin conexión. La app de Mac y las del móvil funcionan igual.
+
+Lo mismo pasa con las descargas de "ChatGPT offline" o "ChatGPT sin conexión" que encuentras por internet. OpenAI no hace ninguna, y los instaladores falsos de apps de IA conocidas son una forma habitual de colar malware ([Kaspersky](https://www.kaspersky.com/blog/trojans-disguised-as-deepseek-grok-clients/53116/) los encontró de DeepSeek y de Grok). Si una descarga promete ChatGPT sin internet, o usa otro modelo o no es lo que dice.
+
 ## Tus opciones para usar IA sin internet
 
 ### GreenCube
@@ -23,11 +29,23 @@ Las apps de ChatGPT son una ventana a los servidores de OpenAI, no una copia de 
 
 ### Apps de IA local gratuitas
 
-**LM Studio**, **Jan**, **Ollama** y **[GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives)** son gratis. Eliges un modelo, lo descargas y chateas sin conexión. Están muy bien si te gusta probar modelos; cuenta con leer un poco antes. Hay una lista más larga en [12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+**LM Studio**, **Jan**, **Ollama** y **[GPT4All](https://blog.greencube.app/blog/es/alternativas-a-gpt4all)** son gratis. Eliges un modelo, lo descargas y chateas sin conexión. Están muy bien si te gusta probar modelos; cuenta con leer un poco antes. Hay una lista más larga en [12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet).
 
 ### El modelo abierto de OpenAI, gpt-oss-20b
 
-gpt-oss-20b, de OpenAI, se puede descargar y usar con [Ollama o LM Studio](https://blog.greencube.app/blog/ollama-vs-lm-studio) en un ordenador con unos 16 GB de memoria ([anuncio de OpenAI](https://openai.com/index/introducing-gpt-oss/)). Lo hace OpenAI, pero no es ChatGPT, y todavía no lo hemos cronometrado en nuestros PCs.
+Es lo más parecido a un "ChatGPT sin conexión" que hace OpenAI. En agosto de 2025 publicó dos modelos de pesos abiertos, gpt-oss-20b y gpt-oss-120b, con licencia Apache 2.0 ([anuncio de OpenAI](https://openai.com/index/introducing-gpt-oss/)). El de 20b funciona en un ordenador con unos 16 GB de memoria con [Ollama o LM Studio](https://blog.greencube.app/blog/es/ollama-vs-lm-studio); el de 120b necesita una tarjeta gráfica de 80 GB, que ningún PC normal tiene.
+
+Los hace OpenAI, pero no son ChatGPT: no conocen tu cuenta ni tus chats de ChatGPT, y son más pequeños que los modelos que hay detrás de ChatGPT. Todavía no hemos cronometrado gpt-oss-20b en nuestros PCs.
+
+### Cuál te va mejor
+
+|  | GreenCube | LM Studio, Jan, Ollama | gpt-oss-20b (en una de esas apps) |
+| --- | --- | --- | --- |
+| Instalación | La instalas y elige el modelo para tu PC | Eliges y descargas tú un modelo | Una descarga del modelo; necesita unos 16 GB de memoria |
+| Además de chatear | Presentaciones, tarjetas, tests, imágenes, tus PDF y fotos | Chat y documentos; más con complementos | Chat |
+| Funciona con el wifi apagado | Sí, tras la primera descarga | Sí, tras descargar el modelo | Sí |
+| Ordenadores | Windows | Windows, Mac, Linux | Windows, Mac, Linux |
+| Precio | 19,99 € una vez | Gratis | Gratis |
 
 ## ¿Funcionará en tu ordenador?
 
@@ -39,7 +57,7 @@ La velocidad a la que escribe [GreenCube](https://greencube.app/es/) en 10 PCs r
 | Portátil de 16 GB, sin tarjeta gráfica | **14–18** tokens/s | más rápido de lo que lees |
 | PC gaming con tarjeta de 6 GB o más | **37–76** tokens/s en la mayoría de tarjetas | muchas veces más rápido de lo que lees |
 
-Comprueba tu tarjeta gráfica exacta con [¿Puede mi PC ejecutar IA?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
+Comprueba tu tarjeta gráfica exacta con [¿Puede mi PC ejecutar IA?](https://blog.greencube.app/blog/es/ia-en-mi-pc#checker)
 
 ## ¿Qué pierdes frente a ChatGPT?
 
@@ -60,6 +78,14 @@ Mucha gente usa las dos: ChatGPT cuando tiene conexión, y una IA sin internet e
 ### ¿ChatGPT funciona sin internet?
 
 No. ChatGPT funciona en los servidores de OpenAI, así que la web, la app del móvil y las apps de escritorio para Windows y Mac necesitan conexión. OpenAI no ofrece modo sin conexión ni instalador offline.
+
+### ¿La app de escritorio de ChatGPT funciona sin conexión?
+
+No. La app de ChatGPT para Windows (Chat, Work y Codex) y la de Mac envían cada mensaje a los servidores de OpenAI. La página de ayuda de OpenAI sobre la app de Windows no menciona ningún modo sin conexión, así que sin internet no puede contestar.
+
+### ¿Existe un instalador de ChatGPT sin conexión?
+
+No. OpenAI no ofrece ninguno. Las descargas que se anuncian como 'ChatGPT offline' son de otras personas, y los instaladores falsos de apps de IA conocidas son una forma habitual de colar malware, así que no los ejecutes.
 
 ### ¿Hay una versión oficial de ChatGPT sin internet?
 
