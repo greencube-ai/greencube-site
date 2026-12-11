@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Modelos de Ollama (diciembre 2026): cuál usar en tu PC | Blog de GreenCube</title>
+  <meta name="description" content="Los modelos de Ollama más usados ahora, cuánto ocupan y cuál cabe en un PC con 8 o 16 GB de RAM o una gráfica de 6 a 24 GB. Y las etiquetas que ni siquiera funcionan en tu PC." />
+  <meta name="theme-color" content="#F5F1E8" />
+  <meta property="og:title" content="Modelos de Ollama (diciembre 2026): cuál usar en tu PC | Blog de GreenCube" />
+  <meta property="og:description" content="Los modelos de Ollama más usados ahora, cuánto ocupan y cuál cabe en un PC con 8 o 16 GB de RAM o una gráfica de 6 a 24 GB. Y las etiquetas que ni siquiera funcionan en tu PC." />
+  <meta property="og:url" content="https://blog.greencube.app/blog/es/modelos-ollama" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://greencube.app/og.jpg?v=2" />
+  <meta property="og:site_name" content="GreenCube" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://greencube.app/og.jpg?v=2" />
+  <link rel="canonical" href="https://blog.greencube.app/blog/es/modelos-ollama" />
+  <link rel="alternate" hreflang="en" href="https://blog.greencube.app/blog/ollama-models" />
+  <link rel="alternate" hreflang="es" href="https://blog.greencube.app/blog/es/modelos-ollama" />
+  <link rel="alternate" hreflang="x-default" href="https://blog.greencube.app/blog/ollama-models" />
+  <link rel="alternate" type="text/markdown" href="https://blog.greencube.app/blog/es/modelos-ollama.md" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/blog/blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Modelos de Ollama (diciembre 2026): cuál usar en tu PC", "description": "Los modelos de Ollama más usados ahora, cuánto ocupan y cuál cabe en un PC con 8 o 16 GB de RAM o una gráfica de 6 a 24 GB. Y las etiquetas que ni siquiera funcionan en tu PC.", "image": "https://greencube.app/og.jpg?v=2", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "es", "mainEntityOfPage": "https://blog.greencube.app/blog/es/modelos-ollama", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/es/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el mejor modelo de Ollama?", "acceptedAnswer": {"@type": "Answer", "text": "El más grande que quepa en la memoria de tu tarjeta gráfica con unos 1,5 GB de margen. En una gráfica de 8 GB, un modelo de tipo 8B como qwen3:8b (5,2 GB); en una de 12 GB, uno de 12B a 14B como gemma4:12b; en una de 24 GB, uno de 26B a 31B como gemma4:26b."}}, {"@type": "Question", "name": "¿Qué modelo de Ollama para 8 GB de RAM?", "acceptedAnswer": {"@type": "Answer", "text": "Uno pequeño de unos 2 a 3 GB, como llama3.2 (2,0 GB) o qwen3:4b (2,5 GB). Sin tarjeta gráfica funciona con el procesador, así que cuanto más pequeño, más rápido. Cierra antes las demás aplicaciones."}}, {"@type": "Question", "name": "¿Qué modelo de Ollama para 16 GB de RAM?", "acceptedAnswer": {"@type": "Answer", "text": "Un modelo de 4B a 8B, de unos 2,5 a 5 GB, va bien, como qwen3:4b o qwen3:8b. Ollama dice que gpt-oss:20b (14 GB) funciona en equipos con solo 16 GB de memoria, pero sin tarjeta gráfica irá lento."}}, {"@type": "Question", "name": "¿Qué modelo de Ollama es mejor para programar?", "acceptedAnswer": {"@type": "Answer", "text": "En una gráfica de 24 GB, qwen3-coder:30b (19 GB) está hecho para código. En gráficas más pequeñas, un modelo general con herramientas, como qwen3:8b o gemma4:12b, resuelve las dudas de código del día a día."}}, {"@type": "Question", "name": "¿Los modelos cloud de Ollama funcionan en mi PC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las etiquetas que terminan en -cloud, como gpt-oss:20b-cloud o gemma4:31b-cloud, funcionan en los servidores de Ollama. Tus mensajes salen de tu PC y no funcionan sin internet."}}, {"@type": "Question", "name": "¿Hay una forma más fácil que elegir un modelo de Ollama?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. GreenCube elige solo un modelo que cabe en tu PC y lo deja listo, así que no tienes que elegir etiquetas ni tamaños. También puede usar los modelos que ya descargaste con Ollama. Cuesta 19,99 euros una sola vez, en Windows, mientras que Ollama es gratis."}}]}</script>
+</head>
+<body>
+
+<header>
+  <a href="https://greencube.app/es/" class="brand" aria-label="GreenCube home"><span class="mark" aria-hidden="true"></span><span>GreenCube</span></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="https://greencube.app/es/ai-environmental-impact">La IA y el planeta</a>
+    <a href="https://greencube.app/es/your-data">Tus datos</a>
+    <a href="https://greencube.app/es/mission">Nuestra misión</a>
+    <a href="https://greencube.app/local-ai-index">Local AI Index</a>
+    <a href="/blog/es" class="on">Blog</a>
+  </nav>
+  <div class="head-right"><details class="lang-pick"><summary class="lang" aria-label="Language">ES</summary><div class="lang-list"><a href="/blog/ollama-models" hreflang="en" lang="en">English</a><a href="/blog/es/modelos-ollama" hreflang="es" lang="es" aria-current="true">Español</a></div></details><a href="https://greencube.app/es/buy" class="nav-cta">Consigue GreenCube</a></div>
+</header>
+
+<main>
+<div class="post-head no-cover"><div class="ph-in"><div class="ph-text"><p class="crumbs"><a href="/blog/es">Blog de GreenCube</a><span aria-hidden="true">&rsaquo;</span><a href="/blog/es#t-pc">Tu PC</a></p>
+<h1>Modelos de Ollama (diciembre 2026): cuál usar en tu PC</h1>
+<p class="byline"><img class="av" src="/blog/author/hector.webp" alt="Hector Gras" width="32" height="32"/><span>Por <a href="/blog/es/hector-gras">Hector Gras</a> &middot; 11 de diciembre de 2026</span></p></div></div></div>
+<div class="post-grid"><aside class="post-side"><nav class="toc" aria-label="Contenido"><p class="toc-h">Contenido</p><ol><li><a href="#los-modelos-de-ollama-más-usados-ahora">Los modelos de Ollama más usados ahora</a></li><li><a href="#qué-modelo-de-ollama-cabe-en-tu-pc">Qué modelo de Ollama cabe en tu PC</a></li><li><a href="#qué-modelo-de-ollama-para-cada-cosa">Qué modelo de Ollama para cada cosa</a></li><li><a href="#etiquetas-que-no-funcionan-en-tu-pc">Etiquetas que no funcionan en tu PC</a></li><li><a href="#cómo-usar-un-modelo-de-ollama">Cómo usar un modelo de Ollama</a></li><li><a href="#si-prefieres-no-elegir">Si prefieres no elegir</a></li><li><a href="#preguntas">Preguntas</a></li></ol></nav><div class="side-card"><img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/><b>Un asistente personal de IA que hace las cosas por ti</b><p>GreenCube escribe tus emails, ordena tus archivos, mira tus reservas y crea imágenes, presentaciones y fichas, en tu propio PC. Privado, y funciona sin internet. 19,99&nbsp;&euro; (19,99&nbsp;US$), un solo pago.</p><a class="cta" href="#try">Pruébalo aquí <span aria-hidden="true">&rarr;</span></a></div></aside><div class="post-main">
+<article>
+<div class="answer kp"><p class="tk-h">Puntos clave</p><ul>
+<li>Elige el modelo de Ollama más grande cuya descarga quepa en la memoria de tu tarjeta gráfica con unos 1,5 GB de margen. Sin tarjeta gráfica tiene que caber en tu RAM, y cuanto más pequeño, más rápido.</li>
+<li>En la mayoría de PCs eso es un modelo de 4B a 8B (2,5 a 5 GB), uno de 12B a 14B con una gráfica de 12 GB, y de 26B a 31B con una de 24 GB.</li>
+<li>Las etiquetas que terminan en -cloud no funcionan en tu PC: funcionan en los servidores de Ollama.</li>
+<li>¿No quieres comparar etiquetas y gigas? <a class="gc-try" href="https://greencube.app/es/">GreenCube</a> elige solo un modelo que cabe en tu PC, y puede usar los que ya descargaste con Ollama.</li>
+</ul></div>
+
+<p>Todos los nombres, tamaños y descargas de los modelos salen de la <a href="https://ollama.com/library" rel="noopener">biblioteca de Ollama</a>, consultada el 11 de diciembre de 2026. Los tamaños son lo que descargas, y lo que tiene que caber en memoria.</p>
+
+<h2 id="los-modelos-de-ollama-más-usados-ahora">Los modelos de Ollama más usados ahora</h2>
+<p>Son los primeros de la biblioteca de Ollama ordenada por popularidad. Varios son clásicos de hace tiempo; entre los más nuevos están Gemma 4, Qwen 3.5 y Qwen 4.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Modelo</th><th>Tamaños que puedes descargar</th><th>Para qué sirve</th><th>Descargas</th></tr></thead>
+<tbody>
+<tr><td>llama3.1</td><td>8b 4,9 GB, 70b 43 GB, 405b 243 GB</td><td>Chat general, herramientas</td><td>121,8 M</td></tr>
+<tr><td>deepseek-r1</td><td>1.5b 1,1 GB, 7b 4,7 GB, 8b 5,2 GB, 14b 9,0 GB, 32b 20 GB, 70b 43 GB</td><td>Razonar paso a paso</td><td>95,9 M</td></tr>
+<tr><td>llama3.2</td><td>1b 1,3 GB, 3b 2,0 GB</td><td>Pequeño, PCs antiguos</td><td>89,5 M</td></tr>
+<tr><td>qwen2.5</td><td>de 0.5b 398 MB a 72b 47 GB</td><td>Chat general, herramientas</td><td>49,9 M</td></tr>
+<tr><td>qwen3</td><td>0.6b 523 MB, 4b 2,5 GB, 8b 5,2 GB, 14b 9,3 GB, 30b 19 GB, 32b 20 GB</td><td>Chat, razonar, herramientas</td><td>46,7 M</td></tr>
+<tr><td>gemma3</td><td>1b 806 MB, 4b 3,4 GB, 12b 8,2 GB, 27b 17 GB</td><td>Chat, lee imágenes</td><td>42,5 M</td></tr>
+<tr><td>mistral</td><td>7b 4,4 GB</td><td>Chat general, herramientas</td><td>34,5 M</td></tr>
+<tr><td>gemma4</td><td>e2b 4,6&ndash;7,5 GB, e4b 6,6&ndash;9,5 GB, 12b 7,7&ndash;8,0 GB, 26b 16&ndash;19 GB, 31b 19&ndash;20 GB</td><td>Chat, imágenes, razonar, herramientas</td><td>31 M</td></tr>
+<tr><td>qwen3.5</td><td>de 0.8b 1,2 GB a 122b 81 GB; 9b 6,6&ndash;7,6 GB</td><td>Chat, imágenes, razonar, herramientas</td><td>29,2 M</td></tr>
+<tr><td>gpt-oss</td><td>20b 14 GB, 120b 65 GB</td><td>Razonar, herramientas (el modelo de pesos abiertos de OpenAI)</td><td>16,5 M</td></tr>
+</tbody>
+</table></div>
+<p>Hay dos más que verás. nomic-embed-text (274 MB, 100,7 M descargas) no es un modelo para chatear: convierte texto en números para que una aplicación busque en tus documentos. Y qwen4, el lanzamiento grande más reciente, viene como un modelo de 35B de unos 36&ndash;37 GB, demasiado para una sola tarjeta gráfica de gaming; en <a href="/blog/es/requisitos-qwen4-35b-a3b">requisitos de Qwen 4 35B</a> explicamos qué necesita.</p>
+
+<h2 id="qué-modelo-de-ollama-cabe-en-tu-pc">Qué modelo de Ollama cabe en tu PC</h2>
+<p>La regla de nuestras propias pruebas de velocidad: la descarga más unos 1,5 GB para la conversación tiene que caber en la memoria de tu tarjeta gráfica. Si parte del modelo se va a la RAM normal, sigue funcionando, pero mucho más lento. El porqué y las velocidades que medimos están en <a href="/blog/es/mejor-modelo-ia-local">el mejor modelo de IA local para tu PC</a>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tu PC</th><th>Tamaño de descarga que cabe</th><th>Modelos de Ollama para probar</th></tr></thead>
+<tbody>
+<tr><td>8 GB de RAM, sin tarjeta gráfica</td><td>Unos 1&ndash;3 GB</td><td>llama3.2 (2,0 GB), qwen3:4b (2,5 GB), gemma3:1b (806 MB) en PCs antiguos</td></tr>
+<tr><td>16 GB de RAM, sin tarjeta gráfica</td><td>Unos 2,5&ndash;5 GB para que vaya fluido</td><td>qwen3:4b, qwen3:8b (5,2 GB), deepseek-r1:8b (5,2 GB)</td></tr>
+<tr><td>Gráfica de 6 GB</td><td>Unos 4,5 GB</td><td>qwen3:4b, llama3.2, mistral (4,4 GB, justo)</td></tr>
+<tr><td>Gráfica de 8 GB</td><td>Unos 6,5 GB</td><td>qwen3:8b, deepseek-r1:8b, llama3.1 (4,9 GB), gemma4:e2b (la versión de 4,6 GB)</td></tr>
+<tr><td>Gráfica de 12 GB</td><td>Unos 10,5 GB</td><td>gemma4:12b (7,7&ndash;8,0 GB), qwen3:14b (9,3 GB), phi4 (9,1 GB), deepseek-r1:14b (9,0 GB)</td></tr>
+<tr><td>Gráfica de 16 GB</td><td>Unos 14,5 GB</td><td>gpt-oss:20b (14 GB, justo), gemma4:12b con sitio para chats largos</td></tr>
+<tr><td>Gráfica de 24 GB</td><td>Unos 22 GB</td><td>gemma4:26b (16&ndash;19 GB), gemma4:31b (19&ndash;20 GB), qwen3-coder:30b (19 GB), qwen3:30b (19 GB)</td></tr>
+</tbody>
+</table></div>
+<p>¿No sabes cuánta memoria tiene tu gráfica? Escríbela en <a href="/blog/es/ia-en-mi-pc#checker">nuestro comprobador "¿Puede mi PC con la IA?"</a>, o lee <a href="/blog/es/cuanta-vram-para-ia">cuánta VRAM necesitas para la IA</a>.</p>
+<p>Ollama da un dato de hardware que conviene saber: en su página de gpt-oss dice que el modelo 20b funciona en equipos con solo 16 GB de memoria, y que el 120b cabe en una sola tarjeta gráfica de 80 GB.</p>
+
+<h2 id="qué-modelo-de-ollama-para-cada-cosa">Qué modelo de Ollama para cada cosa</h2>
+<ul>
+<li><strong>Chatear y escribir:</strong> qwen3:8b o gemma4:12b, según tu gráfica.</li>
+<li><strong>Leer imágenes y capturas de pantalla:</strong> gemma4, gemma3 o qwen3.5. La biblioteca los marca con "vision".</li>
+<li><strong>Programar:</strong> qwen3-coder:30b en una gráfica de 24 GB. El qwen3-coder grande (480b, 290 GB) necesita al menos 250 GB de memoria, según la propia página de Ollama.</li>
+<li><strong>Resolver un problema paso a paso:</strong> deepseek-r1, qwen3 o gpt-oss, marcados como "thinking".</li>
+<li><strong>Buscar en tus propios documentos:</strong> nomic-embed-text, junto a un modelo de chat, en una aplicación que lo admita.</li>
+</ul>
+
+<h2 id="etiquetas-que-no-funcionan-en-tu-pc">Etiquetas que no funcionan en tu PC</h2>
+<p>Algunas etiquetas de la biblioteca terminan en <code>-cloud</code>, como <code>gpt-oss:20b-cloud</code> o <code>gemma4:31b-cloud</code>. Esas funcionan en los servidores de Ollama, no en tu ordenador: tus mensajes salen de tu PC y dejan de funcionar sin internet. La página de búsqueda "popular" de Ollama pone ahora muchos modelos en la nube arriba del todo, como deepseek-v4.1-flash: su única descarga local ocupa 511 GB, así que en la práctica se usa con la etiqueta cloud. Si elegiste Ollama por privacidad, quédate con las etiquetas que tienen un tamaño en gigas.</p>
+
+<h2 id="cómo-usar-un-modelo-de-ollama">Cómo usar un modelo de Ollama</h2>
+<p>Con Ollama instalado, abre una terminal y escribe <code>ollama run</code> seguido del modelo y la etiqueta, por ejemplo <code>ollama run qwen3:8b</code>. La primera vez descarga el modelo y luego abre un chat. <code>ollama list</code> muestra lo que has descargado, y <code>ollama rm</code> con un nombre borra uno para liberar espacio. Si prefieres hacer clic en vez de escribir, <a href="/blog/es/ollama-vs-lm-studio">LM Studio es la alternativa con ventanas</a>.</p>
+
+<h2 id="si-prefieres-no-elegir">Si prefieres no elegir</h2>
+<p>Ollama es gratis, de código abierto y muy bueno si te gusta elegir modelos. Si solo quieres un asistente privado que funcione, <a class="gc-try" href="https://greencube.app/es/">GreenCube</a> elige por ti: mira tu PC, descarga un modelo que cabe y lo deja listo, y también puede usar los modelos que ya descargaste con Ollama, LM Studio, Jan o GPT4All. Funciona en Windows, sin internet, y cuesta 19,99 euros una sola vez. La comparación completa está en <a href="/blog/es/ollama-vs-greencube">Ollama vs GreenCube</a>.</p>
+<h2 id="preguntas">Preguntas</h2>
+<div class="faq">
+<details><summary>¿Cuál es el mejor modelo de Ollama?</summary><p>El más grande que quepa en la memoria de tu tarjeta gráfica con unos 1,5 GB de margen. En una gráfica de 8 GB, un modelo de tipo 8B como qwen3:8b (5,2 GB); en una de 12 GB, uno de 12B a 14B como gemma4:12b; en una de 24 GB, uno de 26B a 31B como gemma4:26b.</p></details>
+<details><summary>¿Qué modelo de Ollama para 8 GB de RAM?</summary><p>Uno pequeño de unos 2 a 3 GB, como llama3.2 (2,0 GB) o qwen3:4b (2,5 GB). Sin tarjeta gráfica funciona con el procesador, así que cuanto más pequeño, más rápido. Cierra antes las demás aplicaciones.</p></details>
+<details><summary>¿Qué modelo de Ollama para 16 GB de RAM?</summary><p>Un modelo de 4B a 8B, de unos 2,5 a 5 GB, va bien, como qwen3:4b o qwen3:8b. Ollama dice que gpt-oss:20b (14 GB) funciona en equipos con solo 16 GB de memoria, pero sin tarjeta gráfica irá lento.</p></details>
+<details><summary>¿Qué modelo de Ollama es mejor para programar?</summary><p>En una gráfica de 24 GB, qwen3-coder:30b (19 GB) está hecho para código. En gráficas más pequeñas, un modelo general con herramientas, como qwen3:8b o gemma4:12b, resuelve las dudas de código del día a día.</p></details>
+<details><summary>¿Los modelos cloud de Ollama funcionan en mi PC?</summary><p>No. Las etiquetas que terminan en -cloud, como gpt-oss:20b-cloud o gemma4:31b-cloud, funcionan en los servidores de Ollama. Tus mensajes salen de tu PC y no funcionan sin internet.</p></details>
+<details><summary>¿Hay una forma más fácil que elegir un modelo de Ollama?</summary><p>Sí. GreenCube elige solo un modelo que cabe en tu PC y lo deja listo, así que no tienes que elegir etiquetas ni tamaños. También puede usar los modelos que ya descargaste con Ollama. Cuesta 19,99 euros una sola vez, en Windows, mientras que Ollama es gratis.</p></details>
+</div>
+</article></div></div>
+<section class="post-try gd" id="try"><h2>Explora GreenCube aquí mismo</h2><p>Esta es la ventana de la propia app. Envía una de las peticiones, abre lo que crea y cámbialo chateando, o haz una imagen en Imágenes.</p>
+<div class="gd-wrap">
+  <div class="gd-win" id="gd">
+    <aside class="gd-side">
+      <div class="gd-logo"><i></i>GreenCube</div>
+      
+      <button type="button" class="gd-new" data-tab="chat">+ New chat</button>
+      <div class="gd-nav">Search chats</div><button type="button" class="gd-nav" data-tab="images">Images</button><button type="button" class="gd-nav" data-tab="artifacts">Artifacts <span class="gd-count">0</span></button>
+      <div class="gd-rec">Recents</div>
+      <div class="gd-recents"><div class="gd-r">Photosynthesis explained</div><div class="gd-r">Email to my landlord</div><div class="gd-r">Spanish verbs quiz</div><div class="gd-r">Trip plan for Lisbon</div></div>
+      <div class="gd-nav" style="margin-top:auto">Settings</div>
+    </aside>
+    <div class="gd-main">
+      <div class="gd-chat" aria-live="polite">
+        <div class="gd-hello"><h3>Good evening.</h3><p>What do you want to make?</p></div>
+      </div>
+      <div class="gd-chips" role="group" aria-label="Example prompts">
+        <button type="button" data-job="slides">Slides</button><button type="button" data-job="quiz">Quiz</button><button type="button" data-job="cards">Flashcards</button>
+      </div>
+      <div class="gd-compose">
+        <div class="gd-input ph" role="button" tabindex="0" aria-label="Send this example prompt">Message GreenCube&hellip;</div>
+        <div class="gd-bar"><span class="gd-plus" aria-hidden="true">+</span><span class="gd-eng">Cube 2B</span><button class="gd-send" type="button" aria-label="Send">&uarr;</button></div>
+      </div>
+      <div class="gd-foot">On your computer &middot; Cube 2B</div>
+      <div class="gd-view gd-arts" hidden></div>
+      <div class="gd-view gd-imgs" hidden></div>
+      <div class="gd-panel" aria-label="Open card">
+        <div class="gd-ph"><div><small>Slides</small><b>Causes of World War I</b></div>
+          <div class="acts"><button type="button" class="gd-style">Style</button><button type="button" class="gd-save">Save as PowerPoint</button><button type="button" class="x" aria-label="Close">&times;</button></div></div>
+        <div class="gd-styles" role="group" aria-label="Slide styles"></div>
+        <div class="gd-pb"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="gd-label">Respuestas de ejemplo para que te hagas una idea; aquí no funciona ninguna IA. En la app, Cube 2B escribe las suyas en tu PC, sin conexión.</p>
+<link rel="stylesheet" href="https://greencube.app/demo/app-demo.css"/><script src="https://greencube.app/demo/app-demo.js" defer></script></section>
+<article class="after-try">
+<div class="cta-box bridge" data-group="compare"><h3>Una IA que es tuya, y se instala sola</h3><ul class="bridge-tiles"><li class="t-sage"><span class="bt-art" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"> <rect x="24" y="16" width="56" height="38" rx="6" fill="#F3D461"/> <rect x="16" y="26" width="56" height="38" rx="6" fill="#FFFDF8"/> <path d="M26 38h22" stroke-width="4"/><path d="M26 47h34" stroke="#8A6B1C" stroke-width="3" opacity=".55"/> <path d="M26 55h26" stroke="#8A6B1C" stroke-width="3" opacity=".55"/> <path d="M44 64v12M34 80h20"/> </svg></span><span class="bt-name">Presentaciones</span></li><li class="t-tangerine"><span class="bt-art" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"> <rect x="12" y="16" width="72" height="60" rx="8" fill="#FDF3E2"/> <circle cx="62" cy="34" r="8" fill="#FAE289"/> <path d="M12 62c14-10 26-12 38-4s22 6 34-2v12a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="#8EA674"/> <path d="M12 52c10-6 20-7 30-2" stroke="#6A8050" stroke-width="2" opacity=".5"/> <path d="M26 84l6-8M70 84l-6-8" /> </svg></span><span class="bt-name">Imágenes</span></li><li class="t-wisteria"><span class="bt-art" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"> <rect x="34" y="10" width="28" height="18" rx="4" fill="#FAE289"/> <path d="M48 28v6M26 34h44M26 34v8M70 34v8"/> <rect x="12" y="42" width="28" height="18" rx="4" fill="#8EA674"/> <rect x="56" y="42" width="28" height="18" rx="4" fill="#FA9F75"/> <path d="M26 60v6l12 6M70 60v6l-12 6"/> <circle cx="48" cy="78" r="10" fill="#8EABE1"/> <circle cx="48" cy="78" r="3.5" fill="#1A1A1A" stroke="none"/> </svg></span><span class="bt-name">Diagramas</span></li><li class="t-jasmine"><span class="bt-art" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"> <rect x="12" y="20" width="72" height="54" rx="7" fill="#FFFDF8"/> <path d="M12 32h72"/><circle cx="20" cy="26" r="1.6" fill="#1A1A1A"/><circle cx="26" cy="26" r="1.6" fill="#1A1A1A"/> <rect x="21" y="40" width="26" height="24" rx="4" fill="#FA9F75"/> <path d="M54 43h20" stroke-width="4"/><path d="M54 52h16M54 59h12" stroke="#A8492A" stroke-width="3" opacity=".55"/> </svg></span><span class="bt-name">Páginas web</span></li></ul><p>GreenCube elige e instala la IA que le va a tu PC, y luego escribe, hace presentaciones y dibuja diagramas, todo en una sola app. 19,99&nbsp;&euro; (19,99&nbsp;US$), un solo pago, con reembolso en 15 días.</p><p class="bridge-btns"><a class="cta" href="https://greencube.app/es/buy">Consigue GreenCube <span aria-hidden="true">&rarr;</span></a><a class="bridge-2" href="https://greencube.app/es/what-you-get">Comprueba tu PC</a></p><p class="send-pc" data-send-pc="https://greencube.app/es/buy?src=sendpc"></p></div>
+<section class="related"><h2>Sigue leyendo</h2><div class="rel-grid"><a class="rel-card" href="/blog/es/ia-local-conversaciones-largas"><span class="rel-img rel-none"></span><span class="rel-t">¿Puede una IA local mantener una conversación larga? Lo medimos en un portátil (2026)</span></a><a class="rel-card" href="/blog/es/ollama-vs-greencube"><img class="rel-img" src="/blog/covers/art/ollama-vs-greencube.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">Ollama vs GreenCube: ¿qué IA local te conviene? (2026)</span></a><a class="rel-card" href="/blog/es/powerpoint-con-ia-sin-internet"><img class="rel-img" src="/blog/covers/art/ai-powerpoint-offline.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">Haz presentaciones de PowerPoint con IA sin internet (2026): un .pptx de verdad, sin conexión</span></a><a class="rel-card" href="/blog/es/chatgpt-sin-internet"><img class="rel-img" src="/blog/covers/art/chatgpt-offline.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">¿ChatGPT funciona sin internet? No. Qué IA sí funciona sin conexión (diciembre 2026)</span></a><a class="rel-card" href="/blog/es/ia-sin-internet-mac"><img class="rel-img" src="/blog/covers/art/offline-ai-mac.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">IA sin internet en Mac: apps para chip de Apple y Mac con Intel (2026)</span></a><a class="rel-card" href="/blog/es/ia-sin-internet-windows"><img class="rel-img" src="/blog/covers/art/local-ai-chatbot-windows.webp" alt="" width="800" height="420" loading="lazy" decoding="async"/><span class="rel-t">IA sin internet en Windows 10 y 11: qué necesita tu PC (medido en 10 PCs)</span></a></div></section></article>
+
+</main>
+
+<footer>
+  <div class="f-wrap">
+    <div class="f-top">
+      <div class="f-brand"><span class="f-turtle" aria-hidden="true"><img src="https://greencube.app/img/turtle.svg" alt="" width="36" height="31" loading="lazy" /></span>
+        <a href="https://greencube.app/es/" class="brand-lock" aria-label="GreenCube home"><span class="mark" aria-hidden="true"></span><span>GreenCube</span></a>
+        <p class="f-note">Una IA que es <em>tuya,</em> no alquilada.</p>
+        <a href="mailto:support@greencube.app" class="f-mail">support@greencube.app</a>
+      </div>
+      <nav class="f-col" aria-label="Product">
+        <h3>Producto</h3>
+        <ul>
+          <li><a href="https://greencube.app/es/buy">Consigue GreenCube</a></li>
+          <li><a href="https://greencube.app/es/what-you-get">¿Funcionará en mi ordenador?</a></li>
+          <li><a href="https://greencube.app/local-ai-index">Local AI Index</a></li>
+        </ul>
+      </nav>
+      <nav class="f-col" aria-label="Learn">
+        <h3>Aprende</h3>
+        <ul>
+          <li><a href="/blog/es">Blog</a></li>
+          <li><a href="/blog/changelog">Changelog</a></li>
+          <li><a href="https://greencube.app/es/your-data">Tus datos</a></li>
+          <li><a href="https://greencube.app/does-chatgpt-train-on-your-data">ChatGPT y tus datos (EN)</a></li>
+          <li><a href="https://greencube.app/es/ai-environmental-impact">La IA y el planeta</a></li>
+        </ul>
+      </nav>
+      <nav class="f-col" aria-label="Company">
+        <h3>Empresa</h3>
+        <ul>
+          <li><a href="https://greencube.app/es/mission">Nuestra misión</a></li>
+          <li><a href="mailto:support@greencube.app">Contacto</a></li>
+          <li><a href="https://legal.greencube.app/es/privacy">Política de privacidad</a></li>
+          <li><a href="https://legal.greencube.app/es/terms">Términos de uso</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="f-bottom">
+      <div>&copy; 2026 GreenCube. Edunexis SL. Hecho en España.</div>
+    </div>
+      <pre class="f-ascii" aria-hidden="true"> ██████╗ ██████╗ ███████╗███████╗███╗   ██╗ ██████╗██╗   ██╗██████╗ ███████╗
+██╔════╝ ██╔══██╗██╔════╝██╔════╝████╗  ██║██╔════╝██║   ██║██╔══██╗██╔════╝
+██║  ███╗██████╔╝█████╗  █████╗  ██╔██╗ ██║██║     ██║   ██║██████╔╝█████╗
+██║   ██║██╔══██╗██╔══╝  ██╔══╝  ██║╚██╗██║██║     ██║   ██║██╔══██╗██╔══╝
+╚██████╔╝██║  ██║███████╗███████╗██║ ╚████║╚██████╗╚██████╔╝██████╔╝███████╗
+ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝</pre>
+    <p class="f-prompt" aria-hidden="true">C:\&gt; you are infinite <span class="cur"></span></p>
+</div>
+</footer>
+<!-- Cloudflare Web Analytics (no cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a952881922b046ed9632baede7821ad9"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="https://greencube.app/src.js" defer></script>
+<script src="https://greencube.app/magnet.js" defer></script>
+<script src="https://greencube.app/send-to-pc.js" defer></script>
+</body>
+</html>
