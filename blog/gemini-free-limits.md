@@ -1,14 +1,14 @@
-# Gemini free limits (2026): how many prompts you get and when they reset
+# Gemini free limits (2026): how many images, files and prompts you get
 
-> Gemini's free plan has had no fixed prompt count since May 2026: usage is measured by computing, refreshes every 5 hours and has a weekly cap. What's capped, what's still free, and the AI with no limits.
+> Gemini Free: up to 10 files or photos per prompt at 100 MB each, no fixed number of pictures, and an allowance that refreshes every 5 hours up to a weekly cap.
 
 Canonical: https://blog.greencube.app/blog/gemini-free-limits  
-Published: 2026-12-07  
+Published: 2026-12-07 · Updated: 2026-12-11  
 Author: Hector Gras
 
 - There's no fixed prompt count anymore: since May 2026, Gemini Free measures how much computing each prompt takes.
 - Your allowance refreshes every 5 hours, up to a weekly cap. Long chats, big PDFs, Deep Research and pictures use it up fastest.
-- The free plan reads about 50 pages at a time; Google AI Pro reads about 1,500, for $19.99 a month in the US.
+- You can upload up to 10 files or photos per prompt, 100 MB each. Pictures it creates have no fixed number: each one uses a lot of your allowance.
 - Keep hitting the weekly cap? An AI that runs on your own PC has no meter at all, because nothing is computed on Google's servers. [GreenCube](https://greencube.app/) is one.
 
 Everything about Gemini below comes from Google's own help pages, read on 7 December 2026 and linked where it's used.
@@ -28,6 +28,14 @@ So the honest answer to "how many prompts" is: it depends on what you ask. Googl
 | Pictures, music and video | High; video uses the most |
 
 Long chats cost more because Gemini re-reads the whole conversation before every reply. Google's own tip is to start a new chat when you change topic.
+
+## How many pictures, photos and files does Gemini Free allow?
+
+**Pictures it creates.** Google gives no number. You create them free with Nano Banana 2, but each picture uses far more of your allowance than a text prompt, so you reach the 5-hour limit sooner. Redoing pictures with Nano Banana Pro and making videos are paid.
+
+**Photos and files you upload.** Up to 10 per prompt, any mix of documents, photos and videos, each up to 100 MB (videos up to 2 GB and 5 minutes in total). There's also a rolling limit on how much you can upload, which refills over time, according to [Google's help page on files](https://support.google.com/gemini/answer/14903178). And the free plan only reads about 50 pages at a time.
+
+**Prompts.** No fixed number either: it depends on how much computing each one takes, as explained above.
 
 ## What you get on Gemini Free, and what you pay for
 
@@ -72,13 +80,13 @@ Google no longer publishes a number. Since May 2026 the Gemini app uses compute-
 
 Every 5 hours, until you hit the weekly limit; after that you wait for the weekly reset or upgrade. When you reach a limit, Gemini tells you when it refreshes, and Settings > Usage limits shows how much you have left.
 
-### How many files can I upload to Gemini for free?
+### How many files and photos can I upload to Gemini for free?
 
-Up to 10 files in one prompt, each up to 100 MB (videos up to 2 GB and 5 minutes in total). There's also a rolling limit on chats with files, and the free plan reads only 32,000 tokens at a time, around 50 pages.
+Up to 10 in one prompt, any mix of documents, photos and videos, each up to 100 MB (videos up to 2 GB and 5 minutes in total). There's also a rolling limit on chats with files, and the free plan reads only 32,000 tokens at a time, around 50 pages.
 
-### Can I make images with Gemini for free?
+### How many images can I make with Gemini for free?
 
-Yes, with Nano Banana 2, but pictures use up a lot of your allowance. Video generation, redoing images with Nano Banana Pro and scheduled actions need a paid Google AI plan.
+Google gives no number. You can make them with Nano Banana 2, but pictures use up a lot of your allowance. Video generation, redoing images with Nano Banana Pro and scheduled actions need a paid Google AI plan.
 
 ### How much does Google AI Pro cost?
 
