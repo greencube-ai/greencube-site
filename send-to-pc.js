@@ -174,10 +174,10 @@
     .stp-cube { display: block; margin: 0 auto 10px; border-radius: 12px; }
     .stp-card h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 700; letter-spacing: -.01em; }
     .stp-p { margin: 0 0 16px; color: #545454; font-size: 15.5px; }
-    .stp-x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; background: none; font-size: 26px;
+    .stp-x { position: absolute; top: 10px; inset-inline-end: 12px; width: 40px; height: 40px; border: 0; background: none; font-size: 26px;
       line-height: 1; color: #545454; cursor: pointer; border-radius: 50%; }
     .stp-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; margin: 0 0 9px; padding: 10px 14px;
-      border: 1.5px solid rgba(31, 36, 24, .14); border-radius: 15px; background: #fff; color: #1A1A1A; text-align: left;
+      border: 1.5px solid rgba(31, 36, 24, .14); border-radius: 15px; background: #fff; color: #1A1A1A; text-align: start;
       font: inherit; cursor: pointer; text-decoration: none; box-sizing: border-box; }
     .stp-opt:hover, .stp-opt:focus-visible { border-color: #1F2418; }
     .stp-ic { flex: none; width: 38px; height: 38px; border-radius: 11px; background: #E4EDD5; display: grid; place-items: center; }
@@ -197,7 +197,7 @@
   if (isPhone()) document.querySelectorAll('[data-send-pc]').forEach((p) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = T.link + ' →';
+    b.textContent = T.link + (document.documentElement.dir === 'rtl' ? ' ←' : ' →');
     b.addEventListener('click', () => sendToPC(p.getAttribute('data-send-pc') || T.url));
     p.append(T.line + ' ', b);
   });
@@ -209,7 +209,7 @@
     p.className = 'send-pc';
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = T.link + ' →';
+    b.textContent = T.link + (document.documentElement.dir === 'rtl' ? ' ←' : ' →');
     b.addEventListener('click', () => sendToPC());
     p.append(T.line + ' ', b);
     row.insertAdjacentElement('afterend', p);

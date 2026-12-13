@@ -5,6 +5,7 @@
 (() => {
   const root = document.getElementById('gd');
   if (!root) return;
+  const RTL = document.documentElement.dir === 'rtl';  // Arabic pages: arrows turn round
   const LANGS = ['es', 'pt', 'fr', 'de', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'ar', 'hi', 'id', 'vi', 'th', 'ja', 'ko', 'zh', 'zh-tw'];
   // on blog.greencube.app (a post's 'try it' box) the language is after /blog/ and the files load from greencube.app
   const parts = location.pathname.split('/'), seg = (parts[1] === 'blog' ? parts[2] : parts[1]) || '', lang = LANGS.includes(seg) ? seg : 'en';
@@ -350,8 +351,8 @@
       '<div class="fd-f"><i></i><div class="fd-top"><span>' + esc(U.fc_question) + '</span><span>' + (fc.at + 1) + ' / ' + n + '</span></div><div class="fd-txt ' + size(f) + '">' + esc(f) + '</div><div class="fd-hint">' + esc(U.fc_hint) + '</div></div>' +
       '<div class="fd-b"><div class="fd-top"><span>' + esc(U.fc_answer) + '</span><span>' + (fc.at + 1) + ' / ' + n + '</span></div><div class="fd-rule"></div><div class="fd-txt ' + size(b) + '">' + esc(b) + '</div></div></div></div>' +
       '<div class="fd-prog"><i style="width:' + ((fc.at + 1) / n * 100) + '%"></i></div>' +
-      '<div class="fd-ctl"><button type="button" class="fd-r" data-fc="shuffle" title="' + esc(U.fc_shuffle) + '" aria-label="' + esc(U.fc_shuffle) + '">⇄</button><button type="button" class="fd-r" data-fc="prev" aria-label="' + esc(U.fc_prev) + '"' + (fc.at ? '' : ' disabled') + '>←</button>' +
-      '<button type="button" class="fd-show" data-fc="flip">' + esc(fc.flip ? U.fc_show_question : U.fc_show_answer) + '</button><button type="button" class="fd-r" data-fc="next" aria-label="' + esc(U.fc_next) + '"' + (fc.at < n - 1 ? '' : ' disabled') + '>→</button>' +
+      '<div class="fd-ctl"><button type="button" class="fd-r" data-fc="shuffle" title="' + esc(U.fc_shuffle) + '" aria-label="' + esc(U.fc_shuffle) + '">⇄</button><button type="button" class="fd-r" data-fc="prev" aria-label="' + esc(U.fc_prev) + '"' + (fc.at ? '' : ' disabled') + '>' + (RTL ? '→' : '←') + '</button>' +
+      '<button type="button" class="fd-show" data-fc="flip">' + esc(fc.flip ? U.fc_show_question : U.fc_show_answer) + '</button><button type="button" class="fd-r" data-fc="next" aria-label="' + esc(U.fc_next) + '"' + (fc.at < n - 1 ? '' : ' disabled') + '>' + (RTL ? '←' : '→') + '</button>' +
       '<button type="button" class="fd-r" data-fc="first" aria-label="' + esc(U.fc_first) + '"' + (fc.at ? '' : ' disabled') + '>↺</button></div></div>';
   }
   function fcAct(a) {
@@ -409,7 +410,7 @@
     if (!made.includes(i)) made.unshift(i);
     addArt('img:' + i); drawing = false; renderImages(); bigImage(i);
     if (!root.dataset.drew) { root.dataset.drew = '1'; const n = nextOf('images'), meta = root.querySelector('.gi-big .gi-meta');
-      if (n && meta) meta.insertAdjacentHTML('beforeend', '<button type="button" class="gd-nextbtn" data-agent="next-' + n + '">' + esc(nextLabel(n)) + ' →</button>'); }
+      if (n && meta) meta.insertAdjacentHTML('beforeend', '<button type="button" class="gd-nextbtn" data-agent="next-' + n + '">' + esc(nextLabel(n)) + (RTL ? ' ←' : ' →') + '</button>'); }
   }
   function bigImage(i) {
     const v = root.querySelector('.gd-imgs'); if (!v) return;

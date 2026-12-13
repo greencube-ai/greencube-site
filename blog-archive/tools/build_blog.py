@@ -513,7 +513,7 @@ def make_shell(lang):
     if lang != 'en':
         for p in ('ai-environmental-impact', 'your-data', 'mission', 'buy', 'what-you-get'):
             s = s.replace(f'href="https://greencube.app/{p}"', f'href="https://greencube.app/{lang}/{p}"')
-        for a, b in [('<html lang="en">', f'<html lang="{html_lang(lang)}">'),
+        for a, b in [('<html lang="en">', f'<html lang="{html_lang(lang)}"' + (' dir="rtl"' if lang == 'ar' else '') + '>'),
                      ('href="https://greencube.app/" class="brand"', f'href="https://greencube.app/{lang}/" class="brand"'),
                      ('href="https://greencube.app/" class="brand-lock"', f'href="https://greencube.app/{lang}/" class="brand-lock"'),
                      ('<a href="/blog" class="on">', f'<a href="/blog/{lang}" class="on">'), ('<li><a href="/blog">', f'<li><a href="/blog/{lang}">')] + shell_words(lang):
@@ -547,6 +547,10 @@ def page(title, desc, url, og_image, ld, content, og_type='article', lang='en', 
     if any(url.endswith('/' + slug) for slug in NOINDEX):
         top = top.replace('<link rel="canonical"', '<meta name="robots" content="noindex, follow" />\n  <link rel="canonical"', 1)
     out = HAN_GAP.sub('', CJK_GAP.sub(r'\1', top + content + bottom))
+    if lang == 'ar':  # right to left: arrows turn round, and '19.99 US$' keeps its own order (invisible left-to-right marks)
+        head, body = out.split('</head>', 1)
+        body = body.replace('→', '←').replace('&rarr;', '&larr;')
+        out = head + '</head>' + re.sub(r'(19\.99(?:&nbsp;|\u00a0| )US\$)', '\u200e\\1\u200e', body)
     for old, new in MERGED.items():  # link straight to the page a merged post now redirects to
         out = re.sub(r'(/blog/)' + re.escape(old) + r'(?=["#?])', r'\g<1>' + new, out)
     return out

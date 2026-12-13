@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -120,7 +120,7 @@
     }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
     .brand .mark { width: 15px; height: 15px; border: 2.6px solid var(--olive); border-radius: 4px; }
-    .nav { position: relative; left: 18px; display: inline-flex; align-items: center; gap: 2px; }
+    .nav { position: relative; inset-inline-start: 18px; display: inline-flex; align-items: center; gap: 2px; }
     .nav a { position: relative; font-size: 13.5px; font-weight: 500; color: var(--ink-soft); padding: 8px 11px; border-radius: 9px; white-space: nowrap; transition: color .25s var(--ease), background .25s var(--ease); }
     .nav a:hover { color: var(--ink); background: rgba(126,138,90,.10); }
     .nav a.on { color: var(--ink); font-weight: 600; }
@@ -133,7 +133,7 @@
     @media (max-width: 1040px) {
       header { flex-wrap: wrap; row-gap: 8px; padding: 12px 16px; }
       .brand { order: 1; } .head-right { order: 2; }
-      .nav { order: 3; left: 0; width: 100%; justify-content: center; flex-wrap: wrap; gap: 0; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 9px; }
+      .nav { order: 3; inset-inline-start: 0; width: 100%; justify-content: center; flex-wrap: wrap; gap: 0; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 9px; }
       .nav a { padding: 6px 7px; }
       .nav a.on::after { left: 7px; right: 7px; }
     }
@@ -203,7 +203,7 @@
     .back:hover { color: var(--ink); text-decoration: underline; }
 
     /* ---------- the card search ---------- */
-    .finder { position: relative; max-width: 430px; margin: 28px auto 0; text-align: left; }
+    .finder { position: relative; max-width: 430px; margin: 28px auto 0; text-align: start; }
     .finder input {
       width: 100%; padding: 16px 20px; border-radius: 16px; border: 1px solid var(--line);
       background: var(--card); font-size: 16.5px; color: var(--ink);
@@ -220,7 +220,7 @@
     .hits:empty { display: none; }
     .hit {
       display: flex; justify-content: space-between; align-items: center; gap: 14px;
-      width: 100%; padding: 13px 18px; background: none; border: 0; cursor: pointer; text-align: left;
+      width: 100%; padding: 13px 18px; background: none; border: 0; cursor: pointer; text-align: start;
       border-bottom: 1px solid var(--line);
     }
     .hit:last-child { border-bottom: 0; }
@@ -260,8 +260,8 @@
 
     /* ---------- no script ---------- */
     .flat { display: none; }
-    html:not(.js) .flat { display: block; text-align: left; padding: 30px 0 60px; }
-    html:not(.js) .game { min-height: 0; display: block; text-align: left; padding: 40px 0 0; }
+    html:not(.js) .flat { display: block; text-align: start; padding: 30px 0 60px; }
+    html:not(.js) .game { min-height: 0; display: block; text-align: start; padding: 40px 0 0; }
     html:not(.js) .step { display: none; }
     html:not(.js) .step.first { display: block; }
     html:not(.js) .go { display: none; }
@@ -348,7 +348,7 @@
     .wyg-top h1 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.03; letter-spacing: -.038em; color: var(--graphite); }
     .wyg-top .say { font-size: clamp(16px, 1.5vw, 19px); color: var(--ink-soft); margin: 12px auto 26px; }
     /* the four tiers are for everyone now, not only for pages read without scripts */
-    .flat { display: block; text-align: left; padding: 10px 0 90px; }
+    .flat { display: block; text-align: start; padding: 10px 0 90px; }
     .flat h2 { font-size: clamp(28px, 3.4vw, 40px); }
     .flat-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
     .flat-tier { padding: 24px 24px 26px; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
@@ -363,7 +363,7 @@
     .lang-pick { position: relative; }
     .lang-pick > summary { list-style: none; cursor: pointer; }
     .lang-pick > summary::-webkit-details-marker { display: none; }
-    .lang-pick .lang-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; display: grid;
+    .lang-pick .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 60; display: grid;
       grid-template-columns: repeat(2, minmax(110px, 1fr)); gap: 2px; padding: 8px; border-radius: 14px;
       background: var(--paper, #F5F1E8); border: 1px solid var(--line, rgba(0,0,0,.12)); box-shadow: 0 12px 32px rgba(0,0,0,.12); }
     .lang-pick .lang-list a { padding: 7px 10px; border-radius: 9px; font-size: 13.5px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; }
@@ -379,6 +379,7 @@
     @keyframes fBlink { 50% { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .f-prompt .cur { animation: none; } }
   </style>
+<style>/* Arabic: tight spacing breaks joined letters; arrows move the other way */ body * { letter-spacing: 0 !important; } :is(button, a):hover .arrow { transform: translateX(-3px) !important; }</style>
 </head>
 <body>
 
@@ -433,7 +434,7 @@
       </div>
       <p class="tiny">معظم الحواسيب المحمولة بلا بطاقة رسومات منفصلة، وهذا لا بأس به إطلاقًا.</p>
       <div class="pips"><span class="pip"></span><span class="pip now"></span></div>
-      <button class="back" type="button" id="back-ram">&larr; رجوع</button>
+      <button class="back" type="button" id="back-ram">&rarr; رجوع</button>
     </div>
 
     <div class="step" id="s-rev">
@@ -453,7 +454,7 @@
 <section class="flat" id="tiers">
   <div class="wrap">
     <h2>الفئات الأربع</h2>
-    <p>حاسوبك يحدد السرعة. التطبيق نفسه والسعر نفسه للجميع: 19.99&nbsp;&euro; (19.99 US$)، مرة واحدة.</p>
+    <p>حاسوبك يحدد السرعة. التطبيق نفسه والسعر نفسه للجميع: 19.99&nbsp;&euro; (‎19.99 US$‎)، مرة واحدة.</p>
     <div class="flat-grid">
       <div class="flat-tier" style="--nj:#FAE289"><h3>Seed</h3><p class="spec">8 GB RAM، بلا بطاقة رسومات</p><p>المحادثة وملفات PDF والصور وبطاقات المراجعة وPowerPoint تعمل، لكن أبطأ. الصور تحتاج 12 GB RAM.</p></div>
       <div class="flat-tier" style="--nj:#8EA674"><h3>Sprout</h3><p class="spec">16 GB RAM دون بطاقة، أو 8 GB مع بطاقة</p><p>سرعة ثابتة: نحو 10 كلمات في الثانية على حاسوب محمول بلا بطاقة. يكتب العروض. الصور وصفحات الويب تخبرك بمدة الانتظار أولًا (الصور تحتاج 12 GB RAM).</p></div>

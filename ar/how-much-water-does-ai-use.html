@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -135,7 +135,7 @@
     header { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 30px; background: rgba(245,241,232,0.88); backdrop-filter: saturate(150%) blur(14px); -webkit-backdrop-filter: saturate(150%) blur(14px); border-bottom: 1px solid var(--line); }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: -0.01em; text-decoration: none; flex: 0 0 auto; }
     .brand .mark { width: 15px; height: 15px; border: 2.6px solid var(--olive); border-radius: 4px; }
-    .nav { position: relative; left: 24px; display: inline-flex; align-items: center; gap: 4px; }
+    .nav { position: relative; inset-inline-start: 24px; display: inline-flex; align-items: center; gap: 4px; }
     .nav a { position: relative; font-size: 14px; font-weight: 500; color: var(--ink-soft); padding: 8px 13px; border-radius: 9px; white-space: nowrap; text-decoration: none; transition: color .25s var(--ease), background .25s var(--ease); }
     .nav a:hover { color: var(--ink); background: rgba(126,138,90,.10); }
     .nav a.on { color: var(--ink); font-weight: 600; }
@@ -147,7 +147,7 @@
       header { flex-wrap: wrap; row-gap: 8px; padding: 12px 16px; }
       .brand { order: 1; }
       .nav-cta { order: 2; }
-      .nav { order: 3; left: 0; width: 100%; justify-content: center; flex-wrap: wrap; row-gap: 2px; gap: 0; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 9px; }
+      .nav { order: 3; inset-inline-start: 0; width: 100%; justify-content: center; flex-wrap: wrap; row-gap: 2px; gap: 0; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 9px; }
       .nav a { padding: 6px 8px; }
       .nav a.on::after { left: 8px; right: 8px; }
     }
@@ -159,7 +159,7 @@
     h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4.6vw, 48px); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 16px; }
     .byline { font-size: 13.5px; color: var(--ink-mute); margin-bottom: 34px; }
 
-    .tldr { background: var(--paper-soft, #FBF8F0); border: 1px solid var(--line); border-left: 3px solid var(--olive); border-radius: 12px; padding: 22px 24px; margin-bottom: 40px; }
+    .tldr { background: var(--paper-soft, #FBF8F0); border: 1px solid var(--line); border-inline-start: 3px solid var(--olive); border-radius: 12px; padding: 22px 24px; margin-bottom: 40px; }
     /* Only the box's own label is the uppercase heading. This used to match
        every <strong> inside the box, so any bold phrase in a sentence was
        yanked onto its own line in capitals. */
@@ -178,7 +178,7 @@
 
     .tbl-wrap { overflow-x: auto; margin: 20px 0 26px; border: 1px solid var(--line); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; background: var(--paper-soft, #FBF8F0); font-size: 15px; }
-    th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+    th, td { text-align: start; padding: 13px 16px; border-bottom: 1px solid var(--line); }
     th { font-family: var(--display); font-weight: 600; color: var(--ink); background: var(--paper-warm); white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
     td { color: var(--ink-soft); }
@@ -290,7 +290,7 @@
     .w-h2 { font-family: var(--display); font-weight: 600; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.035em; color: var(--ink); margin-top: 12px; }
     .w-h2 em { font-style: normal; color: var(--olive); }
     .w-sub { font-size: clamp(16.5px, 1.4vw, 19px); line-height: 1.55; color: var(--ink-soft); margin-top: 14px; max-width: 46ch; }
-    .w-center { text-align: center; } .w-center .w-sub { margin-left: auto; margin-right: auto; }
+    .w-center { text-align: center; } .w-center .w-sub { margin-inline-start: auto; margin-inline-end: auto; }
 
     /* hero */
     .w-hero { padding: 150px 0 70px; text-align: center; }
@@ -330,13 +330,13 @@
     .w-wifi .sw::after { content: ''; position: absolute; top: 3px; left: 25px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .3s cubic-bezier(.34,1.56,.64,1); }
     .w-wifi[aria-checked="false"] .sw { background: #C9C2B2; }
     .w-wifi[aria-checked="false"] .sw::after { left: 3px; }
-    .w-net { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; text-align: left; }
+    .w-net { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; text-align: start; }
     .w-chat { border-radius: 24px; padding: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
     .w-chat .who { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-mute); }
     .w-chat.gc .who { color: var(--olive-deep); }
     .w-bubble { margin-top: 14px; padding: 12px 16px; border-radius: 16px; font-size: 15.5px; line-height: 1.45; }
-    .w-bubble.me { background: var(--paper-warm); margin-left: 18%; border-bottom-right-radius: 6px; }
-    .w-bubble.ai { background: color-mix(in srgb, var(--olive) 16%, #fff); margin-right: 12%; border-bottom-left-radius: 6px; transition: background .3s var(--ease), color .3s var(--ease); }
+    .w-bubble.me { background: var(--paper-warm); margin-inline-start: 18%; border-end-end-radius: 6px; }
+    .w-bubble.ai { background: color-mix(in srgb, var(--olive) 16%, #fff); margin-inline-end: 12%; border-end-start-radius: 6px; transition: background .3s var(--ease), color .3s var(--ease); }
     .w-bubble.ai.err { background: color-mix(in srgb, var(--clay) 22%, #fff); color: var(--clay-deep); font-weight: 600; }
 
     /* three steps */
@@ -381,7 +381,7 @@
     }
 
     /* money: slide the months, watch the subscription pile up next to €19.99 once */
-    .w-money { margin-top: 36px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-hi); padding: 34px 32px 30px; text-align: left; }
+    .w-money { margin-top: 36px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-hi); padding: 34px 32px 30px; text-align: start; }
     .w-months { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-weight: 600; color: var(--ink-soft); }
     .w-months b { font: 600 clamp(30px, 3.6vw, 42px)/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
     .w-range { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 99px; margin: 18px 0 30px; cursor: pointer;
@@ -397,7 +397,7 @@
     .w-track i { display: block; height: 100%; border-radius: 10px; transition: width .35s var(--ease); }
     .w-row.sub .w-track i { background: var(--clay); }
     .w-row.gc .w-track i { background: var(--olive); }
-    .w-row .amt { font: 600 clamp(22px, 2.4vw, 30px)/1 var(--display); letter-spacing: -.02em; color: var(--ink); min-width: 4.5em; text-align: right; }
+    .w-row .amt { font: 600 clamp(22px, 2.4vw, 30px)/1 var(--display); letter-spacing: -.02em; color: var(--ink); min-width: 4.5em; text-align: end; }
     .w-keep { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .w-keep span { font-weight: 600; color: var(--ink-soft); }
     .w-keep b { font: 600 clamp(34px, 4.4vw, 54px)/1 var(--display); letter-spacing: -.035em; color: var(--olive-deep); }
@@ -452,7 +452,7 @@
     .lang-pick { position: relative; }
     .lang-pick > summary { list-style: none; cursor: pointer; }
     .lang-pick > summary::-webkit-details-marker { display: none; }
-    .lang-pick .lang-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; display: grid;
+    .lang-pick .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 60; display: grid;
       grid-template-columns: repeat(2, minmax(110px, 1fr)); gap: 2px; padding: 8px; border-radius: 14px;
       background: var(--paper, #F5F1E8); border: 1px solid var(--line, rgba(0,0,0,.12)); box-shadow: 0 12px 32px rgba(0,0,0,.12); }
     .lang-pick .lang-list a { padding: 7px 10px; border-radius: 9px; font-size: 13.5px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; }
@@ -468,6 +468,7 @@
     @keyframes fBlink { 50% { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .f-prompt .cur { animation: none; } }
   </style>
+<style>/* Arabic: tight spacing breaks joined letters; arrows move the other way */ body * { letter-spacing: 0 !important; } :is(button, a):hover .arrow { transform: translateX(-3px) !important; }</style>
 </head>
 <body>
 
@@ -548,7 +549,7 @@
 <section class="w-end">
   <div class="w">
     <h2 class="w-h2">لا برج تبريد <em>لأسئلتك.</em></h2>
-    <a href="/ar/buy" class="w-cta">احصل على GreenCube مقابل 19.99 € <span aria-hidden="true">&rarr;</span></a>
+    <a href="/ar/buy" class="w-cta">احصل على GreenCube مقابل 19.99 € <span aria-hidden="true">&larr;</span></a>
     <a href="/ar/ai-environmental-impact" class="alt">الذكاء الاصطناعي والكوكب</a>
   </div>
 </section>
