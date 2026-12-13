@@ -163,6 +163,10 @@ def bridge_group(slug):
         if re.search(rx, slug): return g
     return 'about'
 
+# posts about a card, a laptop or a model's needs (English slug); can-my-pc-run-ai has its own checker
+TURTLE_SVG = re.sub(r'\s*\n\s*', '', re.search(r'<div class="gt dl-turtle".*?(<svg.*?</svg>)', open('download.html', encoding='utf-8').read(), re.S).group(1))  # the waving turtle
+HW_CARD = re.compile(r'^ai-on-|^(gpu|laptop|hardware)-for-local-ai$|^how-much-vram|^run-ai-on-|-requirements$')
+
 def site_url(lang, p):
     if p == '#try': return 'https://greencube.app/#try' if lang == 'en' else f'https://greencube.app/{lang}/#try'  # the clickable demo
     if p == '#here': return '#try'  # the demo inside this post
@@ -354,8 +358,14 @@ def frame(lang, key, title, byline, cover, body, tail):
     B = W.get('bridge') or {}
     side_btn = (f'<a class="cta" href="#try">{U[3]} <span aria-hidden="true">&rarr;</span></a>' if has_try(lang, key)
                 else f'<a class="cta" href="{W["cta_url"]}">{W["cta_a"]} <span aria-hidden="true">&rarr;</span></a>')
-    card = (f'<div class="side-card"><img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/>'
-            f'<b>{W["cta_h"]}</b><p>{W["cta_p"]}</p>{side_btn}</div>')
+    # Hardware readers ask "will it run on my PC?": their side card answers that (two questions on /what-you-get) instead of the general pitch
+    pc = B.get('pc') if HW_CARD.search(key) else None
+    ch, cp = (pc['h'], pc['p']) if pc else (W['cta_h'], W['cta_p'])
+    if pc: side_btn = f'<a class="cta" href="{site_url(lang, "what-you-get")}">{pc["a"]} <span aria-hidden="true">&rarr;</span></a>'
+    pic = (f'<span class="card-turtle" aria-hidden="true">{TURTLE_SVG}</span>' if pc  # it waves from the 'will it run on your PC?' card
+           else '<img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/>')
+    card = (f'<div class="side-card">{pic}'
+            f'<b>{ch}</b><p>{cp}</p>{side_btn}</div>')
     head = (f'<div class="post-head{" no-cover" if not cover else ""}"><div class="ph-in"><div class="ph-text">'  # a div: the site's header rule is sticky
             f'<p class="crumbs">{crumbs}</p>\n<h1>{esc(title)}</h1>\n<p class="byline">{av}<span>{byline}</span></p></div>'
             + (f'<div class="ph-cover">{cover}</div>' if cover else '') + '</div></div>\n')
