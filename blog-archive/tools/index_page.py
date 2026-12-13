@@ -1,4 +1,5 @@
-"""Build the GreenCube Local AI Index page (site/local-ai-index/index.html) and its CSV.
+"""Build the four pages under the GreenCube Local AI Index (hardware, models, long-chats, methods) and the CSV of
+our own measurements. The main page (local-ai-index/index.html) and local-ai-index.md come from index_home.py.
 
 Our numbers come from blog-archive/data/pcs.json (the same file the blog's PC pages use),
 so a number changes here and on the blog at once. Outside numbers are typed in below,
@@ -1779,8 +1780,9 @@ import shutil
 for old in ('speed', 'hardware', 'models', 'long-chats', 'methods'):
     shutil.rmtree(os.path.join(OUT, old), ignore_errors=True)
 for path, title, desc, hero, content, nav, ld, active, wp in PAGES:
-    d = os.path.join(OUT, path) if path else OUT
+    if not path:
+        continue  # index_home.py builds the main page
+    d = os.path.join(OUT, path)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(shell(path, title, desc, hero, content, nav, ld, active, wp))
-open(os.path.join(ROOT, 'local-ai-index.md'), 'w', encoding='utf-8', newline='\n').write(index_md())
-print(f'wrote {len(PAGES)} pages in local-ai-index/ and data/{CSV_NAME} ({N_ROWS} rows), {len(PICK)} models in the picker')
+print(f'wrote {len(PAGES) - 1} pages in local-ai-index/ and data/{CSV_NAME} ({N_ROWS} rows), {len(PICK)} models in the picker')

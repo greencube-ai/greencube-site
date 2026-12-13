@@ -1,0 +1,151 @@
+<header class="top"><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>GreenCube</a>
+<nav aria-label="Main"><a href="/local-ai-index" aria-current="page">Local AI Index</a><a href="/ai-environmental-impact">AI &amp; the planet</a><a href="/your-data">Your data</a><a href="/mission">Our mission</a><a href="/buy">Price</a></nav>
+<a class="buy" href="/buy">Buy now</a></header>
+<main id="top">
+<div class="hero">
+@@HILLS@@
+<div class="wrap">
+ <div>
+  <p class="kick">GreenCube Local AI Index, December 2026</p>
+  <h1>How well does AI run on <span class="pick"><em id="devName"></em><span class="chev" aria-hidden="true">@@CH@@</span><select id="dev" aria-label="Choose a computer"></select></span></h1>
+  <p class="ram">with <span class="pick"><b id="ramName"></b><span class="chev" aria-hidden="true">@@CH@@</span><select id="ram" aria-label="Choose how much memory it has"></select></span> running <span class="pick"><b id="pickName"></b><span class="chev" aria-hidden="true">@@CH@@</span><select id="pick" aria-label="Choose a model"></select></span></p>
+  <p class="seen" id="seen"></p>
+  <p class="ans" id="ans" aria-live="polite"></p>
+  <div class="acts"><button class="btn y" id="findB" type="button">Find your model</button></div>
+ </div>
+ <div class="say">
+  <div class="bub" id="bub"><div class="txt"><span class="ghost" id="ghost"></span><span aria-hidden="true"><span id="live"></span><span class="cur"></span></span></div>
+  <div class="ft"><span id="bubFt"></span><button class="txtbtn" id="again" type="button">Play again</button></div></div>
+  @@TURTLE@@
+ </div>
+</div></div>
+
+<div class="wrap board"><div class="sheet">
+ <div class="bar"><h2 id="bTitle"></h2>
+  <div class="seg" role="group" aria-label="Which models"><button type="button" id="tabB" aria-pressed="true"></button><button type="button" id="tabA" aria-pressed="false"></button></div>
+  <label class="fld" for="test">Scored by<select id="test"></select></label>
+  <label class="fld" for="sort">Order<select id="sort"><option value="rank">Highest score first</option><option value="fast">Fastest first</option><option value="small">Smallest first</option><option value="new">Newest first</option></select></label>
+  <label class="fld find" for="q">Find a model<input id="q" type="search" placeholder="Qwen, GLM, Gemma" autocomplete="off"></label>
+ </div>
+ <div class="grid hd"><div class="c1">Model</div><div class="c2" id="hFit"></div><div class="c3 spd"><span>Writes,<br>tokens/s</span><div class="ax" id="ax"></div></div><div class="c4">Reads,<br>tokens/s</div><div class="c5" id="hRank"></div><div></div></div>
+ <div id="rows"></div>
+ <div class="key"><span id="kFeel"></span><span><i class="d o"></i>One test only</span><span><i class="l"></i>Slowest to fastest tests</span><span><i class="d e"></i>Worked out, not tested</span><span id="kTest"></span></div>
+</div>
+<nav class="jump" id="jump" aria-label="On this page"></nav>
+</div>
+
+<section class="s tint" id="combo" style="--c:#FBDDCB"><div class="wrap">
+ <h2>The best combination on <span class="pick"><em id="cDev"></em><span class="chev" aria-hidden="true">@@CH@@</span><select id="dev2" aria-label="Choose a computer"></select></span></h2>
+ <p class="sub">A higher score usually means slower writing. Move the slider to what matters more to you and we name one model. It is never more than 20 points behind the smartest one.</p>
+ <div class="mixr"><label for="mixw">Smarter</label><input type="range" id="mixw" min="0" max="100" step="5" value="35" aria-label="Smarter or faster"><span>Faster</span><p id="cAns" aria-live="polite"></p></div>
+ <div class="plotw"><div class="yl">Score, % right</div><svg id="plot" role="img" aria-label="Score against writing speed for every model on this computer"></svg><div id="tip" hidden></div></div>
+ <div class="key flat"><span><i class="d pk"></i><span id="kPick"></span></span><span><i class="d" style="background:#EE7F45"></i>In colour: nothing else is both smarter and faster</span><span><i class="d g"></i>Other models</span><span><i class="d g o"></i>Worked out, not tested</span></div>
+ <h3 class="h3">Every computer, and the model to run on it</h3>
+ <div class="pr hdp"><span class="p1">Computer</span><span class="p2">Model</span><span class="p3">Score</span><span class="p4">Tokens/s</span></div>
+ <div id="pairs"></div>
+ <button class="txtbtn" id="allPairs" type="button"></button>
+</div></section>
+
+<section class="s tint" id="best" style="--c:#FBEDC0"><div class="wrap">
+ <h2>The best open models</h2>
+ <p class="sub">The score is the share of questions a model gets right, averaged over six public tests: science, maths, general knowledge, coding, using tools and following instructions. So 80% means it got 80 in 100 right. <a href="#how" id="toHow">How we work it out</a></p>
+ <div class="kinds" id="cards" role="group" aria-label="What it has to fit in"></div>
+ <div class="chips sk" id="skills" role="group" aria-label="Which skill"></div>
+ <p class="say1" id="topAns" aria-live="polite"></p>
+ <div class="key flat" id="makers" hidden><span><i class="d st"></i>Striped: worked out from its other tests</span></div>
+ <div id="rankL"></div>
+ <button class="txtbtn" id="allTop" type="button"></button>
+ <p class="note" id="early"></p>
+ <p class="note">Under each name is the smallest card it runs well on, in a PC with 32 GB of RAM, or the memory a bigger machine needs. Well means 10 tokens a second or more. A model bigger than the card partly sits in RAM. A gap of @@SERR@@ points or less is too close to call.</p>
+ <details class="own" id="blind"><summary>Our own blind test: 30 questions, names hidden</summary>
+  <p>Emails, coding, maths, logic, facts, and a few traps with no true answer. The judge never saw which model wrote what. 60 points in all.</p>
+  <div class="sheet pad"><div class="key flat" id="blindK"></div><div id="blindL"></div></div>
+  <p class="note">All at 4-bit, with thinking switched off and the settings their makers recommend. Public tests let a model think first, which may be why the order is different. Inkling 2 Mini thinks anyway, so it got 2,048 tokens instead of 768; with 768 it scored 37. An AI judge gave 0, 1 or 2 points per answer, and a second one re-read 90 answers in a new order and put the same three models in the same order. A gap under 9 points is too close to call. December 2026.</p>
+ </details>
+</div></section>
+
+<section class="s tint" id="big" style="--c:#DDD6F3"><div class="wrap">
+ <h2>Big machines running <span class="pick"><em id="gName"></em><span class="chev" aria-hidden="true">@@CH@@</span><select id="gMod" aria-label="Choose a big model"></select></span></h2>
+ <p class="sub" id="gSub"></p>
+ <div class="key flat" id="gKey"></div>
+ <div id="gBars"></div>
+ <button class="txtbtn" id="gAll" type="button"></button>
+ <p class="note">Tokens a second for one person. Click a bar to see who tested it. Testers used different versions and settings, so a small gap means nothing. Linked means separate computers joined by a fast cable, sharing one model.</p>
+</div></section>
+
+<section class="s tint" id="every" style="--c:#CFE2F3"><div class="wrap">
+ <h2>The fastest computers for <span class="pick"><em id="modName"></em><span class="chev" aria-hidden="true">@@CH@@</span><select id="mod" aria-label="Choose a model"></select></span></h2>
+ <p class="sub" id="modSub"></p>
+ <div class="kinds" id="kinds" role="group" aria-label="Kinds of computer"></div>
+ <div id="bars"></div>
+ <button class="txtbtn" id="allBars" type="button"></button>
+</div></section>
+
+<section class="s tint" id="apps" style="--c:#DCE7C5"><div class="wrap">
+ <h2>Apps and harnesses</h2>
+ <p class="sub">The app runs the model. A harness goes further: it lets the model open files, run commands and check its own work. Both change what you get from the same model.</p>
+ <!--ours--><div class="ours"><h3>Same computer, same model file, different apps</h3>
+  <p class="note">We timed each app as it comes, with nothing tuned. Tokens a second, higher is faster. GreenCube guesses the next few words ahead and keeps the ones the model agrees with, so it gains most when the answer repeats your own text. LM Studio and llama.cpp can do that too if you set it up.</p>
+  <div class="two-k"><div class="kinds" id="oPc" role="group" aria-label="Computer"></div><div class="kinds" id="oMod" role="group" aria-label="Model"></div></div>
+  <div class="jobs" id="oBars"></div>
+  <p class="note"><span id="oNote"></span> The speeds in the rest of this page leave out guessing ahead.</p></div><!--/ours-->
+ <div class="duo">
+  <div><h3>The same model can do twice as well in another harness</h3>
+   <p class="note">Score out of 100 on 274 office, research and engineering tasks. Qwen3.8 27B gets 65 in OpenCode and 26 in Goose, partly because it kept asking for a file reader Goose doesn’t have.</p>
+   <div class="key flat"><span><i class="d" style="background:#4A80E8"></i>Gemma 4 31B</span><span><i class="d" style="background:#EE7F45"></i>Qwen3.8 27B</span></div>
+   <div class="dr hdd"><span></span><span class="dl ax0"><b style="left:0">0</b><b style="left:50%">50</b><b style="left:100%">100</b></span><span class="dv">Gemma</span><span class="dv">Qwen</span></div>
+   <div id="hOffice"></div>
+   <p class="note"><a href="https://arxiv.org/abs/2605.27922" target="_blank" rel="noopener">Harness-Bench</a>, CC BY 4.0. One run per task.</p></div>
+  <div><h3>In public tests, oMLX is a quarter faster on Macs. On PCs, Ollama and llama.cpp tie</h3>
+   <p class="note">Writing speed for the same model on the same computer. llama.cpp is 100.</p>
+   <div id="appBars"></div>
+   <p class="note">The middle of @@APPN@@ matched pairs. vLLM is built to serve many people at once, and this is one person. LM Studio has only three matched tests so far, too few to say.</p></div>
+ </div>
+ <details class="own mt"><summary>Three more harness tests: small models, real bugs and time</summary>
+ <div class="trio">
+  <div><h3>Small model, 8 GB card</h3><p class="note">Qwen3.5 4B making files in 18 tasks. Score out of 100.</p><div id="hSmall"></div><p class="note"><a href="https://arxiv.org/abs/2611.21407" target="_blank" rel="noopener">Local Agent Harnesses</a>, by the makers of Mingbird.</p></div>
+  <div><h3>Fixing real code</h3><p class="note">Qwen3.8 27B on 445 bugs from real projects. Share fixed.</p><div id="hCode"></div><p class="note"><a href="https://arxiv.org/abs/2610.04433" target="_blank" rel="noopener">What Does a Harness Buy?</a></p></div>
+  <div><h3>Time to fix a bug at home</h3><p class="note">Qwen4 35B A3B on an RTX 5070 Ti. All three fixed 19 of 27, but not equally fast.</p><div id="hTime"></div><p class="note"><a href="https://cybersapien.xyz/writings/2026/12/10/135-coding-agent-runs-on-my-own-code" target="_blank" rel="noopener">135 coding-agent runs</a>, Aditya Aggarwal.</p></div>
+ </div>
+ </details>
+</div></section>
+
+<section class="s" id="how"><div class="wrap two">
+ <div><h2>Who ran the tests</h2><p class="sub">@@NT@@ speed tests by people and projects who publish their results. We cleaned and combined them. Open any row in the list at the top to see its sources.</p><ul class="src">@@SRC@@</ul></div>
+ <div><h2>Questions</h2><div class="qas">
+  <details open id="howS"><summary>What does the score mean, and who decided it?</summary><p>It is the share of questions a model gets right, averaged over six public tests, one per skill. We picked the six, because they have right and wrong answers and many open models have taken them: @@BASKET@@. Each one counts the same. Nobody votes.</p>
+   <p>No model has taken all six. Where one is missing, we work it out from the other tests that model has taken, out of @@NTEST@@ in all. To check that, we hid every one of the six results for @@NHID@@ models and worked them out again: half came within @@H50@@ points and 8 in 10 within @@H80@@. Open a model in the list at the top to see which results are real.</p>
+   <p>Coding and following instructions are mostly the makers’ own numbers, because few others run those tests. So a model only gets a rank when at least two tests were run by somebody other than its maker. People’s votes are not in the score. For the @@NAG@@ models that also have votes, the two orders agree at @@AGREE@@, where 1 is perfect.</p></details>
+  @@QA@@
+  <details><summary>What does “worked out, not tested” mean for speed?</summary><p>Nobody has timed that pair, so we use that model on other computers and that computer with other models. We checked by hiding real results: half came within @@E50@@%, and 8 in 10 within @@E80@@%. It is rougher when a model is too big for the card, because then the speed of your RAM matters most: half came within @@S50@@%.</p></details>
+  <details><summary>Which tests do you leave out?</summary><p>Every speed outside the big machines section is for the 4-bit version without guessing ahead, so they compare fairly. We also leave out @@BAD@@ results faster than the computer’s memory can deliver, @@ASIDE@@ from an app that clearly wasn’t using the graphics card properly, @@SWAP@@ where the model didn’t fit and ran from the disk, and @@ODD@@ about three times away from everything else we know about that model and computer.</p></details>
+  <details><summary>How do you know if a model fits?</summary><p>The size of the 4-bit file plus 1 GB, against the memory on the card. Long chats need more. A Mac can give a model about three quarters of its memory, and over 90% from 96 GB up. A phone can give about half.</p></details>
+  <details><summary>Do long chats run slower?</summary><p>@@LONG@@</p></details>
+  <details><summary>What do A3B and A4B mean?</summary><p>These models use only 3 or 4 billion of their parts for each word. They stay quick even when they spill from the card into RAM, though then the rest of the PC matters as much as the card.</p></details>
+ </div></div>
+</div></section>
+
+<section class="s tint last" id="dig" style="--c:#CFE4EF"><div class="wrap">
+ <h2>Dig deeper</h2>
+ <div class="links">
+  <a style="background:var(--sky)" href="/local-ai-index/hardware"><b>Every graphics card</b><span>Speed on one standard test, card by card</span></a>
+  <a style="background:var(--sage)" href="/local-ai-index/models"><b>Every model</b><span>Size, maker, licence and scores</span></a>
+  <a style="background:var(--peach)" href="/local-ai-index/long-chats"><b>Long chats</b><span>What happens when a chat keeps growing</span></a>
+  <a style="background:var(--butter)" href="/local-ai-index/methods"><b>Pictures, energy and methods</b><span>How long a picture takes, what it costs, how we test</span></a>
+ </div>
+ <div class="cite"><p>Free to quote with a link to this page: GreenCube Local AI Index, December 2026, greencube.app/local-ai-index. Scores use Epoch AI (CC BY 4.0), results on Hugging Face model pages, EuroEval, UGI and BFCL. Made-up facts: Vectara. Votes, kept apart: Arena, 22 November 2026, CC BY 4.0. Big machines: RigBase (CC BY 4.0), Local AI Registry (MIT), oMLX users, heretik.io, Jeff Geerling, exo and ailone.io.</p><a class="btn w" href="/local-ai-index/data/@@CSV@@" download>Download all the data</a></div>
+</div></section>
+
+<div class="gc">@@HILLS2@@<div class="wrap">@@TURTLE2@@<div><h2>Local AI on your PC, with nothing to set up.</h2><p>GreenCube reads your Windows PC and sets itself up for it. Then it writes your emails, tidies your files and makes PowerPoints and flashcards. 100% private, works offline, €19.99 once.</p><div class="acts"><a class="btn k" href="/buy">Buy now</a><a class="btn w" href="https://blog.greencube.app/blog/why-greencube">Why GreenCube</a></div></div></div></div>
+<dialog id="find" aria-labelledby="fT">
+<div class="fq"><h2 id="fT">Find your model</h2>
+ <fieldset><legend>Which computer?</legend><div class="fr"><select id="fDev" aria-label="Computer"></select><button type="button" class="btn w" id="fRead">Read mine</button></div><p class="note" id="fMsg" aria-live="polite"></p></fieldset>
+ <fieldset><legend id="fRamL"></legend><div class="chips" id="fRam"></div></fieldset>
+ <fieldset><legend>What will you use it for?</legend><div class="chips" id="fUse"></div></fieldset>
+ <fieldset><legend>What matters more?</legend><div class="chips" id="fW"></div></fieldset>
+ <p class="note">Your browser tells this page the name of your graphics card. Nothing is sent anywhere.</p></div>
+<div class="fa" id="fA" aria-live="polite"></div>
+<form method="dialog"><button class="x" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/></svg></button></form>
+</dialog>
+</main>
+@@FOOT@@
