@@ -46,9 +46,27 @@ export default async function middleware(request) {
 
 // /remind?at=<ms>&l=<lang>&u=<link>: a calendar file for the phone's "remind me" button (send-to-pc.js). Built from the
 // address alone, nothing stored. Only greencube.app links go in, so nobody can use it to hand out other links.
-const REMIND = {
-  en: ['Open GreenCube on your PC', 'GreenCube runs on your Windows PC. Open this link on your computer:'],
-  es: ['Abre GreenCube en tu PC', 'GreenCube funciona en tu PC con Windows. Abre este enlace en tu ordenador:'],
+const REMIND = {  // same words as ev / evd in i18n/scripts.json
+  'en': ['Open GreenCube on your PC', 'GreenCube runs on your Windows PC. Open this link on your computer:'],
+  'es': ['Abre GreenCube en tu PC', 'GreenCube funciona en tu PC con Windows. Abre este enlace en tu ordenador:'],
+  'pt-br': ['Abrir o GreenCube no PC', 'O GreenCube funciona no seu PC com Windows. Abra este link no computador:'],
+  'fr': ['Ouvrir GreenCube sur votre PC', 'GreenCube fonctionne sur votre PC Windows. Ouvrez ce lien sur votre ordinateur :'],
+  'de': ['GreenCube auf dem PC öffnen', 'GreenCube läuft auf deinem Windows-PC. Öffne diesen Link am Computer:'],
+  'it': ['Apri GreenCube sul tuo PC', 'GreenCube funziona sul tuo PC Windows. Apri questo link sul computer:'],
+  'nl': ['Open GreenCube op je pc', 'GreenCube werkt op je Windows-pc. Open deze link op je computer:'],
+  'pl': ['Otwórz GreenCube na PC', 'GreenCube działa na Twoim PC z Windows. Otwórz ten link na komputerze:'],
+  'tr': ['GreenCube\'u bilgisayarında aç', 'GreenCube, Windows bilgisayarında çalışır. Bu bağlantıyı bilgisayarında aç:'],
+  'ru': ['Открыть GreenCube на ПК', 'GreenCube работает на ПК с Windows. Откройте эту ссылку на компьютере:'],
+  'uk': ['Відкрити GreenCube на ПК', 'GreenCube працює на ПК з Windows. Відкрийте це посилання на комп’ютері:'],
+  'id': ['Buka GreenCube di PC', 'GreenCube berjalan di PC Windows-mu. Buka tautan ini di komputer:'],
+  'vi': ['Mở GreenCube trên PC', 'GreenCube chạy trên PC Windows của bạn. Hãy mở liên kết này trên máy tính:'],
+  'th': ['เปิด GreenCube บนพีซี', 'GreenCube ทำงานบนพีซี Windows ของคุณ เปิดลิงก์นี้บนคอมพิวเตอร์:'],
+  'ja': ['PCでGreenCubeを開く', 'GreenCubeはWindows PCで動きます。パソコンでこのリンクを開いてください:'],
+  'ko': ['PC에서 GreenCube 열기', 'GreenCube는 Windows PC에서 작동해요. 컴퓨터에서 이 링크를 여세요:'],
+  'zh-cn': ['在电脑上打开 GreenCube', 'GreenCube 在你的 Windows 电脑上运行。请在电脑上打开此链接：'],
+  'zh-tw': ['在電腦上打開 GreenCube', 'GreenCube 在你的 Windows 電腦上執行。請在電腦上打開這個連結：'],
+  'hi': ['PC पर GreenCube खोलें', 'GreenCube आपके Windows PC पर चलता है। यह लिंक कंप्यूटर पर खोलें:'],
+  'ar': ['افتح GreenCube على حاسوبك', 'يعمل GreenCube على حاسوبك بنظام Windows. افتح هذا الرابط على الحاسوب:'],
 };
 function remind(url) {
   const now = Date.now();
@@ -56,7 +74,7 @@ function remind(url) {
   if (!(at > now - 3600e3 && at < now + 31 * 86400e3)) at = now + 3600e3;
   let link = url.searchParams.get('u') || 'https://greencube.app';
   if (!/^https:\/\/(blog\.)?greencube\.app(\/[\w\-./#?=&%]*)?$/.test(link)) link = 'https://greencube.app';
-  const [title, text] = REMIND[url.searchParams.get('l')] || REMIND.en;
+  const [title, text] = REMIND[url.searchParams.get('l')] || REMIND[(url.searchParams.get('l') || '').slice(0, 2)] || REMIND.en;
   const t = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const e = (s) => s.replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => '\\' + c);
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GreenCube//Reminder//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',

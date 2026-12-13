@@ -773,6 +773,8 @@
     .os-note .turtle { display: block; width: 112px; height: auto; margin: 0 auto 14px; overflow: visible; }
     .os-note h2 { font-family: var(--display, 'General Sans', sans-serif); font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
     .os-note p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft, #545454); margin-top: 10px; }
+    .os-note .price { justify-content: center; padding: 10px 0 0; }
+    .os-note .price .amount, .os-note .price .amount .cur { font-size: 46px; } .os-note .price .once { font-size: 26px; }
     .os-note .buy-btn { margin-top: 20px; }
     .os-note [hidden] { display: none; }
     .os-note .fit-skip { margin-top: 16px; }
@@ -1565,9 +1567,11 @@
       title.textContent = 'GreenCube tourne sur un PC Windows.';
       sub.textContent = "C'est une appli pour Windows 10 et 11, pas pour téléphone. Vous pouvez acheter maintenant et vous connecter plus tard sur votre PC avec la même adresse e-mail.";
       anyway.textContent = 'Acheter maintenant, installer sur mon PC →';
+      const price = order.querySelector('.price').cloneNode(true);  // the price, also on a phone
+      sub.before(price);
       const send = document.getElementById('os-note-send');
       send.hidden = false;
-      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/fr/buy'); });
+      send.addEventListener('click', () => { if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/fr/buy', 'buy'); });
     } else {
       title.textContent = os === 'mac' ? 'Bientôt disponible sur Mac.' : 'Bientôt disponible sur Linux.';
       sub.textContent = 'Pour l\'instant, GreenCube ne tourne que sur Windows 10 et 11.';

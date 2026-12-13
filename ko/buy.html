@@ -773,6 +773,8 @@
     .os-note .turtle { display: block; width: 112px; height: auto; margin: 0 auto 14px; overflow: visible; }
     .os-note h2 { font-family: var(--display, 'General Sans', sans-serif); font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
     .os-note p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft, #545454); margin-top: 10px; }
+    .os-note .price { justify-content: center; padding: 10px 0 0; }
+    .os-note .price .amount, .os-note .price .amount .cur { font-size: 46px; } .os-note .price .once { font-size: 26px; }
     .os-note .buy-btn { margin-top: 20px; }
     .os-note [hidden] { display: none; }
     .os-note .fit-skip { margin-top: 16px; }
@@ -1565,9 +1567,11 @@
       title.textContent = 'GreenCube는 Windows PC에서 실행됩니다.';
       sub.textContent = "Windows 10·11용 앱이며 휴대폰용이 아닙니다. 지금 구매하고 나중에 같은 이메일로 PC에서 로그인할 수 있어요.";
       anyway.textContent = '지금 구매하고 내 PC에 설치하기 →';
+      const price = order.querySelector('.price').cloneNode(true);  // the price, also on a phone
+      sub.before(price);
       const send = document.getElementById('os-note-send');
       send.hidden = false;
-      send.addEventListener('click', () => { if (window.gcMark) window.gcMark('send-pc'); if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/ko/buy'); });
+      send.addEventListener('click', () => { if (window.gcSendToPC) window.gcSendToPC('https://greencube.app/ko/buy', 'buy'); });
     } else {
       title.textContent = os === 'mac' ? 'Mac 버전 출시 예정.' : 'Linux 버전 출시 예정.';
       sub.textContent = '지금은 GreenCube가 Windows 10과 11에서만 실행됩니다.';

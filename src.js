@@ -135,7 +135,7 @@
   var pg = location.hostname.replace(/^www\./, '') + (location.pathname.replace(/\/~[a-z0-9-]+$/, '').replace(/\/+$/, '') || '/');
   function send(o) { o.pv = pv; o.p = pg; try { navigator.sendBeacon(E + '/e', new Blob([JSON.stringify(o)], { type: 'text/plain' })); } catch (e) {} }
   var q = new URLSearchParams(location.search);
-  send({ k: 'view', r: (document.referrer || '').slice(0, 200), q: (q.get('src') || q.get('utm_source') || '').slice(0, 40), l: (document.documentElement.lang || '').slice(0, 8) });
+  send({ k: 'view', r: (document.referrer || '').slice(0, 200), q: ((q.get('via') === 'phone' ? 'via-phone ' : '') + (q.get('src') || q.get('utm_source') || '')).slice(0, 40), l: (document.documentElement.lang || '').slice(0, 8) });
   window.gcTrail = function (ev) { send({ k: 'ev', e: ev }); };
   var ms = 0, since = document.visibilityState === 'visible' ? Date.now() : 0, top = 0;
   window.addEventListener('scroll', function () {

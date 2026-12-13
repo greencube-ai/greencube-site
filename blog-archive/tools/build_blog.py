@@ -193,10 +193,10 @@ def bridge_box(lang, slug):
     return (f'\n<div class="cta-box bridge" data-group="{g}"><h3>{w["h"]}</h3>{fig}<p>{w["p"]}</p>'
             f'<p class="bridge-btns"><a class="cta" href="{site_url(lang, main)}">{w["a"]} <span aria-hidden="true">&rarr;</span></a>{two}</p>{send_pc(lang)}</div>\n')
 
-def send_pc(lang):
+def send_pc(lang, where='post'):
     """Phones only (filled by greencube.app/send-to-pc.js in the reader's language; empty and hidden elsewhere):
     "On your phone? Send it to your PC" opens the phone's own share menu with this language's buy page."""
-    return f'<p class="send-pc" data-send-pc="{site_url(lang, "buy")}?src=sendpc"></p>'
+    return f'<p class="send-pc" data-from="{where}" data-send-pc="{site_url(lang, "buy")}"></p>'
 
 def bridge_mid(lang, slug, body):
     """One short line once the post has answered its question: before its second <h2>, only in posts with 3 or more."""
@@ -365,7 +365,7 @@ def frame(lang, key, title, byline, cover, body, tail):
     pic = (f'<span class="card-turtle" aria-hidden="true">{TURTLE_SVG}</span>' if pc  # it waves from the 'will it run on your PC?' card
            else '<img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/>')
     card = (f'<div class="side-card">{pic}'
-            f'<b>{ch}</b><p>{cp}</p>{side_btn}</div>')
+            f'<b>{ch}</b><p>{cp}</p>{side_btn}{send_pc(lang, "card")}</div>')
     head = (f'<div class="post-head{" no-cover" if not cover else ""}"><div class="ph-in"><div class="ph-text">'  # a div: the site's header rule is sticky
             f'<p class="crumbs">{crumbs}</p>\n<h1>{esc(title)}</h1>\n<p class="byline">{av}<span>{byline}</span></p></div>'
             + (f'<div class="ph-cover">{cover}</div>' if cover else '') + '</div></div>\n')

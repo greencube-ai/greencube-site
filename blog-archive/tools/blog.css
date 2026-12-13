@@ -530,3 +530,15 @@ article .hub-quote blockquote, .hub-quote blockquote { margin: 0; padding: 0; bo
 @media (max-width: 640px) { .card-turtle + b { flex: 1; min-width: 0; margin: 0; font-size: 17px; } }  /* phone: the title beside the turtle */
 [dir="rtl"] .card-turtle { scale: -1 1; }
 @media (prefers-reduced-motion: reduce) { .card-turtle .tt-arm, .card-turtle .tt-eyes { animation: none; } }
+
+/* phones: "Send it to your PC" inside the side card, near the top of every post (empty and hidden elsewhere) */
+.side-card .send-pc { flex: 1 1 100%; margin: 10px 0 0; font-size: 14.5px; text-align: center; }
+@media (max-width: 1140px) { .post-side .side-card:has(.send-pc:not(:empty)) { flex-wrap: wrap; } }
+/* Phones: icon and title on one row, the button, the send line. No paragraph, so the post starts sooner. */
+@media (max-width: 640px) {
+  .post-side .side-card { gap: 12px 14px; align-items: center; }
+  .post-side .side-card img + b { flex: 1; min-width: 0; margin: 0; }
+  .post-side .side-card p:not(.send-pc) { display: none; }
+  .post-side .side-card .cta { margin-top: 0; }
+  .post-side .side-card .send-pc { margin: 0; }
+}
