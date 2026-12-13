@@ -1,9 +1,9 @@
 # IA sin límites: cuál no limita mensajes, archivos ni imágenes (2026)
 
-> ¿Qué IA es de verdad ilimitada? ChatGPT gratis no tiene límite de mensajes de texto desde agosto de 2026, pero limita archivos, imágenes y voz; Gemini y NotebookLM limitan las subidas. La única IA sin ningún límite de uso es la que funciona en tu propio PC. Límites comprobados y velocidades medidas.
+> ¿Qué IA es de verdad ilimitada? ChatGPT gratis no tiene límite de mensajes de texto desde agosto de 2026, pero limita archivos, imágenes y voz; Gemini funciona con un cupo que se recarga cada 5 horas. La única IA sin ningún límite de uso es la que funciona en tu propio PC. Límites comprobados y velocidades medidas.
 
 Canonical: https://blog.greencube.app/blog/es/ia-sin-limites  
-Published: 2026-10-23 · Updated: 2026-11-30  
+Published: 2026-10-23 · Updated: 2026-12-13  
 Author: Hector Gras
 
 - Para chatear con texto, ChatGPT gratis no tiene límite de mensajes desde agosto de 2026.
@@ -13,21 +13,21 @@ Author: Hector Gras
 
 Esta página trata de límites de uso, es decir, cuántos mensajes, archivos e imágenes tienes, no de filtros de contenido.
 
-## Qué limita cada IA (comprobado en octubre de 2026)
+## Qué limita cada IA (comprobado en diciembre de 2026)
 
 |  | Mensajes | Archivos y PDFs | Imágenes | Funciona sin internet |
 | --- | --- | --- | --- | --- |
-| ChatGPT gratis | Texto ilimitado desde agosto de 2026 | 3 subidas al día | Con límite | No |
-| Gemini (gratis) | Límites que se renuevan cada 5 horas, hasta un tope semanal | Hasta 10 por mensaje, de 100 MB cada uno | Sin comprobar | No |
-| NotebookLM | Sin comprobar | 50 fuentes por cuaderno, 100 cuadernos | Sin comprobar | No |
+| ChatGPT gratis | Texto ilimitado desde agosto de 2026 | 3 subidas al día, y pueden ser menos en horas punta | Con límite, sin número publicado | No |
+| Gemini (gratis) | Un cupo que se recarga cada 5 horas, hasta un tope semanal | Hasta 10 por mensaje, de 100 MB cada uno | Sin número publicado; gastan mucho cupo | No |
+| Gemini Notebook (antes NotebookLM), gratis | Un cupo que se recarga cada 5 horas, hasta un tope semanal | 50 fuentes por cuaderno, 100 cuadernos | Hace infografías, que gastan cupo | No |
 | Apps locales gratis (LM Studio, Jan, Ollama, GPT4All) | Sin límite | Sin límite | Sin comprobar | Sí |
 | [GreenCube](https://greencube.app/es/) (en tu PC) | Sin límite | Sin límite | Sin límite (necesita 12 GB de RAM) | Sí |
 
-Las filas de la nube salen de las páginas de ayuda de cada empresa: OpenAI ([plan gratuito](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [subir archivos](https://help.openai.com/en/articles/8555545-file-uploads-faq)) y Google ([Gemini](https://support.google.com/gemini/answer/14903178?hl=en), [NotebookLM](https://support.google.com/notebooklm/answer/16213268?hl=en)). Cuando una página no da un número, hemos puesto "sin comprobar" en vez de adivinar. ChatGPT tiene su propia página: [los límites de ChatGPT gratis en 2026](https://blog.greencube.app/blog/chatgpt-free-limits).
+Las filas de la nube salen de las páginas de ayuda de cada empresa, leídas el 13 de diciembre de 2026: OpenAI ([plan gratuito](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [subir archivos](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt)) y Google ([límites de Gemini](https://support.google.com/gemini/answer/16275805?hl=es), [archivos en Gemini](https://support.google.com/gemini/answer/14903178?hl=es), [planes de Gemini Notebook](https://support.google.com/gemininotebook/answer/16213268?hl=es) y [sus límites de uso](https://support.google.com/gemininotebook/answer/17670842?hl=es)). Cuando una página no da un número, lo decimos en vez de adivinar. Cada IA tiene su propia página con todos los detalles: [ChatGPT gratis](https://blog.greencube.app/blog/es/limite-chatgpt-gratis), [Gemini gratis](https://blog.greencube.app/blog/es/limite-gemini-gratis), [Claude](https://blog.greencube.app/blog/es/limite-claude), [Copilot](https://blog.greencube.app/blog/es/limite-copilot-gratis) y [DeepSeek](https://blog.greencube.app/blog/es/limite-deepseek-gratis).
 
 ## ¿Qué IA no tiene límite de imágenes?
 
-Ninguna en la nube con un plan gratis: ChatGPT gratis limita las imágenes sin publicar el número, y los demás generadores de imágenes en la nube también ponen un tope a las gratis. Una IA que crea las imágenes en tu propio PC no tiene contador. En nuestras pruebas, [GreenCube](https://greencube.app/es/) creó una imagen de 512×512 en 8 a 89 segundos en PCs gaming y en unos 2 a 2,5 minutos en un portátil de 16 GB, tantas como quieras. Necesita 12 GB de RAM.
+Ni ChatGPT ni Gemini en su plan gratis. ChatGPT limita las imágenes sin publicar el número y, cuando llegas al tope, te dice cuándo volver a probar. Gemini tampoco da un número: Google avisa de que crear imágenes es de lo que más cupo gasta. Una IA que crea las imágenes en tu propio PC no tiene contador. En nuestras pruebas, [GreenCube](https://greencube.app/es/) creó una imagen de 512×512 en 8 a 89 segundos en PCs gaming y en unos 2 a 2,5 minutos en un portátil de 16 GB, tantas como quieras. Necesita 12 GB de RAM.
 
 ## Por qué la nube tiene límites y tu PC no
 
@@ -45,7 +45,7 @@ Medimos [GreenCube](https://greencube.app/es/) en 10 PCs reales en septiembre y 
 | Portátil de 16 GB, sin tarjeta gráfica | **14–18** tokens/s | **2–2,5 min** | **unos 15 s** (11 de 12 bien) |
 | PC gaming con tarjeta de 6 GB o más | **37–76** tokens/s en la mayoría de tarjetas | **8–89 s** | sin cronometrar |
 
-Para ver los números de tu tarjeta exacta, prueba [¿Puede mi PC ejecutar IA?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker) La prueba con PDFs está contada en [cómo estudiamos con 3 PDFs largos](https://blog.greencube.app/blog/ai-to-study-from-pdf).
+Para ver los números de tu tarjeta exacta, prueba [¿Puede mi PC ejecutar IA?](https://blog.greencube.app/blog/es/ia-en-mi-pc#checker) La prueba con PDFs está contada en [cómo estudiamos con 3 PDFs largos](https://blog.greencube.app/blog/es/ia-para-estudiar-pdf).
 
 ## ¿Cuál deberías usar?
 
@@ -53,7 +53,7 @@ Si sobre todo chateas, ChatGPT gratis te sirve ahora que el texto es ilimitado, 
 
 Si estudias con PDFs y diapositivas, ahí es donde aprietan los límites de la nube. Una IA en tu PC lee todos los archivos que le des, y si tu PC tiene 12 GB de RAM también puede crear imágenes sin contador.
 
-Si lo quieres gratis e ilimitado, LM Studio, Jan, Ollama y GPT4All no cuestan nada y no tienen límites, pero el modelo lo eliges y lo descargas tú. [GreenCube](https://greencube.app/es/) cuesta 19,99 € una vez, elige el modelo para tu PC y crea imágenes. Todas están comparadas en [12 apps de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+Si lo quieres gratis e ilimitado, LM Studio, Jan, Ollama y GPT4All no cuestan nada y no tienen límites, pero el modelo lo eliges y lo descargas tú. [GreenCube](https://greencube.app/es/) cuesta 19,99 € una vez, elige el modelo para tu PC y crea imágenes. Todas están comparadas en [12 apps de IA sin internet](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet).
 
 Los planes cambian a menudo, así que volvemos a leer estas páginas de ayuda cada mes.
 
@@ -65,7 +65,7 @@ Sí. Desde agosto de 2026, ChatGPT gratis tiene chats de texto ilimitados para e
 
 ### ¿Qué IA no tiene límite de archivos?
 
-Ninguna de las IAs en la nube que comprobamos: ChatGPT gratis permite 3 subidas de archivos al día, Gemini permite hasta 10 archivos por mensaje con límites que se renuevan cada 5 horas, y NotebookLM permite 50 fuentes por cuaderno. Una IA en tu PC lee los archivos de tu disco, así que el único límite es el tiempo de tu PC.
+Ninguna de las IAs en la nube que comprobamos: ChatGPT gratis permite 3 subidas de archivos al día, Gemini permite hasta 10 archivos por mensaje con un cupo que se recarga cada 5 horas, y Gemini Notebook (antes NotebookLM) permite 50 fuentes por cuaderno. Una IA en tu PC lee los archivos de tu disco, así que el único límite es el tiempo de tu PC.
 
 ### ¿Hay una IA gratis sin límites?
 
@@ -73,7 +73,7 @@ Para chatear con texto, ChatGPT gratis ya no tiene límite. Para todo, archivos 
 
 ### ¿Qué IA crea imágenes sin límite?
 
-Los generadores de imágenes en la nube limitan las imágenes gratis. Una IA en tu PC no tiene contador: en nuestras pruebas, GreenCube creó una imagen de 512×512 en 8 a 89 segundos en PCs gaming y en unos 2 a 2,5 minutos en un portátil de 16 GB. Necesita 12 GB de RAM.
+Ni ChatGPT ni Gemini: los dos crean imágenes gratis, pero con un límite, y ninguno publica el número. Una IA en tu PC no tiene contador: en nuestras pruebas, GreenCube creó una imagen de 512×512 en 8 a 89 segundos en PCs gaming y en unos 2 a 2,5 minutos en un portátil de 16 GB. Necesita 12 GB de RAM.
 
 ### ¿Qué me cuesta una IA ilimitada en mi PC?
 
