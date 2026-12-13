@@ -3,7 +3,7 @@
 > Gemini gratis: hasta 10 archivos o fotos por mensaje de 100 MB, imágenes sin número fijo y un cupo que se recarga cada 5 horas, con tope semanal.
 
 Canonical: https://blog.greencube.app/blog/es/limite-gemini-gratis  
-Published: 2026-12-07 · Updated: 2026-12-11  
+Published: 2026-12-07 · Updated: 2026-12-13  
 Author: Hector Gras
 
 - Ya no hay un número fijo de preguntas: desde mayo de 2026, Gemini gratis mide cuánto cálculo gasta cada una.
@@ -11,7 +11,7 @@ Author: Hector Gras
 - Puedes subir hasta 10 archivos o fotos por mensaje, de 100 MB cada uno. Las imágenes que crea no tienen un número fijo: gastan mucho cupo.
 - ¿Te topas con el tope semanal? Una IA que funciona en tu propio PC no tiene contador, porque nada se calcula en los servidores de Google. [GreenCube](https://greencube.app/es/) es una.
 
-Todo lo que cuento de Gemini sale de las páginas de ayuda de la propia Google, leídas el 7 de diciembre de 2026 y enlazadas donde las uso.
+Todo lo que cuento de Gemini sale de las páginas de ayuda de la propia Google, leídas el 13 de diciembre de 2026 y enlazadas donde las uso.
 
 ## Qué cambió en mayo de 2026
 
@@ -31,7 +31,7 @@ Los chats largos gastan más porque Gemini vuelve a leer toda la conversación a
 
 ## ¿Cuántas imágenes, fotos y archivos permite Gemini gratis?
 
-**Imágenes que crea.** Google no da un número. Las creas gratis con Nano Banana 2, pero cada imagen gasta mucho más cupo que una pregunta de texto, así que llegas antes al límite de 5 horas. Rehacer imágenes con Nano Banana Pro y crear vídeos son de pago.
+**Imágenes que crea.** Google no da un número al día. Las creas gratis con [Nano Banana 3](https://support.google.com/gemini/answer/14286560?hl=es), hasta 4 en cada petición (10 con Google AI Pro), pero cada imagen gasta mucho más cupo que una pregunta de texto, así que llegas antes al límite de 5 horas. Nano Banana 3 es para mayores de 18 años; los menores usan un modelo anterior. Crear vídeos es de pago.
 
 **Fotos y archivos que subes.** Hasta 10 por mensaje, mezclando documentos, fotos y vídeos, de hasta 100 MB cada uno (los vídeos, hasta 2 GB y 5 minutos en total). Además hay un límite periódico de cuánto puedes subir, que se recarga con el tiempo, según la [ayuda de Google sobre archivos](https://support.google.com/gemini/answer/14903178?hl=es). Y el plan gratis solo lee unas 50 páginas a la vez.
 
@@ -45,12 +45,12 @@ Los chats largos gastan más porque Gemini vuelve a leer toda la conversación a
 | Cuánto lee a la vez | 32.000 tokens, unas 50 páginas | 128.000 tokens | 1 millón de tokens, unas 1.500 páginas | Menos que Gemini; depende de la memoria de tu PC |
 | Archivos | Hasta 10 por mensaje, de 100 MB cada uno, más un límite periódico | Límites más altos | Límites más altos | Sin límite |
 | Deep Research | Sí, pero puede no estar disponible en horas punta | Sí | Sí | No |
-| Crear imágenes | Sí (Nano Banana 2), gasta mucho cupo | Sí, más Nano Banana Pro | Sí, más Nano Banana Pro | Sin límite (necesita 12 GB de RAM; de 28 s a 2,5 min por imagen en nuestras pruebas) |
+| Crear imágenes | Sí ([Nano Banana 3](https://support.google.com/gemini/answer/14286560?hl=es)), hasta 4 por petición; gasta mucho cupo | Sí, hasta 4 por petición, descarga en 2K | Sí, hasta 10 por petición, descarga en 2K | Sin límite (necesita 12 GB de RAM; de 28 s a 2,5 min por imagen en nuestras pruebas) |
 | Crear vídeos | No | Sí | Sí | No |
 | Funciona sin internet | No | No | No | Sí, tras una descarga |
 | Precio | Gratis | 4,99 $ al mes en EE. UU. | 19,99 $ al mes en EE. UU. | 19,99 € una vez |
 
-Los límites, la capacidad de lectura y las funciones salen de la página de Google sobre [límites y funciones disponibles](https://support.google.com/gemini/answer/16275805?hl=es); las reglas de archivos, de su página sobre [adjuntar y analizar archivos](https://support.google.com/gemini/answer/14903178?hl=es), las dos comprobadas el 7 de diciembre de 2026. Precios en EE. UU.: AI Pro según [9to5Google](https://9to5google.com/2026/04/11/google-ai-pro-ultra-features/) y AI Plus, tras su bajada de precio de junio de 2026, según [Engadget](https://engadget.com/2190039/google-cuts-the-price-of-its-ai-plus-plan-and-doubles-the-storage); en España y otros países el precio cambia. Google avisa de que los límites pueden cambiar sin previo aviso, y en Ajustes > Límites de uso de Gemini ves cómo vas.
+Los límites, la capacidad de lectura y las funciones salen de la página de Google sobre [límites y funciones disponibles](https://support.google.com/gemini/answer/16275805?hl=es); las reglas de archivos, de su página sobre [adjuntar y analizar archivos](https://support.google.com/gemini/answer/14903178?hl=es), las dos comprobadas el 13 de diciembre de 2026. Precios en EE. UU.: AI Pro según [9to5Google](https://9to5google.com/2026/04/11/google-ai-pro-ultra-features/) y AI Plus, tras su bajada de precio de junio de 2026, según [Engadget](https://engadget.com/2190039/google-cuts-the-price-of-its-ai-plus-plan-and-doubles-the-storage); en España y otros países el precio cambia. Google avisa de que los límites pueden cambiar sin previo aviso, y en Ajustes > Límites de uso de Gemini ves cómo vas.
 
 ## Por qué los límites están justo ahí
 
@@ -86,7 +86,7 @@ Hasta 10 por mensaje, mezclando documentos, fotos y vídeos, de hasta 100 MB cad
 
 ### ¿Cuántas imágenes puedo crear con Gemini gratis?
 
-Google no da un número. Puedes crearlas gratis con Nano Banana 2, pero cada imagen gasta mucho cupo y llegas antes al límite de 5 horas. Crear vídeos, rehacer imágenes con Nano Banana Pro y las acciones programadas necesitan un plan de pago de Google AI.
+Google no da un número al día. Puedes crearlas gratis con Nano Banana 3, hasta 4 por petición, pero cada imagen gasta mucho cupo y llegas antes al límite de 5 horas. Crear vídeos y las acciones programadas necesitan un plan de pago de Google AI.
 
 ### ¿Cuánto cuesta Google AI Pro?
 

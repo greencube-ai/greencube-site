@@ -15,7 +15,7 @@ Los datos de Gemini salen de las páginas de límites, archivos y privacidad de 
 
 ## Qué es cada uno
 
-**Gemini** es la IA en la nube de Google. Lee archivos, crea imágenes con Nano Banana 2 y, con Google AI Pro, lee hasta 1 millón de tokens de una vez, suficiente para documentos larguísimos. Funciona en los servidores de Google, así que necesita internet, y el plan gratis tiene límites según el cómputo que uses.
+**Gemini** es la IA en la nube de Google. Lee archivos, crea imágenes con Nano Banana 3 y, con Google AI Pro, lee hasta 1 millón de tokens de una vez, suficiente para documentos larguísimos. Funciona en los servidores de Google, así que necesita internet, y el plan gratis tiene límites según el cómputo que uses.
 
 **[GreenCube](https://greencube.app/es/)** pone una IA más pequeña en tu propio PC. Chatea, hace presentaciones, documentos, flashcards y tests, lee tus PDF y fotos, y te ayuda con tu correo y tus archivos, con el wifi encendido o apagado.
 

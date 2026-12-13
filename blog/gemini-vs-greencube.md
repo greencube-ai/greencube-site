@@ -15,7 +15,7 @@ Gemini's facts come from Google's own limits, files and privacy pages, checked o
 
 ## What each one is
 
-**Gemini** is Google's cloud AI. It reads files, makes pictures with Nano Banana 2, and on Google AI Pro reads up to 1 million tokens at once, enough for very long documents. It runs on Google's servers, so it needs internet, and the free plan has limits based on how much computing you use.
+**Gemini** is Google's cloud AI. It reads files, makes pictures with Nano Banana 3, and on Google AI Pro reads up to 1 million tokens at once, enough for very long documents. It runs on Google's servers, so it needs internet, and the free plan has limits based on how much computing you use.
 
 **[GreenCube](https://greencube.app/)** puts a smaller AI on your own PC. It chats, makes slides, documents, flashcards and quizzes, reads your PDFs and photos, and helps with your email and files, with the Wi-Fi on or off.
 
