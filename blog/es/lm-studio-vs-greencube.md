@@ -67,7 +67,7 @@ Segundos y palabras escritas, el valor del medio de cinco rondas. En negrita, la
 | Reescribir un mensaje con educación | **17 s, 178 palabras** | 61 s, 435 palabras |
 | Responder a otra pregunta sobre lo mismo | **13 s, 117 palabras** | 19 s, 116 palabras |
 | Responder a una pregunta en inglés | **14 s, 137 palabras** | 19 s, 115 palabras |
-| Responder a una pregunta en español | **21 s, 162 palabras** | 21 s, 140 palabras |
+| Responder a una pregunta en español | 21 s, 162 palabras | 21 s, 140 palabras |
 | Escribir un cuento de 300 palabras | 67 s, 304 palabras | **45 s, 313 palabras** |
 | Memoria usada | 7,9 GB | 8,0 GB |
 | Llama 3.2 3B |  |  |

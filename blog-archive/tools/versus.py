@@ -1,4 +1,4 @@
-"""The "GreenCube vs another app" pages: one layout in the site's colours, for posts whose meta says "layout": "versus".
+"""The "GreenCube vs another app" pages, and Ollama vs LM Studio: one layout in the site's colours, for posts whose meta says "layout": "versus".
 
 A post keeps its text in blog-archive/own/<slug>.html like any other. <!--/top--> ends the part shown on the sky.
 <!--vs:speed--> and <!--vs:numbers--> become the chart and the full table, written from blog-archive/data/app-tests.json,
@@ -24,44 +24,52 @@ T = {'en': {
     'also': 'GreenCube frente a', 'questions': 'Preguntas', 'by_app': 'Publicado por GreenCube'}}
 
 def sec(x): return int(x + .5)
+def winner(a, b, f): return None if sec(f(a[1])) == sec(f(b[1])) else min(a, b, key=lambda t: f(t[1]))[0]  # bold; nobody wins when the page shows the same number
 
 def dec(x, lang): return x if lang == 'en' else x.replace('.', ',')  # 6.4 GB, 6,4 GB
 
-def speed(rival, lang):
+def apps(key):
+    """the two apps of a page, by their names in the test file: ('greencube', 'ollama') or ('ollama', 'lmstudio')"""
+    a, b = (x.replace('-', '') for x in key.split('-vs-')); return (b, a) if b == 'greencube' else (a, b)
+
+def speed(one, rival, lang):
     """Seven jobs, two bars each, one model at a time. The scale is the same for every model, so switching stays fair.
     No total: some answers are twice as long as others (two versions of the same message), so a sum would mislead. Those rows say so."""
-    w = T[lang]; M = D['models']; top = max(M[m]['apps'][a]['s'][j] for m in M for a in ('greencube', rival) for j in D['jobs'])
+    w = T[lang]; M = D['models']; top = max(M[m]['apps'][a]['s'][j] for m in M for a in (one, rival) for j in D['jobs'])
+    color = {one: 'g', rival: 'r'} if one == 'greencube' else {one: 'r', rival: 'o'}
     tabs = ''.join(f'<input type="radio" name="vsm" id="vsm{i}"{" checked" if not i else ""}/><label for="vsm{i}">{M[m]["name"]}</label>' for i, m in enumerate(M))
     panes = ''
     for i, m in enumerate(M):
         A = M[m]['apps']; rows = ''
         for j in D['jobs']:
-            g, r = A['greencube'], A[rival]; first = 'greencube' if g['s'][j] < r['s'][j] else rival
-            bars = ''.join(f'<span class="vs-bar {"g" if a == "greencube" else "r"}" title="{NAME[a]}: {dec(format(x["s"][j], "g"), lang)} {w["unit"]}, {x["w"][j]} {w["words"]}"><i style="width:{100 * x["s"][j] / top:.1f}%"></i>'
-                           f'<b{" class=win" if a == first else ""}><span class="sr">{NAME[a]} </span>{sec(x["s"][j])} {w["s"]}</b></span>' for a, x in (('greencube', g), (rival, r)))
-            long = f'<small>{w["wrote"].format(NAME[rival], r["w"][j], NAME["greencube"], g["w"][j])}</small>' if max(r['w'][j], g['w'][j]) >= 1.5 * min(r['w'][j], g['w'][j]) else ''
+            g, r = A[one], A[rival]; first = winner((one, g), (rival, r), lambda x: x['s'][j])
+            bars = ''.join(f'<span class="vs-bar {color[a]}" title="{NAME[a]}: {dec(format(x["s"][j], "g"), lang)} {w["unit"]}, {x["w"][j]} {w["words"]}"><i style="width:{100 * x["s"][j] / top:.1f}%"></i>'
+                           f'<b{" class=win" if a == first else ""}><span class="sr">{NAME[a]} </span>{sec(x["s"][j])} {w["s"]}</b></span>' for a, x in ((one, g), (rival, r)))
+            long = f'<small>{w["wrote"].format(NAME[rival], r["w"][j], NAME[one], g["w"][j])}</small>' if max(r['w'][j], g['w'][j]) >= 1.5 * min(r['w'][j], g['w'][j]) else ''
             rows += f'<li><span class="vs-job">{w["jobs"][j]}{long}</span><span class="vs-bars">{bars}</span></li>'
         panes += f'<div class="vs-pane" id="vsp{i}"><ul>{rows}</ul></div>'
     return (f'<section class="vs-sheet" aria-labelledby="vs-chart"><h3 id="vs-chart">{w["chart_h"]}</h3><p>{w["chart_p"]}</p><div class="vs-tabs" role="radiogroup" aria-label="{w["pick"]}">{tabs}'
-            f'<span class="vs-key"><span><i class="k g"></i>GreenCube</span><span><i class="k r"></i>{NAME[rival]}</span></span>{panes}</div></section>')
+            f'<span class="vs-key"><span><i class="k {color[one]}"></i>{NAME[one]}</span><span><i class="k {color[rival]}"></i>{NAME[rival]}</span></span>{panes}</div></section>')
 
-def numbers(rival, lang):
-    w = T[lang]; cols = ['greencube', rival] + ([rival + '-gpu'] if rival + '-gpu' in D['models']['e2b']['apps'] else [])
+def numbers(one, rival, lang):
+    w = T[lang]; cols = [one, rival] + [a + '-gpu' for a in (one, rival) if a + '-gpu' in D['models']['e2b']['apps']]
     head = ''.join(f'<th scope="col">{NAME.get(a) or w["igpu"].format(NAME[a[:-4]])}</th>' for a in cols); body = ''
     for m in D['models'].values():
         A = m['apps']
         def row(label, cell, best=None): return f'<tr><td>{label}</td>' + ''.join(f'<td>{"<b>" if a == best else ""}{cell(A[a])}{"</b>" if a == best else ""}</td>' for a in cols) + '</tr>'
-        def quick(f): return min(cols[:2], key=lambda a: f(A[a]))
+        def quick(f): return winner(*((a, A[a]) for a in cols[:2]), f)
         body += f'<tr class="vs-m"><th colspan="{len(cols) + 1}" scope="colgroup">{m["name"]}</th></tr>'
         for j in D['jobs']: body += row(w['jobs'][j], lambda x: f'{sec(x["s"][j])} {w["s"]}, {x["w"][j]} {w["words"]}', quick(lambda x: x['s'][j]))
         body += row(w['mem'], lambda x: dec(f'{x["gb"]:.1f} GB', lang))
     return f'<p>{w["cap"]} {w["bold"][len(cols) > 2]}</p><div class="tbl-wrap"><table><thead><tr><th scope="col">{w["job"]}</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
-def fill(body, rival, lang):
-    return body.replace('<!--vs:speed-->', speed(rival, lang) if '<!--vs:speed-->' in body else '').replace('<!--vs:numbers-->', numbers(rival, lang) if '<!--vs:numbers-->' in body else '')
+def fill(body, key, lang):
+    for tag, part in (('<!--vs:speed-->', speed), ('<!--vs:numbers-->', numbers)):
+        if tag in body: body = body.replace(tag, part(*apps(key), lang))
+    return body
 
 def frame(lang, me, h1, byline, body, faq, demo, turtle, send, link):
-    """me = this page's other app ('ollama'); link(app) = the address of that app's page in this language, or None."""
+    """me = this page's other app ('ollama'), or a page about two others; link(app) = the address of that app's page in this language, or None."""
     w = T[lang]; top, rest = body.split('<!--/top-->'); rest, end = rest.split('<!--/body-->')
     kick = re.search(r'<p class="kick">.*?</p>\s*', top, re.S); top = top.replace(kick[0], '', 1)
     also = ''.join(f'<a href="{link(a)}">{LABEL[a]}</a>' for a in OTHERS if a != me and link(a))

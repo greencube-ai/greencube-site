@@ -67,7 +67,7 @@ Seconds and words written, the middle of five rounds. The faster one is in bold.
 | Rewrite a message politely | **17 s, 178 words** | 61 s, 435 words |
 | Answer a follow-up question | **13 s, 117 words** | 19 s, 116 words |
 | Answer a question | **14 s, 137 words** | 19 s, 115 words |
-| Answer a question in Spanish | **21 s, 162 words** | 21 s, 140 words |
+| Answer a question in Spanish | 21 s, 162 words | 21 s, 140 words |
 | Write a 300-word story | 67 s, 304 words | **45 s, 313 words** |
 | Memory used | 7.9 GB | 8.0 GB |
 | Llama 3.2 3B |  |  |

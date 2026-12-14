@@ -701,7 +701,7 @@ for lang, slug, meta, body in own:
     if proto and not vs: body = link_gc(body, lang)
     if vs:
         rival = key.replace('-vs-greencube', '')
-        body = versus.fill(body, rival.replace('-', ''), lang)
+        body = versus.fill(body, key, lang)
         demo = re.search(r'<section class="post-try.*</section>', try_box(lang, key), re.S)
         def app_page(app):  # that app's page in this language, if there is one
             g = groups.get(f'{app}-vs-greencube', {}); return g[lang].replace(HOST, '') if lang in g else None
