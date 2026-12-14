@@ -1,7 +1,7 @@
 """Build the main Local AI Index page (local-ai-index/index.html), its script, its CSV and its markdown copy.
 
-Sources: blog-archive/index-home/ (body.html, style.css, app.js, page.json). The four pages below it
-(hardware, models, long-chats, methods) still come from index_page.py, which leaves this page alone.
+Sources: blog-archive/index-home/ (body.html, style.css, app.js, page.json) and index_parts.py for what it shares with the
+four pages below it (hardware, models, long-chats, methods), which come from index_page.py.
 
     python -I blog-archive/tools/index_home.py                 the site page
     python -I blog-archive/tools/index_home.py --one FILE      one self-contained file, to show a draft
@@ -11,7 +11,8 @@ headless Edge and what it drew for the starting computer (RTX 3060, 32 GB) is wr
 """
 import base64, csv, hashlib, html, io, json, os, re, subprocess, sys, tempfile
 
-sys.stdout.reconfigure(encoding='utf-8')
+sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import index_parts as parts
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); SRC = os.path.join(ROOT, 'blog-archive', 'index-home'); OUT = os.path.join(ROOT, 'local-ai-index')
 EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-14', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
 EDGE = os.environ.get('EDGE', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
@@ -92,42 +93,18 @@ qa = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in 
 v = g['v']['Apple M4 Pro']; long = f"The more a chat holds, the more the model has to look back at. On an M4 Pro Mac, Gemma 4 26B A4B goes from {v['t']:.0f} tokens a second in short chats to {v['l']:.0f} in chats of 32,000 tokens or more."
 
 # ---------- drawings from the homepage: hills and turtle ----------
-home = R(ROOT, 'index.html'); i = home.find('class="hero-landscape"'); s = home[home.rfind('<svg', 0, i):home.find('</svg>', i) + 6]
-pencil = re.search(r'<filter id="gcPencil".*?</filter>', s, re.S)[0]; pine = re.search(r'<symbol id="gcPine".*?</symbol>', s, re.S)[0]
-hg = s[s.find('<g filter="url(#gcPencil)">'):]; depth = 0
-for t in re.finditer(r'<g\b|</g>', hg):
-    depth += 1 if t[0] != '</g>' else -1
-    if depth == 0: hg = hg[:t.end()]; break
-hg = re.sub(r'<!--.*?-->', '', re.sub(r'<(?:rect|ellipse)[^>]*gcSoft[^>]*/>', '', hg), flags=re.S)
-hills = f'<svg class="hills" viewBox="0 560 1440 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>{pencil}{pine}</defs>{hg}</svg>'
-turtle = lambda c: re.sub(r'<svg [^>]*>', f'<svg class="{c}" viewBox="0 0 120 104" aria-hidden="true">', R(ROOT, 'img', 'turtle.svg'), count=1)
 chev = '<svg viewBox="0 0 14 14"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-
-# ---------- header and footer: the same ones, with the same styles, as the pages below this one ----------
-sub = R(OUT, 'methods', 'index.html'); foot = sub[sub.index('<footer>'):sub.index('</footer>') + 9]; head = sub[sub.index('<header id'):sub.index('</header>') + 9]; scss = sub[sub.index('<style>') + 7:sub.index('</style>')]
-def part_css(css, want):
-    """the rules whose selector starts with one of these, also inside @media"""
-    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); out = []; i = 0
-    while (m := re.compile(r'\s*([^{}]+)\{').match(css, i)):
-        sel = m[1].strip(); j = m.end(); d = 1
-        while d: d += {'{': 1, '}': -1}.get(css[j], 0); j += 1
-        body = css[m.end():j - 1]; i = j
-        if sel.startswith('@media'): x = part_css(body, want); out += [f'{sel}{{{x}}}'] if x else []
-        elif re.match(want, sel): out.append(f'{sel}{{{" ".join(body.split())}}}')
-    return '\n'.join(out)
-FCSS = 'footer *{margin:0;padding:0}\nfooter ul{list-style:none}\nfooter a{text-decoration:none}\n' + part_css(scss, r'footer|\.f-|@keyframes cur-blink'); assert 'footer .f-top' in FCSS and '@media' in FCSS
-HCSS = 'header a{color:inherit;text-decoration:none}\n' + part_css(scss, r'header|\.header-nav|\.brand|\.head-right|\.nav-cta|@keyframes brand-spin') + '\n'; assert '.nav-cta' in HCSS and '@media' in HCSS
 
 # ---------- put it together ----------
 if not APP_TEST: P['ours'] = []
 body = R(SRC, 'body.html'); body = body if APP_TEST else re.sub(r'<!--ours-->.*?<!--/ours-->', '', body, flags=re.S)
-fill = {'HILLS': hills, 'CH': chev, 'TURTLE': turtle('turtle'), 'TURTLE2': turtle('turtle2'), 'HILLS2': hills.replace('gcPencil', 'gcPencil2').replace('gcPine', 'gcPine2'), 'FOOT': foot, 'CSV': CSV_NAME, 'HEAD': head,
+fill = {'HILLS': parts.hills(), 'CH': chev, 'TURTLE': parts.turtle('turtle'), 'END': parts.end(), 'FOOT': parts.FOOT, 'CSV': CSV_NAME, 'HEAD': parts.HEAD,
         'BASKET': ', '.join(f'{b} ({a.lower()})' for a, b, _ in M['basket'][:-1]) + f" and {M['basket'][-1][1]} ({M['basket'][-1][0].lower()})", 'NTEST': str(len({t.rstrip('*') for m in P['mod'] for t in m.get('tn', [])})), 'NHID': str(M['nhid']), 'H50': f"{M['hid50']:.0f}", 'H80': f"{M['hid80']:.0f}",
         'ODD': str(M['odd']), 'BAD': str(M['bad']), 'LONG': long, 'ASIDE': str(M['aside']), 'SWAP': str(M['swap']), 'SERR': str(M['serr']), 'AGREE': str(M['agree']), 'NAG': str(M['nagree']), 'E50': str(M['e50']), 'E80': str(M['e80']), 'S50': str(M['s50']),
         'APPN': (lambda a: ', '.join(map(str, a[:-1])) + ' and ' + str(a[-1]))([a['n'] for a in P['apps'] if a['n'] >= 10]), 'NT': f"{M['tests']:,}", 'SRC': src, 'QA': qa}
 body = re.sub(r'@@(\w+)@@', lambda m: fill[m[1]], body); assert '@@' not in body
 most = max(sum(m['tr']) for m in P['mod'] if m.get('tr')); assert most < len(M['basket']), 'the page says no model has taken all six'
-app = R(SRC, 'app.js'); data = 'window.INDEX=' + json.dumps(P, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'; css = HCSS + R(SRC, 'style.css') + FCSS
+app = R(SRC, 'app.js'); data = 'window.INDEX=' + json.dumps(P, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'; css = parts.css()
 nmac = sum(d['k'] == 'Mac' for d in P['dev'])
 TITLE = 'Local AI Index: can I run AI locally on my PC?'
 DESC = f'Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. {len(P["mod"])} models, {M["tests"]:,} speed tests.'
@@ -137,45 +114,11 @@ LD = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': f'GreenCube
        'keywords': ['local AI', 'open-source AI models', 'LLM speed', 'tokens per second', 'GPU', 'Mac', 'VRAM'], 'variableMeasured': ['writing speed (tokens per second)', 'share of test questions answered right (%)', 'memory needed at 4-bit (GB)'], 'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{URL}/data/{CSV_NAME}'}]},
       {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in QA]}]
 
-def page(body, scripts):
-    return f'''<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(TITLE)} | GreenCube</title>
-<meta name="description" content="{esc(DESC)}">
-<meta name="theme-color" content="#CFE4EF">
-<meta property="og:title" content="{esc(TITLE)}">
-<meta property="og:description" content="{esc(DESC)}">
-<meta property="og:url" content="{URL}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://greencube.app/og.jpg?v=2">
-<meta property="og:site_name" content="GreenCube">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{URL}"><link rel="alternate" type="text/markdown" href="/local-ai-index.md">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css">
-{''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in LD)}
-<style>
-{css}
-</style>
-<link rel="stylesheet" href="/mobile.css">
-</head>
-<body>
-{body}{scripts}
-</body>
-</html>
-'''
+def page(body, scripts): return parts.page(URL, TITLE, DESC, body, scripts, LD, alternate='<link rel="alternate" type="text/markdown" href="/local-ai-index.md">')
 h8_ = lambda s: hashlib.sha256(s.encode()).hexdigest()[:8]
 SCRIPTS = f'''<script src="/local-ai-index/index-data.js?v={h8_(data)}" defer></script>
 <script src="/local-ai-index/index-app.js?v={h8_(app)}" defer></script>
-<script src="/src.js" defer></script>
-<!-- Cloudflare Web Analytics (no cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "a952881922b046ed9632baede7821ad9"}}'></script><!-- End Cloudflare Web Analytics -->'''
+{parts.ANALYTICS}'''
 
 # ---------- open it once and keep what it drew ----------
 SKIP = {'live', 'ghost', 'bubFt', 'tip', 'seen', 'bub', 'plot', 'fA', 'fRam', 'fUse', 'fW', 'fMsg', 'fRamL'}
