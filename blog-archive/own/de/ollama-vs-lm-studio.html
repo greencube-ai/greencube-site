@@ -1,61 +1,111 @@
 <!--meta
 {
  "title": "Ollama vs. LM Studio: Unterschiede und was schneller ist (2026)",
- "description": "Ollama vs. LM Studio, laut ihren eigenen Seiten: Open Source gegen Closed Source, Kommandozeile gegen Desktop-App, Anforderungen für Intel-Macs und Windows, was jede App online sendet und was über das Tempo entscheidet. Dazu die Option, die das Modell für dich auswählt.",
+ "h1": "Ollama vs. <em>LM Studio</em>",
+ "layout": "versus",
+ "description": "Wir haben Ollama und LM Studio auf demselben Laptop gemessen. LM Studio gewann bei langen Texten, Ollama bei kurzen Fragen. Dazu Speicher, Preis und Mac.",
  "date": "2026-10-28",
- "modified": "2026-11-30",
+ "modified": "2026-12-14",
  "kind": "guide",
  "stat": "MIT vs. Closed Source",
- "teaser": "Ollama vs. LM Studio, auf ihren eigenen Seiten geprüft: Lizenz, Systeme, Datenschutz und Tempo.",
+ "teaser": "Wir haben beide auf demselben Laptop gemessen: welche App schneller ist, welche weniger Speicher braucht und welche zu dir passt.",
  "rank": 26,
  "lang": "de",
  "alt": "ollama-vs-lm-studio",
  "faq": [
-  {"q": "Ist Ollama oder LM Studio schneller?", "a": "Auf demselben PC mit demselben Modell und denselben Einstellungen bestimmt vor allem deine Hardware das Tempo: Beide nutzen darunter offene Engines aus der llama.cpp-Familie. Am stärksten ändert sich das Tempo dadurch, ob das Modell komplett auf deine Grafikkarte passt. Wir haben die beiden Apps nicht nebeneinander gemessen, also behaupten wir nicht, dass eine schneller ist."},
-  {"q": "Was ist der Unterschied zwischen Ollama und LM Studio?", "a": "Ollama ist Open Source (MIT), aufgebaut um eine Kommandozeile und eine lokale API, mit einem Desktop-Chatfenster unter Windows und Mac seit Juli 2025. LM Studio ist eine Closed-Source-Desktop-App mit Chatfenster, Modellsuche und einem lokalen Server im OpenAI-Stil, kostenlos auch für die Arbeit."},
-  {"q": "Was ist besser für Einsteiger, Ollama oder LM Studio?", "a": "LM Studio, wenn du Modelle in einem Fenster durchsuchen und herunterladen willst. Ollama ist einfacher für Entwickler, die einen Hintergrunddienst und eine API wollen. Wenn du lieber gar kein Modell auswählen willst, wählt GreenCube (Windows, einmalig 19,99 €) eins für deinen PC."},
-  {"q": "Funktioniert Ollama oder LM Studio auf einem Intel-Mac?", "a": "Die Doku von Ollama nennt Intel-Macs, nur mit dem Prozessor, ab macOS 14. LM Studio braucht einen Mac mit Apple-Chip."},
-  {"q": "Senden Ollama und LM Studio Daten ins Internet?", "a": "LM Studio sagt, dass im lokalen Betrieb keine Nachrichten oder Dokumente übertragen werden und es keine Telemetrie hat; Update-Prüfungen und Modelldownloads gehen online. Ollama sagt, dass es deine Prompts lokal nicht sieht, aber begrenzte Geräte- und Nutzungsmetadaten erfassen kann. Beide können Cloud-Modelle nutzen, wenn du sie auswählst."}
+  {"q": "Ist Ollama oder LM Studio schneller?", "a": "Es kommt auf die Aufgabe an. Wir haben beide auf einem Laptop mit 16 GB und ohne Grafikkarte gemessen, mit denselben drei KI-Modellen. LM Studio war beim zweiseitigen Bericht mit allen drei Modellen zuerst fertig. Ollama war bei kurzen Fragen und einer Geschichte mit 300 Wörtern mit allen drei zuerst fertig und brauchte weniger Speicher. Auf einem PC mit Grafikkarte kann das anders sein, das haben wir noch nicht gemessen."},
+  {"q": "Was ist der Unterschied zwischen Ollama und LM Studio?", "a": "Ollama ist Open Source (MIT). Es läuft im Hintergrund, mit einer Kommandozeile, einer API für andere Programme und einem einfachen Chatfenster. LM Studio ist Closed Source und hat ein volles Fenster, in dem du Modelle findest, chattest und Einstellungen änderst. Dazu gibt es eine zweite App, Bionic, die Dokumente erstellt und Code schreibt. Beide sind auf deinem eigenen Computer kostenlos."},
+  {"q": "Was ist besser für Einsteiger, Ollama oder LM Studio?", "a": "LM Studio, weil du in einem Fenster ein Modell suchen, herunterladen und damit chatten kannst. Ollama ist der bessere Einstieg, wenn du KI mit anderen Programmen verbinden willst. Wenn du lieber gar kein Modell auswählen willst, wählt GreenCube (Windows, einmalig 19,99 €) eins für deinen PC."},
+  {"q": "Wie mache ich Ollama auf einem Laptop schneller?", "a": "Wenn dein Laptop keine eigene Grafikkarte hat, setz OLLAMA_IGPU_ENABLE auf 1 und starte Ollama neu. Das schaltet die Grafik ein, die im Prozessor steckt und die Ollama sonst nicht nutzt. In unserem Test wurden lange Texte mit allen drei Modellen schneller, kurze Fragen aber langsamer. Es lohnt sich also, wenn du vor allem mit langen Dokumenten arbeitest."},
+  {"q": "Funktioniert Ollama oder LM Studio auf einem Intel-Mac?", "a": "Ollama ja, nur mit dem Prozessor und ab macOS 14. LM Studio braucht einen Mac mit Apple-Chip."},
+  {"q": "Senden Ollama und LM Studio Daten ins Internet?", "a": "Was du schreibst, nicht, solange das Modell auf deinem Computer läuft. Das sagen beide auf ihren Datenschutzseiten. Ollama kann begrenzte Daten über dein Gerät und die Nutzung erfassen. LM Studio sagt, dass es keine Telemetrie hat und für Updates und Modelldownloads online geht. Beide bieten auch Cloud-Modelle an, und die laufen auf ihren Servern."}
  ]
 }
 -->
-<div class="answer"><ul>
-<li>Ollama ist Open Source und für Entwickler gemacht: Kommandozeile, lokale API und ein einfaches Chatfenster.</li>
-<li>LM Studio ist eine kostenlose, nicht quelloffene Desktop-App mit vollem Chatfenster, Modellbrowser und lokalem Server.</li>
-<li>Das Tempo hängt von deiner Hardware ab und davon, ob das Modell auf die Grafikkarte passt, nicht davon, welche der beiden du nimmst.</li>
-<li>Keine Lust, Modelle auszuwählen? GreenCube liest deinen Windows-PC aus und wählt eines, das passt, du musst also nichts vergleichen oder einstellen.</li>
-</ul></div>
+<p class="kick">Auf demselben Laptop gemessen, Dezember 2026</p>
+<p class="lead">Beide Apps lassen KI-Modelle kostenlos auf deinem eigenen Computer laufen. Ollama ist Open Source, arbeitet im Hintergrund und verbindet sich mit anderen Programmen. LM Studio gibt dir ein volles Fenster, um Modelle zu finden, zu chatten und Einstellungen zu ändern, und die zweite App, Bionic, erstellt Dokumente und schreibt Code.</p>
+<p class="lead">Wir haben beiden dieselben Aufgaben und dieselben KI-Modelle gegeben. LM Studio war bei langen Texten schneller. Ollama war bei kurzen Fragen und Geschichten schneller und brauchte weniger Speicher.</p>
+<div class="vs-picks two">
+<div class="vs-pick"><h2>Nimm Ollama, wenn</h2>
+<ul>
+<li>du eine Open-Source-App willst</li>
+<li>die KI im Hintergrund für andere Programme laufen soll</li>
+<li>dein Computer wenig Speicher hat</li>
+<li>du einen Intel-Mac hast</li>
+</ul>
+<div class="vs-btns"><a class="vs-link" href="https://ollama.com" rel="noopener">Zu ollama.com</a></div></div>
+<div class="vs-pick"><h2>Nimm LM Studio, wenn</h2>
+<ul>
+<li>du Modelle in einem Fenster suchen und vergleichen willst</li>
+<li>du vor allem mit langen Dokumenten arbeitest</li>
+<li>die integrierte Grafik deines Laptops ohne Umstellen genutzt werden soll</li>
+<li>du eine App willst, die auch Folien und Dokumente erstellt</li>
+</ul>
+<div class="vs-btns"><a class="vs-link" href="https://lmstudio.ai" rel="noopener">Zu lmstudio.ai</a></div></div>
+<div class="vs-pick gc wide"><h2>Du willst gar kein Modell auswählen?</h2>
+<p>GreenCube liest deinen Windows-PC aus, wählt eine passende KI und richtet sie ein. Dann erstellt es damit Folien, Word-Dokumente und Karteikarten. Es kostet einmalig 19,99&nbsp;&euro;.</p>
+<div class="vs-btns"><a class="vs-btn" href="https://greencube.app/buy">GreenCube holen</a><a class="vs-link" href="#try">Erst hier ausprobieren</a></div></div>
+</div>
+<!--/top-->
 
-<p>Die Fakten unten stammen von der Website, Doku und Datenschutzseite der jeweiligen App, geprüft am 21. und 23. Oktober 2026. </p>
+<h2 id="faster">Was ist schneller?</h2>
+<p>Es kommt auf die Aufgabe an. Wir haben beiden dieselben sieben Aufgaben auf einem normalen Laptop mit 16&nbsp;GB gegeben, jede fünfmal. Mit allen drei KI-Modellen war LM Studio zuerst mit dem Bericht fertig und Ollama zuerst mit den einfachen Fragen und der Geschichte. Beim Code lagen sie nah beieinander.</p>
+<!--vs:speed-->
+<div class="vs-two">
+<div><h3>Warum LM Studio bei langem Text gewann</h3>
+<p>Es nutzt die Grafik, die im Laptop steckt, sobald du es installierst, und die liest lange Texte viel schneller als der Prozessor. Mit Gemma 4 E4B und dem zweiseitigen Bericht schrieb LM Studio das erste Wort nach 5 Sekunden und Ollama nach 18.</p></div>
+<div><h3>So schafft Ollama das auch</h3>
+<p>Ollama lässt die integrierte Grafik aus. Setz <code>OLLAMA_IGPU_ENABLE</code> auf <code>1</code> und starte es neu. Bei uns wurde der Bericht danach mit allen drei Modellen schneller, und die kurzen Fragen wurden langsamer. Damit waren beide Apps ungefähr gleich schnell.</p></div>
+</div>
+<details class="vs-fold"><summary>Alle Zeiten, alle Wortzahlen und wie wir getestet haben</summary>
+<!--vs:numbers-->
+<p class="fine"><strong>Der Laptop:</strong> Intel Core Ultra 5 125U, 16&nbsp;GB Speicher, integrierte Intel-Grafik, keine eigene Karte.</p>
+<p class="fine"><strong>Die Apps:</strong> Ollama 0.40.22 und die Engine von LM Studio ohne ihr Fenster (llmster 0.1.5), in der Nacht vom 13. auf den 14. Dezember 2026, abwechselnd und ohne andere arbeitende Programme. Beide luden dieselben Modelldateien, ohne Denkmodus und mit einem Kontext von 8.192 Tokens. Der Rest blieb wie nach der Installation. Gemessen haben wir beide über ihre API, vom Absenden der Nachricht bis zum letzten Wort. Auch Bionic nutzt für lokale Modelle die Engine von LM Studio, aber Bionic selbst haben wir nicht gemessen.</p>
+<p class="fine"><strong>Der Speicher:</strong> wie viel Speicher der Laptop zusätzlich nutzte, während App und Modell liefen.</p>
+</details>
 
-<h2>Ollama und LM Studio im direkten Vergleich</h2>
-<div class="tbl-wrap"><table>
+<div class="vs-score vs-sec">
+<div><h2 id="memory">Was braucht weniger Speicher?</h2>
+<p>Ollama, mit allen drei Modellen. Mit Gemma 4 E4B waren es 5&nbsp;GB gegen 8&nbsp;GB und mit Llama 3.2 3B 3,3&nbsp;GB gegen 6,2&nbsp;GB. Auf einem Laptop mit 16&nbsp;GB merkst du das, denn dein Browser braucht auch Speicher.</p>
+<p>Ein Teil des Unterschieds ist die integrierte Grafik. Mit ihr stieg Ollama bei Gemma 4 E4B auf 6&nbsp;GB.</p></div>
+<ul class="vs-tiles two"><li><b>3,5 <small>GB</small></b>Ollama mit Gemma 4 E2B</li><li><b>5,5 <small>GB</small></b>LM Studio mit Gemma 4 E2B</li></ul>
+</div>
+
+<h2 id="graphics-card">Und wenn du eine Grafikkarte hast?</h2>
+<p>Dann entscheidet in beiden Apps vor allem die Karte über das Tempo, und zwar danach, ob das Modell in ihren Speicher passt. Mit einer Karte haben wir die beiden Apps noch nicht gemessen. Diese Zahlen stammen von GreenCube auf {{pcs}} PCs, und dieselben Regeln gelten für jede App:</p>
+<ul class="vs-list">
+<li><strong>Passt das Modell auf die Karte?</strong> Dasselbe 12B-Modell schrieb 35,6 Tokens pro Sekunde, als es ganz auf eine Karte mit 8&nbsp;GB passte, und 5,9, als ein Teil nicht passte. Das ist <a href="/blog/how-much-vram-for-ai">6-mal langsamer</a>.</li>
+<li><strong>Karte oder Prozessor?</strong> Dieselbe KI auf demselben Desktop-PC schrieb mit einer RX 5700 XT 72 Tokens pro Sekunde und mit dem Prozessor 5.</li>
+<li><strong>Wie neu ist die Karte?</strong> Vier Karten mit 8&nbsp;GB schafften mit demselben Modell zwischen etwa 11 und 72 Tokens pro Sekunde.</li>
+</ul>
+<p>Wähl also ein Modell, das auf deine Karte passt und etwa 1,5&nbsp;GB frei lässt. Der <a href="https://greencube.app/local-ai-index">Local AI Index</a> (EN) zeigt, welche auf deine passen und wie schnell sie schreiben.</p>
+
+<h2 id="documents">Ollama oder LM Studio für Dokumente?</h2>
+<p>Mit einer langen Datei ist LM Studio einfacher. Du hängst ein PDF, eine Word-Datei oder eine Textdatei an den Chat an. Passt sie in den Speicher des Chats, liest LM Studio sie ganz, und wenn sie sehr lang ist, sucht es die Stellen, die zu deiner Frage passen (<a href="https://lmstudio.ai/docs/app/basics/rag" rel="noopener">Doku</a>).</p>
+<p>Auch das Fenster von Ollama nimmt PDFs und Textdateien an. Auf einem PC mit weniger als 24&nbsp;GB Grafikspeicher beginnt es mit Platz für 4.096 Tokens, etwa 3.000 Wörter (<a href="https://docs.ollama.com/context-length" rel="noopener">Doku</a>). Für ein längeres Dokument erhöh vorher die Kontextlänge in den Einstellungen. Das braucht mehr Speicher.</p>
+
+<h2 id="side-by-side">Was du bei jeder App bekommst</h2>
+<div class="tbl-wrap"><table class="vs-side two">
 <thead><tr><th></th><th>Ollama</th><th>LM Studio</th></tr></thead>
 <tbody>
-<tr><td>Lizenz</td><td>Open Source, MIT (<a href="https://ollama.com/download" rel="noopener">Seite</a>)</td><td>Closed Source; kostenlos, auch für die Arbeit (<a href="https://lmstudio.ai/blog/free-for-work" rel="noopener">LM Studio</a>)</td></tr>
-<tr><td>So nutzt du es</td><td>Kommandozeile und lokale API; Desktop-Chatfenster unter Windows und Mac seit Juli 2025 (<a href="https://ollama.com/blog/new-app" rel="noopener">Ollama</a>)</td><td>Desktop-App mit Chat, Modellsuche und Downloads sowie einem lokalen Server im OpenAI-Stil</td></tr>
-<tr><td>Windows</td><td>Ja</td><td>Ja; der Prozessor braucht AVX2 (<a href="https://lmstudio.ai/docs/app/system-requirements" rel="noopener">Anforderungen</a>)</td></tr>
-<tr><td>Mac</td><td>Apple-Chip mit GPU oder Intel nur mit dem Prozessor; macOS 14+ (<a href="https://docs.ollama.com/macos" rel="noopener">Doku</a>)</td><td>Nur Apple-Chip; macOS 14+</td></tr>
-<tr><td>Linux</td><td>Ja</td><td>Ja</td></tr>
-<tr><td>Deine PDFs</td><td>Text oder PDFs per Drag-and-drop</td><td>PDF, DOCX, TXT (<a href="https://lmstudio.ai/docs/app/basics/rag" rel="noopener">Doku</a>)</td></tr>
-<tr><td>Was online geht</td><td>Sieht lokale Prompts nicht; kann begrenzte Geräte- und Nutzungsmetadaten erfassen (<a href="https://ollama.com/privacy" rel="noopener">Datenschutz</a>)</td><td>Lokal werden keine Nachrichten oder Dokumente gesendet, keine Telemetrie; Update-Prüfungen und Modelldownloads gehen online (<a href="https://lmstudio.ai/app-privacy" rel="noopener">Datenschutz</a>)</td></tr>
-<tr><td>Cloud-Option</td><td>Cloud-Tarife ab 20 $ im Monat (<a href="https://ollama.com/pricing" rel="noopener">Preise</a>)</td><td>Kostenpflichtige Cloud-Modelle und Websuche als Extras</td></tr>
+<tr><td>Preis</td><td data-app="Ollama">Kostenlos auf deinem eigenen Computer. Cloud-Modelle kosten extra, nach Verbrauch oder ab 20&nbsp;$ im Monat</td><td data-app="LM Studio">Kostenlos auf deinem eigenen Computer, <a href="https://lmstudio.ai/blog/free-for-work" rel="noopener">auch für die Arbeit</a>. Cloud-Modelle kosten extra, mit Guthaben oder ab 20&nbsp;$ im Monat</td></tr>
+<tr><td>Open Source</td><td data-app="Ollama">Ja, MIT-Lizenz</td><td data-app="LM Studio">Nein</td></tr>
+<tr><td>Windows</td><td data-app="Ollama">Ja, Windows 10 und 11</td><td data-app="LM Studio">Ja, wenn der Prozessor AVX2 hat</td></tr>
+<tr><td>Mac</td><td data-app="Ollama">Apple-Chips, und Intel nur mit dem Prozessor. Ab macOS 14</td><td data-app="LM Studio">Nur Apple-Chips. Ab macOS 14</td></tr>
+<tr><td>Linux</td><td data-app="Ollama">Ja</td><td data-app="LM Studio">Ja</td></tr>
+<tr><td>So nutzt du es</td><td data-app="Ollama">Kommandozeile, API und ein einfaches Chatfenster unter Windows und Mac</td><td data-app="LM Studio">Ein volles Fenster mit Chat, Modellsuche und Einstellungen, dazu Kommandozeile und API</td></tr>
+<tr><td>Folien und Dokumente</td><td data-app="Ollama">Nicht in der eigenen App, die antwortet mit Text</td><td data-app="LM Studio">Ja, in Bionic</td></tr>
+<tr><td>Deine Dateien und E-Mails</td><td data-app="Ollama">Nicht in der eigenen App</td><td data-app="LM Studio">Bionic bearbeitet Dateien, sortiert Ordner und verbindet sich mit Gmail</td></tr>
+<tr><td>Code schreiben</td><td data-app="Ollama">Verbindet sich mit Werkzeugen wie Codex und VS Code</td><td data-app="LM Studio">Ein Programmier-Agent in Bionic, und es verbindet sich mit Werkzeugen wie Codex</td></tr>
+<tr><td>Ohne Internet</td><td data-app="Ollama">Ja, sobald das Modell heruntergeladen ist</td><td data-app="LM Studio">Ja, sobald das Modell heruntergeladen ist</td></tr>
+<tr><td>Was online geht</td><td data-app="Ollama">Mit einem lokalen Modell nicht, was du schreibst. Kann begrenzte Daten über Gerät und Nutzung erfassen</td><td data-app="LM Studio">Mit einem lokalen Modell nicht, was du schreibst. Keine Telemetrie, geht aber für Updates und Modelldownloads online</td></tr>
 </tbody>
 </table></div>
-<p>Die größten praktischen Unterschiede sind die Lizenz, die Art, wie du die App nutzt, und Intel-Macs, für die nur noch Ollama Unterstützung angibt (nur mit dem Prozessor).</p>
+<p class="fine">Die Fakten stammen von den Seiten der beiden Apps, geprüft am 14. Dezember 2026. Ollama: <a href="https://ollama.com/pricing" rel="noopener">Preise</a>, <a href="https://docs.ollama.com/macos" rel="noopener">Mac</a>, <a href="https://docs.ollama.com/windows" rel="noopener">Windows</a>, <a href="https://ollama.com/privacy" rel="noopener">Datenschutz</a> und <a href="https://ollama.com/blog/new-app" rel="noopener">Chatfenster</a>. LM Studio: <a href="https://lmstudio.ai/pricing" rel="noopener">Preise</a>, <a href="https://lmstudio.ai/docs/app/system-requirements" rel="noopener">Anforderungen</a>, <a href="https://lmstudio.ai/docs/bionic" rel="noopener">Bionic</a> und <a href="https://lmstudio.ai/app-privacy" rel="noopener">Datenschutz</a>.</p>
 
-<h2>Was ist schneller?</h2>
-<p>Beide nutzen darunter offene Engines aus der llama.cpp-Familie. Auf demselben PC, mit derselben Modelldatei und denselben Einstellungen bestimmt also die Hardware den Großteil des Tempos. Wir haben die beiden Apps nicht nebeneinander gemessen, deshalb nenne ich keinen Sieger.</p>
-<p>Gemessen haben wir mit GreenCube auf {{pcs}} PCs, was das Tempo am stärksten beeinflusst. Diese Zahlen stammen aus unseren GreenCube-Tests, nicht aus Ollama oder LM Studio, aber dieselben Hardware-Regeln gelten für jede App:</p>
-<ul>
-<li>Ob das Modell auf die Grafikkarte passt. Dasselbe 12B-Modell schrieb komplett auf einer 8-GB-Karte 35,6 Tokens pro Sekunde und 5,9, als ein Teil nicht darauf lag, also <a href="/blog/how-much-vram-for-ai">6-mal langsamer</a>.</li>
-<li>Karte gegen Prozessor. Dieselbe KI auf demselben Desktop schrieb 5 Tokens pro Sekunde auf dem Prozessor und 72 auf einer RX 5700 XT.</li>
-<li>Wie neu die Karte ist. Vier Karten mit 8 GB lagen mit demselben Modell zwischen etwa 11 und 72 Tokens pro Sekunde.</li>
-</ul>
-<p>Wähl also in beiden Apps ein Modell, das mit etwa 1,5 GB Luft in deinen VRAM passt. <a href="/blog/best-local-ai-models">Welches Modell zu deinem PC passt</a> geht das Karte für Karte durch.</p>
-
-<h2>Welche solltest du nehmen?</h2>
-<p>Wenn du Entwickler bist, ist Ollama die naheliegende Wahl: Es ist Open Source, läuft als Hintergrunddienst und hat eine API, an die andere Werkzeuge andocken.</p>
-<p>Wenn du ein Fenster und einen Modellbrowser willst, kannst du mit LM Studio Modelle durchsuchen, herunterladen und damit chatten, ohne je ein Terminal zu öffnen.</p>
-<p>Wenn du einen Intel-Mac hast, ist die Entscheidung schon gefallen. LM Studio lässt sich nicht installieren, und Ollama läuft nur auf dem Prozessor, rechne also damit, dass es langsam ist.</p>
-<p>Und wenn du gar keine Modelle auswählen willst, genau diese Lücke füllt GreenCube. Es ist für Windows, kostet einmalig 19,99&nbsp;&euro; und liest deine Karte und deinen RAM aus, um das passende Modell zu wählen. Weitere Optionen findest du in <a href="/blog/lm-studio-alternatives">Alternativen zu LM Studio</a>.</p>
+<h2 id="greencube">Und GreenCube im selben Test?</h2>
+<p>In derselben Nacht lief auch GreenCube auf diesem Laptop. Mit den beiden Gemma-Modellen änderte es den Code in etwa der halben Zeit der beiden anderen. Für die Geschichte brauchte es ungefähr doppelt so lange, weil es einen zweiten Entwurf schreibt. Alle Zeiten stehen in <a href="/blog/ollama-vs-greencube">Ollama vs GreenCube</a> (EN) und <a href="/blog/lm-studio-vs-greencube">LM Studio vs GreenCube</a> (EN), und mehr Apps zur Auswahl gibt es in <a href="/blog/lm-studio-alternatives">Alternativen zu LM Studio</a>.</p>
+<!--/body-->
+<h2>Eine KI, die <em>dir</em> gehört</h2>
+<p>GreenCube wählt die KI, die zu deinem PC passt, und richtet sich selbst ein. Du zahlst einmalig 19,99&nbsp;&euro; und kannst das Geld 15 Tage lang zurückbekommen.</p>
+<div class="vs-btns"><a class="vs-btn" href="https://greencube.app/buy">GreenCube holen</a><a class="vs-link" href="https://greencube.app/what-you-get">Läuft es auf meinem PC?</a></div>

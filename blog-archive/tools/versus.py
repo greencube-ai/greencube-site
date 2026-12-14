@@ -10,23 +10,13 @@ D = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'app-te
 NAME = {'greencube': 'GreenCube', 'ollama': 'Ollama', 'lmstudio': 'LM Studio'}
 OTHERS = ['chatgpt', 'claude', 'gemini', 'ollama', 'lm-studio', 'jan']  # the pages of this kind, in the order the links show
 LABEL = {'chatgpt': 'ChatGPT', 'claude': 'Claude', 'gemini': 'Gemini', 'ollama': 'Ollama', 'lm-studio': 'LM Studio', 'jan': 'Jan'}
-T = {'en': {
-    'jobs': {'long_text': 'Summarise a two-page report', 'code_edit': 'Edit a piece of code', 'rewrite': 'Rewrite a message politely', 'follow_up': 'Answer a follow-up question',
-             'chat_en': 'Answer a question', 'chat_es': 'Answer a question in Spanish', 'story': 'Write a 300-word story'},
-    'chart_h': 'Seconds until the answer was finished', 'chart_p': 'Shorter is faster. Choose the AI model both apps ran:', 'pick': 'AI model', 'wrote': '{} wrote {} words, {} wrote {}', 's': 's', 'unit': 'seconds', 'words': 'words',
-    'job': 'Job', 'igpu': '{}, built-in graphics on', 'mem': 'Memory used', 'cap': 'Seconds and words written, the middle of five rounds.', 'bold': ('The faster one is in bold.', 'The faster of the first two is in bold.'),
-    'also': 'GreenCube next to', 'questions': 'Questions', 'by_app': 'Published by GreenCube'},
-     'es': {
-    'jobs': {'long_text': 'Resumir un informe de dos páginas', 'code_edit': 'Cambiar un trozo de código', 'rewrite': 'Reescribir un mensaje con educación', 'follow_up': 'Responder a otra pregunta sobre lo mismo',
-             'chat_en': 'Responder a una pregunta en inglés', 'chat_es': 'Responder a una pregunta en español', 'story': 'Escribir un cuento de 300 palabras'},
-    'chart_h': 'Segundos hasta terminar la respuesta', 'chart_p': 'Cuanto más corta la barra, más rápido. Elige el modelo de IA que usaron las dos:', 'pick': 'Modelo de IA', 'wrote': '{} escribió {} palabras y {}, {}', 's': 's', 'unit': 'segundos', 'words': 'palabras',
-    'job': 'Tarea', 'igpu': '{} con la gráfica integrada activada', 'mem': 'Memoria usada', 'cap': 'Segundos y palabras escritas, el valor del medio de cinco rondas.', 'bold': ('En negrita, la más rápida.', 'En negrita, la más rápida de las dos primeras.'),
-    'also': 'GreenCube frente a', 'questions': 'Preguntas', 'by_app': 'Publicado por GreenCube'}}
+T = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'versus-words.json'), encoding='utf-8'))  # the layout's words in each language
 
 def sec(x): return int(x + .5)
 def winner(a, b, f): return None if sec(f(a[1])) == sec(f(b[1])) else min(a, b, key=lambda t: f(t[1]))[0]  # bold; nobody wins when the page shows the same number
 
-def dec(x, lang): return x if lang == 'en' else x.replace('.', ',')  # 6.4 GB, 6,4 GB
+POINT = ('en', 'ar', 'hi', 'ja', 'ko', 'th', 'zh', 'zh-tw')  # 6.4 GB; everywhere else 6,4 GB
+def dec(x, lang): return ('\u200e' if lang == 'ar' else '') + (x if lang in POINT else x.replace('.', ','))  # the mark keeps "6.4 GB" in order inside Arabic text
 
 def apps(key):
     """the two apps of a page, by their names in the test file: ('greencube', 'ollama') or ('ollama', 'lmstudio')"""
@@ -43,7 +33,7 @@ def speed(one, rival, lang):
         A = M[m]['apps']; rows = ''
         for j in D['jobs']:
             g, r = A[one], A[rival]; first = winner((one, g), (rival, r), lambda x: x['s'][j])
-            bars = ''.join(f'<span class="vs-bar {color[a]}" title="{NAME[a]}: {dec(format(x["s"][j], "g"), lang)} {w["unit"]}, {x["w"][j]} {w["words"]}"><i style="width:{100 * x["s"][j] / top:.1f}%"></i>'
+            bars = ''.join(f'<span class="vs-bar {color[a]}" title="{NAME[a]}: {dec(format(x["s"][j], "g"), lang)} {w["unit"]}, {w["words"].format(x["w"][j])}"><i style="width:{100 * x["s"][j] / top:.1f}%"></i>'
                            f'<b{" class=win" if a == first else ""}><span class="sr">{NAME[a]} </span>{sec(x["s"][j])} {w["s"]}</b></span>' for a, x in ((one, g), (rival, r)))
             long = f'<small>{w["wrote"].format(NAME[rival], r["w"][j], NAME[one], g["w"][j])}</small>' if max(r['w'][j], g['w'][j]) >= 1.5 * min(r['w'][j], g['w'][j]) else ''
             rows += f'<li><span class="vs-job">{w["jobs"][j]}{long}</span><span class="vs-bars">{bars}</span></li>'
@@ -59,8 +49,8 @@ def numbers(one, rival, lang):
         def row(label, cell, best=None): return f'<tr><td>{label}</td>' + ''.join(f'<td>{"<b>" if a == best else ""}{cell(A[a])}{"</b>" if a == best else ""}</td>' for a in cols) + '</tr>'
         def quick(f): return winner(*((a, A[a]) for a in cols[:2]), f)
         body += f'<tr class="vs-m"><th colspan="{len(cols) + 1}" scope="colgroup">{m["name"]}</th></tr>'
-        for j in D['jobs']: body += row(w['jobs'][j], lambda x: f'{sec(x["s"][j])} {w["s"]}, {x["w"][j]} {w["words"]}', quick(lambda x: x['s'][j]))
-        body += row(w['mem'], lambda x: dec(f'{x["gb"]:.1f} GB', lang))
+        for j in D['jobs']: body += row(w['jobs'][j], lambda x: f'{sec(x["s"][j])} {w["s"]}{w.get("sep", ", ")}{w["words"].format(x["w"][j])}', quick(lambda x: x['s'][j]))
+        body += row(w['mem'], lambda x: f'{dec(format(x["gb"], ".1f"), lang)} {w.get("gb", "GB")}')
     return f'<p>{w["cap"]} {w["bold"][len(cols) > 2]}</p><div class="tbl-wrap"><table><thead><tr><th scope="col">{w["job"]}</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 def fill(body, key, lang):
@@ -77,4 +67,4 @@ def frame(lang, me, h1, byline, body, faq, demo, turtle, send, link):
     return (f'<div class="vs">\n<div class="vs-top"><div class="vs-w"><span class="vs-turtle" aria-hidden="true">{turtle}</span>{kick[0].strip()}<h1>{h1}</h1>\n{top.strip()}\n<p class="vs-by">{byline}</p></div></div>\n'
             f'<div class="vs-w">{rest.strip()}</div>\n</div>\n{demo}\n<div class="vs"><div class="vs-w"><h2 id="questions">{w["questions"]}</h2><div class="faq">{qs}</div>\n'
             f'<div class="vs-end"><span class="vs-turtle" aria-hidden="true">{turtle}</span>{end.strip()}{send}</div>\n'
-            f'<p class="vs-also"><span>{w["also"]}</span>{also}</p></div>\n</div>\n')
+            + (f'<p class="vs-also"><span>{w["also"]}</span>{also}</p>' if also else '') + '</div>\n</div>\n')

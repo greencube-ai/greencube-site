@@ -1,61 +1,111 @@
 <!--meta
 {
  "title": "Ollama mı LM Studio mu: farkları ve hangisi daha hızlı (2026)",
- "description": "Ollama ve LM Studio, kendi sayfalarından: açık kaynağa karşı kapalı kaynak, komut satırına karşı masaüstü uygulaması, Intel Mac ve Windows gereksinimleri, her birinin çevrim içine ne gönderdiği ve hızı neyin belirlediği. Ayrıca modeli senin yerine seçen seçenek.",
+ "h1": "Ollama mı <em>LM Studio</em> mu",
+ "layout": "versus",
+ "description": "Ollama ve LM Studio'yu aynı laptopta ölçtük. Uzun metinlerde LM Studio, kısa sorularda Ollama daha hızlıydı. Ayrıca bellek, fiyat ve Mac.",
  "date": "2026-10-28",
- "modified": "2026-11-30",
+ "modified": "2026-12-14",
  "kind": "guide",
  "stat": "MIT'ye karşı kapalı kaynak",
- "teaser": "Ollama ve LM Studio, kendi sayfalarında kontrol edildi: lisans, sistemler, gizlilik ve hız.",
+ "teaser": "İkisini de aynı laptopta ölçtük: hangisi daha hızlı, hangisi daha az bellek kullanıyor ve hangisi sana uygun.",
  "rank": 26,
  "lang": "tr",
  "alt": "ollama-vs-lm-studio",
  "faq": [
-  {"q": "Ollama mı daha hızlı, LM Studio mu?", "a": "Aynı PC'de, aynı modelle ve aynı ayarlarla hızı çoğunlukla donanımın belirler: ikisi de altta llama.cpp ailesinden açık motorlar çalıştırır. Hızı en çok değiştiren şey, modelin tamamının ekran kartına sığıp sığmadığıdır. İki uygulamanın hızını yan yana ölçmedik, bu yüzden birinin daha hızlı olduğunu iddia etmeyeceğiz."},
-  {"q": "Ollama ile LM Studio arasındaki fark ne?", "a": "Ollama açık kaynaktır (MIT); bir komut satırı ve yerel bir API etrafında kuruludur ve Temmuz 2025'ten beri Windows ve Mac'te bir masaüstü sohbet penceresi de var. LM Studio kapalı kaynak bir masaüstü uygulamasıdır: sohbet penceresi, model arama ve OpenAI tarzı yerel bir sunucu; iş için de ücretsiz."},
-  {"q": "Yeni başlayanlar için hangisi daha iyi, Ollama mı LM Studio mu?", "a": "Modellere bir pencerede göz atıp indirmek istiyorsan LM Studio. Arka planda çalışan bir hizmet ve bir API isteyen geliştiriciler için Ollama daha basit. Hiç model seçmek istemiyorsan GreenCube (Windows, tek seferlik 19,99 €) PC'n için birini seçer."},
-  {"q": "Ollama ya da LM Studio Intel Mac'te çalışır mı?", "a": "Ollama'nın belgeleri Intel Mac'leri listeliyor: yalnızca işlemcide, macOS 14 veya daha yenisiyle. LM Studio, Apple çipli bir Mac ister."},
-  {"q": "Ollama ve LM Studio çevrim içine veri gönderir mi?", "a": "LM Studio, yerelde çalışırken hiçbir mesajın ya da belgenin gönderilmediğini ve telemetrisi olmadığını söylüyor; güncelleme kontrolleri ve model indirmeleri internete çıkar. Ollama, yerelde komutlarını görmediğini ama sınırlı cihaz ve kullanım üst verileri toplayabileceğini söylüyor. İkisi de, seçersen bulut modellerini kullanabilir."}
+  {"q": "Ollama mı daha hızlı, LM Studio mu?", "a": "İşe göre değişir. İkisini de ekran kartı olmayan 16 GB'lık bir laptopta, aynı üç yapay zekâ modeliyle ölçtük. LM Studio üç modelde de iki sayfalık raporu önce bitirdi. Ollama üç modelde de kısa soruları ve 300 kelimelik hikâyeyi önce bitirdi ve daha az bellek kullandı. Ekran kartı olan bir PC'de sonuç farklı olabilir, bunu henüz ölçmedik."},
+  {"q": "Ollama ile LM Studio arasındaki fark ne?", "a": "Ollama açık kaynaklı (MIT). Arka planda çalışır; komut satırı, diğer programlar için bir API'si ve basit bir sohbet penceresi vardır. LM Studio kapalı kaynaklıdır; model bulduğun, sohbet ettiğin ve ayarları değiştirdiğin tam bir penceresi vardır. Belge hazırlayan ve kod yazan Bionic adlı ikinci bir uygulaması da var. İkisi de kendi bilgisayarında ücretsiz."},
+  {"q": "Yeni başlayanlar için hangisi daha iyi, Ollama mı LM Studio mu?", "a": "LM Studio, çünkü tek pencerede model arayabilir, indirebilir ve sohbet edebilirsin. Yapay zekâyı başka programlara bağlamak istiyorsan Ollama daha iyi bir başlangıç. Hiç model seçmek istemiyorsan GreenCube (Windows, tek seferlik 19,99 €) PC'n için birini seçer."},
+  {"q": "Ollama laptopta nasıl hızlandırılır?", "a": "Laptopunda ayrı bir ekran kartı yoksa OLLAMA_IGPU_ENABLE değerini 1 yap ve Ollama'yı yeniden başlat. Bu, Ollama'nın kapalı bıraktığı, işlemcinin içindeki grafik birimini açar. Testimizde uzun metinler üç modelde de hızlandı ama kısa sorular yavaşladı. Yani daha çok uzun belgelerle çalışıyorsan buna değer."},
+  {"q": "Ollama ya da LM Studio Intel Mac'te çalışır mı?", "a": "Ollama çalışır, yalnızca işlemciyle ve macOS 14 ya da üzeriyle. LM Studio için Apple çipli bir Mac gerekir."},
+  {"q": "Ollama ve LM Studio çevrim içine veri gönderir mi?", "a": "Model bilgisayarında çalıştığı sürece yazdıkların gönderilmez. İkisi de bunu gizlilik sayfasında söylüyor. Ollama cihazın ve kullanımın hakkında sınırlı veri toplayabilir. LM Studio telemetrisi olmadığını, güncellemeler ve model indirmek için internete bağlandığını söylüyor. İkisi bulut modelleri de sunuyor ve onlar kendi sunucularında çalışıyor."}
  ]
 }
 -->
-<div class="answer"><ul>
-<li>Ollama açık kaynaklıdır ve geliştiriciler için yapılmıştır: komut satırı, yerel API ve basit bir sohbet penceresi.</li>
-<li>LM Studio ücretsiz, kapalı kaynaklı bir masaüstü uygulamasıdır: tam sohbet penceresi, model tarayıcısı ve yerel sunucu.</li>
-<li>Hız, hangisini seçtiğinize değil, donanımınıza ve modelin ekran kartına sığıp sığmadığına bağlıdır.</li>
-<li>Model seçmekle uğraşmak istemiyor musun? GreenCube Windows bilgisayarını okur ve uygun birini seçer, karşılaştıracak ya da ayarlayacak bir şey kalmaz.</li>
-</ul></div>
+<p class="kick">Aynı laptopta ölçüldü, Aralık 2026</p>
+<p class="lead">İki uygulama da yapay zekâ modellerini kendi bilgisayarında ücretsiz çalıştırır. Ollama açık kaynaklıdır, arka planda çalışır ve başka programlara bağlanır. LM Studio model bulmak, sohbet etmek ve ayarları değiştirmek için tam bir pencere sunar; ikinci uygulaması Bionic ise belge hazırlar ve kod yazar.</p>
+<p class="lead">İkisine de aynı işleri ve aynı yapay zekâ modellerini verdik. Uzun metinlerde LM Studio daha hızlıydı. Kısa sorularda ve hikâyelerde Ollama daha hızlıydı ve daha az bellek kullandı.</p>
+<div class="vs-picks two">
+<div class="vs-pick"><h2>Şu durumda Ollama'yı seç</h2>
+<ul>
+<li>açık kaynaklı bir uygulama istiyorsan</li>
+<li>yapay zekâ başka programlar için arka planda çalışsın istiyorsan</li>
+<li>bilgisayarının belleği azsa</li>
+<li>Intel Mac'in varsa</li>
+</ul>
+<div class="vs-btns"><a class="vs-link" href="https://ollama.com" rel="noopener">ollama.com adresine git</a></div></div>
+<div class="vs-pick"><h2>Şu durumda LM Studio'yu seç</h2>
+<ul>
+<li>modelleri bir pencerede bulup karşılaştırmak istiyorsan</li>
+<li>daha çok uzun belgelerle çalışıyorsan</li>
+<li>laptopunun tümleşik grafiği ayar yapmadan kullanılsın istiyorsan</li>
+<li>slayt ve belge de hazırlayan bir uygulama istiyorsan</li>
+</ul>
+<div class="vs-btns"><a class="vs-link" href="https://lmstudio.ai" rel="noopener">lmstudio.ai adresine git</a></div></div>
+<div class="vs-pick gc wide"><h2>Hiç model seçmek istemiyor musun?</h2>
+<p>GreenCube Windows PC'ni okur, uygun bir yapay zekâ seçer ve kurar. Sonra onunla slayt, Word belgesi ve bilgi kartı hazırlar. Tek seferlik 19,99&nbsp;&euro;.</p>
+<div class="vs-btns"><a class="vs-btn" href="https://greencube.app/buy">GreenCube'u al</a><a class="vs-link" href="#try">Önce burada dene</a></div></div>
+</div>
+<!--/top-->
 
-<p>Aşağıdaki bilgiler her uygulamanın kendi sitesinden, belgelerinden ve gizlilik sayfasından geliyor; 21 ve 23 Ekim 2026'da kontrol edildi. </p>
+<h2 id="faster">Hangisi daha hızlı?</h2>
+<p>İşe göre değişir. İkisine de 16&nbsp;GB'lık sıradan bir laptopta aynı yedi işi beşer kez verdik. Üç yapay zekâ modelinde de raporu önce LM Studio bitirdi, düz soruları ve hikâyeyi önce Ollama bitirdi. Kodda birbirlerine yakındılar.</p>
+<!--vs:speed-->
+<div class="vs-two">
+<div><h3>Uzun metinde neden LM Studio kazandı</h3>
+<p>Kurduğun andan itibaren laptopun tümleşik grafiğini kullanır ve bu birim uzun metinleri işlemciden çok daha hızlı okur. Gemma 4 E4B ve iki sayfalık raporla LM Studio ilk kelimesini 5 saniye sonra, Ollama 18 saniye sonra yazdı.</p></div>
+<div><h3>Aynısını Ollama'da nasıl alırsın</h3>
+<p>Ollama tümleşik grafiği kapalı bırakır. <code>OLLAMA_IGPU_ENABLE</code> değerini <code>1</code> yap ve uygulamayı yeniden başlat. Biz bunu yapınca rapor üç modelde de hızlandı, kısa sorular yavaşladı. Ondan sonra iki uygulama aşağı yukarı aynı hızdaydı.</p></div>
+</div>
+<details class="vs-fold"><summary>Bütün süreler, kelime sayıları ve nasıl test ettiğimiz</summary>
+<!--vs:numbers-->
+<p class="fine"><strong>Laptop:</strong> Intel Core Ultra 5 125U, 16&nbsp;GB bellek, tümleşik Intel grafik, ayrı kart yok.</p>
+<p class="fine"><strong>Uygulamalar:</strong> Ollama 0.40.22 ve LM Studio'nun penceresiz motoru (llmster 0.1.5), 13 Aralık'ı 14 Aralık 2026'ya bağlayan gece, sırayla ve başka program çalışmıyorken. İkisi de aynı model dosyalarını, düşünme modu kapalı ve bağlam 8.192 token olacak şekilde yükledi. Gerisi kurulduğu gibiydi. İkisini de API üzerinden, mesajın gönderilmesinden son kelimeye kadar ölçtük. Bionic de yerel modellerini LM Studio'nun motoruyla çalıştırıyor ama Bionic'in kendisini ölçmedik.</p>
+<p class="fine"><strong>Bellek:</strong> uygulama ve model çalışırken laptopun ne kadar fazladan bellek kullandığı.</p>
+</details>
 
-<h2>Ollama ve LM Studio yan yana</h2>
-<div class="tbl-wrap"><table>
+<div class="vs-score vs-sec">
+<div><h2 id="memory">Hangisi daha az bellek kullanıyor?</h2>
+<p>Üç modelde de Ollama. Gemma 4 E4B ile 5&nbsp;GB'a karşı 8&nbsp;GB, Llama 3.2 3B ile 3,3&nbsp;GB'a karşı 6,2&nbsp;GB. 16&nbsp;GB'lık bir laptopta bunu fark edersin, çünkü tarayıcının da belleğe ihtiyacı var.</p>
+<p>Farkın bir kısmı tümleşik grafikten geliyor. Açıldığında Ollama, Gemma 4 E4B ile 6&nbsp;GB'a çıktı.</p></div>
+<ul class="vs-tiles two"><li><b>3,5 <small>GB</small></b>Ollama, Gemma 4 E2B ile</li><li><b>5,5 <small>GB</small></b>LM Studio, Gemma 4 E2B ile</li></ul>
+</div>
+
+<h2 id="graphics-card">Ekran kartın varsa ne olur?</h2>
+<p>O zaman iki uygulamada da hızı en çok kart belirler, özellikle de modelin kartın belleğine sığıp sığmadığı. İki uygulamayı henüz ekran kartıyla ölçmedik. Bu rakamlar {{pcs}} PC'de GreenCube'dan ve aynı kurallar her uygulama için geçerli:</p>
+<ul class="vs-list">
+<li><strong>Model karta sığıyor mu?</strong> Aynı 12B model, tamamı 8&nbsp;GB'lık bir karta sığdığında saniyede 35,6 token, bir kısmı sığmadığında 5,9 token yazdı. Bu <a href="/blog/how-much-vram-for-ai">6 kat daha yavaş</a>.</li>
+<li><strong>Kart mı, işlemci mi?</strong> Aynı yapay zekâ aynı masaüstü PC'de RX 5700 XT ile saniyede 72 token, işlemciyle 5 token yazdı.</li>
+<li><strong>Kart ne kadar yeni?</strong> 8&nbsp;GB'lık dört kart aynı modelle saniyede yaklaşık 11 ile 72 token arasında yazdı.</li>
+</ul>
+<p>Yani kartına sığan ve yaklaşık 1,5&nbsp;GB boş yer bırakan bir model seç. <a href="https://greencube.app/local-ai-index">Local AI Index</a> (EN) kartına hangilerinin sığdığını ve ne kadar hızlı yazdıklarını gösteriyor.</p>
+
+<h2 id="documents">Belgeler için Ollama mı, LM Studio mu?</h2>
+<p>Uzun bir dosyayla LM Studio daha kolay. Sohbete bir PDF, Word dosyası ya da metin dosyası eklersin. Sohbetin belleğine sığıyorsa LM Studio hepsini okur, çok uzunsa sorunla ilgili bölümleri arar (<a href="https://lmstudio.ai/docs/app/basics/rag" rel="noopener">belgeler</a>).</p>
+<p>Ollama'nın penceresi de PDF ve metin dosyası kabul eder. 24&nbsp;GB'tan az grafik belleği olan bir PC'de 4.096 token, yani yaklaşık 3.000 kelimelik yerle başlar (<a href="https://docs.ollama.com/context-length" rel="noopener">belgeler</a>). Daha uzun bir belge için önce ayarlardan bağlam uzunluğunu artır. Bu daha fazla bellek ister.</p>
+
+<h2 id="side-by-side">Her birinde ne var</h2>
+<div class="tbl-wrap"><table class="vs-side two">
 <thead><tr><th></th><th>Ollama</th><th>LM Studio</th></tr></thead>
 <tbody>
-<tr><td>Lisans</td><td>Açık kaynak, MIT (<a href="https://ollama.com/download" rel="noopener">site</a>)</td><td>Kapalı kaynak; ücretsiz, iş için de (<a href="https://lmstudio.ai/blog/free-for-work" rel="noopener">LM Studio</a>)</td></tr>
-<tr><td>Nasıl kullanılır</td><td>Komut satırı ve yerel API; Temmuz 2025'ten beri Windows ve Mac'te masaüstü sohbet penceresi (<a href="https://ollama.com/blog/new-app" rel="noopener">Ollama</a>)</td><td>Sohbet, model arama ve indirme ile OpenAI tarzı yerel bir sunucu içeren masaüstü uygulaması</td></tr>
-<tr><td>Windows</td><td>Evet</td><td>Evet; işlemcinin AVX2 desteklemesi gerekir (<a href="https://lmstudio.ai/docs/app/system-requirements" rel="noopener">gereksinimler</a>)</td></tr>
-<tr><td>Mac</td><td>GPU'lu Apple çipi ya da yalnızca işlemcide Intel; macOS 14+ (<a href="https://docs.ollama.com/macos" rel="noopener">belgeler</a>)</td><td>Yalnızca Apple çipi; macOS 14+</td></tr>
-<tr><td>Linux</td><td>Evet</td><td>Evet</td></tr>
-<tr><td>PDF'lerin</td><td>Metin ya da PDF sürükleyip bırak</td><td>PDF, DOCX, TXT (<a href="https://lmstudio.ai/docs/app/basics/rag" rel="noopener">belgeler</a>)</td></tr>
-<tr><td>Çevrim içine ne gider</td><td>Yerel komutları görmez; sınırlı cihaz ve kullanım üst verisi toplayabilir (<a href="https://ollama.com/privacy" rel="noopener">gizlilik</a>)</td><td>Yerelde mesaj ya da belge gönderilmez, telemetri yok; güncelleme kontrolleri ve model indirmeleri internete çıkar (<a href="https://lmstudio.ai/app-privacy" rel="noopener">gizlilik</a>)</td></tr>
-<tr><td>Bulut seçeneği</td><td>Ayda 20 $'dan başlayan bulut planları (<a href="https://ollama.com/pricing" rel="noopener">fiyatlar</a>)</td><td>Ek olarak ücretli bulut modelleri ve web araması</td></tr>
+<tr><td>Fiyat</td><td data-app="Ollama">Kendi bilgisayarında ücretsiz. Bulut modelleri ayrıca ücretli, kullanıma göre ya da ayda 20&nbsp;$'dan başlıyor</td><td data-app="LM Studio">Kendi bilgisayarında ücretsiz, <a href="https://lmstudio.ai/blog/free-for-work" rel="noopener">iş için de</a>. Bulut modelleri ayrıca ücretli, krediyle ya da ayda 20&nbsp;$'dan başlıyor</td></tr>
+<tr><td>Açık kaynak</td><td data-app="Ollama">Evet, MIT lisansı</td><td data-app="LM Studio">Hayır</td></tr>
+<tr><td>Windows</td><td data-app="Ollama">Evet, Windows 10 ve 11</td><td data-app="LM Studio">Evet, işlemcide AVX2 varsa</td></tr>
+<tr><td>Mac</td><td data-app="Ollama">Apple çipleri ve yalnızca işlemciyle Intel. macOS 14 ya da üzeri</td><td data-app="LM Studio">Yalnızca Apple çipleri. macOS 14 ya da üzeri</td></tr>
+<tr><td>Linux</td><td data-app="Ollama">Evet</td><td data-app="LM Studio">Evet</td></tr>
+<tr><td>Nasıl kullanılır</td><td data-app="Ollama">Komut satırı, API, Windows ve Mac'te basit bir sohbet penceresi</td><td data-app="LM Studio">Sohbet, model arama ve ayarların olduğu tam bir pencere, ayrıca komut satırı ve API</td></tr>
+<tr><td>Slaytlar ve belgeler</td><td data-app="Ollama">Kendi uygulamasında yok, metinle yanıt verir</td><td data-app="LM Studio">Evet, Bionic'te</td></tr>
+<tr><td>Dosyaların ve e-postan</td><td data-app="Ollama">Kendi uygulamasında yok</td><td data-app="LM Studio">Bionic dosyaları düzenler, klasörleri toparlar ve Gmail'e bağlanır</td></tr>
+<tr><td>Kod yazma</td><td data-app="Ollama">Codex ve VS Code gibi araçlara bağlanır</td><td data-app="LM Studio">Bionic'te kod yazan bir ajan var, Codex gibi araçlara da bağlanır</td></tr>
+<tr><td>İnternetsiz</td><td data-app="Ollama">Evet, model indirildikten sonra</td><td data-app="LM Studio">Evet, model indirildikten sonra</td></tr>
+<tr><td>İnternete ne gider</td><td data-app="Ollama">Yerel modelde yazdıkların gitmez. Cihaz ve kullanım hakkında sınırlı veri toplayabilir</td><td data-app="LM Studio">Yerel modelde yazdıkların gitmez. Telemetri yok ama güncellemeler ve modeller için internete bağlanır</td></tr>
 </tbody>
 </table></div>
-<p>Pratikteki en büyük farklar lisans, her birini kullanma biçimin ve Intel Mac'ler; Intel Mac desteğini artık yalnızca Ollama listeliyor (yalnızca işlemcide).</p>
+<p class="fine">Bilgiler uygulamaların kendi sayfalarından, 14 Aralık 2026'da kontrol edildi. Ollama: <a href="https://ollama.com/pricing" rel="noopener">fiyatlar</a>, <a href="https://docs.ollama.com/macos" rel="noopener">Mac</a>, <a href="https://docs.ollama.com/windows" rel="noopener">Windows</a>, <a href="https://ollama.com/privacy" rel="noopener">gizlilik</a> ve <a href="https://ollama.com/blog/new-app" rel="noopener">sohbet penceresi</a>. LM Studio: <a href="https://lmstudio.ai/pricing" rel="noopener">fiyatlar</a>, <a href="https://lmstudio.ai/docs/app/system-requirements" rel="noopener">gereksinimler</a>, <a href="https://lmstudio.ai/docs/bionic" rel="noopener">Bionic</a> ve <a href="https://lmstudio.ai/app-privacy" rel="noopener">gizlilik</a>.</p>
 
-<h2>Hangisi daha hızlı?</h2>
-<p>İkisi de altta llama.cpp ailesinden açık motorlar çalıştırır. Yani aynı PC'de, aynı model dosyası ve aynı ayarlarla hızın büyük kısmını donanım belirler. İki uygulamanın hızını yan yana ölçmedik, bu yüzden bir kazanan ilan etmeyeceğim.</p>
-<p>Ölçtüğümüz şey ise GreenCube'da, {{pcs}} PC'de hızı en çok neyin değiştirdiği. Bu sayılar Ollama ya da LM Studio'dan değil, GreenCube testlerimizden geliyor; ama aynı donanım kuralları her uygulama için geçerli:</p>
-<ul>
-<li>Modelin ekran kartına sığıp sığmadığı. Aynı 12B modeli, tamamı 8 GB'lık bir kartta iken saniyede 35,6 token, bir kısmı kartın dışındayken 5,9 token yazdı; yani <a href="/blog/how-much-vram-for-ai">6 kat daha yavaş</a>.</li>
-<li>Kart mı, işlemci mi. Aynı masaüstündeki aynı yapay zekâ işlemcide saniyede 5, bir RX 5700 XT'de 72 token yazdı.</li>
-<li>Kartın ne kadar yeni olduğu. Dört adet 8 GB'lık kart, aynı modelle saniyede yaklaşık 11 ile 72 token arasında değişti.</li>
-</ul>
-<p>Yani hangi uygulamayı seçersen seç, VRAM'ine yaklaşık 1,5 GB boş yer bırakarak sığan bir model seç. <a href="/blog/best-local-ai-models">PC'ne hangi model sığar</a> yazısı bunu kart kart ele alıyor.</p>
-
-<h2>Hangisini seçmelisin?</h2>
-<p>Geliştiriciysen Ollama doğal seçimdir: açık kaynaktır, arka planda bir hizmet olarak çalışır ve diğer araçların bağlandığı bir API'si vardır.</p>
-<p>Bir pencere ve bir model tarayıcısı istiyorsan, LM Studio hiç terminal açmadan göz atmana, indirmene ve sohbet etmene izin verir.</p>
-<p>Intel Mac'in varsa karar senin yerine verilmiş demektir. LM Studio kurulmaz, Ollama da yalnızca işlemcide çalışır, o yüzden yavaş olmasını bekle.</p>
-<p>Hiç model seçmek istemiyorsan da GreenCube'un doldurduğu boşluk bu. Windows içindir, tek seferlik 19,99&nbsp;&euro; ve uyan modeli seçmek için ekran kartını ve RAM'ini okur. Daha fazla seçenek <a href="/blog/lm-studio-alternatives">LM Studio alternatifleri</a> yazısında.</p>
+<h2 id="greencube">Peki aynı testte GreenCube?</h2>
+<p>O gece aynı laptopta GreenCube'u da çalıştırdık. İki Gemma modeliyle kodu diğer ikisinin yaklaşık yarısı kadar sürede değiştirdi. Hikâye yaklaşık iki kat uzun sürdü, çünkü ikinci bir taslak yazıyor. Bütün süreleri <a href="/blog/ollama-vs-greencube">Ollama vs GreenCube</a> (EN) ve <a href="/blog/lm-studio-vs-greencube">LM Studio vs GreenCube</a> (EN) sayfalarında, seçebileceğin başka uygulamalar da <a href="/blog/lm-studio-alternatives">LM Studio alternatifleri</a> yazısında.</p>
+<!--/body-->
+<h2><em>Senin</em> olan bir yapay zekâ</h2>
+<p>GreenCube PC'ne uygun yapay zekâyı seçer ve kendini kurar. Bir kez 19,99&nbsp;&euro; ödersin ve 15 gün içinde paranı geri alabilirsin.</p>
+<div class="vs-btns"><a class="vs-btn" href="https://greencube.app/buy">GreenCube'u al</a><a class="vs-link" href="https://greencube.app/what-you-get">PC'mde çalışır mı?</a></div>
