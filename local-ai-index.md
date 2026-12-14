@@ -1,6 +1,6 @@
 # GreenCube Local AI Index (December 2026 edition)
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. 277 models, 7,803 speed tests.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. 278 models, 7,803 speed tests.
 
 Published by GreenCube. Updated 2026-12-14. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
 

@@ -77,7 +77,8 @@ g = by['Gemma 4 26B A4B']; h24 = [m for m in top if m['g'] + 1 <= 24]; h8 = [m f
 def duel(a, b): w, l, d = H2H[a + '|' + b]; return w, w + l + d
 K = top[0]; second = next(m for m in top[1:] if K['n'] + '|' + m['n'] in H2H); glm = by['GLM 5.3']; w2, n2 = duel(K['n'], second['n']); wg, ng = duel(K['n'], glm['n']); assert wg == ng
 P['duel'] = f"Put side by side on tests run by outsiders, {K['n']} does better than {second['n']} in {w2} of {n2}, and better than {glm['n']} in all {ng}."
-P['wait'] = [['GLM 5.4', 'GLM 5.4 is not here yet: Z.ai has not released its files, so nobody can run it at home.'], ['MiniMax M4', 'MiniMax M4 is not here yet: MiniMax launched it on 3 December but has not put its files online.']]
+P['wait'] = [['GLM 5.4', 'GLM 5.4 is not here yet: Z.ai has not released its files, so nobody can run it at home.'], ['MiniMax M4', 'MiniMax M4 is not here yet: MiniMax launched it on 3 December but has not put its files online.'],
+             ['DeepSeek V4.1 Flash (1214)', 'DeepSeek V4.1 Flash (1214) came out on 14 December. It has no rank yet, because only DeepSeek has tested it.']]
 best = (f"{K['n']} comes first. It gets {pc(K)} of questions right over six public tests. {second['n']} follows with {pc(second)}, too close for the score alone to separate them. {P['duel']} Epoch AI’s own index of models puts it first too. "
         f"But it needs about {K['g'] / 1000:.1f} TB of memory, so no home PC runs it. {P['wait'][0][1]}")
 follow = f"{h24[1]['n']} and {h24[2]['n']} follow with {pc(h24[1])}" if pc(h24[1]) == pc(h24[2]) else f"{h24[1]['n']} follows with {pc(h24[1])} and {h24[2]['n']} with {pc(h24[2])}"

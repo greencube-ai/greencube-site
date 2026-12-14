@@ -1120,8 +1120,8 @@ METHODS_BODY = f'''<div class="prose" style="margin-top:36px">
   <div class="ix-cite" id="cite-text">{esc(CITE)}</div>
   <div class="ud-row"><button class="btn-line" type="button" id="cite-copy">Copy the citation</button></div>
   <h3 id="changelog">Changelog</h3>
-  <p><strong>{UPDATED_HUMAN}</strong>: these pages now use the Index’s own score, the same one as the main page. Before, they showed the Artificial Analysis Intelligence Index.</p>
-  <p><strong>13 December 2026</strong>: new main page. Choose a computer and see every model it can run. {len(IDX['mod'])} models, {len(IDX['dev'])} computers, {IM['tests']:,} speed tests and our own score.</p>
+  <p><strong>{UPDATED_HUMAN}</strong>: these pages now use the Index’s own score, the same one as the main page. Before, they showed the Artificial Analysis Intelligence Index. DeepSeek V4.1 Flash (1214), out that day, is in the list without a rank, because nobody but its maker has tested it.</p>
+  <p><strong>13 December 2026</strong>: new main page. Choose a computer and see every model it can run. 277 models, 200 computers, 7,803 speed tests and our own score.</p>
   <p><strong>8 December 2026</strong>: first edition. Speed on {N_PCS} PCs, {N_GPU} chips from the community boards, RigBase and LocalScore, owner reports, nine practical jobs, energy, {len(SH_KEYS)} months of Steam data, long chats.</p>
   <h3 id="next">Coming next</h3>
   <p>More laptops without a graphics card, an independent long-chat test set, and real everyday tasks: how many steps a person needs to get a finished result.</p>
