@@ -1,84 +1,153 @@
 # Ollama vs GreenCube: ¿qué IA local te conviene? (2026)
 
-> Ollama es un ejecutor de modelos gratis y de código abierto para quien disfruta configurando. GreenCube es un asistente de IA local para Windows que se encarga de la configuración y del trabajo. Qué hace cada uno y cuál te encaja.
+> Les dimos a Ollama y a GreenCube las mismas tareas en el mismo portátil y con los mismos modelos de IA. Velocidad, aciertos, precio y qué hace cada una, para que elijas.
 
 Canonical: https://blog.greencube.app/blog/es/ollama-vs-greencube  
-Published: 2026-12-08  
+Published: 2026-12-08 · Updated: 2026-12-14  
 Author: Hector Gras
 
-- Ollama es una herramienta gratis y de código abierto que ejecuta modelos de IA en tu ordenador. Eliges tú el modelo, y va bien a quien le gusta la línea de comandos o quiere construir sobre su API.
-- [GreenCube](https://greencube.app/es/) es un asistente de IA local para Windows. Elige un modelo que encaja con tu PC y después chatea, hace presentaciones, flashcards y documentos, y te ayuda con el correo y los archivos.
-- [GreenCube](https://greencube.app/es/) es para sacar trabajo adelante: presentaciones, documentos y respuestas terminados, sin configurar nada.
+Probadas en el mismo portátil, diciembre de 2026
 
-Los datos de Ollama salen de su propia web y su documentación, comprobadas el 7 de diciembre de 2026.
+Ollama es una app gratis y de código abierto que ejecuta modelos de IA en tu ordenador, para quien disfruta eligiendo modelos y creando cosas con ellos. GreenCube es un asistente de IA para Windows. Cuesta 19,99 € una sola vez, se instala solo y hace presentaciones, documentos y respuestas a correos en tu propio PC.
 
-## Qué es cada uno
+Les dimos a las dos las mismas tareas y los mismos modelos de IA. GreenCube fue más rápida con informes largos y código, Ollama fue más rápida con preguntas cortas y cuentos, y en aciertos empataron.
 
-**Ollama** es un ejecutor de modelos. Lo instalas, eliges un modelo de su biblioteca y chateas con él en la app de escritorio (en Windows y Mac desde julio de 2025) o desde la línea de comandos. A los desarrolladores les gusta porque funciona en segundo plano con una API local con la que pueden hablar otras apps. Es de código abierto, y usar modelos en tu propio PC es gratis.
+## Elige GreenCube si
 
-**[GreenCube](https://greencube.app/es/)** es un asistente de IA local. Instalas una app y elige un modelo que encaja con tu PC. A partir de ahí pides lo que necesitas: una respuesta, unas diapositivas, flashcards de tus apuntes, la respuesta a un correo. El trabajo se hace en tu ordenador, y tus chats se guardan allí también.
+- usas Windows y no quieres configurar nada
+- quieres presentaciones, documentos de Word, flashcards y tests ya hechos
+- quieres ayuda con tu correo y tus archivos, en tu propio PC
+- no quieres elegir ni comparar modelos de IA
 
-## Ollama vs GreenCube, cara a cara
+[Consigue GreenCube, 19,99 € una vez](https://greencube.app/es/buy)[Pruébalo aquí primero](https://blog.greencube.app/blog/es/ollama-vs-greencube#try)
 
-|  | Ollama | GreenCube |
+## Elige Ollama si
+
+- la quieres gratis y de código abierto
+- usas Mac o Linux
+- te gusta elegir y comparar modelos
+- programas y quieres una API para crear tus apps
+
+[Ir a ollama.com](https://ollama.com)
+
+## ¿Cuál es más rápida?
+
+Depende de la tarea. Les dimos a las dos las mismas siete tareas en un portátil normal de 16 GB, cinco veces cada una. Con los tres modelos de IA, GreenCube acabó antes el informe y el código, y Ollama acabó antes las preguntas sueltas y el cuento.
+
+### Segundos hasta terminar la respuesta
+
+Cuanto más corta la barra, más rápido. Elige el modelo de IA que usaron las dos: Interactive, on the page: https://blog.greencube.app/blog/es/ollama-vs-greencube#vs-chart
+
+### Por qué GreenCube fue más rápida en lo largo
+
+Usa desde el principio la gráfica que ya trae el portátil, y un pequeño ayudante que adivina las palabras siguientes. El ayudante acierta más cuando la respuesta repite partes de tu texto, como pasa con el código. Ollama no usa la gráfica integrada si no la activas tú. También lo probamos así, y los tiempos están en la tabla completa de abajo.
+
+### Dónde fue más rápida Ollama
+
+En las preguntas sueltas y en el cuento. GreenCube 0.1.54 escribe un segundo borrador del cuento antes de terminar, así que esperas más o menos el doble. Ollama también usó menos memoria: 3,5 GB frente a 6,4 GB con Gemma 4 E2B.
+
+Todos los tiempos, las palabras escritas y cómo lo probamos
+
+Segundos y palabras escritas, el valor del medio de cinco rondas. En negrita, la más rápida de las dos primeras.
+
+| Tarea | GreenCube | Ollama | Ollama con la gráfica integrada activada |
+| --- | --- | --- | --- |
+| Gemma 4 E2B |  |  |  |
+| Resumir un informe de dos páginas | **16 s, 244 palabras** | 24 s, 230 palabras | 19 s, 221 palabras |
+| Cambiar un trozo de código | **8 s, 102 palabras** | 16 s, 101 palabras | 16 s, 101 palabras |
+| Reescribir un mensaje con educación | **8 s, 154 palabras** | 31 s, 424 palabras | 33 s, 462 palabras |
+| Responder a otra pregunta sobre lo mismo | **9 s, 134 palabras** | 10 s, 148 palabras | 10 s, 136 palabras |
+| Responder a una pregunta en inglés | 10 s, 151 palabras | **8 s, 131 palabras** | 8 s, 124 palabras |
+| Responder a una pregunta en español | 12 s, 178 palabras | **9 s, 139 palabras** | 11 s, 159 palabras |
+| Escribir un cuento de 300 palabras | 45 s, 284 palabras | **20 s, 289 palabras** | 21 s, 314 palabras |
+| Las siete tareas | **110 s** | 117 s | 118 s |
+| Memoria usada | 6,4 GB | 3,5 GB | 3,5 GB |
+| Gemma 4 E4B |  |  |  |
+| Resumir un informe de dos páginas | **28 s, 231 palabras** | 49 s, 213 palabras | 44 s, 239 palabras |
+| Cambiar un trozo de código | **14 s, 104 palabras** | 29 s, 104 palabras | 33 s, 102 palabras |
+| Reescribir un mensaje con educación | **17 s, 178 palabras** | 55 s, 437 palabras | 65 s, 453 palabras |
+| Responder a otra pregunta sobre lo mismo | **13 s, 117 palabras** | 17 s, 122 palabras | 20 s, 126 palabras |
+| Responder a una pregunta en inglés | 14 s, 137 palabras | **13 s, 117 palabras** | 18 s, 117 palabras |
+| Responder a una pregunta en español | 21 s, 162 palabras | **15 s, 131 palabras** | 21 s, 144 palabras |
+| Escribir un cuento de 300 palabras | 67 s, 304 palabras | **38 s, 333 palabras** | 44 s, 311 palabras |
+| Las siete tareas | **179 s** | 211 s | 249 s |
+| Memoria usada | 7,9 GB | 5,0 GB | 6,0 GB |
+| Llama 3.2 3B |  |  |  |
+| Resumir un informe de dos páginas | **28 s, 235 palabras** | 41 s, 240 palabras | 27 s, 239 palabras |
+| Cambiar un trozo de código | **16 s, 101 palabras** | 20 s, 114 palabras | 21 s, 137 palabras |
+| Reescribir un mensaje con educación | 20 s, 162 palabras | **19 s, 222 palabras** | 19 s, 225 palabras |
+| Responder a otra pregunta sobre lo mismo | 17 s, 124 palabras | **16 s, 214 palabras** | 17 s, 194 palabras |
+| Responder a una pregunta en inglés | 17 s, 144 palabras | **10 s, 143 palabras** | 13 s, 143 palabras |
+| Responder a una pregunta en español | 25 s, 173 palabras | **16 s, 184 palabras** | 20 s, 184 palabras |
+| Escribir un cuento de 300 palabras | 46 s, 246 palabras | **26 s, 333 palabras** | 27 s, 300 palabras |
+| Las siete tareas | 167 s | **148 s** | 148 s |
+| Memoria usada | 6,8 GB | 3,3 GB | 5,7 GB |
+
+**El portátil:** Intel Core Ultra 5 125U, 16 GB de memoria, gráfica Intel integrada, sin tarjeta aparte. Un PC con tarjeta gráfica irá mucho más rápido con cualquiera de las dos, y todavía no las hemos comparado en uno.
+
+**Las apps:** GreenCube 0.1.54 y Ollama 0.40.22, en la noche del 13 al 14 de diciembre de 2026, por turnos y sin otros programas trabajando. Las dos cargaron los mismos archivos de modelo, sin el modo de pensar. Ollama iba tal como se instala, con el contexto en 8.192 tokens. A GreenCube la medimos en su propia ventana y a Ollama por su API, desde que se envía el mensaje hasta la última palabra.
+
+**El mensaje que había que reescribir:** con los dos modelos Gemma, Ollama escribió varias versiones para elegir y GreenCube escribió una. Por eso ahí el número de palabras es tan distinto.
+
+**El examen:** 48 preguntas con Gemma 4 E2B y 20 con Gemma 4 E4B, las mismas para las dos. Las respuestas de matemáticas las corregimos a mano.
+
+## ¿Cuál responde mejor?
+
+Ninguna de las dos. Con el mismo modelo de IA, las respuestas son igual de buenas. Les hicimos las mismas 68 preguntas de examen de cultura general, matemáticas y español, y quedaron a una pregunta de distancia.
+
+Lo que cambia las respuestas es el modelo. Nuestro [Local AI Index](https://greencube.app/local-ai-index) (en inglés) te dice cuáles puede usar tu PC y lo listo que es cada uno.
+
+- **39 de 68**aciertos con GreenCube
+- **40 de 68**aciertos con Ollama
+
+## Qué te da cada una
+
+Esta es la diferencia más grande. Ollama te da la IA. GreenCube te da la IA y además hace el trabajo de alrededor.
+
+|  | GreenCube | Ollama |
 | --- | --- | --- |
-| Precio | Gratis con modelos locales; planes de pago para sus modelos en la nube | 19,99 € una vez |
-| Código abierto | Sí, licencia MIT | No |
-| Windows / Mac / Linux | Los tres | Solo Windows |
-| Elegir modelo | Eliges de una biblioteca enorme | Elegido para tu PC; nada que elegir |
-| Para desarrolladores | API local, línea de comandos | No está pensado para construir encima |
-| Tus PDF y textos | Los arrastras al chat | PDF, fotos y apuntes en el chat |
-| Hace presentaciones, documentos, flashcards, tests | No, escribe texto | Sí: PowerPoint y Word editables, flashcards, tests, imágenes |
-| Tu correo | No | Lee tu bandeja de entrada en tu PC (Gmail, iCloud, Yahoo y otro correo IMAP) y prepara respuestas que envías tú |
-| Tus archivos | No | Encuentra archivos por su nombre y abre la carpeta |
-| Funciona sin internet | Sí, tras descargar el modelo | Sí, tras la instalación |
+| Precio | 19,99 € (19,99 US$) una vez, con 15 días para pedir la devolución | Gratis en tu propio ordenador. Sus modelos en la nube se pagan aparte, por uso o desde 20 $ al mes |
+| Ordenadores | Windows 10 y 11 | Windows, Mac y Linux |
+| Elegir un modelo | Elige por ti uno que encaja en tu PC | Lo eliges tú de una biblioteca enorme |
+| Presentaciones, documentos, flashcards, tests | Sí, en archivos de PowerPoint y Word que puedes editar, y flashcards para estudiar | En su propia app no, que responde con texto |
+| Tu correo | Lee tu bandeja de entrada en tu PC y prepara respuestas. Tú le das a Enviar | En su propia app no |
+| Tus archivos | Encuentra archivos y ordena carpetas, y puedes deshacerlo | En su propia app no |
+| Leer tus PDF | Sí, y fotos | Sí, y fotos con los modelos que pueden ver |
+| Crear tus propias apps | No está pensada para eso | Sí: una API, línea de comandos y conexión con herramientas de programación |
+| Código abierto | No | Sí, licencia MIT |
+| Sin internet | Sí, una vez instalada | Sí, una vez descargado el modelo |
+| Dónde quedan tus chats | En tu PC | En tu PC, salvo que elijas un modelo en la nube |
 
-## ¿Cuál es más rápido?
+Los datos de Ollama salen de su [página de precios](https://ollama.com/pricing), su [documentación](https://docs.ollama.com) y su [página sobre la app de escritorio](https://ollama.com/blog/new-app), consultadas el 14 de diciembre de 2026.
 
-Los dos usan motores de la familia abierta llama.cpp, así que en el mismo PC y con el mismo modelo es tu hardware el que decide casi toda la velocidad, sobre todo si el modelo cabe en la tarjeta gráfica. Medimos [GreenCube](https://greencube.app/es/) en 10 PCs reales, de portátiles de 8 GB a PCs gaming, y seguimos afinándolo para cada tipo de PC. Todas las tarjetas están en [¿Puedo usar IA en mi PC?](https://blog.greencube.app/blog/es/ia-en-mi-pc#checker)
+## Una IA que es tuya
 
-## Conversaciones largas en un portátil normal
+GreenCube elige la IA que encaja en tu PC y se instala sola. Pagas 19,99 € una vez, y tienes 15 días para pedir la devolución.
 
-Una queja típica de la IA local es que pierde el hilo en un chat largo. En un portátil de 16 GB sin tarjeta gráfica, la IA tiene una memoria de trabajo pequeña, unos 4.096 tokens con otras apps abiertas. Hacia el décimo mensaje, solo el último intercambio cabe palabra por palabra.
-
-Por eso [GreenCube](https://greencube.app/es/) hace parte del trabajo en la app, no en la IA. Cuando vuelves a unos apuntes que pegaste antes, recupera las partes que importan para la nueva pregunta. Recuerda tu primera respuesta cuando haces referencia a ella. Y comprueba algunos datos por sí mismo, como si un número resuelve de verdad una ecuación, antes de que responda la IA. Con un modelo de 4B, en seis chats largos de prueba (81 mensajes: un viaje con cambio de presupuesto, repaso de matemáticas, una redacción corregida 12 veces, código arreglado en 11 turnos), los fallos de la app bajaron de unos 16 a unos 6 en un día de arreglos. Los detalles están en nuestras [notas de laboratorio](https://blog.greencube.app/blog/es/ia-local-conversaciones-largas).
-
-## ¿Cuál elegir?
-
-### Elige Ollama si
-
-- lo quieres gratis o de código abierto;
-- usas Mac o Linux;
-- te gusta probar modelos distintos o quieres una API sobre la que construir;
-- no te importa configurar un poco.
-
-### Elige GreenCube si
-
-- usas Windows y no quieres configurar nada;
-- quieres cosas terminadas, no solo texto: presentaciones, documentos, flashcards, tests;
-- quieres ayuda con tu correo y tus archivos, en tu propio PC;
-- prefieres pagar una vez a elegir y actualizar modelos tú mismo.
-
-Mucha gente a la que le gusta Ollama lo usa para trastear y algo más sencillo para el día a día. Más opciones en [LM Studio vs GreenCube](https://blog.greencube.app/blog/es/lm-studio-vs-greencube), [Jan vs GreenCube](https://blog.greencube.app/blog/es/jan-vs-greencube), [Ollama vs LM Studio](https://blog.greencube.app/blog/es/ollama-vs-lm-studio), [las apps de IA sin internet comparadas](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet) y [¿Por qué GreenCube?](https://blog.greencube.app/blog/es/por-que-greencube)
+[Consigue GreenCube](https://greencube.app/es/buy)[¿Funcionará en mi PC?](https://greencube.app/es/what-you-get)
 
 ## FAQ
 
-### ¿Ollama es mejor que GreenCube?
+### ¿GreenCube es mejor que Ollama?
 
-Para desarrolladores, sí: Ollama es gratis, de código abierto, funciona en Windows, Mac y Linux, deja elegir cualquier modelo y tiene una API local. GreenCube es para quien quiere un asistente de IA local en Windows sin configurar nada, que además hace presentaciones, tests y documentos y ayuda con el correo y los archivos.
+Depende de lo que busques. GreenCube te encaja mejor si usas Windows y quieres un asistente que se instala solo, hace presentaciones, documentos y flashcards, y te ayuda con el correo y los archivos. Ollama te encaja mejor si quieres algo gratis y de código abierto, usas Mac o Linux, o quieres crear tus propias apps. Con el mismo modelo de IA, las dos responden igual de bien.
 
 ### ¿Qué es más rápido, Ollama o GreenCube?
 
-Los dos usan motores de la familia abierta llama.cpp, así que en el mismo PC y con el mismo modelo es tu hardware el que decide casi toda la velocidad, sobre todo si tienes tarjeta gráfica. Las velocidades medidas de GreenCube en PCs reales están en nuestra guía ¿Puedo usar IA en mi PC?
+En nuestra prueba con un portátil de 16 GB, GreenCube fue más rápida al resumir un informe largo y al cambiar código, y Ollama fue más rápida con preguntas cortas y con un cuento de 300 palabras. Sumando las siete tareas, GreenCube tardó menos con Gemma 4 E2B y Gemma 4 E4B, y Ollama tardó menos con Llama 3.2 3B.
 
 ### ¿Ollama es gratis?
 
-Sí. Usar modelos en tu propio ordenador con Ollama es gratis y es de código abierto con licencia MIT. Sus modelos en la nube, que funcionan en los servidores de Ollama, tienen planes de pago.
+Sí. Usar modelos en tu propio ordenador con Ollama es gratis, y es de código abierto con licencia MIT. Sus modelos en la nube funcionan en los servidores de Ollama y se pagan aparte: por lo que uses, o desde 20 $ al mes.
 
-### ¿GreenCube usa Ollama por dentro?
+### ¿GreenCube es gratis?
 
-No. Los dos usan motores de la familia abierta llama.cpp, pero GreenCube lleva su propio motor dentro de la app y no necesita tener Ollama instalado.
+No. GreenCube cuesta 19,99 € (19,99 US$) una sola vez, sin suscripción y sin límite de mensajes. Tienes 15 días para pedir que te devolvamos el dinero.
 
 ### ¿Ollama y GreenCube funcionan sin internet?
 
-Sí, los dos funcionan sin conexión una vez descargado el modelo. En GreenCube, la búsqueda online y el correo conectado son opcionales y solo usan internet cuando los usas tú.
+Sí, las dos funcionan sin internet una vez descargado el modelo. En GreenCube, buscar en internet y conectar el correo es opcional, y solo se conecta cuando lo usas.
+
+### ¿GreenCube necesita Ollama?
+
+No. GreenCube lleva su propio motor dentro y funciona sola. Puedes tener las dos en el mismo PC, pero en un portátil normal no las uses a la vez, porque cada una carga su propio modelo en la memoria.

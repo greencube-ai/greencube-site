@@ -15,9 +15,17 @@ T = {'en': {
              'chat_en': 'Answer a question', 'chat_es': 'Answer a question in Spanish', 'story': 'Write a 300-word story'},
     'chart_h': 'Seconds until the answer was finished', 'chart_p': 'Shorter is faster. Choose the AI model both apps ran:', 'pick': 'AI model', 'all': 'All seven jobs', 's': 's', 'unit': 'seconds', 'words': 'words',
     'job': 'Job', 'igpu': '{}, built-in graphics on', 'mem': 'Memory used', 'cap': 'Seconds and words written, the middle of five rounds. The faster of the first two is in bold.',
-    'also': 'GreenCube next to', 'questions': 'Questions', 'by_app': 'Published by GreenCube'}}
+    'also': 'GreenCube next to', 'questions': 'Questions', 'by_app': 'Published by GreenCube'},
+     'es': {
+    'jobs': {'long_text': 'Resumir un informe de dos páginas', 'code_edit': 'Cambiar un trozo de código', 'rewrite': 'Reescribir un mensaje con educación', 'follow_up': 'Responder a otra pregunta sobre lo mismo',
+             'chat_en': 'Responder a una pregunta en inglés', 'chat_es': 'Responder a una pregunta en español', 'story': 'Escribir un cuento de 300 palabras'},
+    'chart_h': 'Segundos hasta terminar la respuesta', 'chart_p': 'Cuanto más corta la barra, más rápido. Elige el modelo de IA que usaron las dos:', 'pick': 'Modelo de IA', 'all': 'Las siete tareas', 's': 's', 'unit': 'segundos', 'words': 'palabras',
+    'job': 'Tarea', 'igpu': '{} con la gráfica integrada activada', 'mem': 'Memoria usada', 'cap': 'Segundos y palabras escritas, el valor del medio de cinco rondas. En negrita, la más rápida de las dos primeras.',
+    'also': 'GreenCube frente a', 'questions': 'Preguntas', 'by_app': 'Publicado por GreenCube'}}
 
 def sec(x): return int(x + .5)
+
+def dec(x, lang): return x if lang == 'en' else x.replace('.', ',')  # 6.4 GB, 6,4 GB
 
 def speed(rival, lang):
     """Seven jobs, two bars each, one model at a time. The scale is the same for every model, so switching stays fair."""
@@ -28,7 +36,7 @@ def speed(rival, lang):
         A = M[m]['apps']; rows = ''
         for j in D['jobs']:
             g, r = A['greencube'], A[rival]; first = 'greencube' if g['s'][j] < r['s'][j] else rival
-            bars = ''.join(f'<span class="vs-bar {"g" if a == "greencube" else "r"}" title="{NAME[a]}: {x["s"][j]:g} {w["unit"]}, {x["w"][j]} {w["words"]}"><i style="width:{100 * x["s"][j] / top:.1f}%"></i>'
+            bars = ''.join(f'<span class="vs-bar {"g" if a == "greencube" else "r"}" title="{NAME[a]}: {dec(format(x["s"][j], "g"), lang)} {w["unit"]}, {x["w"][j]} {w["words"]}"><i style="width:{100 * x["s"][j] / top:.1f}%"></i>'
                            f'<b{" class=win" if a == first else ""}><span class="sr">{NAME[a]} </span>{sec(x["s"][j])} {w["s"]}</b></span>' for a, x in (('greencube', g), (rival, r)))
             rows += f'<li><span class="vs-job">{w["jobs"][j]}</span><span class="vs-bars">{bars}</span></li>'
         panes += (f'<div class="vs-pane" id="vsp{i}"><ul>{rows}</ul><p class="vs-all"><span>{w["all"]}</span><span><i class="k g"></i>GreenCube <b>{sec(A["greencube"]["all"])} {w["s"]}</b></span>'
@@ -45,7 +53,7 @@ def numbers(rival, lang):
         def quick(f): return min(cols[:2], key=lambda a: f(A[a]))
         body += f'<tr class="vs-m"><th colspan="{len(cols) + 1}" scope="colgroup">{m["name"]}</th></tr>'
         for j in D['jobs']: body += row(w['jobs'][j], lambda x: f'{sec(x["s"][j])} {w["s"]}, {x["w"][j]} {w["words"]}', quick(lambda x: x['s'][j]))
-        body += row(w['all'], lambda x: f'{sec(x["all"])} {w["s"]}', quick(lambda x: x['all'])) + row(w['mem'], lambda x: f'{x["gb"]:.1f} GB')
+        body += row(w['all'], lambda x: f'{sec(x["all"])} {w["s"]}', quick(lambda x: x['all'])) + row(w['mem'], lambda x: dec(f'{x["gb"]:.1f} GB', lang))
     return f'<p>{w["cap"]}</p><div class="tbl-wrap"><table><thead><tr><th scope="col">{w["job"]}</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 def fill(body, rival, lang):
