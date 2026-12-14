@@ -60,7 +60,6 @@ Seconds and words written, the middle of five rounds. The faster of the first tw
 | Answer a question | 10 s, 151 words | **8 s, 131 words** | 8 s, 124 words |
 | Answer a question in Spanish | 12 s, 178 words | **9 s, 139 words** | 11 s, 159 words |
 | Write a 300-word story | 45 s, 284 words | **20 s, 289 words** | 21 s, 314 words |
-| All seven jobs | **110 s** | 117 s | 118 s |
 | Memory used | 6.4 GB | 3.5 GB | 3.5 GB |
 | Gemma 4 E4B |  |  |  |
 | Summarise a two-page report | **28 s, 231 words** | 49 s, 213 words | 44 s, 239 words |
@@ -70,7 +69,6 @@ Seconds and words written, the middle of five rounds. The faster of the first tw
 | Answer a question | 14 s, 137 words | **13 s, 117 words** | 18 s, 117 words |
 | Answer a question in Spanish | 21 s, 162 words | **15 s, 131 words** | 21 s, 144 words |
 | Write a 300-word story | 67 s, 304 words | **38 s, 333 words** | 44 s, 311 words |
-| All seven jobs | **179 s** | 211 s | 249 s |
 | Memory used | 7.9 GB | 5.0 GB | 6.0 GB |
 | Llama 3.2 3B |  |  |  |
 | Summarise a two-page report | **28 s, 235 words** | 41 s, 240 words | 27 s, 239 words |
@@ -80,7 +78,6 @@ Seconds and words written, the middle of five rounds. The faster of the first tw
 | Answer a question | 17 s, 144 words | **10 s, 143 words** | 13 s, 143 words |
 | Answer a question in Spanish | 25 s, 173 words | **16 s, 184 words** | 20 s, 184 words |
 | Write a 300-word story | 46 s, 246 words | **26 s, 333 words** | 27 s, 300 words |
-| All seven jobs | 167 s | **148 s** | 148 s |
 | Memory used | 6.8 GB | 3.3 GB | 5.7 GB |
 
 **The laptop:** Intel Core Ultra 5 125U, 16 GB of memory, built-in Intel graphics, no separate card. A PC with a graphics card will be much faster with either app, and we haven't compared the two on one yet.
@@ -134,7 +131,7 @@ It depends on what you want. GreenCube is the better fit if you use Windows and 
 
 ### Which is faster, Ollama or GreenCube?
 
-In our test on a 16 GB laptop, GreenCube was faster at summarising a long report and editing code, and Ollama was faster at short questions and a 300-word story. For all seven jobs together, GreenCube was faster with Gemma 4 E2B and Gemma 4 E4B, and Ollama was faster with Llama 3.2 3B.
+In our test on a 16 GB laptop, GreenCube was faster at summarising a long report and editing code, and Ollama was faster at short questions and a 300-word story. It was the same with all three AI models we tried.
 
 ### Is Ollama free?
 

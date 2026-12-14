@@ -60,7 +60,6 @@ Segundos y palabras escritas, el valor del medio de cinco rondas. En negrita, la
 | Responder a una pregunta en inglés | 10 s, 151 palabras | **8 s, 131 palabras** | 8 s, 124 palabras |
 | Responder a una pregunta en español | 12 s, 178 palabras | **9 s, 139 palabras** | 11 s, 159 palabras |
 | Escribir un cuento de 300 palabras | 45 s, 284 palabras | **20 s, 289 palabras** | 21 s, 314 palabras |
-| Las siete tareas | **110 s** | 117 s | 118 s |
 | Memoria usada | 6,4 GB | 3,5 GB | 3,5 GB |
 | Gemma 4 E4B |  |  |  |
 | Resumir un informe de dos páginas | **28 s, 231 palabras** | 49 s, 213 palabras | 44 s, 239 palabras |
@@ -70,7 +69,6 @@ Segundos y palabras escritas, el valor del medio de cinco rondas. En negrita, la
 | Responder a una pregunta en inglés | 14 s, 137 palabras | **13 s, 117 palabras** | 18 s, 117 palabras |
 | Responder a una pregunta en español | 21 s, 162 palabras | **15 s, 131 palabras** | 21 s, 144 palabras |
 | Escribir un cuento de 300 palabras | 67 s, 304 palabras | **38 s, 333 palabras** | 44 s, 311 palabras |
-| Las siete tareas | **179 s** | 211 s | 249 s |
 | Memoria usada | 7,9 GB | 5,0 GB | 6,0 GB |
 | Llama 3.2 3B |  |  |  |
 | Resumir un informe de dos páginas | **28 s, 235 palabras** | 41 s, 240 palabras | 27 s, 239 palabras |
@@ -80,7 +78,6 @@ Segundos y palabras escritas, el valor del medio de cinco rondas. En negrita, la
 | Responder a una pregunta en inglés | 17 s, 144 palabras | **10 s, 143 palabras** | 13 s, 143 palabras |
 | Responder a una pregunta en español | 25 s, 173 palabras | **16 s, 184 palabras** | 20 s, 184 palabras |
 | Escribir un cuento de 300 palabras | 46 s, 246 palabras | **26 s, 333 palabras** | 27 s, 300 palabras |
-| Las siete tareas | 167 s | **148 s** | 148 s |
 | Memoria usada | 6,8 GB | 3,3 GB | 5,7 GB |
 
 **El portátil:** Intel Core Ultra 5 125U, 16 GB de memoria, gráfica Intel integrada, sin tarjeta aparte. Un PC con tarjeta gráfica irá mucho más rápido con cualquiera de las dos, y todavía no las hemos comparado en uno.
@@ -134,7 +131,7 @@ Depende de lo que busques. GreenCube te encaja mejor si usas Windows y quieres u
 
 ### ¿Qué es más rápido, Ollama o GreenCube?
 
-En nuestra prueba con un portátil de 16 GB, GreenCube fue más rápida al resumir un informe largo y al cambiar código, y Ollama fue más rápida con preguntas cortas y con un cuento de 300 palabras. Sumando las siete tareas, GreenCube tardó menos con Gemma 4 E2B y Gemma 4 E4B, y Ollama tardó menos con Llama 3.2 3B.
+En nuestra prueba con un portátil de 16 GB, GreenCube fue más rápida al resumir un informe largo y al cambiar código, y Ollama fue más rápida con preguntas cortas y con un cuento de 300 palabras. Pasó lo mismo con los tres modelos de IA que probamos.
 
 ### ¿Ollama es gratis?
 
