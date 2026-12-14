@@ -20,7 +20,7 @@
   <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "GreenCube Local AI Index, December 2026 edition", "description": "How fast local AI models run on 10 real home PCs (graphics cards from a 4 GB GTX 1650 to an 11 GB RTX 2080 Ti, and laptops with no graphics card): answer speed in tokens per second, reading speed and picture times, each with hardware, model, app version, method and date.", "url": "https://greencube.app/local-ai-index", "creator": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app"}, "datePublished": "2026-12-08", "dateModified": "2026-12-08", "temporalCoverage": "2026-09-22/2026-10-14", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "keywords": ["local AI", "local AI assistant", "LLM speed", "tokens per second", "GPU", "laptop", "VRAM"], "variableMeasured": ["answer speed (tokens per second)", "prompt reading speed (tokens per second)", "time per picture (seconds)"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://greencube.app/local-ai-index/data/local-ai-index-2026-12.csv"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "GreenCube home PC speed measurements, December 2026", "description": "How fast local AI models run on 10 real home PCs (graphics cards from a 4 GB GTX 1650 to an 11 GB RTX 2080 Ti, and laptops with no graphics card): answer speed in tokens per second, reading speed and picture times, each with hardware, model, app version, method and date.", "url": "https://greencube.app/local-ai-index/methods", "creator": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app"}, "datePublished": "2026-12-08", "dateModified": "2026-12-14", "temporalCoverage": "2026-09-22/2026-10-14", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "keywords": ["local AI", "local AI assistant", "LLM speed", "tokens per second", "GPU", "laptop", "VRAM"], "variableMeasured": ["answer speed (tokens per second)", "prompt reading speed (tokens per second)", "time per picture (seconds)"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://greencube.app/local-ai-index/data/local-ai-index-2026-12.csv"}]}</script>
   <style>
 :root {
   --paper: #F5F1E8; --paper-soft: #FBF8F0; --paper-warm: #F0ECE3;
@@ -310,7 +310,7 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 14px
 .prose p, .prose li { font-size: 15.5px; color: var(--ink-soft); line-height: 1.7; }
 .prose p + p { margin-top: 10px; }
 .prose ul { list-style: disc; margin: 6px 0 0 20px; }
-.prose a { color: var(--ink); border-bottom: 1px solid var(--line); }
+.prose a:not([class]) { color: var(--ink); border-bottom: 1px solid var(--line); }
 .prose strong { color: var(--ink); font-weight: 600; }
 @media (max-width: 640px) { .prose { padding: 22px 18px; } }
 .ud { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -379,6 +379,7 @@ footer .f-legal { display: inline-flex; gap: 22px; flex-wrap: wrap; }
 @media (max-width: 1100px) { footer .f-top { grid-template-columns: 1fr 1fr 1fr; } footer .f-brand { grid-column: 1 / -1; } }
 @media (max-width: 640px) { footer { padding: 56px 0 36px; } footer .f-top { grid-template-columns: 1fr 1fr; gap: 34px 20px; } footer .f-bottom { flex-direction: column; align-items: flex-start; } }
 </style>
+  <link rel="stylesheet" href="/mobile.css" />
 </head>
 <body>
 <header id="header">
@@ -393,7 +394,7 @@ footer .f-legal { display: inline-flex; gap: 22px; flex-wrap: wrap; }
   <div class="head-right"><a href="/buy" class="nav-cta">Buy now</a></div>
 </header>
 <main>
-<section class="ixh ixh-sm"><div class="ixh-in"><div class="ixh-txt"><p class="ixh-k"><a href="/local-ai-index">Local AI Index</a> · December 2026</p><h1>Methodology and data</h1><p class="ixh-lead">Real home PCs, real chats, ranges instead of single best runs. Outside numbers are always linked to their source, version and date.</p></div><div class="ixh-art sm"><svg class="turtle" viewBox="0 0 120 104" aria-hidden="true">
+<section class="ixh ixh-sm"><div class="ixh-in"><div class="ixh-txt"><p class="ixh-k"><a href="/local-ai-index">Local AI Index</a> · December 2026</p><h1>Methodology and data</h1><p class="ixh-lead">How the score works, who ran the speed tests, what we leave out, and where every other number comes from.</p></div><div class="ixh-art sm"><svg class="turtle" viewBox="0 0 120 104" aria-hidden="true">
     <g class="tt-bob" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
       <ellipse class="tt-leg a" cx="40" cy="91" rx="12" ry="8" fill="#AFCB7C"/>
       <ellipse class="tt-leg b" cx="80" cy="92" rx="12" ry="8" fill="#AFCB7C"/>
@@ -414,39 +415,59 @@ footer .f-legal { display: inline-flex; gap: 22px; flex-wrap: wrap; }
     </g>
   </svg></div></div></section>
 <div class="ixw">
-  <nav class="ixs" aria-label="Local AI Index"><p class="ixs-h">Local AI Index</p><a class="ixs-p" href="/local-ai-index">Overview</a><a class="ixs-p" href="/local-ai-index/hardware">Hardware</a><a class="ixs-p" href="/local-ai-index/models">Models</a><a class="ixs-p" href="/local-ai-index/long-chats">Long chats</a><a class="ixs-p on" href="/local-ai-index/methods" aria-current=page>Methodology</a><ol class="ixs-s"><li><a href="#pcs">The PCs</a></li><li><a href="#ours">Our numbers</a></li><li><a href="#outside">Outside numbers</a></li><li><a href="#limits">Limits</a></li><li><a href="#reuse">Download and reuse</a></li><li><a href="#changelog">Changelog</a></li><li><a href="#next">Coming next</a></li></ol><div class="ixs-gc"><b>GreenCube</b><p>A private local AI assistant that sets itself up for your PC.</p><a href="https://blog.greencube.app/blog/why-greencube">Why GreenCube →</a></div></nav>
+  <nav class="ixs" aria-label="Local AI Index"><p class="ixs-h">Local AI Index</p><a class="ixs-p" href="/local-ai-index">Overview</a><a class="ixs-p" href="/local-ai-index/hardware">Hardware</a><a class="ixs-p" href="/local-ai-index/models">Models</a><a class="ixs-p" href="/local-ai-index/long-chats">Long chats</a><a class="ixs-p on" href="/local-ai-index/methods" aria-current=page>Methodology</a><ol class="ixs-s"><li><a href="#what">What is in it</a></li><li><a href="#score">The score</a></li><li><a href="#speeds">The speeds</a></li><li><a href="#pcs">Our own PCs</a></li><li><a href="#outside">Other numbers</a></li><li><a href="#limits">Limits</a></li><li><a href="#reuse">Download and reuse</a></li><li><a href="#changelog">Changelog</a></li><li><a href="#next">Coming next</a></li></ol><div class="ixs-gc"><b>GreenCube</b><p>A private local AI assistant that sets itself up for your PC.</p><a href="https://blog.greencube.app/blog/why-greencube">Why GreenCube →</a></div></nav>
   <div class="ixm">
-<div class="ixbar"><select class="ixj" aria-label="Go to a section"><option value="">Go to a section</option><option value="pcs">The PCs</option><option value="ours">Our numbers</option><option value="outside">Outside numbers</option><option value="limits">Limits</option><option value="reuse">Download and reuse</option><option value="changelog">Changelog</option><option value="next">Coming next</option></select><span class="ixbar-r">Updated 8 December 2026 · <a href="/local-ai-index/data/local-ai-index-2026-12.csv" download>Download the data</a></span></div>
+<div class="ixbar"><select class="ixj" aria-label="Go to a section"><option value="">Go to a section</option><option value="what">What is in it</option><option value="score">The score</option><option value="speeds">The speeds</option><option value="pcs">Our own PCs</option><option value="outside">Other numbers</option><option value="limits">Limits</option><option value="reuse">Download and reuse</option><option value="changelog">Changelog</option><option value="next">Coming next</option></select><span class="ixbar-r">Updated 14 December 2026 · <a href="/local-ai-index/data/local-ai-index-2026-12-all.csv" download>Download the data</a></span></div>
 <div class="prose" style="margin-top:36px">
-  <h3 id="pcs">The PCs</h3>
-  <p>10 computers people own and use every day, from an 8 GB laptop with no graphics card to desktops with an RTX 2080 Ti. Not lab machines: drivers, background apps and settings are whatever their owners have. Each PC’s graphics card, memory and processor are in the CSV.</p>
-  <h3 id="ours">Our numbers</h3>
+  <h3 id="what">What is in it</h3>
+  <p>277 open-source AI models and 200 computers: graphics cards, laptops, Macs, mini PCs, bigger machines and phones. 156 of the models have a score and a rank. The speeds come from 7,803 tests.</p>
+  <h3 id="score">The score</h3>
+  <ul>
+    <li><strong>What it is</strong>: the share of questions a model gets right, averaged over six public tests, one per skill: GPQA Diamond (science), OTIS Mock AIME (maths), MMLU-Pro (general knowledge), SWE-bench Verified (coding), BFCL (using tools) and IFBench (following instructions). Each one counts the same. Nobody votes.</li>
+    <li><strong>Missing tests</strong>: no model has taken all six. Where one is missing, we work it out from the other tests that model has taken. To check that, we hid the results we did have for 52 models and worked them out again: half came within 3 points and 8 in 10 within 7.</li>
+    <li><strong>Who gets a rank</strong>: a model is ranked when at least two tests were run by somebody other than its maker. Coding and following instructions are mostly the makers’ own numbers, because few others run those tests.</li>
+    <li><strong>Too close to call</strong>: a gap of 3 points or less.</li>
+  </ul>
+  <h3 id="speeds">The speeds</h3>
+  <ul>
+    <li><strong>Who ran them</strong>: 102 people and projects who publish their results, the largest being oMLX users (3,375 tests) and the llama.cpp community tests (1,372). 20 results are ours. <a href="/local-ai-index#how">See the list</a>, or open any model on the main page to see its sources.</li>
+    <li><strong>What we compare</strong>: the 4-bit version of each model, without guessing ahead. The section on big machines is the exception.</li>
+    <li><strong>What we leave out</strong>: 318 results faster than the computer’s memory can deliver, 225 from an app that clearly wasn’t using the graphics card properly, 18 where the model ran from the disk, and 12 about three times away from everything else we know about that model and computer.</li>
+    <li><strong>Worked out, not tested</strong>: when nobody has timed a pair, we use that model on other computers and that computer with other models, and the page says so. Hiding real results to check gave half within 14% and 8 in 10 within 31%. It is rougher when a model is too big for the card: half within 29%.</li>
+  </ul>
+  <h3 id="pcs">Our own PCs</h3>
+  <p>10 computers people own and use every day, from an 8 GB laptop with no graphics card to desktops with an RTX 2080 Ti. Not lab machines: drivers, background apps and settings are whatever their owners have.</p>
   <ul>
     <li><strong>Answer speed</strong>: how fast the answer appears, in tokens per second. <strong>Reading speed</strong>: how fast the AI takes in your message before it starts answering.</li>
-    <li><strong>Real chats</strong>: speeds from the app’s log during normal use, answers of 100 tokens or more, 10th to 90th percentile, so one odd answer doesn’t move the range.</li>
-    <li><strong>The app’s speed test</strong> and a <strong>fixed benchmark prompt</strong>: one repeatable test, used to compare the processor and the graphics card on the same PC.</li>
-    <li>All runs used GreenCube’s engine, from the open llama.cpp family. Model, app version and date are on every row.</li>
+    <li><strong>Real chats</strong>: speeds from GreenCube’s log during normal use, answers of 100 tokens or more, 10th to 90th percentile, so one odd answer doesn’t move the range.</li>
+    <li><strong>GreenCube’s speed test</strong> and a <strong>fixed benchmark prompt</strong>: one repeatable test, used to compare the processor and the graphics card on the same PC.</li>
+    <li>All of these runs used GreenCube’s engine, from the open llama.cpp family. Model, version and date are on every row of the file.</li>
   </ul>
-  <h3 id="outside">Outside numbers</h3>
-  <p>Each outside number is shown with its source, version and the date we read it, and never mixed across versions:</p>
+  <h3 id="outside">Other numbers</h3>
+  <p>Each one is shown with its source and the date we read it:</p>
   <ul>
-    <li><strong>Speed by chip</strong>: the llama.cpp community scoreboards on GitHub (<a href="https://github.com/ggml-org/llama.cpp/discussions/15013" rel="noopener">CUDA</a>, <a href="https://github.com/ggml-org/llama.cpp/discussions/10879" rel="noopener">Vulkan</a>, <a href="https://github.com/ggml-org/llama.cpp/discussions/15021" rel="noopener">ROCm</a>, <a href="https://github.com/ggml-org/llama.cpp/discussions/4167" rel="noopener">Metal</a>, <a href="https://github.com/ggml-org/llama.cpp/discussions/23313" rel="noopener">SYCL</a>), <a href="https://getrigbase.com" rel="noopener">RigBase</a> (CC BY 4.0) and the <a href="https://www.localscore.ai" rel="noopener">LocalScore</a> leaderboard.</li>
+    <li><strong>Every graphics card on one test</strong>: the llama.cpp community scoreboards on GitHub (<a href="https://github.com/ggml-org/llama.cpp/discussions/15013" rel="noopener">CUDA</a>, <a href="https://github.com/ggml-org/llama.cpp/discussions/10879" rel="noopener">Vulkan</a>, <a href="https://github.com/ggml-org/llama.cpp/discussions/15021" rel="noopener">ROCm</a>, <a href="https://github.com/ggml-org/llama.cpp/discussions/4167" rel="noopener">Metal</a>, <a href="https://github.com/ggml-org/llama.cpp/discussions/23313" rel="noopener">SYCL</a>), <a href="https://getrigbase.com" rel="noopener">RigBase</a> (CC BY 4.0) and the <a href="https://www.localscore.ai" rel="noopener">LocalScore</a> leaderboard.</li>
     <li><strong>Owner reports</strong>: posts on X with a measured number and the hardware, each read in the original on 2026-12-08.</li>
-    <li><strong>Intelligence and jobs</strong>: <a href="https://artificialanalysis.ai/models/open-source" rel="noopener">Artificial Analysis</a>, <a href="https://arena.ai/leaderboard/text/spanish" rel="noopener">Arena</a> and the <a href="https://kingy.ai/local-ai-scoreboard/" rel="noopener">Kingy Local AI Scoreboard</a> (CC BY 4.0).</li>
+    <li><strong>Real jobs</strong>: the <a href="https://kingy.ai/local-ai-scoreboard/" rel="noopener">Kingy Local AI Scoreboard</a> (CC BY 4.0).</li>
+    <li><strong>Answers people prefer</strong>: <a href="https://arena.ai/leaderboard/text/spanish" rel="noopener">Arena</a>. These votes are not in the score.</li>
+    <li><strong>Answer length and picture models</strong>: <a href="https://artificialanalysis.ai/models/open-source" rel="noopener">Artificial Analysis</a>. Not in the score either.</li>
     <li><strong>What people use</strong>: the Ollama library and the Hugging Face model hub.</li>
     <li><strong>Energy</strong>: the <a href="https://arxiv.org/abs/2608.00008" rel="noopener">FH Aachen study</a> (CC BY 4.0) and XDA Developers’ wall measurements; cost per million tokens is calculated at 18.2¢ per kWh.</li>
     <li><strong>Home PCs</strong>: Steam’s survey month by month, past months from Wayback Machine copies, and the selfh.st 2026 survey.</li>
   </ul>
   <h3 id="limits">Limits</h3>
-  <p>One PC per graphics card, so a different PC with the same card can land higher or lower. Our measurements span September to December 2026 and several app versions. Ranges, not averages.</p>
+  <p>The speeds come from different people with different versions and settings, so we show the slowest and fastest result next to the middle one, and a small gap means nothing. Our own measurements are one PC per graphics card, from September to December 2026 and several GreenCube versions, so a different PC with the same card can land higher or lower.</p>
   <h3 id="reuse">Download and reuse</h3>
-  <p>Free to quote, chart and republish under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>: just link to this page.</p>
-  <div class="ud-row"><a class="btn-dark" href="/local-ai-index/data/local-ai-index-2026-12.csv" download>Download the CSV (34 rows)</a><button class="btn-line" type="button" id="cite-copy">Copy the citation</button></div>
+  <p>Our own measurements are free to quote, chart and republish under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, and the whole Index is free to quote. Either way, link to <a href="/local-ai-index">the Index</a>.</p>
+  <div class="ud-row"><a class="btn-dark" href="/local-ai-index/data/local-ai-index-2026-12-all.csv" download>Download every model and computer</a><a class="btn-line" href="/local-ai-index/data/local-ai-index-2026-12.csv" download>Only our own measurements (34 rows)</a></div>
   <div class="ix-cite" id="cite-text">GreenCube Local AI Index, December 2026 edition. GreenCube, 2026. https://greencube.app/local-ai-index</div>
+  <div class="ud-row"><button class="btn-line" type="button" id="cite-copy">Copy the citation</button></div>
   <h3 id="changelog">Changelog</h3>
-  <p><strong>8 December 2026</strong>: first edition. Speed on 10 PCs, 185 chips from the community boards, RigBase and LocalScore, owner reports, model intelligence, nine practical jobs, energy, 15 months of Steam data, long chats.</p>
+  <p><strong>14 December 2026</strong>: these pages now use the Index’s own score, the same one as the main page. Before, they showed the Artificial Analysis Intelligence Index.</p>
+  <p><strong>13 December 2026</strong>: new main page. Choose a computer and see every model it can run. 277 models, 200 computers, 7,803 speed tests and our own score.</p>
+  <p><strong>8 December 2026</strong>: first edition. Speed on 10 PCs, 185 chips from the community boards, RigBase and LocalScore, owner reports, nine practical jobs, energy, 15 months of Steam data, long chats.</p>
   <h3 id="next">Coming next</h3>
-  <p>The graphics cards people own most that have no public result yet (RTX 4060, RTX 3050, RTX 5060, GTX 1650), more laptops without a graphics card, an independent long-chat test set, and real everyday tasks: how many steps a person needs to get a finished result.</p>
+  <p>More laptops without a graphics card, an independent long-chat test set, and real everyday tasks: how many steps a person needs to get a finished result.</p>
 </div>
   </div>
 </div>
@@ -633,7 +654,7 @@ document.querySelectorAll('.gl').forEach((g) => {
   if (!mp) return;
   const btn = mp.querySelector('.mp-btn'), panel = mp.querySelector('.mp-panel'), q = mp.querySelector('.mp-q'), n = mp.querySelector('.mp-n');
   const boxes = [...mp.querySelectorAll('.mp-list input')];
-  const KEY = 'gc-local-ai-index-models-v1';
+  const KEY = 'gc-local-ai-index-models-v2';
   try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(saved)) boxes.forEach((b) => (b.checked = saved.includes(b.value))); } catch (e) {}
   const apply = (save) => {
     const sel = new Set(boxes.filter((b) => b.checked).map((b) => b.value));

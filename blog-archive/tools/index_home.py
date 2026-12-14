@@ -76,14 +76,17 @@ by = {m['n']: m for m in P['mod']}; top = sorted([m for m in P['mod'] if 'all' i
 g = by['Gemma 4 26B A4B']; h24 = [m for m in top if m['g'] + 1 <= 24]; h8 = [m for m in top if m['g'] + 1 <= 8]
 def duel(a, b): w, l, d = H2H[a + '|' + b]; return w, w + l + d
 K = top[0]; second = next(m for m in top[1:] if K['n'] + '|' + m['n'] in H2H); glm = by['GLM 5.3']; w2, n2 = duel(K['n'], second['n']); wg, ng = duel(K['n'], glm['n']); assert wg == ng
-P['duel'] = f"In tests by outsiders that both took, it beats {second['n']} in {w2} of {n2} and {glm['n']} in all {ng}."
+P['duel'] = f"Put side by side on tests run by outsiders, {K['n']} does better than {second['n']} in {w2} of {n2}, and better than {glm['n']} in all {ng}."
 P['wait'] = [['GLM 5.4', 'GLM 5.4 is not here yet: Z.ai has not released its files, so nobody can run it at home.'], ['MiniMax M4', 'MiniMax M4 is not here yet: MiniMax launched it on 3 December but has not put its files online.']]
-best = (f"{K['n']} comes first. It gets {pc(K)} of questions right over six public tests. {second['n']} follows with {pc(second)}, too close for the score alone to separate them, but {P['duel'][0].lower() + P['duel'][1:]} Epoch AI’s own index of models puts it first too. "
+best = (f"{K['n']} comes first. It gets {pc(K)} of questions right over six public tests. {second['n']} follows with {pc(second)}, too close for the score alone to separate them. {P['duel']} Epoch AI’s own index of models puts it first too. "
         f"But it needs about {K['g'] / 1000:.1f} TB of memory, so no home PC runs it. {P['wait'][0][1]}")
 follow = f"{h24[1]['n']} and {h24[2]['n']} follow with {pc(h24[1])}" if pc(h24[1]) == pc(h24[2]) else f"{h24[1]['n']} follows with {pc(h24[1])} and {h24[2]['n']} with {pc(h24[2])}"
 smart = (f"Of the models that fit on a 24 GB card, {h24[0]['n']} gets the most right, {pc(h24[0])} on average over six public tests. {follow}. Of those that fit on an 8 GB card, {h8[0]['n']} is first with {pc(h8[0])}. "
          f"{g['n']} gets {pc(g)} and still writes {g['v']['RTX 4060']['t']:.0f} tokens a second on an RTX 4060, because it only uses a small part of itself for each word.")
-QA = [('What is the best open-source model?', best), ('What is the smartest open-source model that runs on a home PC?', smart)] + json.loads(R(SRC, 'answers.json'))
+q9, e2 = h8[0], by['Gemma 4 E2B']
+can = (f"Yes, if it has 8 GB of RAM or more. How good the AI is depends on your memory. With 8 GB of RAM and no graphics card you can run {e2['n']}, which gets {pc(e2)} of test questions right and writes about as fast as you read. "
+       f"An 8 GB graphics card runs {q9['n']}, which gets {pc(q9)}. A 24 GB card runs {h24[0]['n']}, which gets {pc(h24[0])}. Choose your computer at the top of this page to see every model it can run.")
+QA = [('Can I run AI locally on my PC?', can), ('What is the best local LLM for a home PC?', smart), ('What is the best open-source model?', best)] + json.loads(R(SRC, 'answers.json'))
 qa = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in QA)
 v = g['v']['Apple M4 Pro']; long = f"The more a chat holds, the more the model has to look back at. On an M4 Pro Mac, Gemma 4 26B A4B goes from {v['t']:.0f} tokens a second in short chats to {v['l']:.0f} in chats of 32,000 tokens or more."
 
@@ -99,35 +102,36 @@ hills = f'<svg class="hills" viewBox="0 560 1440 330" preserveAspectRatio="xMidY
 turtle = lambda c: re.sub(r'<svg [^>]*>', f'<svg class="{c}" viewBox="0 0 120 104" aria-hidden="true">', R(ROOT, 'img', 'turtle.svg'), count=1)
 chev = '<svg viewBox="0 0 14 14"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
-# ---------- footer: the same one, with the same styles, as the pages below this one ----------
-sub = R(OUT, 'methods', 'index.html'); foot = sub[sub.index('<footer>'):sub.index('</footer>') + 9]; scss = sub[sub.index('<style>') + 7:sub.index('</style>')]
-def footer_css(css):
-    """the rules that start with footer or .f-, also inside @media"""
+# ---------- header and footer: the same ones, with the same styles, as the pages below this one ----------
+sub = R(OUT, 'methods', 'index.html'); foot = sub[sub.index('<footer>'):sub.index('</footer>') + 9]; head = sub[sub.index('<header id'):sub.index('</header>') + 9]; scss = sub[sub.index('<style>') + 7:sub.index('</style>')]
+def part_css(css, want):
+    """the rules whose selector starts with one of these, also inside @media"""
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); out = []; i = 0
     while (m := re.compile(r'\s*([^{}]+)\{').match(css, i)):
         sel = m[1].strip(); j = m.end(); d = 1
         while d: d += {'{': 1, '}': -1}.get(css[j], 0); j += 1
         body = css[m.end():j - 1]; i = j
-        if sel.startswith('@media'): x = footer_css(body); out += [f'{sel}{{{x}}}'] if x else []
-        elif sel.startswith('@keyframes cur-blink') or re.match(r'footer|\.f-', sel): out.append(f'{sel}{{{" ".join(body.split())}}}')
+        if sel.startswith('@media'): x = part_css(body, want); out += [f'{sel}{{{x}}}'] if x else []
+        elif re.match(want, sel): out.append(f'{sel}{{{" ".join(body.split())}}}')
     return '\n'.join(out)
-FCSS = 'footer *{margin:0;padding:0}\nfooter ul{list-style:none}\nfooter a{text-decoration:none}\n' + footer_css(scss); assert 'footer .f-top' in FCSS and '@media' in FCSS
+FCSS = 'footer *{margin:0;padding:0}\nfooter ul{list-style:none}\nfooter a{text-decoration:none}\n' + part_css(scss, r'footer|\.f-|@keyframes cur-blink'); assert 'footer .f-top' in FCSS and '@media' in FCSS
+HCSS = 'header a{color:inherit;text-decoration:none}\n' + part_css(scss, r'header|\.header-nav|\.brand|\.head-right|\.nav-cta|@keyframes brand-spin') + '\n'; assert '.nav-cta' in HCSS and '@media' in HCSS
 
 # ---------- put it together ----------
 if not APP_TEST: P['ours'] = []
 body = R(SRC, 'body.html'); body = body if APP_TEST else re.sub(r'<!--ours-->.*?<!--/ours-->', '', body, flags=re.S)
-fill = {'HILLS': hills, 'CH': chev, 'TURTLE': turtle('turtle'), 'TURTLE2': turtle('turtle2'), 'HILLS2': hills.replace('gcPencil', 'gcPencil2').replace('gcPine', 'gcPine2'), 'FOOT': foot, 'CSV': CSV_NAME,
+fill = {'HILLS': hills, 'CH': chev, 'TURTLE': turtle('turtle'), 'TURTLE2': turtle('turtle2'), 'HILLS2': hills.replace('gcPencil', 'gcPencil2').replace('gcPine', 'gcPine2'), 'FOOT': foot, 'CSV': CSV_NAME, 'HEAD': head,
         'BASKET': ', '.join(f'{b} ({a.lower()})' for a, b, _ in M['basket'][:-1]) + f" and {M['basket'][-1][1]} ({M['basket'][-1][0].lower()})", 'NTEST': str(len({t.rstrip('*') for m in P['mod'] for t in m.get('tn', [])})), 'NHID': str(M['nhid']), 'H50': f"{M['hid50']:.0f}", 'H80': f"{M['hid80']:.0f}",
         'ODD': str(M['odd']), 'BAD': str(M['bad']), 'LONG': long, 'ASIDE': str(M['aside']), 'SWAP': str(M['swap']), 'SERR': str(M['serr']), 'AGREE': str(M['agree']), 'NAG': str(M['nagree']), 'E50': str(M['e50']), 'E80': str(M['e80']), 'S50': str(M['s50']),
         'APPN': (lambda a: ', '.join(map(str, a[:-1])) + ' and ' + str(a[-1]))([a['n'] for a in P['apps'] if a['n'] >= 10]), 'NT': f"{M['tests']:,}", 'SRC': src, 'QA': qa}
 body = re.sub(r'@@(\w+)@@', lambda m: fill[m[1]], body); assert '@@' not in body
 most = max(sum(m['tr']) for m in P['mod'] if m.get('tr')); assert most < len(M['basket']), 'the page says no model has taken all six'
-app = R(SRC, 'app.js'); data = 'window.INDEX=' + json.dumps(P, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'; css = R(SRC, 'style.css') + FCSS
+app = R(SRC, 'app.js'); data = 'window.INDEX=' + json.dumps(P, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'; css = HCSS + R(SRC, 'style.css') + FCSS
 nmac = sum(d['k'] == 'Mac' for d in P['dev'])
-TITLE = f'GreenCube Local AI Index ({EDITION})'
-DESC = f'Which open-source AI models run on your computer, how fast they write and how many test questions they get right. {len(P["mod"])} models, {len(P["dev"])} graphics cards, Macs and laptops, {M["tests"]:,} speed tests.'
+TITLE = 'Local AI Index: can I run AI locally on my PC?'
+DESC = f'Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. {len(P["mod"])} models, {M["tests"]:,} speed tests.'
 plain = lambda a: html.unescape(re.sub('<[^>]+>', '', a))
-LD = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': f'GreenCube Local AI Index, {EDITION} edition', 'description': f'How fast {M["tested"]} open AI models write on {len(P["dev"])} graphics cards, Macs, laptops and mini PCs, from {M["tests"]:,} published speed tests, and what share of public test questions {M["solid"]} ranked models get right. Each row says whether the speed was tested or worked out.',
+LD = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': f'GreenCube Local AI Index, {EDITION} edition', 'description': f'How fast {M["tested"]} open-source AI models write on {len(P["dev"])} graphics cards, Macs, laptops and mini PCs, from {M["tests"]:,} published speed tests, and what share of public test questions {M["solid"]} ranked models get right. Each row says whether the speed was tested or worked out.',
        'url': URL, 'creator': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'}, 'publisher': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'}, 'datePublished': '2026-12-08', 'dateModified': EDITION_DATE, 'isAccessibleForFree': True,
        'keywords': ['local AI', 'open-source AI models', 'LLM speed', 'tokens per second', 'GPU', 'Mac', 'VRAM'], 'variableMeasured': ['writing speed (tokens per second)', 'share of test questions answered right (%)', 'memory needed at 4-bit (GB)'], 'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{URL}/data/{CSV_NAME}'}]},
       {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in QA]}]
@@ -159,6 +163,7 @@ def page(body, scripts):
 <style>
 {css}
 </style>
+<link rel="stylesheet" href="/mobile.css">
 </head>
 <body>
 {body}{scripts}
@@ -213,7 +218,7 @@ def table():
 
 def markdown(d):
     """plain copy for readers and AI tools that don't run scripts"""
-    L = [f'# GreenCube Local AI Index ({EDITION} edition)', '', f'> {DESC}', '', f'Published by GreenCube. Updated {EDITION_DATE}. Web page: {URL}. Data: {URL}/data/{CSV_NAME}. Free to quote with a link to the web page.', '', '## Quick answers', '']
+    L = [f'# GreenCube Local AI Index ({EDITION} edition)', '', f'> Can I run AI locally? {DESC}', '', f'Published by GreenCube. Updated {EDITION_DATE}. Web page: {URL}. Data: {URL}/data/{CSV_NAME}. Free to quote with a link to the web page.', '', '## Quick answers', '']
     for q, a in QA: L += [f'### {plain(q)}', '', plain(a), '']
     L += ['## The best open models', '', 'Score: share of questions right, averaged over six public tests: ' + fill['BASKET'] + '. A model is ranked when at least two tests were run by somebody other than its maker.', '', '| # | Model | Maker | Score | Give or take | Memory at 4-bit |', '|---|---|---|---|---|---|']
     L += [f"| {m['q']['all']} | {m['n']} | {m['m']} | {pc(m)} | {max(1, round(m['se']))} | {m['g'] + 1:,.0f} GB |" for m in top[:60]]
@@ -232,7 +237,7 @@ if ONE:
     b64 = lambda f: base64.b64encode(open(os.path.join(ROOT, 'fonts', f), 'rb').read()).decode()
     ff = ''.join(f"@font-face{{font-family:'{n}';font-weight:{w};font-style:{s};font-display:swap;src:url(data:font/woff2;base64,{b64(f)}) format('woff2')}}\n" for n, w, s, f in (('General Sans', 600, 'normal', 'general-sans-600.woff2'), ('Geist', '100 900', 'normal', 'geist-normal-latin.woff2'), ('Instrument Serif', 400, 'italic', 'instrument-serif-italic-latin-400.woff2')))
     b = re.sub(r'href="(/[^"]*)"', r'href="https://greencube.app\1" target="_blank" rel="noopener"', body).replace('/data/' + CSV_NAME, '')
-    W(f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Local AI Index draft</title>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>\n{ff}{css}</style>\n</head>\n<body>\n{b}<script>{data}</script>\n<script>\n{app}</script>\n</body>\n</html>\n', ONE)
+    W(f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Local AI Index draft</title>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>\n{ff}{css}{R(ROOT, 'mobile.css')}</style>\n</head>\n<body>\n{b}<script>{data}</script>\n<script>\n{app}</script>\n</body>\n</html>\n', ONE)
     print('wrote', ONE, os.path.getsize(ONE) // 1024, 'KB')
 else:
     D_ = drawn(); baked = bake(body); pg = page(baked, SCRIPTS); C_, rows = table(); md = markdown(D_)

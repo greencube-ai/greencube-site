@@ -1,18 +1,22 @@
 # GreenCube Local AI Index (December 2026 edition)
 
-> Which open-source AI models run on your computer, how fast they write and how many test questions they get right. 277 models, 200 graphics cards, Macs and laptops, 7,803 speed tests.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. 277 models, 7,803 speed tests.
 
 Published by GreenCube. Updated 2026-12-13. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
 
 ## Quick answers
 
-### What is the best open-source model?
+### Can I run AI locally on my PC?
 
-Kimi K3.1 Pro comes first. It gets 91% of questions right over six public tests. DeepSeek V4.1 Flash (1017) follows with 90%, too close for the score alone to separate them, but in tests by outsiders that both took, it beats DeepSeek V4.1 Flash (1017) in 8 of 12 and GLM 5.3 in all 16. Epoch AI’s own index of models puts it first too. But it needs about 1.7 TB of memory, so no home PC runs it. GLM 5.4 is not here yet: Z.ai has not released its files, so nobody can run it at home.
+Yes, if it has 8 GB of RAM or more. How good the AI is depends on your memory. With 8 GB of RAM and no graphics card you can run Gemma 4 E2B, which gets 34% of test questions right and writes about as fast as you read. An 8 GB graphics card runs Qwen3.5 9B, which gets 66%. A 24 GB card runs Qwen4 35B A3B, which gets 86%. Choose your computer at the top of this page to see every model it can run.
 
-### What is the smartest open-source model that runs on a home PC?
+### What is the best local LLM for a home PC?
 
 Of the models that fit on a 24 GB card, Qwen4 35B A3B gets the most right, 86% on average over six public tests. Inkling 2 Mini and Qwen3.8 27B follow with 83%. Of those that fit on an 8 GB card, Qwen3.5 9B is first with 66%. Gemma 4 26B A4B gets 72% and still writes 38 tokens a second on an RTX 4060, because it only uses a small part of itself for each word.
+
+### What is the best open-source model?
+
+Kimi K3.1 Pro comes first. It gets 91% of questions right over six public tests. DeepSeek V4.1 Flash (1017) follows with 90%, too close for the score alone to separate them. Put side by side on tests run by outsiders, Kimi K3.1 Pro does better than DeepSeek V4.1 Flash (1017) in 8 of 12, and better than GLM 5.3 in all 16. Epoch AI’s own index of models puts it first too. But it needs about 1.7 TB of memory, so no home PC runs it. GLM 5.4 is not here yet: Z.ai has not released its files, so nobody can run it at home.
 
 ### How fast does a local AI model run on a gaming PC?
 

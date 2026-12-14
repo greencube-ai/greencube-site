@@ -11,7 +11,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'local-ai-index')
 EDITION = 'December 2026'
 EDITION_DATE = '2026-12-08'
-CSV_NAME = 'local-ai-index-2026-12.csv'
+UPDATED, UPDATED_HUMAN = '2026-12-14', '14 December 2026'   # the day these pages last changed: set it when publishing
+CSV_NAME = 'local-ai-index-2026-12.csv'          # our own measurements
+CSV_ALL = 'local-ai-index-2026-12-all.csv'       # every model and computer, written by index_home.py
 URL = 'https://greencube.app/local-ai-index'
 
 D = json.load(open(os.path.join(ROOT, 'blog-archive', 'data', 'pcs.json'), encoding='utf-8'))
@@ -202,26 +204,6 @@ def fig_steam():
 
 
 # ---------- the open models that fit a home PC (our November 2026 review) ----------
-MODELS = [
-    ('Gemma 4 E2B', 'Google', 'Mar 2026', '5.1B', 'Apache 2.0', '~4 GB', 'https://gemma.ai/models/releases/'),
-    ('Gemma 4 E4B', 'Google', 'Mar 2026', '8B', 'Apache 2.0', '~6 GB', 'https://gemma.ai/models/releases/'),
-    ('Ling-3.0-tiny', 'inclusionAI', 'Oct 2026', '7.9B (1.3B active)', 'MIT', '4.9 GB', 'https://huggingface.co/inclusionAI/Ling-3.0-tiny'),
-    ('Gemma 4 12B', 'Google', 'Jun 2026', '12B', 'Apache 2.0', '7–8 GB', 'https://gemma.ai/models/releases/'),
-    ('Muse Glimmer 30B', 'Meta', 'Aug 2026', '30B', 'Apache 2.0', '14.8 GiB', 'https://huggingface.co/blog/muse-glimmer'),
-    ('Qwen3.8-27B', 'Alibaba', 'Aug 2026', '27B', 'Apache 2.0', '16.6 GB', 'https://huggingface.co/Qwen/Qwen3.8-27B'),
-    ('Gemma 4 26B-A4B', 'Google', 'Apr 2026', '25B (3.8B active)', 'Apache 2.0', '16–18 GB', 'https://gemma.ai/models/releases/'),
-    ('Inkling 2 Mini', 'Thinking Machines', 'Nov 2026', '26.4B (3.4B active)', 'Apache 2.0 + use policy', '17.6 GB', 'https://huggingface.co/thinkingmachines'),
-    ('Gemma 4 31B', 'Google', 'Jun 2026', '31B', 'Apache 2.0', '17–20 GB', 'https://gemma.ai/models/releases/'),
-    ('Qwen3.6-35B-A3B', 'Alibaba', 'Apr 2026', '35B (3B active)', 'Apache 2.0', '22.1 GB', 'https://llamaperf.com/model/qwen3-6'),
-]
-
-
-def table_models():
-    rows = ''.join(f'<tr><td><a href="{u}" rel="noopener">{esc(n)}</a></td><td>{esc(o)}</td><td>{esc(d)}</td><td>{esc(s)}</td><td>{esc(l)}</td><td>{esc(m)}</td></tr>'
-                   for n, o, d, s, l, m, u in MODELS)
-    return f'''<div class="tbl ix-plain"><table><thead><tr><th>Model</th><th>From</th><th>Released</th><th>Size (parameters)</th><th>Licence</th><th>Memory at 4-bit, before chat</th></tr></thead><tbody>{rows}</tbody></table></div>'''
-
-
 # ---------- CSV ----------
 def write_csv():
     os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
@@ -261,17 +243,24 @@ def dm(k):
     return f' data-m="{k}"' if k else ''
 
 
-# ---------- outside data: model intelligence (our review of public scoreboards, checked 21 Nov 2026) ----------
-AA_V5 = [('Qwen4 35B-A3B', 'Alibaba · 35B, 3B active', 24.7), ('Qwen3.8-27B', 'Alibaba · 27B', 20), ('Inkling 2 Mini', 'Thinking Machines · 26.4B', 20), ('Muse Glimmer 30B', 'Meta · 30B', 6.3),
-         ('LFM3-1.7B', 'Liquid AI · 1.7B', 6), ('Gemma 4 E4B', 'Google · 8B', 5), ('Gemma 4 31B', 'Google · 31B', 4.4)]
-AA_PROGRESS = [('Qwen3.8-27B', 'small', 303), ('Muse Glimmer 30B', 'small', 267), ('Qwen3.6-35B-A3B', 'small', 261), ('Gemma 4 31B', 'small', 254),
-               ('MiniCPM5-2B', 'tiny', 221), ('LFM3-1.7B', 'tiny', 216), ('Granite 4.2 3B', 'tiny', 191)]
+# ---------- the Index's own score, the same numbers the main page shows (blog-archive/index-home/page.json) ----------
+IDX = json.load(open(os.path.join(ROOT, 'blog-archive', 'index-home', 'page.json'), encoding='utf-8'))
+IM = IDX['meta']
+RANKED = sorted((m for m in IDX['mod'] if 'all' in m['q']), key=lambda m: m['q']['all'])
+need = lambda m: m['g'] + 1                       # GB: the 4-bit file plus 1, as on the main page
+pct = lambda m: f"{int(m['s']['all'] + .5)}%"
+fit = lambda gb: [m for m in RANKED if need(m) <= gb]
+HOME = fit(24)
+BASKET = ', '.join(f'{b} ({a.lower()})' for a, b, _ in IM['basket'][:-1]) + f" and {IM['basket'][-1][1]} ({IM['basket'][-1][0].lower()})"
+LIC = {'apache-2.0': 'Apache 2.0', 'mit': 'MIT', 'gemma': 'Gemma', 'llama3': 'Llama 3', 'llama3.1': 'Llama 3.1', 'llama3.2': 'Llama 3.2', 'llama3.3': 'Llama 3.3', 'cc-by-nc-4.0': 'CC BY-NC 4.0'}
+
+
+# ---------- outside data ----------
 ARENA_ES = [('Gemma 4 31B', 'Google', 82), ('Gemma 4 26B-A4B', 'Google', 131), ('gpt-oss-120b', 'OpenAI', 193), ('Llama 4 Maverick', 'Meta', 226), ('gpt-oss-20b', 'OpenAI', 247)]
 WRITES = [('Gemma 4 31B', '39M', "Artificial Analysis spring index", 'https://artificialanalysis.ai/articles/gemma-4-everything-you-need-to-know'),
           ('Qwen3.5-27B', '98M', "Artificial Analysis spring index", 'https://artificialanalysis.ai/articles/gemma-4-everything-you-need-to-know'),
           ('LFM3-1.7B', '172M (class median 55.9M)', 'Artificial Analysis model page', 'https://artificialanalysis.ai/models/lfm3-1-7b'),
           ('Qwen3.5 small models', '240M–390M', 'Artificial Analysis', 'https://artificialanalysis.ai/articles/qwen3-5-small-models')]
-AA_SRC = '<a href="https://artificialanalysis.ai/models/open-source" rel="noopener">Artificial Analysis</a>'
 ARENA_SRC = '<a href="https://arena.ai/leaderboard/text/spanish" rel="noopener">Arena, Spanish text leaderboard</a>'
 
 
@@ -356,7 +345,7 @@ def legend(items):
     return '<div class="cc-leg">' + ''.join(f'<span><i style="background:{c}"></i>{t}</span>' for c, t in items) + '</div>'
 
 
-MODEL_CARDS = {'intel-card', 'aa-open-card', 'kingy-card'}
+MODEL_CARDS = {'intel-card', 'all-models-card', 'kingy-card'}
 
 
 def card(cid, title, sub, count, panels, desc='', tag=''):
@@ -432,36 +421,46 @@ def pics_cols():
 
 
 # ---- intelligence ----
-def aa_cols(h=250, n_max=None, pick=True):
-    rows = [dict(name=n, sub=s.split(' · ')[0], lo=v, hi=v, val=f'{v:g}', m=mkey(n) if pick else '', tip=f'<b>{esc(n)}</b><br>{esc(s)}<br><b>{v:g}</b> on Intelligence Index v5.0.1') for n, s, v in AA_V5[:n_max]]
-    return vcol(rows, 30, [0, 10, 20, 30], None, h=h)
+def score_tip(m):
+    return f"<b>{esc(m['n'])}</b><br>{esc(m['m'])}<br><b>{pct(m)}</b> of questions right, give or take {max(1, round(m['se']))}<br>Needs {need(m):,.0f} GB at 4-bit<br><span>Number {m['q']['all']} of {len(RANKED)}</span>"
 
 
-def progress_cols():
-    rows = [dict(name=n, sub=f'{c} model', lo=v, hi=v, val=str(v), m=mkey(n), tip=f'<b>{esc(n)}</b><br>{c} model<br><b>{v}</b> on Progress Index v1') for n, c, v in AA_PROGRESS]
-    return vcol(rows, 350, [0, 100, 200, 300], None)
+def score_bars(ms):
+    return bars2([dict(name=m['n'], sub=f"{m['m']} · {need(m):,.0f} GB", v=m['s']['all'], cls='' if need(m) <= 24 else 'cpu', m=m['k'], tip=score_tip(m)) for m in ms],
+                 100, lambda v: f'{int(v + .5)}%', [0, 20, 40, 60, 80, 100], lambda t: f'{t}%', lbl=250)
 
 
-# memory at 4-bit (GB) for the scatter; ranges plotted at their middle, shown in full in the tooltip
-SCAT = [('Qwen4 35B-A3B', 22.5, 'about 20–25 GB', 24.7, 'l'), ('Qwen3.8-27B', 16.6, '16.6 GB', 20, 'l'), ('Inkling 2 Mini', 17.6, '17.6 GB', 20, 'r'), ('Muse Glimmer 30B', 15.9, '14.8 GiB (15.9 GB)', 6.3, 'l'),
-        ('Gemma 4 31B', 18.5, '17–20 GB', 4.4, 'r'), ('Gemma 4 E4B', 6, 'about 6 GB', 5, 'r')]
+def by_card():
+    rows = ''
+    for gb in (4, 6, 8, 12, 16, 24):
+        a = fit(gb)[:2]
+        rows += f'<tr><td><b>{gb} GB</b></td>' + ''.join(f"<td>{esc(m['n'])}, {pct(m)}</td>" for m in a) + '</tr>'
+    return f'<div class="tbl"><table><thead><tr><th>Your card</th><th>Highest score</th><th>Next</th></tr></thead><tbody>{rows}</tbody></table></div>'
+
+
+def ranked_table():
+    return ('<div class="tbl"><table><thead><tr><th>#</th><th>Model</th><th>Maker</th><th>Score</th><th>Give or take</th><th>Memory at 4-bit</th><th>Licence</th></tr></thead><tbody>' + ''.join(
+        f"<tr{dm(m['k'])}><td>{m['q']['all']}</td><td><a href=\"https://huggingface.co/{m['id']}\" rel=\"noopener\">{esc(m['n'])}</a></td><td>{esc(m['m'])}</td><td>{pct(m)}</td><td>{max(1, round(m['se']))}</td><td>{need(m):,.0f} GB</td><td>{LIC.get(m['lic'], 'The maker’s own')}</td></tr>" for m in RANKED)
+        + '</tbody></table></div>')
+
+
+SCAT = {'Qwen4 35B A3B': 't', 'Inkling 2 Mini': 'r', 'Qwen3.8 27B': 'l', 'Gemma 4 31B': 'r', 'Gemma 4 26B A4B': 'r', 'Qwen3.5 9B': 'r', 'gpt-oss 20B': 'r', 'Qwen3.5 4B': 'l', 'Gemma 4 12B': 'r', 'Gemma 4 E4B': 'r', 'Gemma 4 E2B': 'r'}   # where the name goes: left, right or top
 
 
 def scatter():
     W, H, L, R, T, B = 800, 380, 56, 24, 18, 46
-    xmax, ymax = 25, 30
-    X = lambda v: L + v / xmax * (W - L - R)
-    Y = lambda v: H - B - v / ymax * (H - T - B)
-    g = ''.join(f'<line x1="{L}" x2="{W - R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" class="sg"/><text x="{L - 10}" y="{Y(t) + 4:.1f}" text-anchor="end" class="st">{t}</text>' for t in range(0, 31, 5))
+    X = lambda v: L + v / 25 * (W - L - R)
+    Y = lambda v: H - B - v / 100 * (H - T - B)
+    g = ''.join(f'<line x1="{L}" x2="{W - R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" class="sg"/><text x="{L - 10}" y="{Y(t) + 4:.1f}" text-anchor="end" class="st">{t}%</text>' for t in range(0, 101, 20))
     g += ''.join(f'<text x="{X(t):.1f}" y="{H - B + 20}" text-anchor="middle" class="st">{t} GB</text>' for t in range(0, 26, 5))
-    quad = f'<rect x="{L}" y="{T}" width="{X(12) - L:.1f}" height="{Y(12.5) - T:.1f}" class="sq"/><text x="{L + 12}" y="{T + 22}" class="sql">Best for home PCs: smarter and smaller</text>'
-    dots = ''
-    for n, x, mem, v, side in SCAT:
-        tip = f'<b>{esc(n)}</b><br>Intelligence Index v5.0.1: <b>{v:g}</b><br>Memory at 4-bit: {mem}'
-        tx, anc = (X(x) - 12, 'end') if side == 'l' else (X(x) + 12, 'start')
-        dots += f'<g tabindex="0" data-tip="{esc(tip)}" class="sd"{dm(mkey(n))}><circle cx="{X(x):.1f}" cy="{Y(v):.1f}" r="13" fill="transparent"/><circle cx="{X(x):.1f}" cy="{Y(v):.1f}" r="6.5" fill="{C_CARD}" stroke="#FFFFFF" stroke-width="2"/><text x="{tx:.1f}" y="{Y(v) + 4:.1f}" text-anchor="{anc}" class="sl">{esc(n)}</text></g>'
-    axes = f'<text x="{(L + W - R) / 2:.0f}" y="{H - 6}" text-anchor="middle" class="sa">Memory the model needs at 4-bit, before any chat (lower is better)</text><text transform="translate(14 {(T + H - B) / 2:.0f}) rotate(-90)" text-anchor="middle" class="sa">Intelligence Index v5.0.1</text>'
-    return f'<div class="sc"><svg viewBox="0 0 {W} {H}" role="img" aria-label="Intelligence Index v5 score against memory needed, for open models that fit a PC">{quad}{g}{axes}{dots}</svg></div>'
+    quad = f'<rect x="{L}" y="{T}" width="{X(12) - L:.1f}" height="{Y(50) - T:.1f}" class="sq"/><text x="{L + 12}" y="{T + 22}" class="sql">Smarter and smaller</text>'
+    dots, by = '', {m['n']: m for m in RANKED}
+    for n, side in SCAT.items():
+        m = by[n]; x, y = X(need(m)), Y(m['s']['all'])
+        tx, ty, anc = {'l': (x - 12, y + 4, 'end'), 'r': (x + 12, y + 4, 'start'), 't': (x + 8, y - 13, 'end')}[side]
+        dots += f'<g tabindex="0" data-tip="{esc(score_tip(m))}" class="sd"{dm(m['k'])}><circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="transparent"/><circle cx="{x:.1f}" cy="{y:.1f}" r="6.5" fill="{C_CARD}" stroke="#FFFFFF" stroke-width="2"/><text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anc}" class="sl">{esc(n)}</text></g>'
+    axes = f'<text x="{(L + W - R) / 2:.0f}" y="{H - 6}" text-anchor="middle" class="sa">Memory the model needs at 4-bit (lower is better)</text><text transform="translate(14 {(T + H - B) / 2:.0f}) rotate(-90)" text-anchor="middle" class="sa">Questions answered right</text>'
+    return f'<div class="sc"><svg viewBox="0 0 {W} {H}" role="img" aria-label="Score against memory needed, for open models that fit a PC">{quad}{g}{axes}{dots}</svg></div>'
 
 
 def arena_table():
@@ -508,11 +507,6 @@ c_pics = card('pictures-card', 'Time to make one picture', 'Seconds per 512 × 5
               [('By PC', CH_LEG + pics_cols())],
               desc=f'Timed from pressing the button to the finished picture. The first picture after starting takes longer while the model loads (83 s on the RTX 2080 Ti). On the processor alone, the 16 GB laptop took {rng(pic_cpu["lo"], pic_cpu["hi"])} s; an 8 GB laptop can\'t make pictures, because the picture AI needs about 7 GB by itself.')
 
-c_intel = card('intel-card', 'Intelligence of open models that fit a PC', 'Artificial Analysis Intelligence Index v5.0.1, mostly reasoning and agent tasks · Higher is better', f'{len(AA_V5)} open models',
-               [('Intelligence Index', aa_cols()), ('Intelligence vs memory', scatter()), ('Progress Index (small and tiny)', progress_cols())],
-               desc=f'Scores from {AA_SRC}, checked 21 November 2026 (Qwen4 35B-A3B, released 4 December, read 8 December); the Progress Index v1 is a separate 100–300 scale for models up to 40B. <strong>Scores only compare within one version</strong>: Gemma 4 31B scored 39 on the April index and 4.4 on v5, and Qwen3.8-27B went from 52 to 20. Memory is roughly what the model needs at 4-bit before any chat.',
-               tag='Outside data')
-
 c_arena = card('arena-card', 'Which answers Spanish speakers prefer', 'Rank on the Arena Spanish leaderboard, 192,055 human votes · Lower is better', f'{len(ARENA_ES)} open models', [('Ranks', arena_table())],
                desc=f'Source: {ARENA_SRC}, 20 November 2026. Human votes reward the answer a person would rather read; agent tests reward solving hard problems with tools. Qwen3.8-27B does not appear in the readable part of the ranking.', tag='Outside data')
 
@@ -528,8 +522,6 @@ fits_card = card('fits-card', 'What fits on which PC', 'The models we measured, 
 <tr><td>Cube 12B (Gemma 4 12B)</td><td>{ENG['12b']['gb']} GB</td><td>Ran on an 8 GB RX 5700 XT at 20 to 36 tokens/s, and crashed when the chat memory was raised to 8,192 tokens.</td></tr>
 </tbody></table></div>''')], desc='On a 16 GB laptop whose graphics share the system memory, the AI gets a working memory of about 4,096 tokens, roughly 2,000 tokens of conversation.')
 
-models_card = card('open-models', 'Open models that fit a home PC', 'Notable 2026 open models, smallest first · Memory at 4-bit before any chat', f'{len(MODELS)} models', [('Models', table_models().replace('class="tbl ix-plain"', 'class="tbl"'))],
-                   desc='From each model\'s official page, checked 21 November 2026. Sizes are approximate; the chat itself needs more memory.', tag='Outside data')
 img_card = card('img-models', 'Open picture models free for commercial use', 'Elo on Artificial Analysis\'s open-weights image leaderboard · Higher is better', '2 models',
                 [('Elo', '<div class="tbl"><table><thead><tr><th>Model</th><th>Licence</th><th>Elo</th><th>Rank (open weights)</th></tr></thead><tbody><tr><td>Z-Image Turbo</td><td>Apache 2.0</td><td>936</td><td>#19</td></tr><tr><td>FLUX.2 [klein] 4B</td><td>Apache 2.0</td><td>840</td><td>#29</td></tr></tbody></table></div>')],
                 desc='Source: <a href="https://artificialanalysis.ai/text-to-image/arena" rel="noopener">Artificial Analysis image leaderboard</a>, checked 21 November 2026.', tag='Outside data')
@@ -747,31 +739,14 @@ c_ls = card('localscore-card', 'Top results on LocalScore', 'Answer speed in tok
             desc='From the public leaderboard of <a href="https://www.localscore.ai" rel="noopener">LocalScore</a>, an open-source benchmark from Mozilla Builders, read ' + OD['fetched'] + '. The leaderboard shows the top results only, so most entries are high-end cards. '
                  'Each bar is one submitted run, so one slow setup can land low (the RTX 5090 here). Going from a 1B to an 8B model cuts answer speed by roughly two thirds on the same card, and a 14B model roughly halves it again.')
 
-# ---- Artificial Analysis: every open model it scores ----
-AAO = OD.get('aa_open', [])
+# ---- the Index's own score ----
+c_intel = card('intel-card', 'The smartest open models that fit a PC', 'Share of questions right, averaged over six public tests · Higher is better', f'{len(HOME)} ranked models fit a 24 GB card',
+               [('Score', score_bars(HOME[:15])), ('By card size', by_card()), ('Score and memory', scatter())],
+               desc=f'The same score as on the <a href="/local-ai-index#best">main page</a>, with the same tests: {BASKET}. A gap of {IM["serr"]} points or less is too close to call. Memory is the 4-bit file plus 1 GB; long chats need more. <a href="/local-ai-index/methods#score">How the score works</a>.')
 
-
-AAO_KNOWN = {'gemma-4-e4b': '8B total, about 6 GB at 4-bit (our Cube 4B)'}   # sizes the page leaves out, from the model's own page
-
-
-def aao_rows():
-    out = []
-    for m in AAO:
-        p = m.get('params')
-        fits = (p is not None and p <= 40) or m['slug'] in AAO_KNOWN
-        size = (f'{p:g}B total' + (f', {m["active"]:g}B active' if m.get('active') and m['active'] != p else '')) if p else AAO_KNOWN.get(m['slug'], 'size not listed')
-        out.append(dict(name=re.sub(r'\s*\((Max|Xhigh|High|Low|Reasoning)\)', '', m['name']), sub=size, v=m['ii'], cls='' if fits else 'cpu', m=mkey(m['name']),
-                        tip=f"<b>{esc(m['name'])}</b><br>{esc(size)}<br>Released {m['date']}<br><b>{m['ii']:g}</b> on the Intelligence Index<br><span>{'Fits a home PC' if fits else 'Too big for a home PC' if p else 'Size not listed'}</span>"))
-    return out
-
-
-c_aao = card('aa-open-card', 'Every open model on the Intelligence Index', 'Artificial Analysis Intelligence Index, open-weights models it currently scores · Higher is better', f'{len(AAO)} open models',
-             [('All open models', legend([(C_CARD, '40B or less: runs on a high-end home PC at 4-bit'), (C_CPU, 'Bigger, or size not listed')]) + bars2(
-                 aao_rows(),
-                 50, lambda v: f'{v:g}', [0, 10, 20, 30, 40, 50], lbl=250))], tag='Outside data',
-             desc=f'From the open-weights page of {AA_SRC}, read {OD["fetched"]}. Most of the smartest open models need datacenter hardware; '
-                  + (lambda q: f'<strong>{esc(q["name"].split(" (")[0])}</strong> ({q["params"]:g}B total, {q["active"]:g}B active, released {q["date"]}) is the highest-scoring one small enough for a high-end home PC: about 20 to 25 GB at 4-bit, so a 24 GB graphics card or a PC with 32 GB or more of shared memory. ' if q else '')(next((m for m in AAO if m.get('params') and m['params'] <= 40), None))
-                  + 'Sizes come from the same page; where it lists none we leave the bar blue.')
+c_all = card('all-models-card', f'All {len(RANKED)} ranked open models', 'Share of questions right, averaged over six public tests · Higher is better', f'{len(RANKED)} open models',
+             [('The first 40', legend([(C_CARD, 'Fits a 24 GB graphics card'), (C_CPU, 'Needs more memory')]) + score_bars(RANKED[:40])), (f'Table of all {len(RANKED)}', ranked_table())],
+             desc='A model is ranked when at least two tests were run by somebody other than its maker.')
 
 # ---- Steam: what PCs people have, month by month ----
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -945,18 +920,8 @@ c_energy = card('energy-card', 'Energy and electricity', 'Graphics card energy p
          '<strong>A million tokens, roughly 750,000 words, costs cents of electricity on a home PC.</strong> Turning thinking on multiplied the energy per answer by 1.7 to 7 because the model writes far more before it answers.')
 
 # ================= overview highlights =================
-H_PICK = ('RX 5700 XT', 'RTX 3060', 'RX 6600', 'GTX 1650', '16 GB laptop', '8 GB laptop')
-_full_speed = speed
-speed = [s for s in _full_speed if s['name'] in H_PICK]
-_h_speed_cols = speed_cols(h=170)
-speed = _full_speed
-H_GPU = [n for n in ('RTX 5090', 'RTX PRO 6000 Blackwell', 'RTX 4090', 'RTX 3090', 'RTX 4070', 'RTX 3060') if n in _chip]
-_h_gpu_cols = vcol([dict(name=n.replace(' Blackwell', ''), lo=_chip[n]['tg'], hi=_chip[n]['tg'], val=f"{_chip[n]['tg']:.0f}", cls='cpu' if _chip[n]['kind'] == 'pro' else '',
-                         tip=f"<b>{esc(n)}</b><br>{KIND[_chip[n]['kind']]}<br><b>{_chip[n]['tg']:.0f}</b> tokens/s<br><span>llama.cpp {_chip[n]['backend']} board, Llama 2 7B 4-bit</span>") for n in H_GPU],
-                    300, [0, 100, 200, 300], None, h=170)
-
 TOP3 = [('Fastest graphics cards', f'<strong>RTX 5090: {_chip["RTX 5090"]["tg"]:.0f} tokens a second</strong>RTX PRO 6000 Blackwell {_chip["RTX PRO 6000 Blackwell"]["tg"]:.0f}, on llama.cpp’s standard test. The RTX 3060, one of the two most common cards, does {_chip["RTX 3060"]["tg"]:.0f}.'),
-        ('Smartest open model for a home PC', '<strong>Qwen4 35B-A3B: 24.7</strong>on the Intelligence Index, released 4 December. Owners run it at 15 to 37 tokens a second on 8 to 16 GB graphics cards, with the rest in system memory.'),
+        ('Smartest open model for a home PC', f'<strong>{HOME[0]["n"]}: {pct(HOME[0])} right</strong>averaged over six public tests. Owners run it at 15 to 37 tokens a second on 8 to 16 GB graphics cards, with the rest in system memory.'),
         ('No graphics card', f'<strong>{rng(lap16["lo"], lap16["hi"])} tokens a second</strong>on a 16 GB laptop with a 2B model: about three times faster than you read.')]
 
 
@@ -966,11 +931,6 @@ def hl_card(kicker, finding, chart='', link='', label=''):
     return f'<div class="hlc"><p class="hlc-k">{kicker}</p><p class="hlc-f">{finding}</p>{ch}{go}</div>'
 
 
-HL = ('<div class="hl3">'
-      + hl_card(TOP3[0][0], TOP3[0][1], legend([(C_CARD, 'Home PC card'), (C_CPU, 'Workstation card')]) + _h_gpu_cols, '#gpus', 'Full leaderboard')
-      + hl_card(TOP3[1][0], TOP3[1][1], aa_cols(h=170, n_max=5, pick=False), '#intelligence', 'All models')
-      + hl_card(TOP3[2][0], TOP3[2][1], legend([(C_CARD, 'Graphics card'), (C_CPU, 'Processor only')]) + _h_speed_cols, '#speed', 'Our measurements')
-      + '</div>')
 HL_TEXT = lambda items: '<div class="hl3">' + ''.join(hl_card(h, p) for h, p in items) + '</div>'
 
 
@@ -979,50 +939,6 @@ TURTLE = re.search(r'<svg class="turtle".*?</svg>', _home, re.S).group(0)
 
 # ================= quick answers: visible Q&A, FAQPage JSON-LD and the markdown copy =================
 WHY_URL = 'https://blog.greencube.app/blog/why-greencube'
-_r3060 = next(x for x in _full_speed if x['name'] == 'RTX 3060')
-_vr = sorted(SH[SH_KEYS[-1]]['VRAM'].items(), key=lambda x: -x[1])
-_pic = {p['name']: p for p in pics}
-_wcost = [d for a, b, c, d, e, src in COST if a.startswith('Writing')]
-
-
-def _t(n):
-    return f'{_chip[n]["tg"]:.0f}'
-
-
-def _pr(n):
-    return rng(_pic[n]['lo'], _pic[n]['hi'])
-
-
-QA = [
-    ('How fast does a local AI model run on a gaming PC?', '#gpus',
-     f'On llama.cpp’s standard test (Llama 2 7B at 4-bit), an RTX 3060 writes {_t("RTX 3060")} tokens a second, an RTX 4070 {_t("RTX 4070")}, an RTX 4090 {_t("RTX 4090")} and an RTX 5090 {_t("RTX 5090")}. '
-     f'In real chats on our own RTX 3060 PC, a 4B model wrote {rng(_r3060["lo"], _r3060["hi"])} tokens a second. People read about 5 tokens a second, so all of these write faster than you read.'),
-    ('Can I run AI on a laptop with no graphics card?', '#speed',
-     f'Yes. A 16 GB laptop with an Intel Core Ultra 5 125U ran a 2B model (Gemma 4 E2B) at {rng(lap16["lo"], lap16["hi"])} tokens a second on the processor alone, about three times faster than people read. '
-     f'An 8 GB laptop managed {rng(lap8["lo"], lap8["hi"])} tokens a second: usable, but slow.'),
-    ('How much VRAM do I need to run AI locally?', '#home-pcs',
-     f'A 4B model takes about {ENG["e4b"]["gb"]} GB and fit every graphics card we measured from 6 GB up; on a 4 GB card it split between card and processor and fell to about 20 tokens a second. '
-     f'A 12B model ({ENG["12b"]["gb"]} GB) ran on an 8 GB card. On Steam in {SH_KEYS[-1]}, the most common amounts were {_vr[0][0]} ({_vr[0][1]:.0f}% of PCs) and {_vr[1][0]} ({_vr[1][1]:.0f}%).'),
-    ('What is the smartest open-source model that runs on a home PC?', '#intelligence',
-     f'On the Artificial Analysis Intelligence Index v5.0.1, {AA_V5[0][0]} scores {AA_V5[0][2]:g}, the highest of the open models that fit a home PC (read 8 December 2026). It doesn’t need a big graphics card: only 3B of its weights work on each word, and owners report about 30 tokens a second on an 8 GB card with 32 GB of RAM. '
-     f'{AA_V5[1][0]} and {AA_V5[2][0]} follow at {AA_V5[1][2]:g}. <a href="https://blog.greencube.app/blog/qwen4-35b-a3b-requirements">Can your PC run Qwen4 35B-A3B?</a>'),
-    ('How long does a PC take to make an AI picture?', '#pictures',
-     f'One 512 × 512 picture with Z-Image Turbo (8 steps) took {_pr("RTX 2080 Ti")} seconds on an RTX 2080 Ti, {_pr("RTX 3060")} on an RTX 3060, {_pr("RX 6600")} on an RX 6600 and {_pr("GTX 1660 Super")} on a GTX 1660 Super. '
-     f'A 16 GB laptop with no graphics card took {_pr("16 GB laptop")} seconds on its built-in graphics, and {rng(pic_cpu["lo"], pic_cpu["hi"])} on the processor alone.'),
-    ('How much electricity does running AI at home use?', '#energy',
-     f'Very little. Writing a million tokens, about 750,000 words, costs {round(min(_wcost))} to {round(max(_wcost))} US cents of electricity on a home graphics card at {KWH}¢ per kWh, from XDA Developers’ wall measurements and the FH Aachen study.'),
-    ('What is the easiest way to run AI on my own PC?', None,
-     'Model runners such as Ollama, LM Studio and Jan let you choose, download and run models yourself, and suit people who like to pick and tune. '
-     f'GreenCube is a local AI assistant for Windows: it reads your PC, sets itself up for it, and does real jobs such as writing your emails, tidying your files and making PowerPoints, with nothing to set up, for €19.99 once. <a href="{WHY_URL}">Why GreenCube</a>.'),
-]
-QA_HTML = ('<div class="qa">' + ''.join(
-    f'<div class="qa-c"><h3>{q}</h3><p>{a}</p>' + (f'<a class="qa-go" href="{lk}">See the data →</a>' if lk else '') + '</div>' for q, lk, a in QA) + '</div>')
-_plain = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h))).strip()
-_mdl = lambda h: _plain(re.sub(r'<a href="([^"]+)"[^>]*>(.*?)</a>', lambda m: f'[{m.group(2)}]({m.group(1) if m.group(1).startswith("http") else "https://greencube.app" + m.group(1)})', h))
-_kf = lambda h: _mdl(re.sub(r'</strong>(\s*)(\w)', lambda m: ('. ' if m.group(2).isupper() else ' ') + m.group(2), h))
-FAQ_LD = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
-    {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': _plain(a)}} for q, lk, a in QA]}
-
 GC_BLOCK = (f'<section class="ix-gc"><div class="ix-gc-in"><div class="ix-gc-art">{TURTLE}</div><div class="ix-gc-txt">'
             '<p class="ixh-k">From the team behind the Index</p>'
             '<h2>Local AI on your PC, <em>with nothing to set up.</em></h2>'
@@ -1033,68 +949,27 @@ GC_BLOCK = (f'<section class="ix-gc"><div class="ix-gc-in"><div class="ix-gc-art
 SIDE_GC = (f'<div class="ixs-gc"><b>GreenCube</b><p>A private local AI assistant that sets itself up for your PC.</p><a href="{WHY_URL}">Why GreenCube →</a></div>')
 
 
-def index_md():
-    L = [f'# GreenCube Local AI Index ({EDITION} edition)', '',
-         f'> Independent numbers on local AI: how fast AI runs on {N_GPU} graphics cards and chips and on {N_PCS} real home PCs, how smart the open models that fit a home PC are, picture times, energy, and what PCs people own.', '',
-         f'Published by GreenCube on {EDITION_HUMAN}. Web page: {URL}. Data: {URL}/data/{CSV_NAME} (CSV, {N_ROWS} rows). Free to quote and republish under CC BY 4.0 with a link to the web page.', '',
-         '## Key findings', '']
-    L += [f'- **{k}**: {_kf(f)}' for k, f in TOP3] + ['', '## Quick answers', '']
-    for q, lk, a in QA:
-        L += [f'### {q}', '', _mdl(a), '']
-    L += ["## Speed by graphics card (llama.cpp's standard test, Llama 2 7B at 4-bit, tokens per second writing the answer)", '',
-          '| Graphics card or chip | Kind | Tokens/s | Backend |', '|---|---|---|---|']
-    L += [f'| {g["name"]} | {KIND[g["kind"]]} | {g["tg"]:.0f} | {g["backend"]} |' for g in GPUS]
-    L += ['', f'Source: the llama.cpp community scoreboards on GitHub ({", ".join(BOARD_URL.values())}).', '',
-          f'## Our measurements on {N_PCS} everyday PCs (tokens per second)', '', '| PC | Hardware | Model | Ran on | Tokens/s | Method | Date |', '|---|---|---|---|---|---|---|']
-    L += [f'| {x["name"]} | {x["sub"]} | {x["eng"]} | {x["on"]} | {rng(x["lo"], x["hi"])} | {x["method"]} | {x["date"]} |' for x in _full_speed]
-    L += ['', '## Intelligence of open models that fit a home PC', '', 'Artificial Analysis Intelligence Index v5.0.1 (https://artificialanalysis.ai/models/open-source), higher is better. Scores only compare within one index version.', '',
-          '| Model | Maker and size | Score |', '|---|---|---|']
-    L += [f'| {n} | {m} | {v:g} |' for n, m, v in AA_V5]
-    L += ['', '## Time to make one picture (512 × 512, Z-Image Turbo, 8 steps)', '', '| PC | Seconds |', '|---|---|']
-    L += [f'| {p["name"]}{" (built-in graphics)" if "built-in" in p["sub"] else ""} | {rng(p["lo"], p["hi"])} |' for p in pics] + [f'| {pic_cpu["name"]} (processor only) | {rng(pic_cpu["lo"], pic_cpu["hi"])} |']
-    L += ['', '## Cite', '', CITE, '', '## About GreenCube', '',
-          'GreenCube is a private local AI assistant for Windows 10 and 11. It runs on your own PC, sets itself up for your hardware, and writes your emails, tidies your files and makes PowerPoints and flashcards. 100% private, works offline, €19.99 once.', '',
-          f'- Why GreenCube: {WHY_URL}', '- Price: https://greencube.app/buy', '- Methodology: https://greencube.app/local-ai-index/methods', '']
-    return '\n'.join(L)
 
 # ================= model picker: every model the model charts show =================
 PICK = {}
-
-
-def _pick_add(name, size, fits, ii=None):
-    k = mkey(name)
-    if not k:
-        return
-    disp = re.sub(r'\s*\([^)]*\)', '', name).strip()
-    if k not in PICK:
-        PICK[k] = dict(k=k, name=disp, size=size, fits=fits, ii=ii)
-    elif PICK[k]['ii'] is None and ii is not None:
-        PICK[k]['ii'] = ii
-
-
-for n, s, v in AA_V5:
-    _pick_add(n, s.split(' · ')[-1], True, v)
-for m in AAO:
-    p = m.get('params')
-    _pick_add(m['name'], (f'{p:g}B' + (f', {m["active"]:g}B active' if m.get('active') and m['active'] != p else '')) if p else ('8B' if m['slug'] in AAO_KNOWN else 'size not listed'),
-              (p is not None and p <= 40) or m['slug'] in AAO_KNOWN, m['ii'])
-for n, c, v in AA_PROGRESS:
-    _pick_add(n, f'{c} model', True)
-for x in KG:
-    b = re.search(r'(\d+(?:\.\d+)?)B', x['model'], re.I)
-    _pick_add(x['model'], f'{b.group(1)}B' if b else '', bool(b) and float(b.group(1)) <= 40)
+for m in RANKED:
+    PICK[m['k']] = dict(k=m['k'], name=m['n'], size=f"{need(m):,.0f} GB · Score {pct(m)}", fits=need(m) <= 24, score=m['s']['all'])
+for x in KG:                                     # models only the nine-jobs chart has
+    k, b = mkey(x['model']), re.search(r'(\d+(?:\.\d+)?)B', x['model'], re.I)
+    if k and k not in PICK:
+        PICK[k] = dict(k=k, name=re.sub(r'\s*\([^)]*\)', '', x['model']).strip(), size='not ranked yet', fits=bool(b) and float(b.group(1)) <= 36, score=-1)
 for m in PICK.values():
     m['on'] = True   # everything shows by default; the picker narrows it
 
 
 def picker():
-    groups = [('Fits a home PC (40B or less)', [m for m in PICK.values() if m['fits']]), ('Bigger, or size not listed', [m for m in PICK.values() if not m['fits']])]
+    groups = [('Fits a 24 GB graphics card', [m for m in PICK.values() if m['fits']]), ('Needs more memory', [m for m in PICK.values() if not m['fits']])]
     items = ''
     for g, ms in groups:
-        ms = sorted(ms, key=lambda m: (-(m['ii'] or -1), m['name'].lower()))
+        ms = sorted(ms, key=lambda m: (-m['score'], m['name'].lower()))
         items += f'<p class="mp-g">{g}</p>' + ''.join(
             f'<label class="mp-it" data-n="{esc(m["name"].lower())}"><input type="checkbox" value="{m["k"]}"{" checked" if m["on"] else ""} data-fits="{1 if m["fits"] else 0}" data-def="{1 if m["on"] else 0}">'
-            f'<span>{esc(m["name"])}<small>{esc(m["size"])}{(" · Intelligence Index " + format(m["ii"], "g")) if m["ii"] is not None else ""}</small></span></label>' for m in ms)
+            f'<span>{esc(m["name"])}<small>{esc(m["size"])}</small></span></label>' for m in ms)
     n_on = sum(1 for m in PICK.values() if m['on'])
     return (f'<div class="mp" id="mp"><button type="button" class="mp-btn" aria-expanded="false" aria-controls="mp-panel">'
             f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>'
@@ -1107,7 +982,6 @@ def picker():
 
 
 # ================= page parts =================
-EDITION_HUMAN = '8 December 2026'
 TILES = ['#C3D3F2', '#C9D8B4', '#FBC3A6', '#F9DD5E']   # sky, sage, peach, butter (the buy page's tiles)
 ICON = {
     'star': '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
@@ -1136,11 +1010,6 @@ def sections(secs):
     return ''.join(out), [(s[0], s[1]) for s in secs]
 
 
-BOARD_ART = ('<svg class="ixh-board" viewBox="0 0 170 130" aria-hidden="true"><rect x="3" y="3" width="164" height="124" rx="14" fill="#fff" stroke="#1A1A1A" stroke-width="2.4"/>'
-             '<g stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"><rect x="24" y="80" width="22" height="28" rx="4" fill="#C9D8B4"/><rect x="56" y="60" width="22" height="48" rx="4" fill="#C3D3F2"/>'
-             '<rect x="88" y="45" width="22" height="63" rx="4" fill="#F9DD5E"/><rect x="120" y="24" width="22" height="84" rx="4" fill="#FBC3A6"/></g>'
-             '<path d="M14 108h142" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/></svg>')
-
 PAGE_NAV = [('', 'Overview'), ('hardware', 'Hardware'), ('models', 'Models'), ('long-chats', 'Long chats'), ('methods', 'Methodology')]
 
 
@@ -1158,17 +1027,7 @@ def toolbar(nav, with_picker):
     jump = ('<select class="ixj" aria-label="Go to a section"><option value="">Go to a section</option>'
             + ''.join(f'<option value="{sid}">{t}</option>' for sid, t in nav) + '</select>') if nav else ''
     return (f'<div class="ixbar">{picker() if with_picker else ""}{jump}'
-            f'<span class="ixbar-r">Updated {EDITION_HUMAN} · <a href="/local-ai-index/data/{CSV_NAME}" download>Download the data</a></span></div>')
-
-
-def hero_main():
-    stats = [(f'{N_GPU}', 'graphics cards and chips'), (f'{N_PCS}', 'home PCs we measured'), (f'{len(OD["ollama"]) + len(OD["hf"])}', 'models tracked'), (f'{len(SH_KEYS)}', 'months of Steam data')]
-    return (f'<section class="ixh"><div class="ixh-in"><div class="ixh-txt"><p class="ixh-k">GreenCube Local AI Index · {EDITION}</p>'
-            f'<h1>How well does AI run on <em>your own PC?</em></h1>'
-            f'<p class="ixh-lead">How fast AI runs on the computers people own, how smart the open models that fit them are, and what it costs. Every number shows its hardware, method, date and source.</p>'
-            f'<div class="ixh-acts"><a class="btn-dark" href="#highlights">See the results</a><a class="btn-line" href="/local-ai-index/data/{CSV_NAME}" download>Download the data</a></div></div>'
-            f'<div class="ixh-art">{BOARD_ART}{TURTLE}</div></div>'
-            f'<div class="ixh-stats">' + ''.join(f'<div><b>{b}</b><span>{s}</span></div>' for b, s in stats) + '</div></section>')
+            f'<span class="ixbar-r">Updated {UPDATED_HUMAN} · <a href="/local-ai-index/data/{CSV_ALL}" download>Download the data</a></span></div>')
 
 
 def hero_sub(h1, lead):
@@ -1176,29 +1035,9 @@ def hero_sub(h1, lead):
             f'<h1>{h1}</h1><p class="ixh-lead">{lead}</p></div><div class="ixh-art sm">{TURTLE}</div></div></section>')
 
 
-USE_DATA = (f'<div class="ud"><div class="ud-c"><h3>Download</h3><p>Our own measurements in one CSV file ({N_ROWS} rows), each with its hardware, model, app version, method and date. Outside numbers link to their source.</p>'
-            f'<a class="btn-dark" href="/local-ai-index/data/{CSV_NAME}" download>Download the CSV</a></div>'
-            f'<div class="ud-c"><h3>Cite the Index</h3><p>Writing about local AI? Use this:</p><div class="ix-cite" id="cite-text">{esc(CITE)}</div><button class="btn-line" type="button" id="cite-copy">Copy the citation</button></div></div>'
-            f'<p class="ud-lic">Free to quote, chart and republish under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, with a link to this page.</p>')
-
 END = GC_BLOCK
 
 # ================= pages =================
-HUB_SECS = [
-    ('highlights', 'Highlights', 'Three numbers to start with.', HL, None, 'star'),
-    ('answers', 'Quick answers', 'The questions people ask most about running AI on their own PC, answered from the numbers on this page.', QA_HTML, None, 'chat'),
-    ('gpus', 'Speed by graphics card', f'The same test on {N_GPU} graphics cards and chips, the cards people own most, and what owners report for the ones the tests miss.', c_gpu + c_common + c_reports + c_rig + c_ls, ('/local-ai-index/hardware', 'Hardware'), 'chip'),
-    ('speed', 'Our measurements on everyday PCs', f'Real chats on {N_PCS} PCs people own, from 8 GB laptops to gaming PCs.', c_speed, ('/local-ai-index/hardware#speed', 'Hardware'), 'laptop'),
-    ('intelligence', 'Intelligence', 'How smart the open models are on public scoreboards. Use Models at the top to choose which ones the charts show.', c_intel + c_aao + '<div class="ds-2">' + c_arena + c_writes + '</div>', ('/local-ai-index/models', 'Models'), 'spark'),
-    ('jobs', 'Real jobs', 'Nine practical tasks, scored by hidden automatic checks.', c_kingy, ('/local-ai-index/models#jobs', 'Models'), 'check'),
-    ('popularity', 'What people use', 'Downloads on Ollama and Hugging Face.', c_ollama + c_hf, ('/local-ai-index/models#popularity', 'Models'), 'download'),
-    ('energy', 'Energy and electricity', 'What each token costs in power, and in money.', c_energy, ('/local-ai-index/hardware#energy', 'Hardware'), 'bolt'),
-    ('pictures', 'Pictures', 'Time to make one picture on home PCs.', c_pics, ('/local-ai-index/hardware#pictures', 'Hardware'), 'image'),
-    ('home-pcs', 'Home PCs', 'What computers people own, month by month.', c_steam + fits_card + c_selfh, ('/local-ai-index/hardware#home-pcs', 'Hardware'), 'monitor'),
-    ('long-chats', 'Long chats', 'Can a small AI hold a long conversation?', c_long, ('/local-ai-index/long-chats', 'The evaluation'), 'chat'),
-    ('data', 'Use the data', None, USE_DATA, ('/local-ai-index/methods', 'Methodology'), 'table'),
-]
-
 HW_SECS = [
     ('highlights', 'Highlights', None, HL_TEXT(TOP3), None, 'star'),
     ('gpus', 'Speed by graphics card', f'The same test on {N_GPU} graphics cards and chips.', c_gpu + c_common + c_reports, None, 'chip'),
@@ -1210,17 +1049,17 @@ HW_SECS = [
     ('home-pcs', 'Home PCs', 'What computers people own.', c_steam + c_selfh, None, 'monitor'),
 ]
 
-MODELS_TOP = [('Smartest that fits a PC', '<strong>Qwen4 35B-A3B: 24.7</strong>on Intelligence Index v5.0.1, released 4 December.'),
-              ('Best PC-size family for Spanish chat', '<strong>Gemma 4</strong>Its 31B model ranks #82 on the Arena Spanish board.'),
-              ('Writes the least', '<strong>Gemma 4 31B: 39M tokens</strong>for a full test run, against 98M for Qwen3.5-27B.')]
+_h8 = fit(8)
+MODELS_TOP = [('Smartest that fits a 24 GB card', f'<strong>{HOME[0]["n"]}: {pct(HOME[0])} right</strong>{HOME[1]["n"]} follows with {pct(HOME[1])} and {HOME[2]["n"]} with {pct(HOME[2])}.'),
+              ('Smartest that fits an 8 GB card', f'<strong>{_h8[0]["n"]}: {pct(_h8[0])} right</strong>{_h8[1]["n"]} follows with {pct(_h8[1])} and {_h8[2]["n"]} with {pct(_h8[2])}.'),
+              ('Best PC-size family for Spanish chat', '<strong>Gemma 4</strong>Its 31B model ranks #82 on the Arena Spanish board.')]
 MODELS_SECS = [
     ('highlights', 'Highlights', None, HL_TEXT(MODELS_TOP), None, 'star'),
-    ('intelligence', 'Intelligence', 'Use Models at the top to choose which ones the charts show.', c_intel + c_aao, None, 'spark'),
+    ('intelligence', 'Scores', 'Use Models at the top to choose which ones the charts show.', c_intel + c_all, None, 'spark'),
     ('jobs', 'Real jobs', 'Nine practical tasks, scored by hidden automatic checks.', c_kingy, None, 'check'),
     ('people', 'Human preference', 'Which answers people prefer to read.', c_arena, None, 'people'),
     ('popularity', 'What people use', 'Downloads on Ollama and Hugging Face.', c_ollama + c_hf, None, 'download'),
     ('length', 'Answer length', 'A model that writes less finishes sooner.', c_writes, None, 'ruler'),
-    ('sizes', 'Sizes and licences', None, models_card, None, 'book'),
     ('picture-models', 'Picture models', None, img_card, None, 'image'),
 ]
 
@@ -1233,46 +1072,68 @@ LONG_SECS = [
     ('chats', 'What the chats were', 'The kind of conversations people really have.', '<div class="prose"><p>Planning a trip and changing the budget halfway; maths revision in Spanish; 12 rounds of edits to an essay; fixing code over 11 turns; biology revision in Catalan; and one chat that mixes several jobs. Every answer was read in full, and each mistake marked as the app’s fault (it gave the AI the wrong things) or the AI’s.</p><p>The fixes were in the app, not the AI: bringing back the parts of earlier notes that matter for each new question, the first answer when someone points back, and facts the app can check itself.</p></div>', None, 'chat'),
 ]
 
-METHODS_NAV = [('pcs', 'The PCs'), ('ours', 'Our numbers'), ('outside', 'Outside numbers'), ('limits', 'Limits'), ('reuse', 'Download and reuse'), ('changelog', 'Changelog'), ('next', 'Coming next')]
+_who = sorted((h for h in IM['hosts'] if h[0] != 'GreenCube'), key=lambda h: -h[1])
+_us = next(h for h in IM['hosts'] if h[0] == 'GreenCube')[1]
+METHODS_NAV = [('what', 'What is in it'), ('score', 'The score'), ('speeds', 'The speeds'), ('pcs', 'Our own PCs'), ('outside', 'Other numbers'), ('limits', 'Limits'), ('reuse', 'Download and reuse'), ('changelog', 'Changelog'), ('next', 'Coming next')]
 METHODS_BODY = f'''<div class="prose" style="margin-top:36px">
-  <h3 id="pcs">The PCs</h3>
-  <p>{N_PCS} computers people own and use every day, from an 8 GB laptop with no graphics card to desktops with an RTX 2080 Ti. Not lab machines: drivers, background apps and settings are whatever their owners have. Each PC’s graphics card, memory and processor are in the CSV.</p>
-  <h3 id="ours">Our numbers</h3>
+  <h3 id="what">What is in it</h3>
+  <p>{len(IDX['mod'])} open-source AI models and {len(IDX['dev'])} computers: graphics cards, laptops, Macs, mini PCs, bigger machines and phones. {len(RANKED)} of the models have a score and a rank. The speeds come from {IM['tests']:,} tests.</p>
+  <h3 id="score">The score</h3>
+  <ul>
+    <li><strong>What it is</strong>: the share of questions a model gets right, averaged over six public tests, one per skill: {BASKET}. Each one counts the same. Nobody votes.</li>
+    <li><strong>Missing tests</strong>: no model has taken all six. Where one is missing, we work it out from the other tests that model has taken. To check that, we hid the results we did have for {IM['nhid']} models and worked them out again: half came within {IM['hid50']:.0f} points and 8 in 10 within {IM['hid80']:.0f}.</li>
+    <li><strong>Who gets a rank</strong>: a model is ranked when at least two tests were run by somebody other than its maker. Coding and following instructions are mostly the makers’ own numbers, because few others run those tests.</li>
+    <li><strong>Too close to call</strong>: a gap of {IM['serr']} points or less.</li>
+  </ul>
+  <h3 id="speeds">The speeds</h3>
+  <ul>
+    <li><strong>Who ran them</strong>: {len(_who)} people and projects who publish their results, the largest being {_who[0][0]} ({_who[0][1]:,} tests) and the {_who[1][0]} ({_who[1][1]:,}). {_us} results are ours. <a href="/local-ai-index#how">See the list</a>, or open any model on the main page to see its sources.</li>
+    <li><strong>What we compare</strong>: the 4-bit version of each model, without guessing ahead. The section on big machines is the exception.</li>
+    <li><strong>What we leave out</strong>: {IM['bad']} results faster than the computer’s memory can deliver, {IM['aside']} from an app that clearly wasn’t using the graphics card properly, {IM['swap']} where the model ran from the disk, and {IM['odd']} about three times away from everything else we know about that model and computer.</li>
+    <li><strong>Worked out, not tested</strong>: when nobody has timed a pair, we use that model on other computers and that computer with other models, and the page says so. Hiding real results to check gave half within {IM['e50']}% and 8 in 10 within {IM['e80']}%. It is rougher when a model is too big for the card: half within {IM['s50']}%.</li>
+  </ul>
+  <h3 id="pcs">Our own PCs</h3>
+  <p>{N_PCS} computers people own and use every day, from an 8 GB laptop with no graphics card to desktops with an RTX 2080 Ti. Not lab machines: drivers, background apps and settings are whatever their owners have.</p>
   <ul>
     <li><strong>Answer speed</strong>: how fast the answer appears, in tokens per second. <strong>Reading speed</strong>: how fast the AI takes in your message before it starts answering.</li>
-    <li><strong>Real chats</strong>: speeds from the app’s log during normal use, answers of 100 tokens or more, 10th to 90th percentile, so one odd answer doesn’t move the range.</li>
-    <li><strong>The app’s speed test</strong> and a <strong>fixed benchmark prompt</strong>: one repeatable test, used to compare the processor and the graphics card on the same PC.</li>
-    <li>All runs used GreenCube’s engine, from the open llama.cpp family. Model, app version and date are on every row.</li>
+    <li><strong>Real chats</strong>: speeds from GreenCube’s log during normal use, answers of 100 tokens or more, 10th to 90th percentile, so one odd answer doesn’t move the range.</li>
+    <li><strong>GreenCube’s speed test</strong> and a <strong>fixed benchmark prompt</strong>: one repeatable test, used to compare the processor and the graphics card on the same PC.</li>
+    <li>All of these runs used GreenCube’s engine, from the open llama.cpp family. Model, version and date are on every row of the file.</li>
   </ul>
-  <h3 id="outside">Outside numbers</h3>
-  <p>Each outside number is shown with its source, version and the date we read it, and never mixed across versions:</p>
+  <h3 id="outside">Other numbers</h3>
+  <p>Each one is shown with its source and the date we read it:</p>
   <ul>
-    <li><strong>Speed by chip</strong>: the llama.cpp community scoreboards on GitHub ({BOARD_LINKS}), <a href="https://getrigbase.com" rel="noopener">RigBase</a> (CC BY 4.0) and the <a href="https://www.localscore.ai" rel="noopener">LocalScore</a> leaderboard.</li>
+    <li><strong>Every graphics card on one test</strong>: the llama.cpp community scoreboards on GitHub ({BOARD_LINKS}), <a href="https://getrigbase.com" rel="noopener">RigBase</a> (CC BY 4.0) and the <a href="https://www.localscore.ai" rel="noopener">LocalScore</a> leaderboard.</li>
     <li><strong>Owner reports</strong>: posts on X with a measured number and the hardware, each read in the original on {REP["checked"]}.</li>
-    <li><strong>Intelligence and jobs</strong>: <a href="https://artificialanalysis.ai/models/open-source" rel="noopener">Artificial Analysis</a>, <a href="https://arena.ai/leaderboard/text/spanish" rel="noopener">Arena</a> and the <a href="https://kingy.ai/local-ai-scoreboard/" rel="noopener">Kingy Local AI Scoreboard</a> (CC BY 4.0).</li>
+    <li><strong>Real jobs</strong>: the <a href="https://kingy.ai/local-ai-scoreboard/" rel="noopener">Kingy Local AI Scoreboard</a> (CC BY 4.0).</li>
+    <li><strong>Answers people prefer</strong>: <a href="https://arena.ai/leaderboard/text/spanish" rel="noopener">Arena</a>. These votes are not in the score.</li>
+    <li><strong>Answer length and picture models</strong>: <a href="https://artificialanalysis.ai/models/open-source" rel="noopener">Artificial Analysis</a>. Not in the score either.</li>
     <li><strong>What people use</strong>: the Ollama library and the Hugging Face model hub.</li>
     <li><strong>Energy</strong>: the <a href="https://arxiv.org/abs/2608.00008" rel="noopener">FH Aachen study</a> (CC BY 4.0) and XDA Developers’ wall measurements; cost per million tokens is calculated at {KWH}¢ per kWh.</li>
     <li><strong>Home PCs</strong>: Steam’s survey month by month, past months from Wayback Machine copies, and the selfh.st 2026 survey.</li>
   </ul>
   <h3 id="limits">Limits</h3>
-  <p>One PC per graphics card, so a different PC with the same card can land higher or lower. Our measurements span September to December 2026 and several app versions. Ranges, not averages.</p>
+  <p>The speeds come from different people with different versions and settings, so we show the slowest and fastest result next to the middle one, and a small gap means nothing. Our own measurements are one PC per graphics card, from September to December 2026 and several GreenCube versions, so a different PC with the same card can land higher or lower.</p>
   <h3 id="reuse">Download and reuse</h3>
-  <p>Free to quote, chart and republish under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>: just link to this page.</p>
-  <div class="ud-row"><a class="btn-dark" href="/local-ai-index/data/{CSV_NAME}" download>Download the CSV ({N_ROWS} rows)</a><button class="btn-line" type="button" id="cite-copy">Copy the citation</button></div>
+  <p>Our own measurements are free to quote, chart and republish under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, and the whole Index is free to quote. Either way, link to <a href="/local-ai-index">the Index</a>.</p>
+  <div class="ud-row"><a class="btn-dark" href="/local-ai-index/data/{CSV_ALL}" download>Download every model and computer</a><a class="btn-line" href="/local-ai-index/data/{CSV_NAME}" download>Only our own measurements ({N_ROWS} rows)</a></div>
   <div class="ix-cite" id="cite-text">{esc(CITE)}</div>
+  <div class="ud-row"><button class="btn-line" type="button" id="cite-copy">Copy the citation</button></div>
   <h3 id="changelog">Changelog</h3>
-  <p><strong>8 December 2026</strong>: first edition. Speed on {N_PCS} PCs, {N_GPU} chips from the community boards, RigBase and LocalScore, owner reports, model intelligence, nine practical jobs, energy, {len(SH_KEYS)} months of Steam data, long chats.</p>
+  <p><strong>{UPDATED_HUMAN}</strong>: these pages now use the Index’s own score, the same one as the main page. Before, they showed the Artificial Analysis Intelligence Index.</p>
+  <p><strong>13 December 2026</strong>: new main page. Choose a computer and see every model it can run. {len(IDX['mod'])} models, {len(IDX['dev'])} computers, {IM['tests']:,} speed tests and our own score.</p>
+  <p><strong>8 December 2026</strong>: first edition. Speed on {N_PCS} PCs, {N_GPU} chips from the community boards, RigBase and LocalScore, owner reports, nine practical jobs, energy, {len(SH_KEYS)} months of Steam data, long chats.</p>
   <h3 id="next">Coming next</h3>
-  <p>The graphics cards people own most that have no public result yet (RTX 4060, RTX 3050, RTX 5060, GTX 1650), more laptops without a graphics card, an independent long-chat test set, and real everyday tasks: how many steps a person needs to get a finished result.</p>
+  <p>More laptops without a graphics card, an independent long-chat test set, and real everyday tasks: how many steps a person needs to get a finished result.</p>
 </div>'''
 
 DATASET = {
     '@context': 'https://schema.org', '@type': 'Dataset',
-    'name': f'GreenCube Local AI Index, {EDITION} edition',
+    'name': f'GreenCube home PC speed measurements, {EDITION}',
     'description': f'How fast local AI models run on {N_PCS} real home PCs (graphics cards from a 4 GB GTX 1650 to an 11 GB RTX 2080 Ti, and laptops with no graphics card): answer speed in tokens per second, reading speed and picture times, each with hardware, model, app version, method and date.',
-    'url': URL, 'creator': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'},
+    'url': f'{URL}/methods', 'creator': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'},
     'publisher': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'},
-    'datePublished': EDITION_DATE, 'dateModified': EDITION_DATE, 'temporalCoverage': f'{DATES[0]}/{DATES[-1]}',
+    'datePublished': EDITION_DATE, 'dateModified': UPDATED, 'temporalCoverage': f'{DATES[0]}/{DATES[-1]}',
     'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True,
     'keywords': ['local AI', 'local AI assistant', 'LLM speed', 'tokens per second', 'GPU', 'laptop', 'VRAM'],
     'variableMeasured': ['answer speed (tokens per second)', 'prompt reading speed (tokens per second)', 'time per picture (seconds)'],
@@ -1568,7 +1429,7 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 14px
 .prose p, .prose li { font-size: 15.5px; color: var(--ink-soft); line-height: 1.7; }
 .prose p + p { margin-top: 10px; }
 .prose ul { list-style: disc; margin: 6px 0 0 20px; }
-.prose a { color: var(--ink); border-bottom: 1px solid var(--line); }
+.prose a:not([class]) { color: var(--ink); border-bottom: 1px solid var(--line); }
 .prose strong { color: var(--ink); font-weight: 600; }
 @media (max-width: 640px) { .prose { padding: 22px 18px; } }
 .ud { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -1660,7 +1521,7 @@ PICK_JS = r'''<script>
   if (!mp) return;
   const btn = mp.querySelector('.mp-btn'), panel = mp.querySelector('.mp-panel'), q = mp.querySelector('.mp-q'), n = mp.querySelector('.mp-n');
   const boxes = [...mp.querySelectorAll('.mp-list input')];
-  const KEY = 'gc-local-ai-index-models-v1';
+  const KEY = 'gc-local-ai-index-models-v2';
   try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(saved)) boxes.forEach((b) => (b.checked = saved.includes(b.value))); } catch (e) {}
   const apply = (save) => {
     const sel = new Set(boxes.filter((b) => b.checked).map((b) => b.value));
@@ -1696,7 +1557,7 @@ tail_scripts = '\n'.join(re.findall(r'<script>\s*//\s*Brave.*?</script>', _home,
 
 
 def shell(path, title, desc, hero, content, nav, ld=None, active='', with_picker=False):
-    url = URL + (f'/{path}' if path else '')
+    url = f'{URL}/{path}'
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -1713,7 +1574,7 @@ def shell(path, title, desc, hero, content, nav, ld=None, active='', with_picker
   <meta property="og:image" content="https://greencube.app/og.jpg?v=2" />
   <meta property="og:site_name" content="GreenCube" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="{url}" />{'<link rel="alternate" type="text/markdown" href="/local-ai-index.md" />' if not path else ''}
+  <link rel="canonical" href="{url}" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -1722,6 +1583,7 @@ def shell(path, title, desc, hero, content, nav, ld=None, active='', with_picker
   <link rel="stylesheet" href="/fonts/fonts.css" />
   {lds}
   <style>{UI_CSS}</style>
+  <link rel="stylesheet" href="/mobile.css" />
 </head>
 <body>
 <header id="header">
@@ -1760,29 +1622,24 @@ def shell(path, title, desc, hero, content, nav, ld=None, active='', with_picker
 '''
 
 
-_hub, _hub_nav = sections(HUB_SECS)
 _hw, _hw_nav = sections(HW_SECS)
 _md, _md_nav = sections(MODELS_SECS)
 _lc, _lc_nav = sections(LONG_SECS)
 PAGES = [
-    ('', f'GreenCube Local AI Index ({EDITION})', f'Independent numbers on local AI: speed on {N_GPU} graphics cards and {N_PCS} real home PCs, intelligence of the open models that fit them, what PCs people own and long chats. Free CSV.',
-     hero_main(), _hub, _hub_nav, [DATASET, FAQ_LD], '', True),
     ('hardware', 'Local AI speed on graphics cards and laptops | Local AI Index', f'Answer speed on {N_GPU} graphics cards and chips and on {N_PCS} real home PCs, from laptops with no graphics card to gaming PCs, plus energy, pictures and what PCs people own.',
      hero_sub('Local AI on home hardware', f'Answer speed on {N_GPU} graphics cards and chips and on {N_PCS} real home PCs, energy and picture times, what fits in memory, and what PCs people own.'), _hw, _hw_nav, None, 'hardware', False),
-    ('models', 'How smart are open-source models that fit a PC? | Local AI Index', 'Intelligence Index, real-job scores and Spanish human-preference ranks for open models that fit a home PC, with downloads, memory, licences and sources.',
-     hero_sub('Open models that fit a home PC', 'How smart they are on the public scoreboards, how they do on real jobs, how much they write, how much memory they need, and the picture models.'), _md, _md_nav, None, 'models', True),
+    ('models', 'Open-source AI models ranked by score and memory', f'{len(RANKED)} open-source AI models ranked by the questions they get right, with the memory each one needs, its licence, its maker and how it does on real jobs.',
+     hero_sub('Every open model, ranked', f'{len(RANKED)} models by the share of questions they get right, the memory they need, and how they do on real jobs. Plus what people use, and the picture models.'), _md, _md_nav, None, 'models', True),
     ('long-chats', 'Can a small local AI hold a long conversation? | Local AI Index', 'What happens to long chats on a laptop with a small AI working memory, and what fixed most of the mistakes.',
      hero_sub('Can a small AI hold a long conversation?', 'Six long chats, 81 messages, on a 16 GB laptop with no graphics card and a 4,096-token working memory.'), _lc, _lc_nav, None, 'long-chats', False),
     ('methods', 'Methodology and data | Local AI Index', 'How the GreenCube Local AI Index is measured, its limits, and the full data as a CSV free to reuse.',
-     hero_sub('Methodology and data', 'Real home PCs, real chats, ranges instead of single best runs. Outside numbers are always linked to their source, version and date.'), METHODS_BODY, METHODS_NAV, [DATASET], 'methods', False),
+     hero_sub('Methodology and data', 'How the score works, who ran the speed tests, what we leave out, and where every other number comes from.'), METHODS_BODY, METHODS_NAV, [DATASET], 'methods', False),
 ]
 import shutil
 for old in ('speed', 'hardware', 'models', 'long-chats', 'methods'):
     shutil.rmtree(os.path.join(OUT, old), ignore_errors=True)
 for path, title, desc, hero, content, nav, ld, active, wp in PAGES:
-    if not path:
-        continue  # index_home.py builds the main page
     d = os.path.join(OUT, path)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(shell(path, title, desc, hero, content, nav, ld, active, wp))
-print(f'wrote {len(PAGES) - 1} pages in local-ai-index/ and data/{CSV_NAME} ({N_ROWS} rows), {len(PICK)} models in the picker')
+print(f'wrote {len(PAGES)} pages in local-ai-index/ and data/{CSV_NAME} ({N_ROWS} rows), {len(PICK)} models in the picker')
