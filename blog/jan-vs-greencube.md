@@ -1,83 +1,105 @@
-# Jan vs GreenCube: Open-Source Chat App or Local AI Assistant? (2026)
+# Jan AI vs GreenCube: Which Local AI App Should You Use? (2026)
 
-> Jan is a free, open-source app for chatting with local and cloud AI models. GreenCube is a local AI assistant for Windows that picks the model and does the work. What each does and which one fits you.
+> Jan is a free, open-source app for chatting with AI on your computer. GreenCube is an AI assistant for Windows that chooses the AI and makes slides and documents. What each one does, so you can choose.
 
 Canonical: https://blog.greencube.app/blog/jan-vs-greencube  
-Published: 2026-12-08  
+Published: 2026-12-08 · Updated: 2026-12-14  
 Author: Hector Gras
 
-- Jan is a free, open-source desktop app for chatting with AI models on your computer, and with cloud AIs if you connect them.
-- [GreenCube](https://greencube.app/) is a local AI assistant for Windows. It picks a model that fits your PC, then chats, makes slides, flashcards and documents, and helps with your email and files.
-- [GreenCube](https://greencube.app/) is for getting things done: finished slides, documents and replies, with nothing to set up.
+Checked against Jan's own docs, December 2026
 
-Jan's facts come from its own website, docs, privacy page and GitHub, checked on 6 December 2026.
+Jan is a free, open-source app for chatting with AI on your computer. It works on Windows, Mac and Linux, and you can add cloud models like ChatGPT and Claude. GreenCube is an AI assistant for Windows. It costs €19.99 once, chooses the AI for you, and makes slides, documents and email replies on your own PC.
 
-## What each one is
+Both can run the same AI models on your computer. The difference is what you get back: with Jan it's mostly an answer in the chat, and with GreenCube it can be a finished file.
 
-**Jan** is an open-source chat app. You download a model inside the app and chat with it offline, attach PDFs and Office files, and, if you want, connect cloud AIs like OpenAI's or Anthropic's in the same window. It also runs a local OpenAI-compatible server for developers. It's free under the Apache 2.0 licence, and its newest release on GitHub was on 28 October 2026 when we checked.
+## Pick GreenCube if
 
-**[GreenCube](https://greencube.app/)** is a local AI assistant. One installer, and it picks a model that fits your graphics card and memory. Then you ask for what you need: an answer, slides from your notes, a quiz, a reply to an email. The AI runs on your PC and your chats are saved there.
+- you're on Windows and don't want to choose AI models
+- you want slides, Word documents, flashcards and quizzes made on your own PC
+- you want help with email from Gmail, iCloud, Yahoo or others
+- you want help finding files and tidying folders
 
-## Jan vs GreenCube, side by side
+[Get GreenCube, €19.99 once](https://greencube.app/buy)[Click around it first](https://blog.greencube.app/blog/jan-vs-greencube#try)
 
-|  | Jan | GreenCube |
+## Pick Jan if
+
+- you want it free and open source
+- you're on a Mac with an Apple chip, or on Linux
+- you want local and cloud AI models in one app
+- you want to connect your own tools, or build on its local server
+
+[Go to jan.ai](https://jan.ai)
+
+## What you get with each one
+
+Jan gives you a lot of freedom: you can read its code, swap models, and add a cloud AI when a question needs one. GreenCube gives you fewer choices and more finished work.
+
+|  | GreenCube | Jan |
 | --- | --- | --- |
-| Price | Free | €19.99 once |
-| Open source | Yes, Apache 2.0 | No |
-| Runs on | Windows 10+, Mac with Apple chip (macOS 13.6+), Linux | Windows 10 and 11 |
-| Choosing a model | You choose and download one | Picked for your PC |
-| Cloud AIs in the same app | Yes, if you connect them | No; the AI runs on your PC |
-| For developers | Local OpenAI-compatible server | Not made for building on |
-| Your documents | PDF, Office files, code | PDFs, photos and notes |
-| Makes slides, documents, flashcards, quizzes | No, it writes text | Yes: editable PowerPoint and Word, flashcards, quizzes, pictures |
-| Your email | No | Reads your inbox on your PC (Gmail, iCloud, Yahoo and other IMAP mail) and drafts replies you send yourself |
-| Your files | No | Finds files by name and opens the folder |
-| Where chats are kept | On your computer (cloud chats go to that company) | On your computer |
+| Price | €19.99 (US$19.99) once, with a refund within 15 days | Free. Cloud models are paid to the company that runs them |
+| Computers | Windows 10 and 11 | Windows 10 and 11, Mac with an Apple chip, and Linux |
+| Choosing a model | It picks one that fits your PC | It starts you with a first model. After that you pick from its library, which shows what fits your computer |
+| Slides and documents | Yes, as PowerPoint and Word files you can edit, made on your PC | Not among the features it lists. [Cowork](https://jan.ai/docs/desktop/cowork), a preview in its nightly version for testers, creates files |
+| Flashcards and quizzes | Yes, ready to study with | Not among the features it lists |
+| Your email | Gmail, iCloud, Yahoo and other IMAP mail. It drafts replies on your PC and you press Send | Not built in. You can connect outside tools yourself, through MCP |
+| Your files | Finds files and tidies folders, with Undo | You add files to a chat or a project. Editing files in your folders is part of the Cowork preview |
+| Reading your PDFs | Yes, and photos | Yes, and Office files. Photos and audio with models that support them |
+| Searching the web | Optional online lookup | Yes, built in, with models that can use tools |
+| Cloud AI like ChatGPT | No, the AI runs on your PC | Yes, with your own API key |
+| Building your own apps | Not made for that | Yes: a local API that works like OpenAI's |
+| Open source | No | Yes, Apache 2.0 |
+| Without internet | Yes, once it's set up | Yes, once the model is downloaded |
+| Where your chats go | They stay on your PC | They stay on your computer, unless you use a cloud model |
+
+Jan's facts are for version 0.8.8 and come from the [Jan docs](https://jan.ai/docs/desktop), its pages on [Windows](https://jan.ai/docs/desktop/install/windows), [web search](https://jan.ai/docs/desktop/web-search) and [privacy](https://jan.ai/docs/desktop/privacy), and its [release notes](https://github.com/janhq/jan/releases), checked on 14 December 2026. We read what Jan says it does and haven't tested it ourselves.
 
 ## Which is faster?
 
-Both run engines from the open llama.cpp family, so on the same PC with the same model, your hardware decides most of the speed: above all, whether the model fits on a graphics card. We measure [GreenCube](https://greencube.app/) on 10 real PCs, from 8 GB laptops to gaming PCs, and we keep tuning it for each kind of PC. Every card is in [Can my PC run AI?](https://blog.greencube.app/blog/can-my-pc-run-ai#checker)
+We don't know yet, because we haven't timed Jan next to GreenCube. Both run AI models with llama.cpp, so we expect your PC and the model to matter more than the app. Both can also use a small helper that guesses the next words. Jan downloads it by itself for models like Gemma 4.
 
-## Open source and choice vs nothing to set up
+We have timed GreenCube, on a 16 GB laptop without a graphics card, with Gemma 4 E2B. We also compared it with [Ollama](https://blog.greencube.app/blog/ollama-vs-greencube) and [LM Studio](https://blog.greencube.app/blog/lm-studio-vs-greencube) on that laptop.
 
-Jan's strengths are freedom and openness. You can read its code, pick any model it supports, and switch to a cloud AI when a question needs more power, all in one window. For people who like control, that's the point.
+- **16 s**for GreenCube to summarise a two-page report
+- **45 s**for GreenCube to write a 300-word story, its slowest job
 
-[GreenCube](https://greencube.app/) goes the other way. Fewer choices, more finished results. It chooses the model, and it does part of the work in the app itself. For example, on a laptop with little memory it keeps long chats on track by bringing back only the parts of your notes that matter for each new question. The details are in our [lab notes on long conversations](https://blog.greencube.app/blog/local-ai-long-conversations).
+## Which gives better answers?
 
-## Which should you pick?
+With the same AI model on your computer, expect about the same from both. We checked that with Ollama: out of 68 exam questions, it got 40 right and GreenCube got 39 with the same models. We haven't given Jan that exam.
 
-### Pick Jan if
+Jan has one advantage here. If you connect a big cloud model, its answers will be better than those of any model that fits on a normal PC, but your messages leave your computer. Our [Local AI Index](https://greencube.app/local-ai-index) shows which models your PC can run and how smart each one is.
 
-- you want free and open source;
-- you're on a Mac with an Apple chip, or on Linux;
-- you want local and cloud AIs in one app, or a local server to build on.
+## Which one fits a small PC?
 
-### Pick GreenCube if
+Both start at 8 GB of memory. GreenCube works on a Windows PC with 8 GB and no graphics card. It's slow there: 5 to 7 tokens a second on our 8 GB laptop, which is about as fast as you read. Jan [asks for](https://jan.ai/docs/desktop/install/windows) 8 GB on Windows and recommends 16 GB.
 
-- you're on Windows and want nothing to set up;
-- you want finished things: slides, documents, flashcards, quizzes, pictures;
-- you want help with your email and files, kept on your PC.
+## An AI that's yours
 
-More options: [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube), [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube) and [offline AI apps compared](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+GreenCube picks the AI that fits your PC and sets itself up. You pay €19.99 once, and you can get a refund within 15 days.
+
+[Get GreenCube](https://greencube.app/buy)[Will it run on my PC?](https://greencube.app/what-you-get)
 
 ## FAQ
 
-### Is Jan better than GreenCube?
+### Is GreenCube better than Jan?
 
-If you want free and open source, on Windows, Mac or Linux, or one app for both local and cloud models, yes. GreenCube is for people on Windows who want a local AI assistant with nothing to set up, that also makes slides, quizzes and documents and helps with email and files.
+It depends on what you want. GreenCube is the better fit if you use Windows and want slides, documents, flashcards or help with email, all made on your own PC. Jan is the better fit if you want something free and open source, use a Mac or Linux, or want local and cloud AI models in one app.
 
-### Is Jan free and open source?
+### Is Jan AI free and open source?
 
-Yes. Jan is free and open source under the Apache 2.0 licence, for Windows 10 and newer, Macs with an Apple chip (macOS 13.6+) and Linux.
+Yes. Jan is free, and its code is open under the Apache 2.0 licence. If you connect a cloud model like ChatGPT or Claude, you pay that company for what you use.
 
-### Can Jan use ChatGPT or Claude?
+### Is Jan AI private?
 
-Yes, you can connect cloud AIs like OpenAI's and Anthropic's to Jan. Those messages then go to that company. GreenCube runs its AI on your PC; its optional online lookup searches the web but does not send your chats to a cloud AI.
+With a model on your own computer, yes: Jan says your chats stay there. If you connect a cloud model, your messages go to that company. Jan can also search the web while you chat, which is on by default for models that support it, and you can switch it off.
+
+### Can Jan make PowerPoint slides or Word documents?
+
+Jan doesn't list that among its features. Its docs describe Cowork, a preview that works through a task and creates files, but in December 2026 it's only in Jan's nightly version for testers. GreenCube makes PowerPoint and Word files you can edit.
 
 ### Which is faster, Jan or GreenCube?
 
-Both use engines from the open llama.cpp family, so on the same PC with the same model your hardware decides most of the speed, above all whether you have a graphics card. GreenCube's measured speeds on real PCs are in our Can my PC run AI? guide.
+We haven't timed them side by side yet. Both run AI models with llama.cpp, so we expect your PC and the model to matter more than the app.
 
 ### Do Jan and GreenCube work offline?
 
-Yes, both chat with no internet once a local model is downloaded. In Jan, cloud models need internet; in GreenCube, online lookup and email are optional.
+Yes, both work with no internet once the model is downloaded. In Jan, cloud models and web search need internet. In GreenCube, online lookup and email are optional and only go online when you use them.
