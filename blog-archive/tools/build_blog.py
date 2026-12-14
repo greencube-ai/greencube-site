@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'i18n'))
 import facts
 import pc_pages
 import to_md
+import versus
 from i18n import LANGS as SITE_LANGS, NAMES  # the main site's languages: (menu label, html lang, ...), and their own names
 WD = pc_pages.WD  # words/<lang>.json: every word the blog shows, one file per language
 BLOG_LANGS = [l for l in SITE_LANGS if l in WD]  # a language is on the blog once its words file exists
@@ -416,7 +417,7 @@ def bridge_top(lang, slug, body):
 
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(f'{OUT}/images')
-shutil.copy(os.path.join(os.path.dirname(__file__), 'blog.css'), f'{OUT}/blog.css')
+for css in ('blog.css', 'versus.css'): shutil.copy(os.path.join(os.path.dirname(__file__), css), f'{OUT}/{css}')
 if os.path.isdir(os.path.join(SRC, 'covers')): shutil.copytree(os.path.join(SRC, 'covers'), f'{OUT}/covers')
 if os.path.isdir(os.path.join(SRC, 'author')): shutil.copytree(os.path.join(SRC, 'author'), f'{OUT}/author')
 
@@ -545,9 +546,10 @@ def lang_menu(lang, alts):
     return (f'<details class="lang-pick"><summary class="lang" aria-label="Language">{SITE_LANGS[lang][0]}</summary>'
             f'<div class="lang-list">{items}</div></details>')
 
-def page(title, desc, url, og_image, ld, content, og_type='article', lang='en', alts=(), md=False):
+def page(title, desc, url, og_image, ld, content, og_type='article', lang='en', alts=(), md=False, vs=False):
     top, bottom = SHELLS[lang]
     top = top.replace('<!-- LANGS -->', lang_menu(lang, alts))
+    if vs: top = top.replace('/blog/blog.css" />', '/blog/blog.css" />\n  <link rel="stylesheet" href="/blog/versus.css" />').replace('content="#F5F1E8"', 'content="#CFE4EF"')
     links = ''.join(f'\n  <link rel="alternate" hreflang="{l}" href="{u}" />' for l, u in alts)
     if md: links += f'\n  <link rel="alternate" type="text/markdown" href="{url}.md" />'  # the same page as plain text, for AI agents
     top = (top.replace('<link rel="canonical" href="{{URL}}" />', '<link rel="canonical" href="{{URL}}" />' + links)
@@ -695,8 +697,17 @@ for lang, slug, meta, body in own:
     if up:  # pipeline test (30 Nov): the clickable app right after the answer, where readers still are, instead of the strip
         body = body[:up.end()] + try_box(lang, key) + body[up.end():]
     proto = key in PROTO and has_try(lang, key)
-    if proto: body = link_gc(body, lang)
-    content = frame(lang, key, meta.get('h1') or title, byline, cover_img(lang, key),  # meta "h1": a short heading; the long title stays in <title>
+    vs = meta.get('layout') == 'versus'  # "GreenCube vs another app": its own full-width page (versus.py), same demo and links
+    if proto and not vs: body = link_gc(body, lang)
+    if vs:
+        rival = key.replace('-vs-greencube', '')
+        body = versus.fill(body, rival.replace('-', ''), lang)
+        demo = re.search(r'<section class="post-try.*</section>', try_box(lang, key), re.S)
+        def app_page(app):  # that app's page in this language, if there is one
+            g = groups.get(f'{app}-vs-greencube', {}); return g[lang].replace(HOST, '') if lang in g else None
+        vs_by = f'{byline} &middot; {versus.T[lang]["by_app"]}'
+        content = versus.frame(lang, rival, meta['h1'], vs_by, body, faq, demo.group(0) if demo else '', TURTLE_SVG, send_pc(lang), app_page)
+    else: content = frame(lang, key, meta.get('h1') or title, byline, cover_img(lang, key),  # meta "h1": a short heading; the long title stays in <title>
                     bridge_mid(lang, key, body if (up or proto) else bridge_top(lang, key, body)) + faq_html,
                     ('' if up else try_box(lang, key))
                     + (bridge_box(lang, key)
@@ -706,7 +717,7 @@ for lang, slug, meta, body in own:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     framed.append((path, lang, slug))
     md = lang in MD_LANGS
-    open(path, 'w', encoding='utf-8').write(page(f'{title} | {W["kicker"]}', desc, url, (cover_of(lang, group_key(lang, slug, meta)) or (0, 'https://greencube.app/og.jpg?v=2'))[1], ld, content, lang=lang, alts=alts, md=md))
+    open(path, 'w', encoding='utf-8').write(page(f'{title} | {W["kicker"]}', desc, url, (cover_of(lang, group_key(lang, slug, meta)) or (0, 'https://greencube.app/og.jpg?v=2'))[1], ld, content, lang=lang, alts=alts, md=md, vs=vs))
     if md:  # a plain markdown copy at <address>.md (noindex via vercel.json, never in the sitemap)
         open(path[:-5] + '.md', 'w', encoding='utf-8', newline='\n').write(
             to_md.page(title, desc, url, body, published, meta.get('modified'), AUTHOR, faq))

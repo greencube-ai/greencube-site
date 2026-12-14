@@ -1,0 +1,63 @@
+"""The "GreenCube vs another app" pages: one layout in the site's colours, for posts whose meta says "layout": "versus".
+
+A post keeps its text in blog-archive/own/<slug>.html like any other. <!--/top--> ends the part shown on the sky.
+<!--vs:speed--> and <!--vs:numbers--> become the chart and the full table, written from blog-archive/data/app-tests.json,
+so every number on every page and in every language comes from the one test file. Styles: versus.css.
+"""
+import html, json, os, re
+
+D = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'app-tests.json'), encoding='utf-8'))
+NAME = {'greencube': 'GreenCube', 'ollama': 'Ollama', 'lmstudio': 'LM Studio'}
+OTHERS = ['chatgpt', 'claude', 'gemini', 'ollama', 'lm-studio', 'jan']  # the pages of this kind, in the order the links show
+LABEL = {'chatgpt': 'ChatGPT', 'claude': 'Claude', 'gemini': 'Gemini', 'ollama': 'Ollama', 'lm-studio': 'LM Studio', 'jan': 'Jan'}
+T = {'en': {
+    'jobs': {'long_text': 'Summarise a two-page report', 'code_edit': 'Edit a piece of code', 'rewrite': 'Rewrite a message politely', 'follow_up': 'Answer a follow-up question',
+             'chat_en': 'Answer a question', 'chat_es': 'Answer a question in Spanish', 'story': 'Write a 300-word story'},
+    'chart_h': 'Seconds until the answer was finished', 'chart_p': 'Shorter is faster. Choose the AI model both apps ran:', 'pick': 'AI model', 'all': 'All seven jobs', 's': 's', 'unit': 'seconds', 'words': 'words',
+    'job': 'Job', 'igpu': '{}, built-in graphics on', 'mem': 'Memory used', 'cap': 'Seconds and words written, the middle of five rounds. The faster of the first two is in bold.',
+    'also': 'GreenCube next to', 'questions': 'Questions', 'by_app': 'Published by GreenCube'}}
+
+def sec(x): return int(x + .5)
+
+def speed(rival, lang):
+    """Seven jobs, two bars each, one model at a time. The scale is the same for every model, so switching stays fair."""
+    w = T[lang]; M = D['models']; top = max(M[m]['apps'][a]['s'][j] for m in M for a in ('greencube', rival) for j in D['jobs'])
+    tabs = ''.join(f'<input type="radio" name="vsm" id="vsm{i}"{" checked" if not i else ""}/><label for="vsm{i}">{M[m]["name"]}</label>' for i, m in enumerate(M))
+    panes = ''
+    for i, m in enumerate(M):
+        A = M[m]['apps']; rows = ''
+        for j in D['jobs']:
+            g, r = A['greencube'], A[rival]; first = 'greencube' if g['s'][j] < r['s'][j] else rival
+            bars = ''.join(f'<span class="vs-bar {"g" if a == "greencube" else "r"}" title="{NAME[a]}: {x["s"][j]:g} {w["unit"]}, {x["w"][j]} {w["words"]}"><i style="width:{100 * x["s"][j] / top:.1f}%"></i>'
+                           f'<b{" class=win" if a == first else ""}><span class="sr">{NAME[a]} </span>{sec(x["s"][j])} {w["s"]}</b></span>' for a, x in (('greencube', g), (rival, r)))
+            rows += f'<li><span class="vs-job">{w["jobs"][j]}</span><span class="vs-bars">{bars}</span></li>'
+        panes += (f'<div class="vs-pane" id="vsp{i}"><ul>{rows}</ul><p class="vs-all"><span>{w["all"]}</span><span><i class="k g"></i>GreenCube <b>{sec(A["greencube"]["all"])} {w["s"]}</b></span>'
+                  f'<span><i class="k r"></i>{NAME[rival]} <b>{sec(A[rival]["all"])} {w["s"]}</b></span></p></div>')
+    return (f'<section class="vs-sheet" aria-labelledby="vs-chart"><h3 id="vs-chart">{w["chart_h"]}</h3><p>{w["chart_p"]}</p><div class="vs-tabs" role="radiogroup" aria-label="{w["pick"]}">{tabs}'
+            f'<span class="vs-key"><span><i class="k g"></i>GreenCube</span><span><i class="k r"></i>{NAME[rival]}</span></span>{panes}</div></section>')
+
+def numbers(rival, lang):
+    w = T[lang]; cols = ['greencube', rival] + ([rival + '-gpu'] if rival + '-gpu' in D['models']['e2b']['apps'] else [])
+    head = ''.join(f'<th scope="col">{NAME.get(a) or w["igpu"].format(NAME[a[:-4]])}</th>' for a in cols); body = ''
+    for m in D['models'].values():
+        A = m['apps']
+        def row(label, cell, best=None): return f'<tr><td>{label}</td>' + ''.join(f'<td>{"<b>" if a == best else ""}{cell(A[a])}{"</b>" if a == best else ""}</td>' for a in cols) + '</tr>'
+        def quick(f): return min(cols[:2], key=lambda a: f(A[a]))
+        body += f'<tr class="vs-m"><th colspan="{len(cols) + 1}" scope="colgroup">{m["name"]}</th></tr>'
+        for j in D['jobs']: body += row(w['jobs'][j], lambda x: f'{sec(x["s"][j])} {w["s"]}, {x["w"][j]} {w["words"]}', quick(lambda x: x['s'][j]))
+        body += row(w['all'], lambda x: f'{sec(x["all"])} {w["s"]}', quick(lambda x: x['all'])) + row(w['mem'], lambda x: f'{x["gb"]:.1f} GB')
+    return f'<p>{w["cap"]}</p><div class="tbl-wrap"><table><thead><tr><th scope="col">{w["job"]}</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+def fill(body, rival, lang):
+    return body.replace('<!--vs:speed-->', speed(rival, lang) if '<!--vs:speed-->' in body else '').replace('<!--vs:numbers-->', numbers(rival, lang) if '<!--vs:numbers-->' in body else '')
+
+def frame(lang, me, h1, byline, body, faq, demo, turtle, send, link):
+    """me = this page's other app ('ollama'); link(app) = the address of that app's page in this language, or None."""
+    w = T[lang]; top, rest = body.split('<!--/top-->'); rest, end = rest.split('<!--/body-->')
+    kick = re.search(r'<p class="kick">.*?</p>\s*', top, re.S); top = top.replace(kick[0], '', 1)
+    also = ''.join(f'<a href="{link(a)}">{LABEL[a]}</a>' for a in OTHERS if a != me and link(a))
+    qs = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq)
+    return (f'<div class="vs">\n<div class="vs-top"><div class="vs-w"><span class="vs-turtle" aria-hidden="true">{turtle}</span>{kick[0].strip()}<h1>{h1}</h1>\n{top.strip()}\n<p class="vs-by">{byline}</p></div></div>\n'
+            f'<div class="vs-w">{rest.strip()}</div>\n</div>\n{demo}\n<div class="vs"><div class="vs-w"><h2 id="questions">{w["questions"]}</h2><div class="faq">{qs}</div>\n'
+            f'<div class="vs-end"><span class="vs-turtle" aria-hidden="true">{turtle}</span>{end.strip()}{send}</div>\n'
+            f'<p class="vs-also"><span>{w["also"]}</span>{also}</p></div>\n</div>\n')
