@@ -509,7 +509,7 @@ def note(kinds):
     text = parts[0][0].upper() + parts[0][1:] + ('. Also, ' + parts[1].replace('today you', 'you') if len(parts) > 1 else '')
     return ('<aside class="update" role="note"><strong>Updated October 2026</strong>'
             '<p>Parts of this article describe an earlier version of GreenCube. ' + text + '. '
-            'It costs &euro;19.99 (US$19.99), paid once. '
+            'It costs &euro;19.99, paid once. '
             '<a href="https://greencube.app/what-you-get">Check what runs on your PC</a></p></aside>')
 
 def nice_date(iso):
@@ -933,7 +933,7 @@ CL_VIEW = ('<div class="cl-view" role="dialog" aria-modal="true" aria-label="Pic
            '<button type="button" class="cl-next" aria-label="Next picture">&rsaquo;</button></div>\n'
            '<script>' + open(os.path.join(os.path.dirname(__file__), 'changelog_view.js'), encoding='utf-8').read() + '</script>\n')
 CL_CTA = ('<div class="cta-box"><h3>A personal AI assistant that does things for you</h3><p>Every update reaches you inside the app: a message appears, '
-          'you click once, and it installs. GreenCube is &euro;19.99 (US$19.99), paid once.</p>'
+          'you click once, and it installs. GreenCube is &euro;19.99, paid once.</p>'
           '<a class="cta" href="https://greencube.app/buy">Get GreenCube <span aria-hidden="true">&rarr;</span></a></div>\n')
 CL_DOTS = ['#8EA674', '#FA9F75', '#8EABE1', '#E9C54A']  # the site's four pastels, one per update in turn
 cl_urls = []

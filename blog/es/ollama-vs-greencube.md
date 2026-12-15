@@ -103,7 +103,7 @@ Esta es la diferencia más grande. Ollama te da la IA. GreenCube te da la IA y a
 
 |  | GreenCube | Ollama |
 | --- | --- | --- |
-| Precio | 19,99 € (19,99 US$) una vez, con 15 días para pedir la devolución | Gratis en tu propio ordenador. Sus modelos en la nube se pagan aparte, por uso o desde 20 $ al mes |
+| Precio | 19,99 € una vez, con 15 días para pedir la devolución | Gratis en tu propio ordenador. Sus modelos en la nube se pagan aparte, por uso o desde 20 $ al mes |
 | Ordenadores | Windows 10 y 11 | Windows, Mac y Linux |
 | Elegir un modelo | Elige por ti uno que encaja en tu PC | Lo eliges tú de una biblioteca enorme |
 | Presentaciones, documentos, flashcards, tests | Sí, en archivos de PowerPoint y Word que puedes editar, y flashcards para estudiar | En su propia app no, que responde con texto |
@@ -139,7 +139,7 @@ Sí. Usar modelos en tu propio ordenador con Ollama es gratis, y es de código a
 
 ### ¿GreenCube es gratis?
 
-No. GreenCube cuesta 19,99 € (19,99 US$) una sola vez, sin suscripción y sin límite de mensajes. Tienes 15 días para pedir que te devolvamos el dinero.
+No. GreenCube cuesta 19,99 € una sola vez, sin suscripción y sin límite de mensajes. Tienes 15 días para pedir que te devolvamos el dinero.
 
 ### ¿Ollama y GreenCube funcionan sin internet?
 

@@ -23,7 +23,7 @@ Each row links to the company's own price page. Dollar prices can change with ea
 | **Claude** | Pro: $20 a month, or $17 a month paid yearly ($200). ([Anthropic](https://claude.com/pricing)) | No | Pro: **$180** |
 | **Gemini** (Google) | Google AI Plus: €4.99 a month. Google AI Pro: €21.99 a month (European price). ([Google](https://gemini.google/ie/subscriptions/?hl=en-GB)) | No | Pro: **€197.91**. Plus: €44.91 |
 | **Perplexity** | Pro: $20 a month, or $200 a year. ([Perplexity](https://www.perplexity.ai/hub/pricing)) | No | Pro: **$180** |
-| **[GreenCube](https://greencube.app/)** (on your PC) | €19.99 (US$19.99) once, with no limits on messages or files. ([GreenCube](https://greencube.app/buy)) | **Yes** | **€19.99** (and 0 every year after) |
+| **[GreenCube](https://greencube.app/)** (on your PC) | €19.99 once, with no limits on messages or files. ([GreenCube](https://greencube.app/buy)) | **Yes** | **€19.99** (and 0 every year after) |
 
 For a student, the gap adds up. The main paid plans cost about $180 over a 9-month school year, and the bill keeps coming for as long as you use them.
 

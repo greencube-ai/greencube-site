@@ -1,9 +1,9 @@
 # ¿Por qué GreenCube? Un asistente de IA local que hace cosas en tu PC
 
-> Qué es GreenCube, qué hace por ti en tu propio PC con Windows, cómo lo probamos y cómo se compara con ChatGPT y Ollama.
+> Qué es GreenCube, qué hace por ti en tu propio PC con Windows, cómo lo probamos y cómo se compara con ChatGPT, Claude, Gemini, Ollama, LM Studio y Jan.
 
 Canonical: https://blog.greencube.app/blog/es/por-que-greencube  
-Published: 2026-12-08  
+Published: 2026-12-08 · Updated: 2026-12-15  
 Author: Hector Gras
 
 - [GreenCube](https://greencube.app/es/) es un asistente de IA local: la IA funciona en tu propio PC con Windows, no en los servidores de una empresa.
@@ -34,6 +34,7 @@ Nunca paga, ni entra en tus cuentas, ni borra nada por ti. Y te avisa de los cor
 - Funciona en Windows 10 y 11.
 - Con tarjeta gráfica va más rápido, y también funciona en portátiles sin ella.
 - Para las noticias de hoy, activa el interruptor opcional Online.
+- Todavía no hace chats de voz: escribes y te responde por escrito.
 - Para las matemáticas o el código más difíciles, las IA grandes en la nube siguen siendo más potentes.
 
 ## Cómo lo probamos
@@ -44,13 +45,13 @@ Algo de lo que hemos medido:
 
 - **Velocidad en 10 PCs reales**, de portátiles de 8 GB a PCs gaming, en [¿Puedo usar IA en mi PC?](https://blog.greencube.app/blog/es/ia-en-mi-pc#checker)
 - **Conversaciones largas en un portátil pequeño:** en seis chats largos de prueba, los fallos de la app bajaron de unos 16 a unos 6 tras un día de arreglos ([lo que medimos](https://blog.greencube.app/blog/es/ia-local-conversaciones-largas)).
-- **Frente a otras apps:** comparado con [Ollama](https://blog.greencube.app/blog/es/ollama-vs-greencube), [LM Studio](https://blog.greencube.app/blog/es/lm-studio-vs-greencube), [Jan](https://blog.greencube.app/blog/es/jan-vs-greencube) y [ChatGPT](https://blog.greencube.app/blog/es/chatgpt-vs-greencube).
+- **Frente a otras apps:** comparado con [Ollama](https://blog.greencube.app/blog/es/ollama-vs-greencube), [LM Studio](https://blog.greencube.app/blog/es/lm-studio-vs-greencube) y [Jan](https://blog.greencube.app/blog/es/jan-vs-greencube), y con las IAs en la nube [ChatGPT](https://blog.greencube.app/blog/es/chatgpt-vs-greencube), [Claude](https://blog.greencube.app/blog/es/claude-vs-greencube) y [Gemini](https://blog.greencube.app/blog/es/gemini-vs-greencube).
 
 ## ¿GreenCube u otra cosa?
 
 | Si tú... | Elige |
 | --- | --- |
-| quieres las respuestas más potentes y siempre tienes conexión | ChatGPT, Claude o Gemini ([ChatGPT vs GreenCube](https://blog.greencube.app/blog/es/chatgpt-vs-greencube)) |
+| quieres las respuestas más potentes y siempre tienes conexión | ChatGPT, Claude o Gemini ([ChatGPT](https://blog.greencube.app/blog/es/chatgpt-vs-greencube), [Claude](https://blog.greencube.app/blog/es/claude-vs-greencube), [Gemini](https://blog.greencube.app/blog/es/gemini-vs-greencube) vs [GreenCube](https://greencube.app/es/)) |
 | quieres una app gratis y te gusta elegir modelos | LM Studio o Jan ([LM Studio vs GreenCube](https://blog.greencube.app/blog/es/lm-studio-vs-greencube), [Jan vs GreenCube](https://blog.greencube.app/blog/es/jan-vs-greencube)) |
 | eres desarrollador y quieres una API | Ollama ([Ollama vs GreenCube](https://blog.greencube.app/blog/es/ollama-vs-greencube)) |
 | usas Mac o Linux | Ollama, LM Studio o Jan |
@@ -58,7 +59,7 @@ Algo de lo que hemos medido:
 
 ## El precio
 
-19,99 € (19,99 US$), una vez. Sin suscripción, sin límite de mensajes, y todos los PCs reciben la misma app al mismo precio. Funciona en Windows 10 y 11. La demo de abajo lo enseña funcionando.
+19,99 €, una vez, con 15 días para pedir la devolución. Sin suscripción, sin límite de mensajes, y todos los PCs reciben la misma app al mismo precio. Funciona en Windows 10 y 11. La demo de abajo lo enseña funcionando.
 
 ## FAQ
 
@@ -72,7 +73,7 @@ Un asistente cuyo modelo de IA funciona en tu propio ordenador en vez de en los 
 
 ### ¿Cuánto cuesta GreenCube?
 
-19,99 € (19,99 US$) una sola vez, sin suscripción y sin límite de mensajes. Funciona en Windows 10 y 11.
+19,99 € una sola vez, sin suscripción y sin límite de mensajes, con 15 días para pedir la devolución. Funciona en Windows 10 y 11.
 
 ### ¿GreenCube es para mí?
 

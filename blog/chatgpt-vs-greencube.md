@@ -1,75 +1,110 @@
 # ChatGPT vs GreenCube: Cloud AI or a Local AI Assistant? (2026)
 
-> ChatGPT runs on OpenAI's servers; GreenCube is a local AI assistant that runs on your Windows PC. What each does better, what you give up, privacy, limits and price, from OpenAI's own pages.
+> ChatGPT runs on OpenAI's servers. GreenCube is a local AI assistant that runs on your Windows PC. Answers, privacy, ads, limits and price, with ChatGPT's facts from OpenAI's own pages.
 
 Canonical: https://blog.greencube.app/blog/chatgpt-vs-greencube  
-Published: 2026-08-30 · Updated: 2026-12-08  
+Published: 2026-08-30 · Updated: 2026-12-15  
 Author: Hector Gras
 
-- ChatGPT is a cloud AI: it runs on OpenAI's servers, so it needs internet, and its models are much stronger than anything that fits on a PC.
-- [GreenCube](https://greencube.app/) is a local AI assistant: the AI runs on your Windows PC, works with no internet, and keeps your chats and files on your computer.
-- [GreenCube](https://greencube.app/) gives you privacy you can check, works offline, has no caps on files or pictures, and you pay once.
-- ChatGPT is the pick when you're always online and need the biggest model.
+ChatGPT's facts checked on OpenAI's own pages, 15 December 2026
 
-ChatGPT's facts come from OpenAI's own help pages, checked between October and early December 2026. OpenAI changes its plans often.
+ChatGPT is a cloud AI. Every message goes to OpenAI's servers, where a very large model answers. It's free for everyday text, with ads on the free plan. GreenCube is an AI assistant for Windows. It costs €19.99 once, runs on your own PC with no internet, and makes slides, documents and email replies there.
 
-## Cloud AI vs local AI, in one minute
+ChatGPT gives stronger answers. GreenCube keeps your chats and files on your computer, and nobody counts what you do with it.
 
-When you type into **ChatGPT**, your message travels to OpenAI's data centres, a huge model answers, and the reply comes back. That's why it's so capable, and also why it needs internet, has plans and limits, and keeps your chats on OpenAI's servers.
+## Pick GreenCube if
 
-**[GreenCube](https://greencube.app/)** puts a smaller AI on your own PC. Nothing is sent to a server to get an answer, so it works on a plane or with the Wi-Fi off, and nobody counts your messages. The trade is size: the AI has to fit in your computer's memory, so it's weaker on the hardest problems, and its speed depends on your PC.
+- you want your chats and files to stay on your own PC
+- you often work without internet, or with bad Wi-Fi
+- you want slides, Word documents and flashcards from your own files, without upload limits or ads
+- you'd rather pay once than every month
 
-## ChatGPT vs GreenCube, side by side
+[Get GreenCube, €19.99 once](https://greencube.app/buy)[Click around it first](https://blog.greencube.app/blog/chatgpt-vs-greencube#try)
 
-|  | ChatGPT | GreenCube |
+## Pick ChatGPT if
+
+- you need the strongest answers for hard maths, code or rare facts
+- you're always online, and want it on your phone too
+- you want to talk to it out loud, with voice chats
+- free with ads is fine for you, or you're happy to pay monthly
+
+[Go to chatgpt.com](https://chatgpt.com)
+
+## What you get with each one
+
+ChatGPT gives you the biggest models and everything that comes with the cloud. GreenCube gives you a smaller AI that lives on your PC, so it works offline, shows no ads and has nothing to count.
+
+|  | GreenCube | ChatGPT |
 | --- | --- | --- |
-| Where the AI runs | OpenAI's servers | Your Windows PC |
-| Works with no internet | No | Yes, after setup |
-| Hardest maths, code and niche facts | Much stronger | Good for study, writing and everyday work |
-| Today's news | Yes, with search | Only with the optional Online switch |
-| Limits | Free: unlimited text since August 2026; 3 file uploads a day, images and voice capped | No caps on chats, files or pictures (making pictures needs 12 GB of memory) |
-| Ads | Being tested on Free and Go in some regions | None |
-| Trains on your chats | By default, unless you turn it off | No: your chats never reach us |
-| Where chats are kept | OpenAI's servers | Your PC |
-| Phone | Yes, apps for iPhone and Android | No, Windows only |
-| Agent tasks | On paid plans, in a cloud computer that can browse, book and buy | On your PC: reads your email, drafts replies, tidies files; never pays or signs in for you |
-| Price | Free, or Plus at $20 a month | €19.99 once |
+| Price | €19.99 once, with a refund within 15 days | Free for everyday text. Go €8, Plus €23 (US$20), Pro from €103, all a month |
+| Where the AI runs | On your Windows PC | On OpenAI's servers |
+| Without internet | Yes, once it's set up | No |
+| Hard maths, code and rare facts | Good for study, writing and everyday work. Weaker on the hardest questions | Much stronger: its models are far bigger than anything that fits on a PC |
+| Where your chats go | They stay on your PC | To OpenAI. On Free, Plus and Pro they may be used for training unless you switch it off |
+| Ads | None | On Free and Go, rolling out by region. Free can choose no ads, with lower limits |
+| Limits | None on chats, files or pictures. Speed depends on your PC | Free: unlimited everyday text, 3 file uploads a day, limited voice and deep research |
+| Slides, documents, flashcards | PowerPoint and Word files you can edit, flashcards and quizzes, made on your PC | It writes them in the chat, and can make files with its data analysis, which has its own limit on Free |
+| Making pictures | Yes, on PCs with 12 GB of memory or more, with no limit | Yes, limited on Free |
+| Today's news | Yes, with the optional online lookup | Yes, search is built in |
+| Doing steps on websites | No. It never pays or signs in for you | Yes, in a cloud browser on supported websites, on plans that include it |
+| Devices | Windows 10 and 11 | Web, Windows, Mac, iPhone and Android |
 
-## What ChatGPT does better
+ChatGPT's facts come from OpenAI's pages on the [free plan](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [Go](https://help.openai.com/en/articles/11989085-what-is-chatgpt-go), [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), [ads](https://help.openai.com/en/articles/20001047-ads-in-chatgpt), [training on your chats](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance), [file uploads](https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt), [tasks on websites](https://help.openai.com/en/articles/11752874-chatgpt-agent) and its [prices](https://chatgpt.com/pricing), checked on 15 December 2026. OpenAI changes its plans often.
 
-The biggest models are far stronger at hard maths, tricky code and obscure facts. ChatGPT knows today's news, works on your phone, and on paid plans it can run long tasks in a cloud computer that browses and books things for you. If you're always online and want the strongest answer, it's the better tool.
+## Which costs less?
 
-## What GreenCube does better
+For everyday text, ChatGPT's free plan costs nothing, but it shows ads and limits files, voice and pictures. Once you pay for ChatGPT, GreenCube costs less from the first month: Plus is €23 every month, and GreenCube is €19.99 once.
 
-- **Privacy you can check.** Turn off the Wi-Fi and it keeps answering. That's the proof that your chats aren't going anywhere.
-- **No counters.** Read PDFs, make flashcards and pictures as much as you like. Nobody pays for servers per message, so there's nothing to cap.
-- **Your email and files, on your PC.** It reads your inbox and drafts replies on your computer, and your PC talks to your email provider directly, like any mail app. Nothing is sent until you press Send.
-- **Finished files.** Editable PowerPoint and Word, flashcards, quizzes, pictures, made with no internet.
-- **Pay once.** €19.99, not a monthly plan.
+You pay for different things. ChatGPT rents you time on a very big model. GreenCube is yours, on your PC, and keeps working without internet.
 
-## Which should you pick?
+- **€19.99**once for GreenCube, with a refund within 15 days
+- **€276**a year for ChatGPT Plus, at €23 a month
 
-If you're always online, need the strongest model, or work on your phone, use ChatGPT. If you study or work from your own files, often have bad Wi-Fi, want your chats to stay yours, or are tired of subscriptions, a local AI assistant fits better. Plenty of people use both.
+## Which gives better answers?
 
-Other cloud AIs: [Claude vs GreenCube](https://blog.greencube.app/blog/claude-vs-greencube) and [Gemini vs GreenCube](https://blog.greencube.app/blog/gemini-vs-greencube). Comparing local apps instead? See [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube), [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube) and [Jan vs GreenCube](https://blog.greencube.app/blog/jan-vs-greencube). More on limits: [ChatGPT's free limits](https://blog.greencube.app/blog/chatgpt-free-limits).
+ChatGPT, on the hardest questions. Its models are far bigger than anything that fits in a PC's memory, so it's stronger at tricky maths, long code and rare facts. It also knows today's news.
+
+For everyday work, like summarising a report, rewriting an email or making flashcards from your notes, a model on your PC does the job. Our [Local AI Index](https://greencube.app/local-ai-index) shows which models your PC can run and how smart each one is.
+
+## Which is more private?
+
+With ChatGPT, every message goes to OpenAI and your chats are kept there. OpenAI [says](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) it may use what you send on Free, Plus and Pro to train its models, unless you switch off "Improve the model for everyone" under Settings, Data controls.
+
+GreenCube's AI runs on your PC, so there is nothing to switch off. You can check it yourself: turn off the Wi-Fi and it keeps answering. It also reads your email on your PC, from Gmail, iCloud, Yahoo and other IMAP mail, and nothing is sent until you press Send.
+
+## Which one fits your computer?
+
+ChatGPT runs on any computer or phone with internet, because the work happens on OpenAI's servers. GreenCube needs a Windows PC with at least 8 GB of memory. It's slow there: 5 to 7 tokens a second on our 8 GB laptop, which is about as fast as you read. On a 16 GB laptop without a graphics card, it summarised a two-page report in 16 seconds.
+
+Not sure about your PC? The [Local AI Index](https://greencube.app/local-ai-index) shows what it can run. Comparing GreenCube with other apps that run AI on your PC? See [Ollama](https://blog.greencube.app/blog/ollama-vs-greencube), [LM Studio](https://blog.greencube.app/blog/lm-studio-vs-greencube) and [Jan](https://blog.greencube.app/blog/jan-vs-greencube).
+
+## An AI that's yours
+
+GreenCube picks the AI that fits your PC and sets itself up. You pay €19.99 once, and you can get a refund within 15 days.
+
+[Get GreenCube](https://greencube.app/buy)[Will it run on my PC?](https://greencube.app/what-you-get)
 
 ## FAQ
 
 ### Is GreenCube better than ChatGPT?
 
-Not at the hardest questions: ChatGPT's models are far bigger than anything that fits on a PC. GreenCube is better when you need to work offline, want your chats and files to stay on your own computer, or would rather pay once than monthly.
+Not at the hardest questions: ChatGPT's models are far bigger than anything that fits on a PC. GreenCube is the better fit when you want your chats and files to stay on your own computer, work without internet, want no ads, or would rather pay once than every month.
 
 ### What is the difference between ChatGPT and GreenCube?
 
-ChatGPT is a cloud AI: every message goes to OpenAI's servers and it needs internet. GreenCube is a local AI assistant: the AI runs on your Windows PC, works with no internet, and keeps your chats on your computer.
+ChatGPT is a cloud AI: every message goes to OpenAI's servers, so it needs internet. GreenCube is a local AI assistant: the AI runs on your Windows PC, works with no internet, and keeps your chats on your computer.
 
 ### Does ChatGPT train on my chats?
 
-By default, yes, on Free, Go, Plus and Pro. You can turn off "Improve the model for everyone" in Settings, Data controls. GreenCube's AI runs on your PC, so your chats never reach us.
+OpenAI says it may use what you send on Free, Plus and Pro to train its models, and you can switch that off under Settings, Data controls, "Improve the model for everyone". GreenCube's AI runs on your PC, so your chats never reach us.
 
 ### Is ChatGPT free unlimited?
 
-For text, yes, since August 2026. File uploads, images and voice still have limits on Free (3 file uploads a day), and OpenAI is testing ads on Free and Go. Plus costs $20 a month.
+For everyday text, yes. Free still has limits on file uploads (3 a day), voice, image making and deep research, and Free and Go can show ads. Plus costs €23 a month (US$20).
+
+### Does ChatGPT work offline?
+
+No. ChatGPT runs on OpenAI's servers, so the apps need internet to answer. GreenCube answers with the Wi-Fi off, because the AI runs on your PC.
 
 ### Can I use both?
 
