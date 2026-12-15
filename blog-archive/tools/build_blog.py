@@ -86,10 +86,11 @@ NOINDEX = {
            'teacher-prompts-for-ai',
            'school-ai-policy', 'ferpa-compliant-ai', 'hipaa-compliant-ai', 'gdpr-compliant-ai', 'offline-ai-for-business',
            'air-gapped-ai', 'rag-vs-fine-tuning', 'llm-quantization', 'ai-for-homeschooling', 'best-ai-for-freelancers'}
-# Our base: the pages we keep translated into every blog language (English keys). On 13 Dec 2026 Google stopped showing
-# most of our machine-translated posts; any translation outside this base is now hidden from Google only (Bing and AI
-# search keep it), left out of the sitemap, the language lists and the related cards, and stays online for readers.
-# English posts are never hidden by this. Hector, 15 Dec 2026: "we have 31 as our complete base".
+# Our base: the only posts we show Google, in every language (English keys). On 13 Dec 2026 Google stopped showing
+# most of our machine-translated posts. Any post outside this base, in any language, is hidden from Google only (Bing
+# and AI search keep it), left out of the sitemap, the blog lists, the author pages and the related cards, and stays
+# online for readers. Hector, 15 Dec 2026: "we have 31 as our complete base" (translations outside it hidden that
+# morning); the same evening the English posts outside it too, and private-ai-assistant joined (a buyer's search).
 CORE = {
     'chatgpt-offline', 'best-offline-ai-chatbot', 'unlimited-ai', 'claude-usage-limit', 'chatgpt-free-limits',
     'gemini-free-limits', 'ai-that-doesnt-train-on-your-data', 'ai-without-login', 'ollama-vs-lm-studio',
@@ -98,8 +99,8 @@ CORE = {
     'gemma-4-requirements', 'qwen4-35b-a3b-requirements', 'qwen3-8-27b-requirements', 'deepseek-requirements',
     'inkling-2-mini-requirements',
     'chatgpt-vs-greencube', 'claude-vs-greencube', 'gemini-vs-greencube', 'ollama-vs-greencube', 'lm-studio-vs-greencube',
-    'jan-vs-greencube', 'why-greencube'}
-def hidden_translation(lang, key): return lang != 'en' and key not in CORE
+    'jan-vs-greencube', 'why-greencube', 'private-ai-assistant'}
+def hidden_from_google(key): return key not in CORE
 # Old posts merged into a stronger page on the same search (2026-10-23): not built, out of the sitemap and lists;
 # vercel.json sends their address to the target with a permanent redirect, so their ranking signals carry over
 MERGED = {'offline-ai-setup-windows': 'local-ai-chatbot-windows', 'install-local-ai': 'local-ai-chatbot-windows',
@@ -635,7 +636,7 @@ for p in idx:
                     f'{note(kinds)}\n{tested_box(slug)}' + bridge_mid('en', slug, body if aproto else bridge_top('en', slug, body)) + faq_html,
                     try_box('en', slug) + bridge_box('en', slug))
     framed.append((f'{OUT}/{slug}.html', 'en', slug))
-    open(f'{OUT}/{slug}.html', 'w', encoding='utf-8').write(page(f'{title} | GreenCube blog', desc, url, og, ld, content))
+    open(f'{OUT}/{slug}.html', 'w', encoding='utf-8').write(page(f'{title} | GreenCube blog', desc, url, og, ld, content, google_noindex=hidden_from_google(slug)))
     listing.append((slug, title, desc, published, modified))
     report.append({'slug': slug, 'note': kinds, 'text_fixes': [list(c) for c in ch1 + ch2 + ch3]})
 
@@ -670,8 +671,8 @@ for lang, slug, meta, body in own:
 listings = {lang: [] for lang in BLOG_LANGS}
 own_meta = {}
 def in_search(lang, slug):
-    """False for a translation outside CORE (see there): no sitemap, language list, author page or related card."""
-    return not hidden_translation(lang, slug if lang == 'en' else own_meta.get((lang, slug), {}).get('alt', slug))
+    """False for a post outside CORE (see there): no sitemap, blog list, author page or related card."""
+    return not hidden_from_google(slug if lang == 'en' else own_meta.get((lang, slug), {}).get('alt', slug))
 
 def localize_links(body, lang):
     """A translated post is written with the English links; point each one at this language's page when it exists."""
@@ -692,12 +693,12 @@ for lang, slug, meta, body in own:
     title, desc, published = meta['title'], meta['description'], meta['date']
     url = post_url(lang, slug)
     group = groups[group_key(lang, slug, meta)]
-    hide = hidden_translation(lang, group_key(lang, slug, meta))
+    hide = hidden_from_google(group_key(lang, slug, meta))
     def lang_links(langs):
         if len(langs) < 2: return ()
         return tuple((html_lang(l), group[l]) for l in langs) + ((('x-default', group['en']),) if 'en' in langs else ())
     menu = lang_links([l for l in BLOG_LANGS if l in group])  # readers can still switch to any language
-    alts = () if hide else lang_links([l for l in BLOG_LANGS if l in group and not hidden_translation(l, group_key(lang, slug, meta))])
+    alts = () if hide else lang_links([l for l in BLOG_LANGS if l in group])
     faq = [(f['q'], f['a']) for f in meta.get('faq', [])]
     ld = [{
         '@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title, 'description': desc,
@@ -982,7 +983,7 @@ if cl:
 
 # ---------- sitemap ----------
 urls = [f'  <url><loc>{HOST}/blog</loc><lastmod>{max(l[4] for l in listing)}</lastmod></url>'] + \
-       [f'  <url><loc>{HOST}/blog/{s}</loc><lastmod>{m}</lastmod></url>' for s, _, _, _, m in listing if s not in NOINDEX] + \
+       [f'  <url><loc>{HOST}/blog/{s}</loc><lastmod>{m}</lastmod></url>' for s, _, _, _, m in listing if s not in NOINDEX and in_search('en', s)] + \
        [f'  <url><loc>{author_url(lg)}</loc><lastmod>{max(e[4] for e in listings[lg])}</lastmod></url>' for lg in authors]
 urls += cl_urls
 for lg in BLOG_LANGS[1:]:
@@ -995,7 +996,7 @@ open(f'{OUT}/sitemap.xml', 'w', encoding='utf-8').write(
 json.dump(report, open(f'{SRC}/build-report.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 mb = sum(os.path.getsize(f'{OUT}/images/{f}') for f in os.listdir(f'{OUT}/images')) / 1e6
 missing = sorted(CORE - set(groups) - {l[0] for l in listing})
-print(f'base: {len(CORE)} topics' + (f', NOT FOUND: {missing}' if missing else '') + f'; translations hidden from Google: '
+print(f'base: {len(CORE)} topics' + (f', NOT FOUND: {missing}' if missing else '') + f'; posts hidden from Google: English {sum(1 for e in listing if not in_search("en", e[0]))}, translations '
       f'{sum(1 for lg in BLOG_LANGS[1:] for e in listings[lg] if not in_search(lg, e[0]))}, in search: '
       f'{sum(1 for lg in BLOG_LANGS[1:] for e in listings[lg] if in_search(lg, e[0]))}')
 print(f'{len(listing)} posts, {len(os.listdir(OUT + "/images"))} images ({mb:.1f} MB), '
