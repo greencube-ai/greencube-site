@@ -7,7 +7,9 @@
 const API = 'https://api.stripe.com/v1/checkout/sessions';
 
 export async function POST(request) {
-  const key = process.env.STRIPE_CHECKOUT_KEY, pub = process.env.STRIPE_PUBLISHABLE_KEY;
+  // .trim(): a value pasted into Vercel can carry a stray tab or space (it did, 15 Dec)
+  const key = (process.env.STRIPE_CHECKOUT_KEY || '').trim(), pub = (process.env.STRIPE_PUBLISHABLE_KEY || '').trim();
+  const price = (process.env.STRIPE_PRICE_ID || '').trim();
   if (!key || !pub) return Response.json({ error: 'not set up' }, { status: 503 });
   let ref = '';
   try { ref = String((await request.json()).ref || ''); } catch { /* no body: a sale without a source is still a sale */ }
@@ -19,7 +21,7 @@ export async function POST(request) {
     'adaptive_pricing[enabled]': 'true',
     return_url: new URL('/download?paid=1', request.url).href,
   });
-  if (process.env.STRIPE_PRICE_ID) body.set('line_items[0][price]', process.env.STRIPE_PRICE_ID);
+  if (price) body.set('line_items[0][price]', price);
   else {
     body.set('line_items[0][price_data][currency]', 'eur');
     body.set('line_items[0][price_data][unit_amount]', '1999');
