@@ -86,6 +86,20 @@ NOINDEX = {
            'teacher-prompts-for-ai',
            'school-ai-policy', 'ferpa-compliant-ai', 'hipaa-compliant-ai', 'gdpr-compliant-ai', 'offline-ai-for-business',
            'air-gapped-ai', 'rag-vs-fine-tuning', 'llm-quantization', 'ai-for-homeschooling', 'best-ai-for-freelancers'}
+# Our base: the pages we keep translated into every blog language (English keys). On 13 Dec 2026 Google stopped showing
+# most of our machine-translated posts; any translation outside this base is now hidden from Google only (Bing and AI
+# search keep it), left out of the sitemap, the language lists and the related cards, and stays online for readers.
+# English posts are never hidden by this. Hector, 15 Dec 2026: "we have 31 as our complete base".
+CORE = {
+    'chatgpt-offline', 'best-offline-ai-chatbot', 'unlimited-ai', 'claude-usage-limit', 'chatgpt-free-limits',
+    'gemini-free-limits', 'ai-that-doesnt-train-on-your-data', 'ai-without-login', 'ollama-vs-lm-studio',
+    'ai-on-gtx-1660-super', 'ai-on-gtx-1650', 'ai-on-rtx-3060', 'ai-on-rtx-5060', 'ai-on-rtx-2080-ti', 'ai-on-rx-6600',
+    'ai-on-rx-580', 'ai-on-rx-5700-xt', 'ai-on-intel-iris-xe-laptop', 'ai-on-intel-core-ultra-5-laptop',
+    'gemma-4-requirements', 'qwen4-35b-a3b-requirements', 'qwen3-8-27b-requirements', 'deepseek-requirements',
+    'inkling-2-mini-requirements',
+    'chatgpt-vs-greencube', 'claude-vs-greencube', 'gemini-vs-greencube', 'ollama-vs-greencube', 'lm-studio-vs-greencube',
+    'jan-vs-greencube', 'why-greencube'}
+def hidden_translation(lang, key): return lang != 'en' and key not in CORE
 # Old posts merged into a stronger page on the same search (2026-10-23): not built, out of the sitemap and lists;
 # vercel.json sends their address to the target with a permanent redirect, so their ranking signals carry over
 MERGED = {'offline-ai-setup-windows': 'local-ai-chatbot-windows', 'install-local-ai': 'local-ai-chatbot-windows',
@@ -382,7 +396,7 @@ def related_html(lang, key, entries, key_of):
     """6 cards from the same topic, spreading links evenly (including no-cover posts like
     comparison, model-requirement, and hardware pages) instead of starving them."""
     topic = topic_of(key)[0]
-    same = [e for e in entries if key_of(e[0]) != key and e[0] not in NOINDEX and topic_of(key_of(e[0]))[0] == topic]
+    same = [e for e in entries if key_of(e[0]) != key and e[0] not in NOINDEX and in_search(lang, e[0]) and topic_of(key_of(e[0]))[0] == topic]
     same.sort(key=lambda e: (e[3] and -int(e[3].replace('-', '')), e[0]))
     if len(same) < 3: return ''
     if len(same) <= 6:
@@ -546,9 +560,10 @@ def lang_menu(lang, alts):
     return (f'<details class="lang-pick"><summary class="lang" aria-label="Language">{SITE_LANGS[lang][0]}</summary>'
             f'<div class="lang-list">{items}</div></details>')
 
-def page(title, desc, url, og_image, ld, content, og_type='article', lang='en', alts=(), md=False, vs=False):
+def page(title, desc, url, og_image, ld, content, og_type='article', lang='en', alts=(), md=False, vs=False, menu=None, google_noindex=False):
+    """alts: hreflang links (pages in search only); menu: the reader's language menu, every language (defaults to alts)."""
     top, bottom = SHELLS[lang]
-    top = top.replace('<!-- LANGS -->', lang_menu(lang, alts))
+    top = top.replace('<!-- LANGS -->', lang_menu(lang, alts if menu is None else menu))
     if vs: top = top.replace('/blog/blog.css" />', '/blog/blog.css" />\n  <link rel="stylesheet" href="/blog/versus.css" />').replace('content="#F5F1E8"', 'content="#CFE4EF"')
     links = ''.join(f'\n  <link rel="alternate" hreflang="{l}" href="{u}" />' for l, u in alts)
     if md: links += f'\n  <link rel="alternate" type="text/markdown" href="{url}.md" />'  # the same page as plain text, for AI agents
@@ -558,6 +573,8 @@ def page(title, desc, url, og_image, ld, content, og_type='article', lang='en', 
            .replace('{{LD}}', '\n'.join(f'  <script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)))
     if any(url.endswith('/' + slug) for slug in NOINDEX):
         top = top.replace('<link rel="canonical"', '<meta name="robots" content="noindex, follow" />\n  <link rel="canonical"', 1)
+    elif google_noindex:
+        top = top.replace('<link rel="canonical"', '<meta name="googlebot" content="noindex, follow" />\n  <link rel="canonical"', 1)
     out = HAN_GAP.sub('', CJK_GAP.sub(r'\1', top + content + bottom))
     if lang == 'ar':  # right to left: arrows turn round, and '19.99 US$' keeps its own order (invisible left-to-right marks)
         head, body = out.split('</head>', 1)
@@ -652,6 +669,9 @@ for lang, slug, meta, body in own:
     groups.setdefault(group_key(lang, slug, meta), {})[lang] = post_url(lang, slug)
 listings = {lang: [] for lang in BLOG_LANGS}
 own_meta = {}
+def in_search(lang, slug):
+    """False for a translation outside CORE (see there): no sitemap, language list, author page or related card."""
+    return not hidden_translation(lang, slug if lang == 'en' else own_meta.get((lang, slug), {}).get('alt', slug))
 
 def localize_links(body, lang):
     """A translated post is written with the English links; point each one at this language's page when it exists."""
@@ -672,9 +692,12 @@ for lang, slug, meta, body in own:
     title, desc, published = meta['title'], meta['description'], meta['date']
     url = post_url(lang, slug)
     group = groups[group_key(lang, slug, meta)]
-    alts = ()
-    if len(group) > 1:
-        alts = tuple((html_lang(l), group[l]) for l in BLOG_LANGS if l in group) + ((('x-default', group['en']),) if 'en' in group else ())
+    hide = hidden_translation(lang, group_key(lang, slug, meta))
+    def lang_links(langs):
+        if len(langs) < 2: return ()
+        return tuple((html_lang(l), group[l]) for l in langs) + ((('x-default', group['en']),) if 'en' in langs else ())
+    menu = lang_links([l for l in BLOG_LANGS if l in group])  # readers can still switch to any language
+    alts = () if hide else lang_links([l for l in BLOG_LANGS if l in group and not hidden_translation(l, group_key(lang, slug, meta))])
     faq = [(f['q'], f['a']) for f in meta.get('faq', [])]
     ld = [{
         '@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title, 'description': desc,
@@ -717,7 +740,7 @@ for lang, slug, meta, body in own:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     framed.append((path, lang, slug))
     md = lang in MD_LANGS
-    open(path, 'w', encoding='utf-8').write(page(f'{title} | {W["kicker"]}', desc, url, (cover_of(lang, group_key(lang, slug, meta)) or (0, 'https://greencube.app/og.jpg?v=2'))[1], ld, content, lang=lang, alts=alts, md=md, vs=vs))
+    open(path, 'w', encoding='utf-8').write(page(f'{title} | {W["kicker"]}', desc, url, (cover_of(lang, group_key(lang, slug, meta)) or (0, 'https://greencube.app/og.jpg?v=2'))[1], ld, content, lang=lang, alts=alts, md=md, vs=vs, menu=menu, google_noindex=hide))
     if md:  # a plain markdown copy at <address>.md (noindex via vercel.json, never in the sitemap)
         open(path[:-5] + '.md', 'w', encoding='utf-8', newline='\n').write(
             to_md.page(title, desc, url, body, published, meta.get('modified'), AUTHOR, faq))
@@ -801,6 +824,7 @@ def topic_sections(lang, rest, L):
 def list_page(lang, entries, url, path):
     L = LIST_WORDS[lang]
     hidden = ('pc', 'guide') if lang in GUIDE_WORDS else ('pc',)  # with no library (Spanish), a rewritten old post shows as a card
+    entries = [e for e in entries if in_search(lang, e[0])]
     feat = [e for e in entries if (lang, e[0]) in own_meta and own_meta[(lang, e[0])].get('kind') not in hidden]
     feat.sort(key=lambda e: own_meta[(lang, e[0])].get('rank', 99))
     # PC pages are reached from their test, not listed here; an old post we rewrote ("guide") stays in the library
@@ -857,7 +881,7 @@ def all_langs(url_of, langs):
     return tuple((html_lang(l), url_of(l)) for l in langs) + (('x-default', url_of('en')),)
 
 def mine_of(lang):
-    return sorted([e for e in listings[lang] if (lang, e[0]) in own_meta and own_meta[(lang, e[0])].get('kind') != 'pc'],
+    return sorted([e for e in listings[lang] if (lang, e[0]) in own_meta and own_meta[(lang, e[0])].get('kind') != 'pc' and in_search(lang, e[0])],
                   key=lambda e: own_meta[(lang, e[0])].get('rank', 99))
 
 # ---------- the author page, one per language ----------
@@ -964,12 +988,16 @@ urls += cl_urls
 for lg in BLOG_LANGS[1:]:
     if listings[lg]:
         urls += [f'  <url><loc>{home_url(lg)}</loc><lastmod>{max(l[4] for l in listings[lg])}</lastmod></url>'] + \
-                [f'  <url><loc>{post_url(lg, s)}</loc><lastmod>{m}</lastmod></url>' for s, _, _, _, m in listings[lg]]
+                [f'  <url><loc>{post_url(lg, s)}</loc><lastmod>{m}</lastmod></url>' for s, _, _, _, m in listings[lg] if in_search(lg, s)]
 open(f'{OUT}/sitemap.xml', 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
 
 json.dump(report, open(f'{SRC}/build-report.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 mb = sum(os.path.getsize(f'{OUT}/images/{f}') for f in os.listdir(f'{OUT}/images')) / 1e6
+missing = sorted(CORE - set(groups) - {l[0] for l in listing})
+print(f'base: {len(CORE)} topics' + (f', NOT FOUND: {missing}' if missing else '') + f'; translations hidden from Google: '
+      f'{sum(1 for lg in BLOG_LANGS[1:] for e in listings[lg] if not in_search(lg, e[0]))}, in search: '
+      f'{sum(1 for lg in BLOG_LANGS[1:] for e in listings[lg] if in_search(lg, e[0]))}')
 print(f'{len(listing)} posts, {len(os.listdir(OUT + "/images"))} images ({mb:.1f} MB), '
       f'{sum(1 for r in report if r["note"])} with an update note, {sum(1 for r in report if r["text_fixes"])} with text fixes')
 
