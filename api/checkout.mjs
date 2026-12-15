@@ -33,6 +33,11 @@ export async function POST(request) {
     body,
   });
   const session = await res.json();
-  if (!res.ok) { console.error('stripe', res.status, session.error?.code, session.error?.message); return Response.json({ error: 'stripe' }, { status: 502 }); }
+  if (!res.ok) {
+    console.error('stripe', res.status, session.error?.code, session.error?.message);
+    // Stripe's reason, without any key in it, so a failed setup can be read from the outside
+    const why = String(session.error?.message || '').replace(/\b(sk|rk|pk)_(live|test)_[A-Za-z0-9*]+/g, '[key]').slice(0, 300);
+    return Response.json({ error: 'stripe', status: res.status, code: session.error?.code || '', param: session.error?.param || '', why }, { status: 502 });
+  }
   return Response.json({ clientSecret: session.client_secret, key: pub }, { headers: { 'Cache-Control': 'no-store' } });
 }
