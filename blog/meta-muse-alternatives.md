@@ -81,7 +81,7 @@ Grok Bot, from xAI, gives you a list of named Bots, each with its own computer, 
 | Works while closed | Yes | No |
 | Without internet | No | Chat, files, slides and pictures work |
 | Price | Free, paid plans for more use | €19.99 once |
-| Where you can get it | US, Singapore, Australia (phone app, web, WhatsApp) | Anywhere, on Windows 10 and 11 |
+| Where you can get it | US, Singapore, Australia (phone app, web, WhatsApp) | Anywhere, on Windows |
 
 ## Which one should you pick?
 

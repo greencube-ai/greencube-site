@@ -104,7 +104,7 @@ Para la IA de [GreenCube](https://greencube.app/es/), gastar más que eso no hac
 
 ## ¿Y un Mac?
 
-[GreenCube](https://greencube.app/es/) hoy funciona solo en Windows 10 y 11, así que no te lo puedo recomendar para un Mac. Hay otras apps de IA sin internet para Mac, y las repaso en [IA sin internet en Mac](https://blog.greencube.app/blog/es/ia-sin-internet-mac). Tampoco hemos medido portátiles Windows con chip Snapdragon (ARM), así que si te interesa uno, no puedo decirte cómo irá.
+[GreenCube](https://greencube.app/es/) hoy funciona solo en Windows, así que no te lo puedo recomendar para un Mac. Hay otras apps de IA sin internet para Mac, y las repaso en [IA sin internet en Mac](https://blog.greencube.app/blog/es/ia-sin-internet-mac). Tampoco hemos medido portátiles Windows con chip Snapdragon (ARM), así que si te interesa uno, no puedo decirte cómo irá.
 
 ## Si ya tienes portátil, mira primero si te basta
 

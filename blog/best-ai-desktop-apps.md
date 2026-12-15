@@ -45,11 +45,11 @@ Perplexity's local option is the one exception worth knowing about. It's for Pro
 
 | App | Windows needs | Price | Picks the model? |
 | --- | --- | --- | --- |
-| [GreenCube](https://greencube.app/) | Windows 10 and 11; 8 GB RAM minimum | €19.99 once | Yes, from your card and RAM |
+| [GreenCube](https://greencube.app/) | Windows; 8 GB RAM minimum | €19.99 once | Yes, from your card and RAM |
 | LM Studio | A processor with AVX2 | Free | No |
 | Jan | Windows 10 or later | Free, open source | No |
 | GPT4All | Windows (not ARM PCs); last release Feb 2025 | Free, open source | No |
-| Msty | Windows 10 and 11 | Free plan | No |
+| Msty | Windows | Free plan | No |
 
 The free ones expect you to choose and download a model from a list. [GreenCube](https://greencube.app/) does that step for you. For all twelve offline apps and what each one sends online, see [best offline AI chatbot](https://blog.greencube.app/blog/best-offline-ai-chatbot), and for the hardware side, [what a Windows PC needs to run AI offline](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 

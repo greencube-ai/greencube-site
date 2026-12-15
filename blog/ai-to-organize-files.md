@@ -70,7 +70,7 @@ In File Explorer, sort the folder by Type, select a block of the same kind and d
 
 ## What GreenCube doesn't do
 
-It doesn't rename your files, doesn't sort by date or by project, and doesn't watch a folder and tidy it on its own every day: you ask, it tidies. It doesn't empty your Recycle Bin or delete duplicates for you. And it runs on Windows 10 and 11 only.
+It doesn't rename your files, doesn't sort by date or by project, and doesn't watch a folder and tidy it on its own every day: you ask, it tidies. It doesn't empty your Recycle Bin or delete duplicates for you. And it runs on Windows only.
 
 If a tidy folder and an Undo button are what you're after, you can try [GreenCube](https://greencube.app/) right here on this page.
 

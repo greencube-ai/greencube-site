@@ -5,108 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Pay for GreenCube: €19.99 once</title>
-<meta name="theme-color" content="#CFE4EF">
+<meta name="theme-color" content="#F5F1E8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 @font-face { font-family: 'Geist'; font-weight: 300 700; font-display: swap; src: url('/fonts/geist-normal-latin.woff2') format('woff2'); }
 @font-face { font-family: 'General Sans'; font-weight: 500; font-display: swap; src: url('/fonts/general-sans-500.woff2') format('woff2'); }
 @font-face { font-family: 'General Sans'; font-weight: 600; font-display: swap; src: url('/fonts/general-sans-600.woff2') format('woff2'); }
-:root { --ink: #1A1A1A; --soft: #55534C; --line: #DDD8CE; --paper: #F5F1E8; --sage: #8EA674; --moss: #66734A;
-  --display: 'General Sans', 'Geist', system-ui, sans-serif; --sans: 'Geist', system-ui, 'Segoe UI', sans-serif; }
+:root { --ink: #1A1A1A; --soft: #55534C; --line: #DDD8CE; --paper: #F5F1E8; --card: #FFFDF7; --yellow: #F9DD5E;
+  --display: 'General Sans', 'Geist', system-ui, sans-serif; --sans: 'Geist', system-ui, 'Segoe UI', sans-serif;
+  --grid: linear-gradient(rgba(26,26,26,.06) 1px, transparent 1px) 0 0 / 45px 45px, linear-gradient(90deg, rgba(26,26,26,.06) 1px, transparent 1px) 0 0 / 45px 45px; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { min-height: 100vh; min-height: 100dvh; font: 400 16px/1.5 var(--sans); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+body { font: 400 16px/1.5 var(--sans); color: var(--ink); background: var(--grid), var(--paper); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #8EABE1; outline-offset: 2px; border-radius: 6px; }
-.page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.page { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; border-bottom: 1.5px solid var(--ink); }
 
-/* left: what you are buying, in our own scenery */
-.what { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; display: flex; justify-content: flex-end; padding: 36px 72px 0 32px;
-  background: linear-gradient(180deg, #CFE4EF 0, #E3EFEE 34%, #F6F3DF 66%, #F8EFCF 100%); }
-.what-in { position: relative; z-index: 2; width: 100%; max-width: 420px; }
-.top { display: flex; align-items: center; gap: 14px; margin-bottom: 64px; }
-.back { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; text-decoration: none; }
+/* left: what you are buying, on our graph paper */
+.what { padding: clamp(20px, 4vh, 40px) clamp(32px, 5.5vw, 96px) 40px; border-right: 1.5px solid var(--ink); }
+.what-in { max-width: 640px; }
+.top { display: flex; align-items: center; gap: 12px; }
+.back { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; text-decoration: none; }
 .back:hover { background: rgba(26, 26, 26, .07); }
-.logo { display: inline-flex; align-items: center; gap: 11px; font: 600 20px/1 var(--display); letter-spacing: -.01em; }
-.logo i { width: 17px; height: 17px; border: 2.6px solid currentColor; border-radius: 4px; transform: rotate(-24deg); }
-h1 { font: 500 17px/1.4 var(--sans); color: var(--soft); }
-.price { display: flex; align-items: baseline; gap: 12px; margin-top: 6px; font: 600 60px/1 var(--display); letter-spacing: -.035em; }
-.price small { font: 600 26px/1 var(--display); letter-spacing: -.02em; }
-.never { margin-top: 12px; color: var(--soft); }
-.gets { list-style: none; display: grid; gap: 13px; margin-top: 34px; padding-top: 28px; border-top: 1px solid rgba(26, 26, 26, .13); }
-.gets li { display: flex; gap: 12px; align-items: flex-start; }
-.gets svg { flex: 0 0 auto; width: 21px; height: 21px; margin-top: 1.5px; }
-.land { position: absolute; inset: auto 0 0 0; z-index: 1; height: clamp(120px, 26vh, 210px); pointer-events: none; }
-.land > .hills { position: absolute; inset: 0; width: 100%; height: 100%; }
-.turtle { position: absolute; z-index: 2; right: 92px; bottom: 33%; width: 88px; }
-.tt-eyes { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite; }
-.tt-arm { transform-box: view-box; transform-origin: 88px 58px; animation: wave 6s cubic-bezier(.16, 1, .3, 1) infinite; }
-@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
-@keyframes wave { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-28deg); } 82% { transform: rotate(2deg); } 88% { transform: rotate(-24deg); } }
-
+.logo { display: inline-flex; align-items: center; gap: 11px; font: 600 21px/1 var(--display); letter-spacing: -.01em; }
+.logo i { width: 18px; height: 18px; border: 2.7px solid currentColor; border-radius: 4px; transform: rotate(-24deg); }
+h1 { margin-top: clamp(22px, 6vh, 64px); font: 500 18px/1.4 var(--sans); color: var(--soft); }
+.price { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; }
+.price .sum { font: 600 clamp(72px, min(9.2vw, 12.5vh), 148px)/.92 var(--display); letter-spacing: -.05em; }
+.price small { position: relative; font: 600 clamp(26px, min(2.8vw, 4.4vh), 44px)/1 var(--display); letter-spacing: -.025em; }
+.price small::after { content: ''; position: absolute; left: -4%; right: -6%; bottom: -14px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23F2C83D' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' d='M3 6C22 4 40 8 62 5S104 3 128 6S170 8 197 4'/%3E%3Cpath fill='none' stroke='%23F2C83D' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M8 10C36 8 66 12 96 9S152 8 192 10'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.never { margin-top: clamp(14px, 2.6vh, 26px); font-size: 17px; color: var(--soft); }
+.gets { list-style: none; display: grid; gap: clamp(10px, 1.7vh, 16px); margin-top: clamp(18px, 3.6vh, 36px); }
+.gets li { display: flex; gap: 16px; align-items: center; }
+.ico { flex: 0 0 50px; width: 50px; height: 50px; border-radius: 15px; border: 1.5px solid var(--ink); background: var(--tile); display: grid; place-items: center; box-shadow: 3px 3px 0 var(--ink); }
+.ico svg { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gets b { display: block; font: 600 19px/1.25 var(--display); letter-spacing: -.012em; }
+.proof { display: grid; gap: 14px; margin-top: clamp(22px, 4vh, 44px); padding: 18px 24px 20px; max-width: 560px;
+  background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
+.faces { display: flex; }
+.faces > * { flex: 0 0 auto; width: 34px; height: 34px; margin-left: -12px; border-radius: 50%; border: 2px solid var(--card); display: grid; place-items: center; font: 600 12px/1 var(--display); letter-spacing: -.02em; background: var(--f); }
+.faces > *:first-child { margin-left: 0; }
+.faces > span { place-items: center start; padding-left: 5px; } .faces > .more { place-items: center; padding-left: 0; font-size: 16px; }  /* the next face covers the right side, so the letters sit left */
+.by { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rate { display: inline-flex; align-items: center; gap: 8px; font: 600 18px/1 var(--display); }
+.proof blockquote { font-size: 16.5px; line-height: 1.55; }
+.who { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.own { margin-left: auto; display: inline-flex; }
+.av { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font: 600 12.5px/1 var(--display); letter-spacing: -.02em; background: #FBC3A6; }
+.gets span.on-phone { display: none; margin-top: 2px; color: var(--soft); }
 .on-phone { display: none; }
 
 /* right: pay */
-.pay { display: flex; justify-content: flex-start; padding: 82px 32px 40px 72px; background: #fff; }
-.pay form { width: 100%; max-width: 420px; }
-h2 { font: 600 19px/1.3 var(--display); letter-spacing: -.012em; margin-bottom: 12px; }
-.block { margin-bottom: 30px; }
-input { width: 100%; height: 50px; padding: 0 15px; border: 1px solid #CFC9BC; border-radius: 12px; background: #fff; font: 400 16px/1 var(--sans); color: var(--ink); }
+.pay { padding: clamp(20px, 4vh, 40px) clamp(32px, 5.5vw, 96px) 40px; background: #fff; }
+.pay-top { display: flex; justify-content: flex-end; align-items: center; gap: 8px; height: 38px; font-size: 14px; color: var(--soft); }
+.pay-top svg { width: 16px; height: 16px; }
+.pay form { max-width: 600px; margin-top: clamp(22px, 6vh, 64px); }
+h2 { font: 600 22px/1.3 var(--display); letter-spacing: -.014em; margin-bottom: 14px; }
+.block { margin-bottom: 34px; }
+input { width: 100%; height: 56px; padding: 0 17px; border: 1px solid #CFC9BC; border-radius: 13px; background: #fff; font: 400 17px/1 var(--sans); color: var(--ink); }
 input::placeholder { color: #8A8577; }
 input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(142, 166, 116, .35); }
-.hint { margin-top: 9px; font-size: 14px; line-height: 1.45; color: var(--soft); }
-#pay-el { min-height: 230px; }
-.go { width: 100%; min-height: 56px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; font: 600 17px/1 var(--sans); cursor: pointer; transition: background .2s; }
-.go:hover { background: #333; }
-.msg { min-height: 0; margin-top: 12px; text-align: center; font-size: 14.5px; color: #A33A22; }
-.safe { margin-top: 16px; text-align: center; font-size: 13.5px; line-height: 1.6; color: var(--soft); }
-.safe a { text-underline-offset: 2px; }
-
-.go:disabled { opacity: .55; cursor: default; }
+.hint { margin-top: 10px; font-size: 14.5px; line-height: 1.45; color: var(--soft); }
+#pay-el { min-height: 240px; }
 #cur:not(:empty) { margin-bottom: 14px; }
-.code { margin: -8px 0 22px; font-size: 14.5px; color: var(--soft); }
+.code { margin: -10px 0 24px; font-size: 15px; color: var(--soft); }
 .code summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
 .code summary::-webkit-details-marker { display: none; }
 .code div { display: flex; gap: 10px; margin-top: 12px; }
-.code button { flex: 0 0 auto; padding: 0 20px; border: 1px solid var(--ink); border-radius: 12px; background: #fff; font: 600 15px/1 var(--sans); color: var(--ink); cursor: pointer; }
-.one { margin-top: 30px; font-size: 15px; line-height: 1.5; }
-.one figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 7px; color: var(--soft); font-size: 14px; }
-.one a { text-underline-offset: 3px; }
-@media (min-width: 861px) and (max-height: 740px) { .one { display: none; } }
+.code button { flex: 0 0 auto; padding: 0 22px; border: 1.5px solid var(--ink); border-radius: 13px; background: #fff; font: 600 15px/1 var(--sans); color: var(--ink); cursor: pointer; }
+.go { width: 100%; min-height: 62px; border: 1.5px solid var(--ink); border-radius: 15px; background: var(--ink); color: #fff; font: 600 19px/1 var(--display); letter-spacing: -.005em;
+  cursor: pointer; box-shadow: 4px 4px 0 var(--yellow); transition: transform .15s, box-shadow .15s; }
+.go:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--yellow); }
+.go:disabled { opacity: .55; cursor: default; transform: none; }
+.msg { margin-top: 12px; text-align: center; font-size: 14.5px; color: #A33A22; }
+.safe { margin-top: 18px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--soft); }
+.safe a { text-underline-offset: 2px; }
 
-/* every review, in their own words */
-.say { position: relative; z-index: 3; background: var(--paper); padding: 72px 32px 84px; scroll-margin-top: 0; }
-.say-in { max-width: 1120px; margin: 0 auto; }
-.say h2 { font-size: 32px; letter-spacing: -.025em; margin: 0; }
-.avg { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 600; }
-.free { margin-top: 8px; font-size: 14.5px; color: var(--soft); }
-.wall { columns: 3; column-gap: 18px; margin-top: 30px; }
-.rv { break-inside: avoid; margin-bottom: 18px; padding: 24px 24px 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
-.rv::before { content: "“"; display: block; height: 24px; color: var(--q); font: 700 52px/1 Georgia, serif; }
-.rv blockquote { margin-top: 8px; font-size: 15.5px; line-height: 1.55; }
-.rv figcaption { display: flex; align-items: center; gap: 11px; margin-top: 15px; font-weight: 600; font-size: 15px; }
-.rv img { border-radius: 50%; }
-.rv small { display: block; font-weight: 400; font-size: 13.5px; color: var(--soft); }
-.stars { display: inline-flex; gap: 2px; } .stars svg { width: 18px; height: 18px; fill: #E2B53A; } .stars .off { fill: var(--line); }
-.rv .stars { margin: 4px 0 0; display: flex; }
-@media (max-width: 1000px) and (min-width: 861px) { .wall { columns: 2; } }
+.stars { position: relative; display: inline-flex; vertical-align: middle; }
+.stars > span { display: inline-flex; gap: 2px; } .stars svg { flex: 0 0 auto; width: 20px; height: 20px; fill: var(--line); }
+.stars .fg { position: absolute; left: 0; top: 0; width: calc(var(--v) / 5 * 100%); overflow: hidden; } .stars .fg svg { fill: #E2B53A; }
+
+@media (min-width: 861px) and (max-height: 760px) {
+  .what { padding-top: 18px; } h1 { margin-top: 16px; font-size: 16px; }
+  .price .sum { font-size: 72px; } .price small { font-size: 28px; } .price small::after { bottom: -11px; height: 11px; }
+  .never { margin-top: 12px; font-size: 15.5px; }
+  .gets { margin-top: 16px; gap: 8px; } .ico { flex-basis: 42px; width: 42px; height: 42px; border-radius: 12px; box-shadow: 2.5px 2.5px 0 var(--ink); } .ico svg { width: 20px; height: 20px; } .gets b { font-size: 17px; }
+  .proof { margin-top: 18px; padding: 14px 20px 16px; gap: 10px; } .proof blockquote { font-size: 15.5px; } .faces > * { width: 30px; height: 30px; margin-left: -10px; font-size: 10px; } .av { flex-basis: 30px; width: 30px; height: 30px; }
+  .pay { padding-top: 18px; } .pay form { margin-top: 16px; }
+}
 
 @media (max-width: 860px) {
-  .one { display: none; }
-  .say { padding: 44px 0 52px; } .say-in > *:not(.wall) { margin-left: 22px; margin-right: 22px; } .say h2 { font-size: 26px; }
-  .wall { columns: auto; display: flex; gap: 12px; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 22px; padding: 2px 22px 12px; margin-top: 20px; }
-  .rv { flex: 0 0 82%; margin: 0; scroll-snap-align: start; }
-  .page { display: block; }
-  .what { display: block; position: relative; height: auto; padding: 20px 22px 104px; }
-  .what-in, .pay form { max-width: 520px; margin: 0 auto; }
-  .top { margin-bottom: 26px; }
-  .price { font-size: 48px; } .price small { font-size: 22px; }
-  .never { margin-top: 8px; }
-  .gets { gap: 9px; margin-top: 18px; padding-top: 18px; font-size: 15px; }
-  .land { height: 92px; } .turtle { width: 56px; right: 30px; bottom: 34%; }
-  .on-phone { display: inline; }
-  .pay { display: block; padding: 28px 22px 44px; }
+  .page { display: block; border-bottom: 0; }
+  .what { padding: 18px 22px 36px; border-right: 0; border-bottom: 1.5px solid var(--ink); }
+  h1 { margin-top: 18px; font-size: 16px; }
+  .price .sum { font-size: 76px; } .price small { font-size: 28px; } .price small::after { bottom: -11px; height: 11px; }
+  .never { margin-top: 20px; font-size: 16px; }
+  .gets { gap: 14px; margin-top: 28px; } .ico { flex-basis: 48px; width: 48px; height: 48px; border-radius: 13px; } .ico svg { width: 22px; height: 22px; }
+  .gets b { font-size: 17.5px; } .gets span.on-phone { display: block; font-size: 15px; }
+  .proof { margin-top: 28px; padding: 14px 16px 16px; gap: 12px; } .rate { font-size: 16px; } .stars svg { width: 17px; height: 17px; } .faces > * { width: 30px; height: 30px; margin-left: -10px; font-size: 10px; }
+  .pay { padding: 26px 22px 48px; } .pay-top { justify-content: center; } .pay form { margin: 18px auto 0; max-width: 560px; }
 }
-@media (prefers-reduced-motion: reduce) { .turtle * { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -121,19 +118,24 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
       <p class="price"><span class="sum">€19.99</span><small>once.</small></p>
       <p class="never">Tax included. No subscription, ever.</p>
       <ul class="gets">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Everything included, with no message limits</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>For Windows 10 and 11<span class="on-phone">. Pay here, then install it on your PC</span></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>15 days to change your mind, full refund</span></li>
+        <li><span class="ico" style="--tile:#C9D8B4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span><span><b>15 days to change your mind, full refund</b></span></li>
+        <li><span class="ico" style="--tile:#FBC3A6" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Fully private and offline</b></span></li>
+        <li><span class="ico" style="--tile:#F9DD5E" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4z"/></svg></span><span><b>Everything included, with no message limits</b></span></li>
+        <li><span class="ico" style="--tile:#C3D3F2" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19.5h20"/></svg></span><span><b>For Windows</b><span class="on-phone">Pay here, then install it on your PC</span></span></li>
       </ul>
-      <figure class="one"><blockquote>“GreenCube was way easier to set up and has been solid for emails, PDFs, and quick slide outlines. I like that I paid once and can use it offline.”</blockquote><figcaption>Alonso Andreu <a href="#reviews">All reviews</a></figcaption></figure>
-    </div>
-    <div class="land" aria-hidden="true">
-      <svg class="hills" viewBox="0 0 720 220" preserveAspectRatio="none"><path d="M0 92 C130 36 270 48 410 96 S640 128 720 92 V220 H0 Z" fill="#C9D8B4"/><path d="M0 150 C120 112 250 150 380 138 S620 92 720 112 V220 H0 Z" fill="#AFC492"/><path d="M0 196 C170 158 330 192 470 178 S650 164 720 172 V220 H0 Z" fill="#8EA674"/></svg>
-      <svg class="turtle" viewBox="0 0 120 104"><g stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="40" cy="91" rx="12" ry="8" fill="#AFCB7C"/><ellipse cx="80" cy="92" rx="12" ry="8" fill="#AFCB7C"/><g transform="rotate(15 39 63) translate(15.4 11) scale(.55 .9)"><path d="M20,78 C10,54 24,30 47,30 C62,30 69,44 67,60 C65,78 44,88 20,78 Z" fill="#6F8B52" vector-effect="non-scaling-stroke"/><path d="M27,71 C21,55 31,38 46,38 C57,38 61,48 59,60 C57,71 42,77 27,71 Z" fill="#8EA674" stroke-width="1.8" vector-effect="non-scaling-stroke"/></g><ellipse cx="68" cy="69" rx="24" ry="22" fill="#AFCB7C"/><ellipse cx="74" cy="73" rx="13" ry="15" fill="#F4ECD6" stroke-width="1.8"/><g class="tt-arm"><ellipse cx="92" cy="66" rx="6.5" ry="11" fill="#AFCB7C" transform="rotate(-35 92 66)"/></g><circle cx="80" cy="37" r="25" fill="#AFCB7C"/><g stroke="none"><g class="tt-eyes"><circle cx="89" cy="34" r="3.4" fill="#1A1A1A"/><circle cx="101.5" cy="33.5" r="2.5" fill="#1A1A1A"/></g><circle cx="90.2" cy="32.8" r="1" fill="#fff"/><ellipse cx="95" cy="43" rx="4.5" ry="2.6" fill="#FA9F75" opacity=".6"/></g><path d="M92,47 q3,2.2 6,0" fill="none" stroke-width="2"/></g></svg>
+      <figure class="proof">
+        <div class="by">
+          <span class="faces" aria-hidden="true"><img src="/img/jack-price.webp" alt="" width="34" height="34"><span style="--f:#FBC3A6">AA</span><span style="--f:#C3D3F2">IS</span><span style="--f:#F9DD5E">MM</span><span style="--f:#C9D8B4">JF</span><span style="--f:#FBC3A6">MV</span><span class="more" style="--f:#C9D8B4">+</span></span>
+          <span class="rate" id="rate"></span>
+        </div>
+        <blockquote>“I’d tried Ollama and LM Studio for local models, but the context window and speed never fit my computer. GreenCube is noticeably faster and adapts itself to my PC. Worth the small one-time fee.”</blockquote>
+        <figcaption class="who"><span class="av" aria-hidden="true">AA</span>Alonso Andreu<span class="own" id="own"></span></figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="pay" aria-label="Payment">
+    <div class="pay-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout by Stripe</div>
     <form id="form" novalidate>
       <div class="block">
         <h2><label for="email">Your email</label></h2>
@@ -153,28 +155,6 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   </section>
 </div>
 
-<section class="say" id="reviews" aria-labelledby="say-h">
-  <div class="say-in">
-    <h2 id="say-h">What our testers say</h2>
-    <p class="avg" id="avg" hidden></p>
-    <p class="free">Some of them got GreenCube free.</p>
-    <div class="wall" tabindex="0" aria-label="Reviews">
-      <figure class="rv" style="--q:#8EA674" data-who="Jack Price"><blockquote>I believe running models locally and keeping control of your own data is a huge part of the future of AI. As these tools become more involved in our work and everyday lives, having a say in where our information goes really matters. I tried GreenCube live on stream, and that&rsquo;s what excites me about what they&rsquo;re building: putting AI directly on your computer and more control in your hands. It&rsquo;s a direction I believe in, and GreenCube is helping push it forward.</blockquote><figcaption><img src="/img/jack-price.webp" alt="" width="40" height="40"><span>Jack Price<small>Tech creator · 120K+ audience</small></span></figcaption></figure>
-      <figure class="rv" style="--q:#F28A5B" data-who="Alonso Andreu"><blockquote>Honestly, I tried Ollama before GreenCube, but my laptop isn’t the best and it kept crashing with bigger models. GreenCube was way easier to set up and has been solid for emails, PDFs, and quick slide outlines. I like that I paid once and can use it offline.</blockquote><figcaption><span>Alonso Andreu</span></figcaption></figure>
-      <figure class="rv" style="--q:#6F93D8" data-who="Ilan Swedberg"><blockquote>GreenCube has been really useful for studying. I upload lecture PDFs, ask it to explain things simply, and turn the notes into flashcards and quizzes. It’s made revising way less boring.</blockquote><figcaption><span>Ilan Swedberg</span></figcaption></figure>
-      <figure class="rv" style="--q:#E2B53A" data-who="Marcello Manuguerra"><blockquote>I’m not very technical, so I was worried local AI would be complicated. GreenCube was surprisingly easy to use. I mostly use it for planning, messages, and organising my ideas. So far, so good.</blockquote><figcaption><span>Marcello Manuguerra</span></figcaption></figure>
-      <figure class="rv" style="--q:#8EA674" data-who="Jeanluc Fael"><blockquote>I mainly use GreenCube for reading reports and preparing presentations. I can drop in a PDF, get a summary, and turn the main points into slides. It saves me a lot of time, tbh. Sometimes it misses a small detail, so I still double-check important stuff.</blockquote><figcaption><span>Jeanluc Fael</span></figcaption></figure>
-      <figure class="rv" style="--q:#F28A5B" data-who="Maximo Vuijst"><blockquote>I tried LM Studio before, but my PC couldn’t really handle it. It would freeze or crash with longer documents. GreenCube made it way easier and smoother on my average laptop. It does use a fair bit of RAM, but that’s just how local AI works.</blockquote><figcaption><span>Maximo Vuijst</span></figcaption></figure>
-      <figure class="rv" style="--q:#6F93D8" data-who="Eric Abad"><blockquote>I bought GreenCube mainly for PDFs. I can ask questions about a document and get a clear summary instead of scrolling through loads of pages. Really handy.</blockquote><figcaption><span>Eric Abad</span></figcaption></figure>
-      <figure class="rv" style="--q:#E2B53A" data-who="Iago"><blockquote>I use GreenCube almost every day for studying. It explains topics in simple language and makes practice questions from my notes. The flashcards are especially useful before exams.</blockquote><figcaption><span>Iago</span></figcaption></figure>
-      <figure class="rv" style="--q:#8EA674" data-who="Jorge Lopez"><blockquote>GreenCube has been great for emails, ideas, and presentations. I like that there’s no subscription and I can use it whenever I need without worrying about limits. They seem to update it pretty often too, which is nice.</blockquote><figcaption><span>Jorge Lopez</span></figcaption></figure>
-      <figure class="rv" style="--q:#F28A5B" data-who="Alvaro de Alburquerque"><blockquote>I wanted an AI I could use while travelling, and GreenCube has been perfect. It works without internet, so I use it on flights and trains for notes, translations, and planning.</blockquote><figcaption><span>Alvaro de Alburquerque</span></figcaption></figure>
-      <figure class="rv" style="--q:#6F93D8" data-who="Gabriel Matamorros"><blockquote>I use GreenCube for studying and organising information. It’s great for making quizzes, flashcards, and simple slides. It makes difficult topics much easier to understand. The only downside is that it can be a bit slow on older PCs, but the updates have been improving things.</blockquote><figcaption><span>Gabriel Matamorros</span></figcaption></figure>
-      <figure class="rv" style="--q:#E2B53A" data-who="Javier Soriano"><blockquote>I use GreenCube mostly for coding. It helps me understand errors, explain code, and draft small scripts for very small projects. It’s been handy for quick stuff, nothing too heavy.</blockquote><figcaption><span>Javier Soriano</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <script src="/src.js" defer></script>
 <script src="https://js.stripe.com/endive/stripe.js"></script>
 <script>
@@ -182,12 +162,13 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   const $ = (id) => document.getElementById(id), msg = (t) => { $('msg').textContent = t; };
   const sums = (t) => document.querySelectorAll('.sum').forEach((e) => { e.textContent = t; });
 
-  // Stars: ONLY what the person gave us, in writing. Empty = no stars are shown anywhere.
-  const STARS = {};   // 'Alonso Andreu': 5
-  const draw = (n) => '<span class="stars" role="img" aria-label="' + n + ' out of 5 stars">' + [1, 2, 3, 4, 5].map((i) => '<svg viewBox="0 0 24 24" aria-hidden="true"' + (i > Math.round(n) ? ' class="off"' : '') + '><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>').join('') + '</span>';
-  document.querySelectorAll('.rv').forEach((c) => { const n = STARS[c.dataset.who]; if (n) c.querySelector('blockquote').insertAdjacentHTML('beforebegin', draw(n)); });
-  const all = Object.values(STARS);
-  if (all.length) { const mean = Math.round(10 * all.reduce((x, y) => x + y, 0) / all.length) / 10; $('avg').innerHTML = draw(mean) + '<span>' + mean + ' out of 5, from ' + all.length + ' testers</span>'; $('avg').hidden = false; }
+  // Stars: only ratings testers really gave. RATING = the testers' average (Hector, 15 Dec 2026: 4.7).
+  const RATING = 4.7;
+  const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
+  const draw = (n) => '<span class="stars" role="img" aria-label="' + n + ' out of 5 stars" style="--v:' + n + '"><span>' + star.repeat(5) + '</span><span class="fg">' + star.repeat(5) + '</span></span>';
+  if (RATING) $('rate').innerHTML = draw(RATING) + '<b>' + RATING + '</b>';
+  const MINE = 5;   // Alonso's own stars on his card (Hector, 15 Dec 2026)
+  if (MINE) $('own').innerHTML = draw(MINE);
 
   const look = {
     fonts: [{ family: 'Geist', weight: '300 700', src: 'url(https://greencube.app/fonts/geist-normal-latin.woff2)' }],

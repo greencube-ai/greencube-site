@@ -37,7 +37,7 @@ Jan gives you a lot of freedom: you can read its code, swap models, and add a cl
 |  | GreenCube | Jan |
 | --- | --- | --- |
 | Price | €19.99 once, with a refund within 15 days | Free. Cloud models are paid to the company that runs them |
-| Computers | Windows 10 and 11 | Windows 10 and 11, Mac with an Apple chip, and Linux |
+| Computers | Windows | Windows, Mac with an Apple chip, and Linux |
 | Choosing a model | It picks one that fits your PC | It starts you with a first model. After that you pick from its library, which shows what fits your computer |
 | Slides and documents | Yes, as PowerPoint and Word files you can edit, made on your PC | Not among the features it lists. [Cowork](https://jan.ai/docs/desktop/cowork), a preview in its nightly version for testers, creates files |
 | Flashcards and quizzes | Yes, ready to study with | Not among the features it lists |

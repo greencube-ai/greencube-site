@@ -123,7 +123,7 @@ Ollama's window also takes PDFs and text files. On a PC with less than 24 GB of 
 | --- | --- | --- |
 | Price | Free on your own computer. Its cloud models cost extra, by use or from $20 a month | Free on your own computer, [also at work](https://lmstudio.ai/blog/free-for-work). Its cloud models cost extra, with credits or from $20 a month |
 | Open source | Yes, MIT licence | No |
-| Windows | Yes, Windows 10 and 11 | Yes, if the processor has AVX2 |
+| Windows | Yes, Windows | Yes, if the processor has AVX2 |
 | Mac | Apple chips, and Intel on the processor only. macOS 14 or newer | Apple chips only. macOS 14 or newer |
 | Linux | Yes | Yes |
 | How you use it | A command line, an API, and a simple chat window on Windows and Mac | A full window with chat, model search and settings, plus a command line and an API |

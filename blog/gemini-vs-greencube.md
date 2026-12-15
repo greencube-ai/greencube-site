@@ -48,7 +48,7 @@ Gemini gives you Google's biggest models, with pictures, video, voice and huge d
 | Making videos | No | On paid plans |
 | Today's news | Yes, with the optional online lookup | Yes |
 | Voice chats | No | Yes, with Gemini Live on Android, iPhone and iPad. Not on the website |
-| Devices | Windows 10 and 11 | Web, Android, iPhone, Windows 10 and 11, Mac with Apple chips, and more |
+| Devices | Windows | Web, Android, iPhone, Windows, Mac with Apple chips, and more |
 
 Gemini's facts come from Google's [US prices](https://gemini.google/us/subscriptions/?hl=en) and [prices in Spain](https://gemini.google/es/subscriptions/?hl=es), and its pages on [limits and features by plan](https://support.google.com/gemini/answer/16275805?hl=en), [privacy](https://support.google.com/gemini/answer/13594961?hl=en), [Canvas](https://support.google.com/gemini/answer/16047321?hl=en), [Gemini Live](https://support.google.com/gemini/answer/15274899?hl=en) and [its desktop app](https://gemini.google/desktop/), checked on 15 December 2026. Google says limits may change without notice.
 

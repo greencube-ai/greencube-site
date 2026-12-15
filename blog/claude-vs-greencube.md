@@ -47,7 +47,7 @@ Claude gives you one of the biggest models, with web search, voice and files in 
 | Your files and folders | Finds files and tidies folders on your PC, with Undo, offline | With Cowork, on paid plans: reads and writes files in the folders you connect. Needs internet |
 | Today's news | Yes, with the optional online lookup | Yes, web search on every plan |
 | Voice chats | No | Yes, on every plan |
-| Devices | Windows 10 and 11 | Web, Windows, Mac, Linux (beta), iPhone and Android |
+| Devices | Windows | Web, Windows, Mac, Linux (beta), iPhone and Android |
 
 Claude's facts come from Anthropic's [prices](https://claude.com/pricing) and its pages on [usage limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits), [training on your chats](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), [how long it keeps them](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), [files](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude), [images](https://support.claude.com/en/articles/9002504-can-claude-produce-images), [voice](https://support.claude.com/en/articles/11101966-use-voice-mode), [its desktop app](https://support.claude.com/en/articles/10065433-install-claude-desktop) and [Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), checked on 15 December 2026. Anthropic changes its plans often.
 

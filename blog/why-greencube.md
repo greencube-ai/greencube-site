@@ -31,7 +31,7 @@ It never pays, signs in to your accounts or deletes anything for you. It warns y
 
 ## Good to know
 
-- It runs on Windows 10 and 11.
+- It runs on Windows.
 - A graphics card makes it faster, and it also runs on laptops without one.
 - For today's news, turn on the optional Online switch.
 - It doesn't do voice chats yet: you type, and it answers in text.
@@ -59,7 +59,7 @@ Some of what we've measured:
 
 ## The price
 
-€19.99, once, with a refund within 15 days. No subscription, no message limits, and every PC gets the same app at the same price. It runs on Windows 10 and 11. The demo below shows it working.
+€19.99, once, with a refund within 15 days. No subscription, no message limits, and every PC gets the same app at the same price. It runs on Windows. The demo below shows it working.
 
 ## FAQ
 
@@ -73,11 +73,11 @@ An AI assistant whose AI model runs on your own computer instead of a company's 
 
 ### How much does GreenCube cost?
 
-€19.99 once, with no subscription and no message limits, and a refund within 15 days. It runs on Windows 10 and 11.
+€19.99 once, with no subscription and no message limits, and a refund within 15 days. It runs on Windows.
 
 ### Is GreenCube right for me?
 
-If you are on Windows and want an AI assistant that works privately on your own PC, makes finished files and helps with your email and files, yes. For the very hardest maths or code, a big cloud AI like ChatGPT is stronger, and GreenCube runs on Windows 10 and 11.
+If you are on Windows and want an AI assistant that works privately on your own PC, makes finished files and helps with your email and files, yes. For the very hardest maths or code, a big cloud AI like ChatGPT is stronger, and GreenCube runs on Windows.
 
 ### How do you test GreenCube?
 

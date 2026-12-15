@@ -47,7 +47,7 @@ ChatGPT gives you the biggest models and everything that comes with the cloud. G
 | Making pictures | Yes, on PCs with 12 GB of memory or more, with no limit | Yes, limited on Free |
 | Today's news | Yes, with the optional online lookup | Yes, search is built in |
 | Doing steps on websites | No. It never pays or signs in for you | Yes, in a cloud browser on supported websites, on plans that include it |
-| Devices | Windows 10 and 11 | Web, Windows, Mac, iPhone and Android |
+| Devices | Windows | Web, Windows, Mac, iPhone and Android |
 
 ChatGPT's facts come from OpenAI's pages on the [free plan](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [Go](https://help.openai.com/en/articles/11989085-what-is-chatgpt-go), [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), [ads](https://help.openai.com/en/articles/20001047-ads-in-chatgpt), [training on your chats](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance), [file uploads](https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt), [tasks on websites](https://help.openai.com/en/articles/11752874-chatgpt-agent) and its [prices](https://chatgpt.com/pricing), checked on 15 December 2026. OpenAI changes its plans often.
 

@@ -170,7 +170,7 @@ def markdown(d):
     L += ['', '## Big models on big machines (tokens a second, one person)', '', '| Model | Memory at 4-bit | Fastest machines people have timed |', '|---|---|---|']
     L += [f"| {next(m['n'] for m in P['mod'] if m['k'] == b['k'])} | {next(m['g'] for m in P['mod'] if m['k'] == b['k']) + 1:,.0f} GB | " + '; '.join(f"{r[0]}: {r[3]:g}" for r in b['r'][:4]) + ' |' for b in P['big'][:25]]
     L += ['', '## Who ran the speed tests', ''] + [f'- {h}: {n:,} tests, {u}' if u else f'- {h}: {n:,} tests' for h, n, u in hosts[:12]]
-    L += ['', '## About GreenCube', '', 'GreenCube is a private local AI assistant for Windows 10 and 11. It runs on your own PC, sets itself up for your hardware, and writes your emails, tidies your files and makes PowerPoints and flashcards. 100% private, works offline, €19.99 once.', '',
+    L += ['', '## About GreenCube', '', 'GreenCube is a private local AI assistant for Windows. It runs on your own PC, sets itself up for your hardware, and writes your emails, tidies your files and makes PowerPoints and flashcards. 100% private, works offline, €19.99 once.', '',
           '- Why GreenCube: https://blog.greencube.app/blog/why-greencube', '- Price: https://greencube.app/buy', f'- Methodology: {URL}/methods', '']
     return '\n'.join(L)
 def PAIRS(h):

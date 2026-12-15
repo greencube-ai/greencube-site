@@ -48,7 +48,7 @@ That's why [GreenCube](https://greencube.app/) only types: opening WhatsApp with
 
 ## What GreenCube can't do
 
-It can't read WhatsApp, so it can't tell you who wrote, sum up a group chat or answer a message it hasn't seen. To reply to something, paste the message into [GreenCube](https://greencube.app/) and ask for an answer. It can't send by itself or schedule a message for later. You need WhatsApp Desktop or WhatsApp Web signed in on the PC. And it runs on Windows 10 and 11 only.
+It can't read WhatsApp, so it can't tell you who wrote, sum up a group chat or answer a message it hasn't seen. To reply to something, paste the message into [GreenCube](https://greencube.app/) and ask for an answer. It can't send by itself or schedule a message for later. You need WhatsApp Desktop or WhatsApp Web signed in on the PC. And it runs on Windows only.
 
 Besides WhatsApp, the same app writes your email replies, tidies your inbox and finds your files, all on your PC. If you want to see what it writes, you can [try GreenCube in your browser](https://greencube.app/#try).
 

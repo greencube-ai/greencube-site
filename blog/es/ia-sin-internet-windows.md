@@ -1,12 +1,12 @@
-# IA sin internet en Windows 10 y 11: qué necesita tu PC (medido en 10 PCs)
+# IA sin internet en Windows: qué necesita tu PC (medido en 10 PCs)
 
-> Cómo instalar una IA local en tu PC con Windows 10 u 11 y usarla sin internet: la RAM y la tarjeta gráfica que necesitas, velocidades reales en 10 PCs con Windows, las apps que funcionan sin conexión y cómo comprobar que nada sale de tu PC.
+> Cómo instalar una IA local en tu PC con Windows y usarla sin internet: la RAM y la tarjeta gráfica que necesitas, velocidades reales en 10 PCs con Windows, las apps que funcionan sin conexión y cómo comprobar que nada sale de tu PC.
 
 Canonical: https://blog.greencube.app/blog/es/ia-sin-internet-windows  
 Published: 2026-10-23 · Updated: 2026-12-01  
 Author: Hector Gras
 
-- Cualquier PC con Windows 10 u 11 y 8 GB de RAM puede usar un chatbot de IA sin internet; con 16 GB o una tarjeta gráfica gaming va cómodo.
+- Cualquier PC con Windows y 8 GB de RAM puede usar un chatbot de IA sin internet; con 16 GB o una tarjeta gráfica gaming va cómodo.
 - Descargas la app y el modelo una vez; después funciona con el wifi apagado.
 - En los 10 PCs con Windows que medimos, la velocidad fue de leer a tu ritmo en un portátil de 8 GB a muchas veces más rápido en un PC gaming.
 - Las apps gratis te dejan elegir el modelo. ¿Prefieres no adivinar qué puede mover tu PC? [GreenCube](https://greencube.app/es/) lo comprueba y elige el modelo por ti.
@@ -53,13 +53,13 @@ Esto sale de la web de cada app, comprobado el 21 de octubre de 2026. No hemos c
 
 | App | Windows | Precio | ¿Elige el modelo por ti? | Lee tus PDFs |
 | --- | --- | --- | --- | --- |
-| **[GreenCube](https://greencube.app/es/)** | Windows 10 y 11 | 19,99 € una vez | Sí, según tu tarjeta y tu RAM | Sí |
+| **[GreenCube](https://greencube.app/es/)** | Windows | 19,99 € una vez | Sí, según tu tarjeta y tu RAM | Sí |
 | **LM Studio** | Necesita un procesador con AVX2 | Gratis | No, eliges tú de una lista | Sí |
 | **Jan** | Windows 10 o posterior | Gratis, código abierto | No | Sí |
 | **Ollama** | Windows; ventana de chat desde julio de 2025 | Gratis en tu PC | No | Sí |
 | **GPT4All** | Windows (no en PCs ARM) | Gratis, código abierto | No | Sí, con LocalDocs |
 | **AnythingLLM** | Windows | Escritorio gratis | No | Sí |
-| **Msty** | Windows 10 y 11 | Plan gratis | No | Sí |
+| **Msty** | Windows | Plan gratis | No | Sí |
 | **KoboldCpp** | Un solo .exe, chat en tu navegador | Gratis, código abierto | No | Solo texto |
 
 Las apps gratis encajan bien si te gusta elegir tú los modelos y los ajustes. [GreenCube](https://greencube.app/es/) es para quien prefiere que elija por él. Para ver qué envía cada una a internet, además de apps para Mac y móvil, lee [nuestra comparativa de 12 chatbots de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot).

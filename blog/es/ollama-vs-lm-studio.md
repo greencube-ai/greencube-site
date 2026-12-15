@@ -123,7 +123,7 @@ La ventana de Ollama también acepta PDF y archivos de texto. En un PC con menos
 | --- | --- | --- |
 | Precio | Gratis en tu propio ordenador. Sus modelos en la nube se pagan aparte, por uso o desde 20 $ al mes | Gratis en tu propio ordenador, [también para el trabajo](https://lmstudio.ai/blog/free-for-work). Sus modelos en la nube se pagan aparte, con créditos o desde 20 $ al mes |
 | Código abierto | Sí, licencia MIT | No |
-| Windows | Sí, Windows 10 y 11 | Sí, si el procesador tiene AVX2 |
+| Windows | Sí, Windows | Sí, si el procesador tiene AVX2 |
 | Mac | Chip de Apple, e Intel solo con el procesador. macOS 14 o posterior | Solo chip de Apple. macOS 14 o posterior |
 | Linux | Sí | Sí |
 | Cómo se usa | Línea de comandos, una API y una ventana de chat sencilla en Windows y Mac | Una ventana completa con chat, buscador de modelos y ajustes, además de línea de comandos y una API |

@@ -31,7 +31,7 @@ AnythingLLM (MIT) is built around document chat. It reads PDF, TXT and DOCX, run
 
 ### Windows, without choosing models
 
-[GreenCube](https://greencube.app/) reads your graphics card and RAM and downloads the AI that fits. Then it answers questions about your PDFs, makes study guides and flashcards, reads photos and makes pictures, offline. It costs €19.99 once and runs on Windows 10 and 11 (what it does and doesn't do: [Why GreenCube](https://blog.greencube.app/blog/why-greencube)). In [our PDF test](https://blog.greencube.app/blog/ai-to-study-from-pdf) it answered 11 of 12 questions about long documents right, in about 15 seconds each, on a 16 GB laptop.
+[GreenCube](https://greencube.app/) reads your graphics card and RAM and downloads the AI that fits. Then it answers questions about your PDFs, makes study guides and flashcards, reads photos and makes pictures, offline. It costs €19.99 once and runs on Windows (what it does and doesn't do: [Why GreenCube](https://blog.greencube.app/blog/why-greencube)). In [our PDF test](https://blog.greencube.app/blog/ai-to-study-from-pdf) it answered 11 of 12 questions about long documents right, in about 15 seconds each, on a 16 GB laptop.
 
 ### A Mac with an Intel chip
 
@@ -54,7 +54,7 @@ From each app's own website, docs or GitHub page, checked on 21 and 23 October 2
 | **Msty** | Windows 10/11, macOS 11+, Linux | Free plan; Aurum $149 a year or $349 once | Knowledge Stacks | No product analytics or telemetry stated ([privacy](https://msty.ai/privacy/)) |
 | **KoboldCpp** | Windows, Linux, Mac (Apple chip) | AGPL-3.0, free; one .exe | Text search; PDFs not stated | Telemetry not mentioned |
 | **Atomic Chat** | Windows, macOS 13.6+, Linux; iPhone and Android | Apache 2.0, free | Files and PDFs | Its policy both denies telemetry and mentions PostHog statistics ([privacy](https://atomic.chat/privacy)) |
-| **[GreenCube](https://greencube.app/)** | Windows 10 and 11 | €19.99 once; closed source | PDFs, notes, photos | "We never receive your chats, files, memories or images"; Online search starts off every time ([privacy](https://legal.greencube.app/privacy)) |
+| **[GreenCube](https://greencube.app/)** | Windows | €19.99 once; closed source | PDFs, notes, photos | "We never receive your chats, files, memories or images"; Online search starts off every time ([privacy](https://legal.greencube.app/privacy)) |
 
 The full comparison, including phone apps and what each one sends online, is in [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot). Leaving LM Studio instead? See [LM Studio alternatives](https://blog.greencube.app/blog/lm-studio-alternatives).
 

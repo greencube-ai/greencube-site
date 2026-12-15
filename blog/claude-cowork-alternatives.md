@@ -42,7 +42,7 @@ Cowork isn't sold on its own. Anthropic lists it in its paid plans: Pro at $20 a
 
 Where your files go: nowhere. The AI runs on your PC, so none of your data goes to us, and tidying, finding and reading files all work with the wifi off.
 
-What you give up compared with Cowork: [GreenCube](https://greencube.app/) won't do long open-ended projects across many tools, doesn't browse websites for you, and doesn't keep working after you close it. Its AI is smaller than Claude's, because it has to fit on a normal PC, so on hard reasoning or long writing a big cloud model is better. It runs on Windows 10 and 11, and a slower PC gives slower answers.
+What you give up compared with Cowork: [GreenCube](https://greencube.app/) won't do long open-ended projects across many tools, doesn't browse websites for you, and doesn't keep working after you close it. Its AI is smaller than Claude's, because it has to fit on a normal PC, so on hard reasoning or long writing a big cloud model is better. It runs on Windows, and a slower PC gives slower answers.
 
 It costs €19.99 once, no subscription, with a 15-day refund if you change your mind.
 

@@ -104,7 +104,7 @@ This is the bigger difference. Ollama gives you the AI. GreenCube gives you the 
 |  | GreenCube | Ollama |
 | --- | --- | --- |
 | Price | €19.99 once, with a refund within 15 days | Free on your own computer. Its cloud models cost extra, by use or from $20 a month |
-| Computers | Windows 10 and 11 | Windows, Mac and Linux |
+| Computers | Windows | Windows, Mac and Linux |
 | Choosing a model | It picks one that fits your PC | You pick from a large library |
 | Slides, documents, flashcards, quizzes | Yes, as PowerPoint and Word files you can edit, and cards you can study | Not in its own app, which answers in text |
 | Your email | Reads your inbox on your PC and drafts replies. You press Send | Not in its own app |

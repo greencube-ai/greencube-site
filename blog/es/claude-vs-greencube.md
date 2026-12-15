@@ -47,7 +47,7 @@ Claude te da uno de los modelos más grandes, con búsqueda web, voz y archivos 
 | Tus archivos y carpetas | Encuentra archivos y ordena carpetas en tu PC, con Deshacer, sin internet | Con Cowork, en los planes de pago: lee y escribe archivos en las carpetas que conectes. Necesita internet |
 | Noticias de hoy | Sí, con la búsqueda online opcional | Sí, búsqueda web en todos los planes |
 | Chats de voz | No | Sí, en todos los planes |
-| Dispositivos | Windows 10 y 11 | Web, Windows, Mac, Linux (beta), iPhone y Android |
+| Dispositivos | Windows | Web, Windows, Mac, Linux (beta), iPhone y Android |
 
 Los datos de Claude salen de los [precios](https://claude.com/pricing) de Anthropic y de sus páginas sobre los [límites de uso](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits), el [entrenamiento con tus chats](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), [cuánto tiempo los guarda](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), los [archivos](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude), las [imágenes](https://support.claude.com/en/articles/9002504-can-claude-produce-images), la [voz](https://support.claude.com/en/articles/11101966-use-voice-mode), [su app de escritorio](https://support.claude.com/en/articles/10065433-install-claude-desktop) y [Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), comprobadas el 15 de diciembre de 2026. Anthropic cambia sus planes a menudo.
 

@@ -108,7 +108,7 @@ LM Studio used to be only a place to chat with models. With Bionic it also makes
 |  | GreenCube | LM Studio |
 | --- | --- | --- |
 | Price | €19.99 once, with a refund within 15 days | Free, also at work. Its cloud models cost extra, with credits or from $20 a month |
-| Computers | Windows 10 and 11 | Windows, Mac with an Apple chip, and Linux |
+| Computers | Windows | Windows, Mac with an Apple chip, and Linux |
 | Choosing a model | It picks one that fits your PC | You pick from a large library, and it shows what fits your computer |
 | Slides and documents | Yes, as PowerPoint and Word files you can edit, made on your PC | Yes, in Bionic. [LM Studio's own example](https://lmstudio.ai/blog/kimi-k3-bionic-documents-slides) uses a large cloud model |
 | Flashcards and quizzes | Yes, ready to study with | Not among the features it lists |

@@ -47,7 +47,7 @@ ChatGPT te da los modelos más grandes y todo lo que trae la nube. GreenCube te 
 | Crear imágenes | Sí, en PCs con 12 GB de memoria o más, sin límite | Sí, con límite en Free |
 | Noticias de hoy | Sí, con la búsqueda online opcional | Sí, trae búsqueda |
 | Hacer pasos en webs | No. Nunca paga ni inicia sesión por ti | Sí, en un navegador en la nube y en webs compatibles, en los planes que lo incluyen |
-| Dispositivos | Windows 10 y 11 | Web, Windows, Mac, iPhone y Android |
+| Dispositivos | Windows | Web, Windows, Mac, iPhone y Android |
 
 Los datos de ChatGPT salen de las páginas de OpenAI sobre el [plan gratuito](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [Go](https://help.openai.com/en/articles/11989085-what-is-chatgpt-go), [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), los [anuncios](https://help.openai.com/en/articles/20001047-ads-in-chatgpt), el [entrenamiento con tus chats](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance), las [subidas de archivos](https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt), las [tareas en webs](https://help.openai.com/en/articles/11752874-chatgpt-agent) y sus [precios](https://chatgpt.com/pricing), comprobadas el 15 de diciembre de 2026. OpenAI cambia sus planes a menudo.
 

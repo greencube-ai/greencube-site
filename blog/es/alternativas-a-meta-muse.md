@@ -81,7 +81,7 @@ Grok Bot, de xAI, te da una lista de Bots con nombre, cada uno con su propio ord
 | Funciona con la app cerrada | Sí | No |
 | Sin internet | No | Chat, archivos, presentaciones e imágenes funcionan |
 | Precio | Gratis, planes de pago para más uso | 19,99 € una vez |
-| Dónde puedes tenerlo | EE. UU., Singapur, Australia (app móvil, web, WhatsApp) | En cualquier sitio, en Windows 10 y 11 |
+| Dónde puedes tenerlo | EE. UU., Singapur, Australia (app móvil, web, WhatsApp) | En cualquier sitio, en Windows |
 
 ## ¿Cuál deberías elegir?
 

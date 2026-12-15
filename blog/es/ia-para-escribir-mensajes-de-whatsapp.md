@@ -48,7 +48,7 @@ Por eso [GreenCube](https://greencube.app/es/) solo escribe: abrir WhatsApp con 
 
 ## Lo que GreenCube no puede hacer
 
-No puede leer WhatsApp, así que no puede decirte quién te ha escrito, resumir un grupo ni contestar a un mensaje que no ha visto. Para responder a algo, pega el mensaje en [GreenCube](https://greencube.app/es/) y pídele una respuesta. No puede enviar solo ni programar un mensaje para más tarde. Necesitas WhatsApp Desktop o WhatsApp Web con la sesión iniciada en el PC. Y funciona solo en Windows 10 y 11.
+No puede leer WhatsApp, así que no puede decirte quién te ha escrito, resumir un grupo ni contestar a un mensaje que no ha visto. Para responder a algo, pega el mensaje en [GreenCube](https://greencube.app/es/) y pídele una respuesta. No puede enviar solo ni programar un mensaje para más tarde. Necesitas WhatsApp Desktop o WhatsApp Web con la sesión iniciada en el PC. Y funciona solo en Windows.
 
 Además de WhatsApp, la misma app escribe tus respuestas de correo, ordena tu bandeja de entrada y encuentra tus archivos, todo en tu PC. Si quieres ver lo que escribe, puedes [probar GreenCube en el navegador](https://greencube.app/es/#try).
 

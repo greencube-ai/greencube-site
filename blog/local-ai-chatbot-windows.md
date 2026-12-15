@@ -1,12 +1,12 @@
-# Offline AI for Windows 10 and 11: what you need, measured on 10 PCs
+# Offline AI for Windows: what you need, measured on 10 PCs
 
-> How to run a local AI chatbot on Windows 10 or 11 with no internet: the RAM and graphics card you need, real speeds measured on 10 Windows PCs, the apps that work offline, and how to check nothing leaves your PC.
+> How to run a local AI chatbot on Windows with no internet: the RAM and graphics card you need, real speeds measured on 10 Windows PCs, the apps that work offline, and how to check nothing leaves your PC.
 
 Canonical: https://blog.greencube.app/blog/local-ai-chatbot-windows  
 Published: 2026-08-11 · Updated: 2026-12-01  
 Author: Hector Gras
 
-- Any Windows 10 or 11 PC with 8 GB of RAM can run an AI chatbot with no internet; 16 GB or a gaming graphics card makes it comfortable.
+- Any Windows PC with 8 GB of RAM can run an AI chatbot with no internet; 16 GB or a gaming graphics card makes it comfortable.
 - You download the app and the model once; after that it works with the Wi-Fi off.
 - On the 10 Windows PCs we measured, speed went from about reading speed on an 8 GB laptop to many times faster on a gaming PC.
 - Free apps let you pick the model yourself. Rather not guess what your PC can run? [GreenCube](https://greencube.app/) checks it and picks the model for you.
@@ -53,13 +53,13 @@ This comes from each app's own website, checked on 21 October 2026. We haven't t
 
 | App | Windows | Price | Picks the model for you? | Reads your PDFs |
 | --- | --- | --- | --- | --- |
-| **[GreenCube](https://greencube.app/)** | Windows 10 and 11 | €19.99 once | Yes, from your card and RAM | Yes |
+| **[GreenCube](https://greencube.app/)** | Windows | €19.99 once | Yes, from your card and RAM | Yes |
 | **LM Studio** | Needs a processor with AVX2 | Free | No, you choose from a list | Yes |
 | **Jan** | Windows 10 or newer | Free, open source | No | Yes |
 | **Ollama** | Windows; chat window since July 2025 | Free on your PC | No | Yes |
 | **GPT4All** | Windows (not ARM PCs) | Free, open source | No | Yes, with LocalDocs |
 | **AnythingLLM** | Windows | Desktop free | No | Yes |
-| **Msty** | Windows 10 and 11 | Free plan | No | Yes |
+| **Msty** | Windows | Free plan | No | Yes |
 | **KoboldCpp** | One .exe, chat in your browser | Free, open source | No | Text only |
 
 The free apps are a good fit if you like choosing models and settings yourself. [GreenCube](https://greencube.app/) is for people who'd rather it picked for them. To see what each one sends online, plus Mac and phone apps, read [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot). GreenCube next to each free app: [Ollama](https://blog.greencube.app/blog/ollama-vs-greencube), [LM Studio](https://blog.greencube.app/blog/lm-studio-vs-greencube) and [Jan](https://blog.greencube.app/blog/jan-vs-greencube).

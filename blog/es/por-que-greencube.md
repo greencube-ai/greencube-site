@@ -31,7 +31,7 @@ Nunca paga, ni entra en tus cuentas, ni borra nada por ti. Y te avisa de los cor
 
 ## Bueno saber
 
-- Funciona en Windows 10 y 11.
+- Funciona en Windows.
 - Con tarjeta gráfica va más rápido, y también funciona en portátiles sin ella.
 - Para las noticias de hoy, activa el interruptor opcional Online.
 - Todavía no hace chats de voz: escribes y te responde por escrito.
@@ -59,7 +59,7 @@ Algo de lo que hemos medido:
 
 ## El precio
 
-19,99 €, una vez, con 15 días para pedir la devolución. Sin suscripción, sin límite de mensajes, y todos los PCs reciben la misma app al mismo precio. Funciona en Windows 10 y 11. La demo de abajo lo enseña funcionando.
+19,99 €, una vez, con 15 días para pedir la devolución. Sin suscripción, sin límite de mensajes, y todos los PCs reciben la misma app al mismo precio. Funciona en Windows. La demo de abajo lo enseña funcionando.
 
 ## FAQ
 
@@ -73,7 +73,7 @@ Un asistente cuyo modelo de IA funciona en tu propio ordenador en vez de en los 
 
 ### ¿Cuánto cuesta GreenCube?
 
-19,99 € una sola vez, sin suscripción y sin límite de mensajes, con 15 días para pedir la devolución. Funciona en Windows 10 y 11.
+19,99 € una sola vez, sin suscripción y sin límite de mensajes, con 15 días para pedir la devolución. Funciona en Windows.
 
 ### ¿GreenCube es para mí?
 

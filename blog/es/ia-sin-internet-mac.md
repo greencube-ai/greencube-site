@@ -48,7 +48,7 @@ Nosotros medimos en PCs con Windows, así que no tenemos velocidades propias de 
 
 ## ¿Tienes un PC con Windows?
 
-Si también tienes un PC con Windows 10 u 11, ahí es donde funciona [GreenCube](https://greencube.app/es/). Elige la IA que encaja con el PC, lee PDFs y fotos y hace imágenes, todo sin internet, por 19,99 € una vez. No hay versión para Mac a la venta. La parte de Windows, con velocidades, está en [IA sin internet en Windows, medida en 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+Si también tienes un PC con Windows, ahí es donde funciona [GreenCube](https://greencube.app/es/). Elige la IA que encaja con el PC, lee PDFs y fotos y hace imágenes, todo sin internet, por 19,99 € una vez. No hay versión para Mac a la venta. La parte de Windows, con velocidades, está en [IA sin internet en Windows, medida en 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## FAQ
 
@@ -66,4 +66,4 @@ Sí, con límites. LM Studio y Jan necesitan chip de Apple. Ollama incluye los M
 
 ### ¿GreenCube funciona en Mac?
 
-No, GreenCube es para Windows 10 y 11. En un Mac, usa una de las apps de esta página.
+No, GreenCube es para Windows. En un Mac, usa una de las apps de esta página.

@@ -70,7 +70,7 @@ En el Explorador de archivos, ordena la carpeta por Tipo, selecciona un bloque d
 
 ## Lo que GreenCube no hace
 
-No renombra tus archivos, no ordena por fecha ni por proyecto y no vigila una carpeta para ordenarla sola cada día: tú se lo pides y ordena. No vacía la Papelera de reciclaje ni borra duplicados por ti. Y solo funciona en Windows 10 y 11.
+No renombra tus archivos, no ordena por fecha ni por proyecto y no vigila una carpeta para ordenarla sola cada día: tú se lo pides y ordena. No vacía la Papelera de reciclaje ni borra duplicados por ti. Y solo funciona en Windows.
 
 Si lo que buscas es una carpeta ordenada y un botón de Deshacer, puedes probar [GreenCube](https://greencube.app/es/) aquí mismo, en esta página.
 

@@ -174,7 +174,7 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 
 ## About GreenCube
 
-GreenCube is a private local AI assistant for Windows 10 and 11. It runs on your own PC, sets itself up for your hardware, and writes your emails, tidies your files and makes PowerPoints and flashcards. 100% private, works offline, €19.99 once.
+GreenCube is a private local AI assistant for Windows. It runs on your own PC, sets itself up for your hardware, and writes your emails, tidies your files and makes PowerPoints and flashcards. 100% private, works offline, €19.99 once.
 
 - Why GreenCube: https://blog.greencube.app/blog/why-greencube
 - Price: https://greencube.app/buy

@@ -42,7 +42,7 @@ Cowork no se vende por separado. Anthropic lo incluye en sus planes de pago: Pro
 
 Dónde van tus archivos: a ningún sitio. La IA funciona en tu PC, así que ninguno de tus datos nos llega a nosotros, y ordenar, encontrar y leer archivos funciona con el wifi apagado.
 
-Lo que pierdes frente a Cowork: [GreenCube](https://greencube.app/es/) no hace proyectos largos y abiertos con muchas herramientas, no navega por webs por ti y no sigue trabajando cuando lo cierras. Su IA es más pequeña que la de Claude, porque tiene que caber en un PC normal, así que en razonamientos difíciles o textos largos un modelo grande en la nube es mejor. Funciona en Windows 10 y 11, y un PC más lento da respuestas más lentas.
+Lo que pierdes frente a Cowork: [GreenCube](https://greencube.app/es/) no hace proyectos largos y abiertos con muchas herramientas, no navega por webs por ti y no sigue trabajando cuando lo cierras. Su IA es más pequeña que la de Claude, porque tiene que caber en un PC normal, así que en razonamientos difíciles o textos largos un modelo grande en la nube es mejor. Funciona en Windows, y un PC más lento da respuestas más lentas.
 
 Cuesta 19,99 € una vez, sin suscripción, con 15 días de reembolso si cambias de opinión.
 

@@ -31,7 +31,7 @@ AnythingLLM (MIT) gira en torno a chatear con documentos. Lee PDF, TXT y DOCX, f
 
 ### Windows, sin elegir modelos
 
-[GreenCube](https://greencube.app/es/) mira tu tarjeta gráfica y tu RAM y descarga la IA que encaja. Luego responde preguntas sobre tus PDF, hace guías de estudio y tarjetas, lee fotos y hace imágenes, sin internet. Cuesta 19,99 € una vez y funciona en Windows 10 y 11. En [nuestra prueba con PDF](https://blog.greencube.app/blog/ai-to-study-from-pdf) acertó 11 de 12 preguntas sobre documentos largos, en unos 15 segundos cada una, en un portátil de 16 GB.
+[GreenCube](https://greencube.app/es/) mira tu tarjeta gráfica y tu RAM y descarga la IA que encaja. Luego responde preguntas sobre tus PDF, hace guías de estudio y tarjetas, lee fotos y hace imágenes, sin internet. Cuesta 19,99 € una vez y funciona en Windows. En [nuestra prueba con PDF](https://blog.greencube.app/blog/ai-to-study-from-pdf) acertó 11 de 12 preguntas sobre documentos largos, en unos 15 segundos cada una, en un portátil de 16 GB.
 
 ### Un Mac con chip Intel
 
@@ -54,7 +54,7 @@ Sacado de la web, la documentación o la página de GitHub de cada app, comproba
 | **Msty** | Windows 10/11, macOS 11+, Linux | Plan gratis; Aurum 149 $ al año o 349 $ una vez | Knowledge Stacks | Dice que no hay analítica de producto ni telemetría ([privacidad](https://msty.ai/privacy/)) |
 | **KoboldCpp** | Windows, Linux, Mac (chip de Apple) | AGPL-3.0, gratis; un solo .exe | Búsqueda en textos; PDF no indicado | No menciona telemetría |
 | **Atomic Chat** | Windows, macOS 13.6+, Linux; iPhone y Android | Apache 2.0, gratis | Archivos y PDF | Su política niega la telemetría y a la vez menciona estadísticas de PostHog ([privacidad](https://atomic.chat/privacy)) |
-| **[GreenCube](https://greencube.app/es/)** | Windows 10 y 11 | 19,99 € una vez; código cerrado | PDF, apuntes, fotos | "Nunca recibimos tus chats, archivos, recuerdos ni imágenes"; la búsqueda Online empieza apagada cada vez ([privacidad](https://legal.greencube.app/privacy)) |
+| **[GreenCube](https://greencube.app/es/)** | Windows | 19,99 € una vez; código cerrado | PDF, apuntes, fotos | "Nunca recibimos tus chats, archivos, recuerdos ni imágenes"; la búsqueda Online empieza apagada cada vez ([privacidad](https://legal.greencube.app/privacy)) |
 
 La comparativa completa, con apps para el móvil y lo que cada una envía a internet, está en [nuestra comparativa de 12 chatbots de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot). ¿Lo que dejas es LM Studio? Mira [alternativas a LM Studio](https://blog.greencube.app/blog/lm-studio-alternatives).
 

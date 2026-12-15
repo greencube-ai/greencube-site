@@ -31,11 +31,11 @@ La opción local de Perplexity es la única excepción que merece la pena conoce
 
 | App | Qué pide en Windows | Precio | ¿Elige el modelo? |
 | --- | --- | --- | --- |
-| [GreenCube](https://greencube.app/es/) | Windows 10 y 11; 8 GB de RAM como mínimo | 19,99 € una vez | Sí, según tu tarjeta y tu RAM |
+| [GreenCube](https://greencube.app/es/) | Windows; 8 GB de RAM como mínimo | 19,99 € una vez | Sí, según tu tarjeta y tu RAM |
 | LM Studio | Un procesador con AVX2 | Gratis | No |
 | Jan | Windows 10 o posterior | Gratis, código abierto | No |
 | GPT4All | Windows (no PCs ARM); última versión en febrero de 2025 | Gratis, código abierto | No |
-| Msty | Windows 10 y 11 | Plan gratuito | No |
+| Msty | Windows | Plan gratuito | No |
 
 Las gratuitas esperan que elijas y descargues un modelo de una lista. [GreenCube](https://greencube.app/es/) hace ese paso por ti, que es la razón principal por la que la creé. Para las doce apps sin internet y lo que cada una envía a la red, mira [el mejor chatbot de IA sin internet](https://blog.greencube.app/blog/best-offline-ai-chatbot), y para la parte del hardware, [qué necesita un PC con Windows para usar IA sin internet](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
