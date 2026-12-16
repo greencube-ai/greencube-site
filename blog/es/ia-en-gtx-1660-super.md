@@ -3,7 +3,7 @@
 > Prueba real: Cube 4B (Gemma 4 E4B) escribía 37–38 tokens por segundo en un sobremesa con una NVIDIA GTX 1660 Super (6 GB) y 16 GB de RAM. Qué significa para chatear, estudiar e imágenes.
 
 Canonical: https://blog.greencube.app/blog/es/ia-en-gtx-1660-super  
-Published: 2026-10-14  
+Published: 2026-10-14 · Updated: 2026-12-16  
 Author: Hector Gras
 
 - **Sí.** En un sobremesa con una NVIDIA GTX 1660 Super (6 GB) y 16 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 37–38 tokens por segundo. Más rápido de lo que lees.
@@ -83,6 +83,22 @@ Qué publicaron otros usuarios con su propio PC:
 
 - GTX 1660 Super (6 GB): Llama 3.1 8B, llama.cpp, custom build, a 49.9 tokens por segundo, [su publicación](https://x.com/Cavemtech/status/2127824645915050297), 1 de diciembre de 2026.
 
+## Lo que cuesta la IA en electricidad con la GTX 1660 Super
+
+Mientras escribe, esta tarjeta sola gasta unos 93–116 W: [lo midió Cavemanmining](https://gist.github.com/Cavemanmining/ec39cc29b95909b529c5740d15d53b1e) con el sensor de la propia tarjeta (diciembre de 2026). El resto del PC no está contado, así que el coste real es algo mayor. Con 116 W y los 10,6 s que tardó este PC en una respuesta normal (400 tokens), la electricidad de la tarjeta cuesta como mínimo:
+
+| Dónde | Precio por kWh | Una hora escribiendo sin parar | 1.000 respuestas |
+| --- | --- | --- | --- |
+| España | 0,25 € | **0,03 €** | 0,09 € |
+| La UE (media) | 0,28 € | **0,03 €** | 0,10 € |
+| Portugal | 0,24 € | **0,03 €** | 0,08 € |
+| Francia | 0,25 € | **0,03 €** | 0,08 € |
+| Italia | 0,31 € | **0,04 €** | 0,11 € |
+| Alemania | 0,36 € | **0,04 €** | 0,12 € |
+| EE. UU. | 0,18 US$ | **0,02 US$** | 0,06 US$ |
+
+Precios para hogares, con todos los impuestos: [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), primer semestre de 2026, hogares que gastan de 2.500 a 4.999 kWh al año; EE. UU.: [EIA](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a), septiembre de 2026.
+
 ## El PC de la prueba
 
 El PC de un tester real, usado como lo usa siempre, no una máquina de laboratorio:
@@ -135,3 +151,7 @@ En la tarjeta, de largo: 46,1 tokens por segundo frente a 8,1 en el procesador, 
 ### ¿Puede una GTX 1660 Super ejecutar Gemma 4 12B?
 
 No con holgura. GreenCube solo propone la más grande, Cube 12B (Gemma 4 12B), con tarjetas de 10 GB de VRAM o más, y esta tiene 6. En una AMD RX 5700 XT de 8 GB respondió preguntas cortas y luego se colgó en un chat largo.
+
+### ¿Cuánta electricidad gasta la IA con una GTX 1660 Super?
+
+La tarjeta sola gasta unos 116 W mientras escribe: como mínimo 0,03 € por una hora escribiendo sin parar y 0,09 € por cada 1.000 respuestas en España (0,03 € y 0,10 € en la UE (media)). El resto del PC suma un poco más.

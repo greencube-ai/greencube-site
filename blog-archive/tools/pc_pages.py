@@ -377,7 +377,7 @@ def outside(pc, lang):
 # and every filter the Index applies holds here too. Cards get these sections one at a time, each checked with Hector.
 INDEX = json.load(open(f'{SRC}/index-home/page.json', encoding='utf-8'))
 POWER = json.load(open(f'{SRC}/data/power.json', encoding='utf-8'))
-PUBLIC_CARDS = {'rtx-3060', 'rtx-2080-ti'}  # Hector 16 Dec: live, one card at a time
+PUBLIC_CARDS = {'rtx-3060', 'rtx-2080-ti', 'rx-5700-xt', 'rx-580', 'gtx-1660-super'}  # Hector 16 Dec: live, one card at a time
 INDEX_HOME = 'https://greencube.app/local-ai-index'
 INDEX_MODELS = 'https://greencube.app/local-ai-index/models'
 COMFY = 30  # tokens a second: far faster than anyone reads; the "smart and fast" pick must write at least this
@@ -409,7 +409,8 @@ def public_models(pc):
     """[(model, speeds)] the Index has for this card, smartest first; [] until the card is rolled out."""
     if pc['id'] not in PUBLIC_CARDS: return []
     dev = index_name(pc)
-    rows = [(m, m['v'][dev]) for m in INDEX['mod'] if dev in (m.get('v') or {})]
+    rows = [(m, m['v'][dev]) for m in INDEX['mod'] if dev in (m.get('v') or {})
+            and any(r[0] != 'GreenCube' for r in m['v'][dev]['r'])]  # other people's tests only: ours are in "What we measured"
     return sorted(rows, key=lambda r: -(score(r[0]) if score(r[0]) is not None else -1))
 
 def score(m):
@@ -431,7 +432,7 @@ def public_section(pc, lang):
     """Every model other people ran on this card, with three findings worked out from the numbers; '' if none."""
     P = WD[lang].get('pub')
     rows = public_models(pc)
-    if not P or not rows: return ''
+    if not P or len(rows) < 2: return ''  # one model is not a picture of the card
     the_name = f'{the(pc, lang)} {name(pc, lang)}'.strip()
     tps = lambda v: num(int(v['t'] + 0.5), lang)  # 22.5 -> 23, as people round
     facts = []
@@ -479,8 +480,8 @@ def public_section(pc, lang):
 
 def power_numbers(pc):
     """(watts, seconds per answer, kWh per hour, kWh per answer, {place: (price, currency)}) or None.
-    A card gets the electricity section only when someone measured a whole PC with it while it wrote: we never guess
-    what the rest of a PC draws."""
+    Only measured power: the whole PC at the wall, or (scope 'card') the card's own sensor, shown as the minimum.
+    We never guess what the rest of a PC draws."""
     C, h = POWER['cards'].get(pc['id']), headline(pc)
     if pc['id'] not in PUBLIC_CARDS or not C or not C.get('measured') or not h: return None
     w = C['measured']['hi']                      # the highest peak measured: an upper limit
@@ -492,7 +493,7 @@ def power_section(pc, lang):
     P, x = WD[lang].get('power'), power_numbers(pc)
     if not P or not x: return ''
     w, sec, kwh_h, kwh_a, prices = x
-    C = POWER['cards'][pc['id']]; M = C['measured']
+    C = POWER['cards'][pc['id']]; M = C['measured']; card = M.get('scope') == 'card'
     the_name = f'{the(pc, lang)} {name(pc, lang)}'.strip()
     rows = ''.join(f'<tr><td>{esc(cap(POWER["places"][k][lang]))}</td><td>{money(prices[k][0], prices[k][1], lang)}</td>'
                    f'<td><b>{money(prices[k][0] * kwh_h, prices[k][1], lang)}</b></td><td>{money(prices[k][0] * kwh_a * 1000, prices[k][1], lang)}</td></tr>\n'
@@ -500,11 +501,12 @@ def power_section(pc, lang):
     f0 = POWER['focus'][lang][0]; v0, cur0 = prices[f0]; plus = POWER['plus'][cur0]
     n = plus / (v0 * kwh_a); n = round(n, -4) if n >= 100000 else round(n, -3)
     return (f'<h2>{fmt(lang, P["h"], name=the_name)}</h2>\n'
-            f'<p>{fmt(lang, P["lead"], name=the_name, w=w, m_url=M["url"], m_who=esc(M["who"]), m_lo=M["lo"], m_hi=M["hi"], m_when=date(M["date"], lang), s_url=C["spec_url"], s_w=C["spec_w"], sec=num(round(sec, 1), lang), tokens=num(ANSWER, lang))}</p>\n'
-            '<div class="tbl-wrap"><table>\n<thead><tr>' + ''.join(f'<th>{t}</th>' for t in P['th']) + '</tr></thead>\n<tbody>\n'
+            + (f'<p>{fmt(lang, P["lead_card"], w=w, m_url=M["url"], m_who=esc(M["who"]), m_lo=M["lo"], m_hi=M["hi"], m_when=date(M["date"], lang), sec=num(round(sec, 1), lang), tokens=num(ANSWER, lang))}</p>\n' if card else
+               f'<p>{fmt(lang, P["lead"], name=the_name, w=w, m_url=M["url"], m_who=esc(M["who"]), m_lo=M["lo"], m_hi=M["hi"], m_when=date(M["date"], lang), s_url=C["spec_url"], s_w=C["spec_w"], sec=num(round(sec, 1), lang), tokens=num(ANSWER, lang))}</p>\n')
+            + '<div class="tbl-wrap"><table>\n<thead><tr>' + ''.join(f'<th>{t}</th>' for t in P['th']) + '</tr></thead>\n<tbody>\n'
             + rows + '</tbody>\n</table></div>\n'
-            f'<p><strong>{fmt(lang, P["fun"], place=POWER["places"][f0][lang], price=money(plus, cur0, lang, 0), n=num(n, lang), plus_url=POWER["plus"]["url"])}</strong></p>\n'
-            f'<p>{fmt(lang, P["note"], eu_url=POWER["prices"]["eu"]["url"], us_url=POWER["prices"]["us"]["url"])}</p>\n')
+            + ('' if card else f'<p><strong>{fmt(lang, P["fun"], place=POWER["places"][f0][lang], price=money(plus, cur0, lang, 0), n=num(n, lang), plus_url=POWER["plus"]["url"])}</strong></p>\n')
+            + f'<p>{fmt(lang, P["note_card" if card else "note"], eu_url=POWER["prices"]["eu"]["url"], us_url=POWER["prices"]["us"]["url"])}</p>\n')
 
 def power_faq(pc, lang):
     P, x = WD[lang].get('power'), power_numbers(pc)
@@ -515,7 +517,8 @@ def power_faq(pc, lang):
     for i, k in ((1, k1), (2, k2)):
         v, cur = prices[k]
         f.update({f'h{i}': money(v * kwh_h, cur, lang), f'k{i}': money(v * kwh_a * 1000, cur, lang), f'place{i}': POWER['places'][k][lang]})
-    return {'q': fmt(lang, P['q'], a=name(pc, lang, art=True)), 'a': fmt(lang, P['a'], w=w, **f)}
+    card = POWER['cards'][pc['id']]['measured'].get('scope') == 'card'
+    return {'q': fmt(lang, P['q'], a=name(pc, lang, art=True)), 'a': fmt(lang, P['a_card' if card else 'a'], w=w, **f)}
 
 def pages(lang):
     """[(slug, meta, body)] for every measured PC in this language."""

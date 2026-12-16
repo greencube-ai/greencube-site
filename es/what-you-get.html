@@ -358,6 +358,7 @@
     .flat-tests { margin: 22px 0 0; font-size: 15.5px; color: var(--ink-soft); } .flat-tests a { font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 </style>
   <link rel="stylesheet" href="/mobile.css" />
+  <link rel="stylesheet" href="/pc-report.css?v=af6f2595" />
   <script src="/mobile.js" defer></script>
 <style id="lang-pick-css">
     .lang-pick { position: relative; }
@@ -455,27 +456,15 @@
       <p class="rev-feels" id="r-feels">Works well. Not fast.</p>
       <p class="rev-spec" id="r-spec"></p>
       <p class="rev-note" id="r-note" hidden></p>
-      <a href="#tiers" class="go"><span>Mira qué puede hacer</span><span aria-hidden="true">&darr;</span></a>
+      <a href="#pcr" class="go"><span>Mira tu informe</span><span aria-hidden="true">&darr;</span></a>
       <button class="again" type="button" id="again">Empezar de nuevo</button>
     </div>
 
   </div>
 </section>
 
-<!-- the four tiers -->
-<section class="flat" id="tiers">
-  <div class="wrap">
-    <h2>Los cuatro niveles</h2>
-    <p>Tu PC marca la velocidad. La misma app y el mismo precio para todos: 19,99&nbsp;&euro;, una vez.</p>
-    <div class="flat-grid">
-      <div class="flat-tier" style="--nj:#FAE289"><h3>Seed</h3><p class="spec">8 GB de RAM, sin tarjeta gráfica</p><p>Chat, PDF, fotos, tarjetas y PowerPoint funcionan, solo que más despacio. Las imágenes necesitan 12 GB de RAM.</p></div>
-      <div class="flat-tier" style="--nj:#8EA674"><h3>Sprout</h3><p class="spec">16 GB de RAM sin tarjeta, o 8 GB con tarjeta</p><p>Velocidad constante: unas 10 palabras por segundo en un portátil sin tarjeta. Te escribe presentaciones. Imágenes y páginas web: te dice antes cuánto tardará (las imágenes necesitan 12 GB de RAM).</p></div>
-      <div class="flat-tier" style="--nj:#FA9F75"><h3>Bloom</h3><p class="spec">Una tarjeta gráfica de 8 GB (RTX 3060, 4060, RX 6600), o una de 4 a 6 GB con 16 GB de RAM (GTX 1650, 1660)</p><p>Rápida, gracias a la tarjeta: unas 15 palabras por segundo en la GTX 1650 de un tester, 25 en una GTX 1660 Super. Imágenes y páginas web sin mensaje de espera.</p></div>
-      <div class="flat-tier" style="--nj:#8EABE1"><h3>Thrive</h3><p class="spec">Una tarjeta gráfica de 8 GB o más y 24 GB de RAM o más</p><p>La más rápida: unas 40 palabras por segundo en la RTX 5060 de un tester. Lee los chats y documentos más largos.</p></div>
-    </div>
-    <p class="flat-tests">Velocidades reales, medidas: <a href="https://blog.greencube.app/blog/es/ia-en-mi-pc">7 PCs, de una GTX 1650 a una RTX 5060</a> &middot; <a href="https://blog.greencube.app/blog/es/requisitos-gemma-4">Requisitos de Gemma 4</a> &middot; <a href="https://blog.greencube.app/blog/es/ia-con-8gb-de-ram">IA en un portátil de 8 GB</a></p>
-  </div>
-</section>
+<!-- the personal report (pc-report.js) -->
+<section class="pcr" id="pcr" hidden aria-live="polite"></section>
 
 <footer>
   <div class="f-wrap">
@@ -562,6 +551,8 @@
 </footer>
 
 <script src="/tier-quiz.js" defer></script>
+<script src="/pc-report-data.js?v=6c0db897" defer></script>
+<script src="/pc-report.js?v=7db3c46b" defer></script>
 <script>
   // Brave (and any browser with no mail handler registered) silently does
   // nothing on a mailto:. Copy the address on click as well, so the click

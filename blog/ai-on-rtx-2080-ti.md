@@ -78,7 +78,7 @@ In Steam's November 2026 hardware survey, 0.2% of gaming PCs had the RTX 2080 Ti
 
 ## Every model other people ran on the RTX 2080 Ti
 
-We measured [GreenCube](https://greencube.app/) above. Other people have run 14 models on the RTX 2080 Ti, in 60 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
+We measured [GreenCube](https://greencube.app/) above. Other people have run 13 models on the RTX 2080 Ti, in 58 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
 
 - **The smartest:** Qwen4 35B A3B, with a score of 86, writes 63 tokens a second.
 - **The fastest:** Llama 3.2 1B writes 222 tokens a second, but scores only 21. Speed alone doesn't make a model useful.
@@ -93,7 +93,6 @@ We measured [GreenCube](https://greencube.app/) above. Other people have run 14 
 | Qwen3 Coder Next | 70 | 48.5 GB (part in RAM) | **41** | 3 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
 | Qwen3.5 9B | 66 | 5.7 GB | **82** (79–127) | 9 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
 | Nemotron 3.5 Lightning 30B A3B | 55 | 18.9 GB (part in RAM) | **62** (58–65) | 2 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
-| Gemma 4 E4B | 42 | 5 GB | **72** (68–76) | 2 | our test |
 | Qwen2.5 14B | 36 | 9 GB | **40** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
 | Llama 3.1 8B | 29 | 4.9 GB | **73** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
 | Llama 3.2 1B | 21 | 0.8 GB | **222** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |

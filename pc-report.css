@@ -1,0 +1,45 @@
+/* The personal report on /what-you-get (pc-report.js): one simple screen in the Local AI Index's look
+   (big headline with a butter underline, the turtle and its speech bubble, outlined buttons). */
+.pcr { padding: 104px 0 72px; }
+.pcr-in { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+.pcr-k { font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+.pcr h2 { font-family: var(--display); font-weight: 600; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -.035em; margin-top: 10px; text-wrap: balance; }
+.pcr h2 em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.015em;
+  background: linear-gradient(transparent 0 86%, #F9DD5E 86% 95%, transparent 95%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline-end: .06em; }
+.pcr-ram { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: -.02em; margin-top: 12px; }
+.pcr-ans { font-size: 18.5px; line-height: 1.55; margin-top: 18px; max-width: 62ch; }
+.pcr-ans b { font-weight: 600; }
+.pcr-ans small { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+.pcr-ans small a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* the turtle says it, at your speed */
+.pcr-say { position: relative; margin-top: 26px; padding-bottom: 96px; max-width: 560px; }
+.pcr-bub { position: relative; background: #fff; border: 1.5px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); padding: 20px 22px 12px; }
+.pcr-bub::after { content: ''; position: absolute; left: 104px; bottom: -12px; width: 22px; height: 22px; background: #fff; border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) skew(8deg, 8deg); border-radius: 0 0 5px 0; }
+.pcr-type { font-size: 17.5px; line-height: 1.5; min-height: 4.5em; }
+.pcr-type::after { content: ''; display: inline-block; width: 8px; height: 1.05em; background: #F9DD5E; vertical-align: -.18em; margin-inline-start: 2px; animation: pcr-blink 1s steps(1) infinite; }
+@keyframes pcr-blink { 50% { opacity: 0; } }
+.pcr-ft { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #ECE7DD; margin-top: 14px; padding-top: 10px; font-size: 14px; color: #555; }
+.pcr-again { background: none; border: 0; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 14px; }
+.pcr-tt { position: absolute; left: 14px; bottom: -6px; width: 104px; }
+.pcr-tt svg { width: 100%; height: auto; display: block; }
+
+/* what to do next */
+.pcr-go { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 26px; }
+.pcr-btn { display: inline-flex; align-items: center; min-height: 54px; padding: 10px 24px; border-radius: 12px; font-weight: 600; font-size: 16.5px; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.pcr-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.pcr-btn.y { background: #F9DD5E; }
+.pcr-btn.w { background: #fff; }
+.pcr-restart { display: block; margin-top: 22px; background: none; border: 0; color: var(--ink-soft); cursor: pointer; font-size: 14.5px; }
+.pcr-restart:hover { color: var(--ink); }
+.pcr-seen { font-size: 14px; color: var(--olive); margin: -4px 0 10px; }
+
+@media (max-width: 600px) {
+  .pcr { padding-top: 88px; }
+  .pcr-in { padding: 0 18px; }
+  .pcr-ans { font-size: 17px; }
+  .pcr-tt { width: 84px; }
+  .pcr-say { padding-bottom: 80px; }
+  .pcr-btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .pcr-type::after { animation: none; } }

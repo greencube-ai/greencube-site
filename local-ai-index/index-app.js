@@ -68,7 +68,7 @@ const rated=(m,u,b=1)=>{const o=b?['<b>','</b>']:['',''];return u==='all'?`gets 
 
 let tm=0;
 function hero(){const d=dev(S.dev),say=t=>{cancelAnimationFrame(tm);$('ghost').textContent=$('live').textContent=t;$('bub').classList.add('done','mute');$('bubFt').textContent=''};
- $('devName').textContent=nm(d)+'?';$('ramName').textContent=S.ram+' GB of '+memW(d);
+ $('devName').textContent=(S.dev===S.my?'your '+d.s:nm(d))+'?';$('ramName').textContent=S.ram+' GB of '+memW(d);
  const b=auto(),p=S.pick&&mod(S.pick),ab=q=>(q.x?'about ':'')+f1(q.t);$('pickName').textContent=p?p.n:b?b.m.n:'no model yet';$('pick').options[0].textContent=b?`${b.m.n}, ${b.use==='all'?'the best one here':'first here for '+tname(b.use)}`:'No model yet';
  if(p){const x=spd(p,d),f=fit(p,d),sc=p.s.all,better=!!p.q.all&&b&&b.s>sc,tail=b&&b.m!==p?`${esc(b.m.n)} ${better?'does better here':'runs well here'}: it gets ${pcT(b.s)} and writes ${ab(b)} a second.`:b?b.use==='all'?'Nothing that runs well here scores higher.':`Nothing that runs well here does better in ${tname(b.use)}.`:'',rate=sc==null?'It has no score yet.':p.early?`It gets about ${pcT(sc)} of test questions right, going by ${p.early===1?'one test only':'its maker’s own tests'}.`:`It gets <b>${pcT(sc)}</b> of test questions right.`;
   if(!f.s){$('ans').innerHTML=`<b>${esc(p.n)}</b> is too big for this computer. It needs about ${th(Math.ceil(p.g+1))} GB. ${rate}<small>${tail}</small>`;say(`I can’t even open ${p.n} here. Pick more memory or a smaller model.`);return}
@@ -321,9 +321,9 @@ $('findB').onclick=openFind;$('jump').onclick=e=>{if(e.target.closest('#findC'))
 $('fDev').onchange=e=>setF(e.target.value);$('fRead').onclick=readMe;
 for(const[i,k,n]of[['fRam','ram',1],['fUse','use',0],['fW','w',1]])$(i).onclick=e=>{const b=e.target.closest('button');if(b){F[k]=n?+b.dataset.v:b.dataset.v;find();$(i).querySelector('[aria-pressed=true]').focus()}};
 $('fA').onclick=e=>{const a=e.target.closest('.alt');if(a){F.w=+a.dataset.w;find();return}
- if(e.target.closest('#fGo')){S.w=F.w;$('mixw').value=F.w;S.test=F.u;$('test').value=F.u;setDev(F.dev);S.ram=F.ram;$('ram').value=F.ram;mix();setPick(F.k);$('find').close();scrollTo({top:0,behavior:'instant'})}};
+ if(e.target.closest('#fGo')){S.w=F.w;$('mixw').value=F.w;S.test=F.u;$('test').value=F.u;S.my=F.dev;setDev(F.dev);S.ram=F.ram;$('ram').value=F.ram;mix();setPick(F.k);$('find').close();scrollTo({top:0,behavior:'instant'})}};
 $('find').onclick=e=>{if(e.target===$('find'))$('find').close()};
-if(READ.hit){S.dev=READ.hit.d.n;$('dev').value=$('dev2').value=S.dev}
+if(READ.hit){S.dev=S.my=READ.hit.d.n;$('dev').value=$('dev2').value=S.dev}
 window.indexPage={S,setDev,setPick,choose,matchChip,spd,mod,dev,fit,D};
 pickOpts();ramOpts();hero();seen();board();tops();blind();big();bars();mix();apps();ours();jump();
 let lw=$('plot').clientWidth;const ro=new ResizeObserver(()=>{const w=$('plot').clientWidth;if(w&&w!==lw){lw=w;combo()}});ro.observe($('plot'));
