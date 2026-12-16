@@ -201,8 +201,10 @@
     return '';
   }
   async function pStep(n) {
-    const s = P && P.steps[n]; if (!s || busy) return;
+    const s0 = P && P.steps[n]; if (!s0 || busy) return;
     busy = true; P.n = n;
+    // the coder's story: after the tool is picked, {tool} and {cmd} fill in everywhere
+    const s = P.tool ? JSON.parse(JSON.stringify(s0).split('{tool}').join(P.tool.name).split('{cmd}').join(P.tool.cmd)) : s0;
     const b = s.block || {};
     // the deck: paragraphs first, bullet points when asked for less text; flashcards and quiz with this story's content
     if (b.type === 'deck') { deckName = b.deck || 'para'; if (b.fresh) { theme = 'wisteria'; style = 'comic'; delete root.dataset.used; } await loadData(); addArt('slides'); }
@@ -211,8 +213,8 @@
     const open = panel.classList.contains('on');
     if (open && b.type !== 'deck') { panel.classList.remove('on'); styles.classList.remove('on'); await wait(STILL ? 0 : 360); }
     chat.querySelectorAll('.gd-follow').forEach((f) => f.remove());
-    bubble('u', '<span>' + esc(s.u) + '</span>');
-    await reply('<div>' + esc(s.say) + '</div>' + blockHtml(b), 1100);
+    bubble('u', '<span>' + esc(s.pick ? P.tool.name : s.u) + '</span>');
+    await reply('<div>' + esc(s.say) + '</div>' + blockHtml(b) + (s.after ? '<div class="gd-after">' + esc(s.after) + '</div>' : ''), 1100);
     if (b.type === 'deck' && open) await openCard('slides');
     if (b.type === 'subs') stepChips([['subs-stop', T.jobs.subs.more]]);
     busy = false;
@@ -221,7 +223,9 @@
   function personaNext() {
     if (!P) return;
     const n = P.n + 1;
-    if (P.steps[n]) stepChips([['ps-' + n, P.steps[n].u]]);
+    const s = P.steps[n];
+    if (s && s.pick) stepChips(s.pick.map((t, i) => ['pp-' + n + '-' + i, t.name]));  // a choice: one button per tool
+    else if (s) stepChips([['ps-' + n, s.u]]);
     else { P = null; if (U.personas_again) stepChips([['ps-again', U.personas_again]]); }
   }
   async function pickPersona(id) {
@@ -250,6 +254,7 @@
   async function agentAct(a, btn) {
     if (a === 'show-folder') { btn.textContent = (U.shown_folder || 'Opened {where} in File Explorer').replace('{where}', btn.dataset.where.split(' › ').pop()); btn.disabled = true; btn.classList.add('done'); return; }
     if (a === 'ps-again') { AG_DONE.delete(a); (btn.closest('.gd-follow') || btn).remove(); showTour(); return; }
+    if (a.startsWith('pp-')) { const [n, i] = a.slice(3).split('-').map(Number); if (!P || busy) return; P.tool = P.steps[n].pick[i]; (btn.closest('.gd-follow') || btn).remove(); pStep(n); return; }
     if (a.startsWith('ps-')) { const n = +a.slice(3); AG_DONE.add(a); (btn.closest('.gd-follow') || btn).remove(); pStep(n); return; }
     if (a.startsWith('next-')) {
       // the next section: on /buy and /get the list beside the window marks it too

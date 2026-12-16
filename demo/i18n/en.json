@@ -304,31 +304,63 @@
    {
     "id": "coder",
     "title": "Software engineer",
-    "sub": "Your coding tool, on a model on your PC",
-    "recent": "Fix the checkout bug",
+    "sub": "Your coding agent, on a model on your PC",
+    "recent": "Set up my coding agent",
     "steps": [
      {
-      "u": "set me up for OpenCode",
-      "say": "Done. Cube 4B now runs for any coding tool on this PC, no internet needed. Start it in the terminal:",
+      "u": "set me up for coding",
+      "say": "Use your favourite coding agent, paired with a model on your PC. Which one is yours?"
+     },
+     {
+      "pick": [
+       {
+        "name": "OpenCode",
+        "cmd": "opencode"
+       },
+       {
+        "name": "Pi",
+        "cmd": "pi"
+       },
+       {
+        "name": "Aider",
+        "cmd": "aider"
+       },
+       {
+        "name": "Crush",
+        "cmd": "crush"
+       }
+      ],
+      "say": "Setting you up in the terminal with Cube 4B, on this PC:",
       "block": {
        "type": "term",
+       "title": "Terminal",
        "lines": [
         [
+         "dim",
+         "GreenCube · Cube 4B ready for coding agents on this PC"
+        ],
+        [
+         "ok",
+         "✓ {tool} connected to greencube/cube-4b"
+        ],
+        [
          "p",
-         "opencode"
+         "{cmd}"
         ],
         [
          "dim",
-         "OpenCode  ·  model: greencube/cube-4b (on this PC)"
+         "{tool}  ·  model: greencube/cube-4b (on this PC, offline)"
         ]
        ]
-      }
+      },
+      "after": "Have fun coding."
      },
      {
       "u": "fix the failing test in cart.test.ts",
-      "say": "OpenCode fixed it, running on GreenCube:",
+      "say": "{tool} fixed it, running on GreenCube:",
       "block": {
        "type": "term",
+       "title": "Terminal · {tool}",
        "lines": [
         [
          "a",
@@ -355,7 +387,7 @@
      },
      {
       "u": "is it faster than Ollama?",
-      "say": "Same model, same laptop: a code edit took 14 seconds in GreenCube and 29 in Ollama."
+      "say": "Same model, same laptop: GreenCube writes 15 tokens a second, Ollama 12 and LM Studio 9."
      }
     ]
    }
