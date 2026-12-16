@@ -1301,6 +1301,24 @@
     .w-keep span { font-weight: 600; color: var(--ink-soft); }
     .w-keep b { font: 600 clamp(34px, 4.4vw, 54px)/1 var(--display); letter-spacing: -.035em; color: var(--olive-deep); }
     @media (max-width: 820px) { .w-row { grid-template-columns: 1fr auto; } .w-row .w-track { grid-column: 1 / -1; grid-row: 2; } .w-money { padding: 26px 18px 22px; } }
+    /* "How we compare" (#compare): the money bars, smaller, three apps per job */
+    .vsh .vsh-what { color: var(--ink-soft); line-height: 1.5; }
+    .vsh .vsh-what b { color: var(--ink); }
+    .vsh-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+    .vsh-key span { display: inline-flex; align-items: center; gap: 7px; }
+    .vsh-key i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+    .vsh-key i.g { background: var(--olive); } .vsh-key i.o { background: var(--clay); } .vsh-key i.l { background: #8EABE1; }
+    .vsh-job { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .vsh-job h3 { font: 600 19px/1.2 var(--display); letter-spacing: -.01em; color: var(--ink); }
+    .vsh-job h3 small { font: 500 13px/1 var(--sans); color: var(--ink-mute); margin-left: 6px; letter-spacing: 0; }
+    .vsh .w-row { grid-template-columns: 110px 1fr 4em; margin-top: 10px; gap: 14px; }
+    .vsh .w-track { height: 22px; border-radius: 7px; } .vsh .w-track i { border-radius: 7px; }
+    .vsh .w-row .amt { font-size: 20px; min-width: 0; }
+    .vsh .w-row.lms .w-track i { background: #8EABE1; }
+    .vsh .vsh-why { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+    #compare .w-fine { max-width: 70ch; margin-left: auto; margin-right: auto; line-height: 1.55; }
+    #compare .w-fine a { color: var(--olive-deep); }
+    @media (max-width: 820px) { .vsh .w-row { grid-template-columns: 1fr auto; } }
 
     /* mini chat, round 2: the answers are playable */
     .w-spin { display: inline-block; width: 16px; height: 16px; margin-right: 9px; vertical-align: -3px; border-radius: 50%;
@@ -1772,15 +1790,15 @@
   </svg>
   <div class="wrap">
     <h1>
-      <span class="rv-mask hl-1"><span>Your private local AI assistant.</span></span>
-      <span class="rv-mask hl-2"><span>That lives with <em>you.</em></span></span>
+      <span class="rv-mask hl-1"><span>Run AI models</span></span>
+      <span class="rv-mask hl-2"><span>on your PC.</span></span>
     </h1>
-    <p class="hero-what rv">It <span class="mk mk-peach">writes your emails</span>, <span class="mk mk-sage">tidies your files</span>, <span class="mk mk-blue">checks your bookings</span> and makes <span class="mk mk-yellow">images, PowerPoints and flashcards</span>. It runs on your own computer, so it’s 100% private and works offline.</p>
+    <p class="hero-what rv">It picks the right model for your PC, or runs any model you bring. It <span class="mk mk-peach">writes your emails</span>, <span class="mk mk-sage">tidies your files</span>, <span class="mk mk-blue">checks your bookings</span> and makes <span class="mk mk-yellow">images, PowerPoints and flashcards</span>, 100% private.</p>
     <ul class="hero-chips rv">
-      <li>For Windows 10 &amp; 11</li>
+      <li>For Windows</li>
       <li>100% private</li>
       <li>Works offline</li>
-      <li>One payment · €19.99</li>
+      <li>€19.99</li>
       <li>15-day refund</li>
       <li><a class="cw" href="/how-much-water-does-ai-use"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.4 6 10.6a6 6 0 0 1-12 0c0-4.2 6-10.6 6-10.6z"/></svg>Saves water</a></li>
     </ul>
@@ -2049,6 +2067,37 @@
 </section>
 
 <div class="gcwhy">
+
+<!-- GreenCube against the free apps (Hector 16 Dec). Numbers: blog-archive/data/app-tests.json, Gemma 4 E4B,
+     installed apps on one laptop, median of 5 rounds. Add each new test (more PCs, graphics cards) as its own card. -->
+<section class="w-sec w-center" id="compare">
+  <div class="w">
+    <span class="w-eyebrow">How we compare</span>
+    <h2 class="w-h2">Same model, same laptop. <em>Edits in half the time.</em></h2>
+    <p class="w-sub">We timed GreenCube, Ollama and LM Studio with the same Gemma 4 file. Long answers, code edits and follow-up questions finished sooner in GreenCube.</p>
+    <div class="w-money vsh">
+      <p class="vsh-what"><b>Gemma 4 E4B</b> on a laptop with 16 GB and no graphics card. Seconds per answer, shorter is better.</p>
+      <div class="vsh-key"><span><i class="g"></i>GreenCube</span><span><i class="o"></i>Ollama</span><span><i class="l"></i>LM Studio</span></div>
+      <div class="vsh-job"><h3>Long answer <small>about 220 words</small></h3>
+        <div class="w-row gc"><span class="lbl">GreenCube</span><div class="w-track"><i style="width:56.8%"></i></div><span class="amt">28 s</span></div>
+        <div class="w-row sub"><span class="lbl">Ollama</span><div class="w-track"><i style="width:100%"></i></div><span class="amt">49 s</span></div>
+        <div class="w-row lms"><span class="lbl">LM Studio</span><div class="w-track"><i style="width:78.4%"></i></div><span class="amt">39 s</span></div>
+      </div>
+      <div class="vsh-job"><h3>Code edit <small>about 100 words</small></h3>
+        <div class="w-row gc"><span class="lbl">GreenCube</span><div class="w-track"><i style="width:28.9%"></i></div><span class="amt">14 s</span></div>
+        <div class="w-row sub"><span class="lbl">Ollama</span><div class="w-track"><i style="width:58.5%"></i></div><span class="amt">29 s</span></div>
+        <div class="w-row lms"><span class="lbl">LM Studio</span><div class="w-track"><i style="width:65.4%"></i></div><span class="amt">32 s</span></div>
+      </div>
+      <div class="vsh-job"><h3>Follow-up question <small>about 120 words</small></h3>
+        <div class="w-row gc"><span class="lbl">GreenCube</span><div class="w-track"><i style="width:25.7%"></i></div><span class="amt">13 s</span></div>
+        <div class="w-row sub"><span class="lbl">Ollama</span><div class="w-track"><i style="width:33.6%"></i></div><span class="amt">17 s</span></div>
+        <div class="w-row lms"><span class="lbl">LM Studio</span><div class="w-track"><i style="width:38.9%"></i></div><span class="amt">19 s</span></div>
+      </div>
+      <p class="vsh-why">Why: GreenCube writes ahead with a small helper model, and copies the parts you didn&rsquo;t change straight from your text.</p>
+    </div>
+    <p class="w-fine">Installed apps, median of 5 rounds, 13&ndash;14 Dec 2026: GreenCube 0.1.54, Ollama 0.40.22, LM Studio 0.1.5. Ollama was faster on short chats and stories; our fix for stories comes in the next update. Jan not timed yet. We add every new test here. <a href="https://blog.greencube.app/blog/ollama-vs-greencube">Every job and model</a></p>
+  </div>
+</section>
 
 <section class="w-sec w-center" id="money">
   <div class="w">
