@@ -40,8 +40,9 @@ h1 { margin-top: clamp(22px, 6vh, 64px); font: 500 18px/1.4 var(--sans); color: 
 .ico { flex: 0 0 50px; width: 50px; height: 50px; border-radius: 15px; border: 1.5px solid var(--ink); background: var(--tile); display: grid; place-items: center; box-shadow: 3px 3px 0 var(--ink); }
 .ico svg { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .gets b { display: block; font: 600 19px/1.25 var(--display); letter-spacing: -.012em; }
-.proof { display: grid; gap: 14px; margin-top: clamp(22px, 4vh, 44px); padding: 18px 24px 20px; max-width: 560px;
+.proof { position: relative; display: grid; gap: 14px; margin-top: clamp(22px, 4vh, 44px); padding: 18px 24px 20px; max-width: 560px;
   background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
+.tt { position: absolute; bottom: 100%; inset-inline-end: 28px; width: 54px; height: auto; pointer-events: none; }  /* our turtle, sitting on the card */
 .faces { display: flex; }
 .faces > * { flex: 0 0 auto; width: 34px; height: 34px; margin-left: -12px; border-radius: 50%; border: 2px solid var(--card); display: grid; place-items: center; font: 600 12px/1 var(--display); letter-spacing: -.02em; background: var(--f); }
 .faces > *:first-child { margin-left: 0; }
@@ -101,7 +102,7 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   .never { margin-top: 20px; font-size: 16px; }
   .gets { gap: 14px; margin-top: 28px; } .ico { flex-basis: 48px; width: 48px; height: 48px; border-radius: 13px; } .ico svg { width: 22px; height: 22px; }
   .gets b { font-size: 17.5px; } .gets span.on-phone { display: block; font-size: 15px; }
-  .proof { margin-top: 28px; padding: 14px 16px 16px; gap: 12px; } .rate { font-size: 16px; } .stars svg { width: 17px; height: 17px; } .faces > * { width: 30px; height: 30px; margin-left: -10px; font-size: 10px; }
+  .proof { margin-top: 48px; padding: 14px 16px 16px; gap: 12px; } .tt { width: 46px; inset-inline-end: 20px; } .rate { font-size: 16px; } .stars svg { width: 17px; height: 17px; } .faces > * { width: 30px; height: 30px; margin-left: -10px; font-size: 10px; }
   .pay { padding: 26px 22px 48px; } .pay-top { justify-content: center; } .pay form { margin: 18px auto 0; max-width: 560px; }
 }
 </style>
@@ -124,6 +125,7 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
         <li><span class="ico" style="--tile:#C3D3F2" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19.5h20"/></svg></span><span><b>Für Windows</b><span class="on-phone">Hier bezahlen, dann auf deinem PC installieren</span></span></li>
       </ul>
       <figure class="proof">
+        <img class="tt" src="/img/turtle.svg" alt="" width="54" height="47" aria-hidden="true">
         <div class="by">
           <span class="faces" aria-hidden="true"><img src="/img/jack-price.webp" alt="" width="34" height="34"><span style="--f:#FBC3A6">AA</span><span style="--f:#C3D3F2">IS</span><span style="--f:#F9DD5E">MM</span><span style="--f:#C9D8B4">JF</span><span style="--f:#FBC3A6">MV</span><span class="more" style="--f:#C9D8B4">+</span></span>
           <span class="rate" id="rate"></span>
