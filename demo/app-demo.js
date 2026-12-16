@@ -63,7 +63,7 @@
   // answers type out like the app streaming them: text word by word (CJK two characters at a time), cards and pictures
   // pop in when the text reaches them. Quick on purpose (~45 words a second); off for people who ask for less motion.
   const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const BLOCKS = '.gd-card, .gd-note, .gd-plan, .gd-fig, .gd-draft, .gd-inbox';
+  const BLOCKS = '.gd-card, .gd-note, .gd-plan, .gd-fig, .gd-draft, .gd-inbox, .gd-ag';
   async function stream(el) {
     const steps = [];
     (function walk(n) { for (const c of [...n.childNodes]) {
@@ -197,8 +197,70 @@
     if (b.type === 'found') return '<div class="gd-inbox gd-found">' + b.files.map(([n, where]) => '<div class="gx-row"><span class="gf-ic"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/></svg></span><div><b>' + esc(n) + '</b><p>' + esc(where) + '</p></div><button type="button" class="gf-show" data-agent="show-folder" data-where="' + esc(where) + '">' + esc(U.show_folder || 'Show in folder') + '</button></div>').join('') + (b.more ? '<div class="gf-more">' + esc(b.more) + '</div>' : '') + '</div>';
     if (b.type === 'subs') return subsHtml(T.jobs.subs);
     if (b.type === 'term') return '<div class="gd-term" dir="ltr"><div class="gtm-bar"><i></i><i></i><i></i><span>' + esc(b.title || 'Terminal') + '</span></div><div class="gtm-body">' + b.lines.map(([k, t]) => '<div class="gtm-' + k + '">' + esc(t) + '</div>').join('') + '</div></div>';
+    if (b.type === 'agent') return agentShell(P.tool, b);
     if (b.type === 'image') return '<figure class="gd-fig gd-pic"><img src="' + B + '/demo/' + b.src + '" width="512" height="512" alt="' + esc(b.alt || '') + '" loading="lazy"/></figure>';
     return '';
+  }
+  // the coder's terminal: GreenCube's Code panel opens a terminal, the agent starts as it really looks (OpenCode 2.5 and
+  // Pi 1.10, from their own start screens), then fixes a small bug: reads the file, edits one line, runs the tests.
+  // "Bring your own" shows what to paste into any tool, then a plain terminal. Still for people who ask for less motion.
+  const OC_FONT = { o: ['....', '####', '#..#', '#..#', '####'], p: ['....', '####', '#..#', '####', '#...'], e: ['....', '####', '####', '#...', '####'],
+    n: ['....', '###.', '#..#', '#..#', '#..#'], c: ['....', '####', '#...', '#...', '####'], d: ['...#', '####', '#..#', '#..#', '####'] };
+  const ocLogo = () => {
+    let x = 0, r = '';
+    [...'opencode'].forEach((ch, i) => { OC_FONT[ch].forEach((row, y) => [...row].forEach((px, j) => { if (px === '#') r += '<rect x="' + (x + j) + '" y="' + y + '" width="1" height="1" fill="' + (i < 4 ? '#8B8B8B' : '#F2F2F2') + '"/>'; })); x += 5; });
+    return '<svg class="oc-logo" viewBox="0 0 39 5" aria-label="opencode" shape-rendering="crispEdges">' + r + '</svg>';
+  };
+  const PI_LOGO = '<svg class="pi-logo" viewBox="0 0 3 4" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="2" height="1" fill="#E58B76"/><rect x="0" y="1" width="1" height="3" fill="#3F7FB0"/><rect x="1" y="1" width="1" height="1" fill="#E58B76"/><rect x="2" y="2" width="1" height="2" fill="#F1C75B"/></svg>';
+  const DIFF = [['-', '  for (let i = 1; i < lines.length; i++) {'], ['+', '  for (let i = 0; i < lines.length; i++) {']];
+  function agentShell(tool) {
+    return '<div class="gd-ag" data-tool="' + esc(tool.id) + '" dir="ltr"><div class="gag-bar"><span class="gag-ic" aria-hidden="true">&gt;_</span><b>' + esc(tool.id === 'byo' ? (U.terminal || 'Terminal') : tool.name) + '</b><span>Cube 4B · shop</span></div><div class="gag-body"></div></div>';
+  }
+  async function typeInto(el, text) { if (STILL) { el.textContent = text; return; } for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(55); } }
+  async function playAgent(el, tool, b) {
+    if (!el) return;
+    const body = el.querySelector('.gag-body');
+    const step = (ms) => wait(STILL ? 0 : ms);
+    const scroll = () => { chat.scrollTop = chat.scrollHeight; };
+    body.innerHTML = '<div class="ag-ps">PS C:\\Users\\you\\shop&gt; <span class="ag-typed"></span><i class="ag-cur"></i></div>';
+    if (tool.id === 'byo') {
+      el.insertAdjacentHTML('afterbegin', '<div class="ag-byo">' + b.byo.map(([k, v]) => '<div><span>' + esc(k) + '</span><code>' + esc(v) + '</code></div>').join('') + '</div>');
+      scroll(); return;
+    }
+    await step(500);
+    await typeInto(body.querySelector('.ag-typed'), tool.cmd);
+    await step(650);
+    if (tool.id === 'opencode') {
+      el.classList.add('ag-dark');
+      body.innerHTML = '<div class="oc-home">' + ocLogo() + '<div class="oc-box"><div class="oc-in"><span class="oc-ph">Ask anything\u2026 "Fix broken tests"</span></div><div class="oc-meta"><b>Build</b> \u00b7 <span class="oc-m">Cube 4B</span> <span class="oc-dim">GreenCube</span></div></div>' +
+        '<div class="oc-hint"><span class="oc-dim">~/shop</span> <b>shift+tab</b> <span class="oc-dim">agents</span> <b>ctrl+p</b> <span class="oc-dim">commands</span></div><div class="oc-ver">2.5.1</div></div>';
+      scroll(); await step(1100);
+      const input = body.querySelector('.oc-in'); input.innerHTML = '<span class="ag-typed"></span><i class="ag-cur"></i>';
+      await typeInto(input.querySelector('.ag-typed'), b.task); await step(500);
+      body.innerHTML = '<div class="oc-chat"><div class="oc-user">' + esc(b.task) + '</div></div>';
+      const log = body.querySelector('.oc-chat');
+      const add = async (html, ms) => { log.insertAdjacentHTML('beforeend', html); scroll(); await step(ms); };
+      await step(500);
+      await add('<div class="oc-tool"><span class="oc-dim">\u2192</span> Read <b>invoice.js</b></div>', 700);
+      await add('<div class="oc-tool"><span class="oc-dim">\u2192</span> Edit <b>invoice.js</b><div class="ag-diff">' + DIFF.map(([k, t]) => '<div class="ag-' + (k === '+' ? 'add' : 'del') + '">' + k + ' ' + esc(t) + '</div>').join('') + '</div></div>', 900);
+      await add('<div class="oc-tool"><span class="oc-dim">$</span> node --test<div class="ag-out"><span class="ag-ok">\u2714 adds every line</span><span class="ag-ok">\u2714 applies the discount</span><span class="oc-dim"># pass 2 \u00b7 fail 0</span></div></div>', 800);
+      await add('<div class="oc-say">' + esc(b.answer) + '</div>', 300);
+      await add('<div class="oc-box oc-low"><div class="oc-in"><i class="ag-cur"></i></div><div class="oc-meta"><b>Build</b> \u00b7 <span class="oc-m">Cube 4B</span> <span class="oc-dim">GreenCube</span></div></div>', 0);
+    } else {
+      body.innerHTML = '<div class="pi-head">' + PI_LOGO + '<div><div><b>v1.10.0</b></div><div class="pi-dim">escape interrupt \u00b7 ctrl+c/ctrl+d clear/exit \u00b7 / commands \u00b7 ! bash \u00b7 ctrl+o more</div></div></div>' +
+        '<div class="pi-dim">Press ctrl+o to show full startup help and loaded resources.</div><div class="pi-log"></div>' +
+        '<div class="pi-edit"><span class="ag-typed"></span><i class="ag-cur"></i></div><div class="pi-status"><span class="pi-dim">~\\shop</span><span class="pi-dim">0.0%/33k (auto)</span><span>greencube</span></div>';
+      scroll(); await step(1000);
+      await typeInto(body.querySelector('.pi-edit .ag-typed'), b.task); await step(450);
+      body.querySelector('.pi-edit .ag-typed').textContent = '';
+      const log = body.querySelector('.pi-log');
+      const add = async (html, ms) => { log.insertAdjacentHTML('beforeend', html); scroll(); await step(ms); };
+      await add('<div class="pi-user">' + esc(b.task) + '</div>', 650);
+      await add('<div class="pi-tool"><b>read</b> <span class="pi-path">invoice.js</span></div>', 700);
+      await add('<div class="pi-tool"><b>edit</b> <span class="pi-path">invoice.js</span><div class="ag-diff">' + DIFF.map(([k, t]) => '<div class="ag-' + (k === '+' ? 'add' : 'del') + '">' + k + ' ' + esc(t) + '</div>').join('') + '</div></div>', 900);
+      await add('<div class="pi-tool"><b>$ node --test</b><div class="ag-out"><span class="ag-ok">\u2714 adds every line</span><span class="ag-ok">\u2714 applies the discount</span><span class="pi-dim"># pass 2 \u00b7 fail 0</span><span class="pi-dim">Took 0.4s</span></div></div>', 800);
+      await add('<div class="pi-say">' + esc(b.answer) + '</div>', 0);
+    }
   }
   async function pStep(n) {
     const s0 = P && P.steps[n]; if (!s0 || busy) return;
@@ -214,7 +276,14 @@
     if (open && b.type !== 'deck') { panel.classList.remove('on'); styles.classList.remove('on'); await wait(STILL ? 0 : 360); }
     chat.querySelectorAll('.gd-follow').forEach((f) => f.remove());
     bubble('u', '<span>' + esc(s.pick ? P.tool.name : s.u) + '</span>');
-    await reply('<div>' + esc(s.say) + '</div>' + blockHtml(b) + (s.after ? '<div class="gd-after">' + esc(s.after) + '</div>' : ''), 1100);
+    const run = b.type === 'agent';
+    const said = run && P.tool.id === 'byo' ? s.byo_say : s.say;
+    const d = await reply('<div>' + esc(said) + '</div>' + blockHtml(b) + (s.after && !run ? '<div class="gd-after">' + esc(s.after) + '</div>' : ''), 1100);
+    if (run) {
+      await playAgent(d.querySelector('.gd-ag'), P.tool, b);
+      if (s.after) d.insertAdjacentHTML('beforeend', '<div class="gd-after">' + esc(s.after) + '</div>');
+      chat.scrollTop = chat.scrollHeight;
+    }
     if (b.type === 'deck' && open) await openCard('slides');
     if (b.type === 'subs') stepChips([['subs-stop', T.jobs.subs.more]]);
     busy = false;

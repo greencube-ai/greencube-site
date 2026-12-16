@@ -309,85 +309,52 @@
     "steps": [
      {
       "u": "set me up for coding",
-      "say": "Use your favourite coding agent, paired with a model on your PC. Which one is yours?"
+      "say": "Use your favourite coding agent with a model on your PC. Which one is yours?"
      },
      {
       "pick": [
        {
+        "id": "opencode",
         "name": "OpenCode",
         "cmd": "opencode"
        },
        {
+        "id": "pi",
         "name": "Pi",
         "cmd": "pi"
        },
        {
-        "name": "Aider",
-        "cmd": "aider"
-       },
-       {
-        "name": "Qwen Code",
-        "cmd": "qwen"
+        "id": "byo",
+        "name": "Bring your own",
+        "cmd": ""
        }
       ],
-      "say": "Setting you up in the terminal with Cube 4B, on this PC:",
+      "say": "Setting you up in the terminal with Cube 4B, on this PC.",
+      "byo_say": "Point your tool at GreenCube. It runs Cube 4B on this PC:",
       "block": {
-       "type": "term",
-       "title": "Terminal",
-       "lines": [
+       "type": "agent",
+       "task": "fix the failing tests",
+       "answer": "The loop started at the second line, so the first line was never added. It starts at 0 now, and both tests pass.",
+       "byo": [
         [
-         "dim",
-         "GreenCube · Cube 4B ready for coding agents on this PC"
+         "Server address",
+         "http://127.0.0.1:8484/v1"
         ],
         [
-         "ok",
-         "✓ {tool} connected to greencube/cube-4b"
+         "Model",
+         "greencube"
         ],
         [
-         "p",
-         "{cmd}"
-        ],
-        [
-         "dim",
-         "{tool}  ·  model: greencube/cube-4b (on this PC, offline)"
+         "API key",
+         "any text"
         ]
        ]
       },
       "after": "Have fun coding."
      },
      {
-      "u": "fix the failing test in cart.test.ts",
-      "say": "{tool} fixed it, running on GreenCube:",
-      "block": {
-       "type": "term",
-       "title": "Terminal · {tool}",
-       "lines": [
-        [
-         "a",
-         "fix the failing test in cart.test.ts"
-        ],
-        [
-         "dim",
-         "Read cart.ts, cart.test.ts"
-        ],
-        [
-         "ok",
-         "✓ Edited cart.ts (+3 −1): totals now round to cents"
-        ],
-        [
-         "p",
-         "npm test"
-        ],
-        [
-         "ok",
-         "✓ 24 tests passed"
-        ]
-       ]
-      }
-     },
-     {
       "u": "is it faster than Ollama?",
-      "say": "Same model, same laptop: GreenCube writes 15 tokens a second, Ollama 12 and LM Studio 9."
+      "say": "Same model, same laptop: GreenCube writes 15 tokens a second, Ollama 12 and LM Studio 9. Edits take half the time."
      }
     ]
    }
@@ -396,7 +363,8 @@
   "p_open": "open the email from {from}",
   "p_show": "Here’s the email from {from}:",
   "show_folder": "Show in folder",
-  "shown_folder": "Opened {where} in File Explorer"
+  "shown_folder": "Opened {where} in File Explorer",
+  "terminal": "Terminal"
  },
  "jobs": {
   "slides": {
