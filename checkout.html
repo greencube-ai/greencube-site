@@ -49,7 +49,6 @@ h1 { margin-top: clamp(22px, 6vh, 64px); font: 500 18px/1.4 var(--sans); color: 
 .rate { display: inline-flex; align-items: center; gap: 8px; font: 600 18px/1 var(--display); }
 .proof blockquote { font-size: 16.5px; line-height: 1.55; }
 .who { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-.own { margin-left: auto; display: inline-flex; }
 .av { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font: 600 12.5px/1 var(--display); letter-spacing: -.02em; background: #FBC3A6; }
 .gets span.on-phone { display: none; margin-top: 2px; color: var(--soft); }
 .on-phone { display: none; }
@@ -129,7 +128,7 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
           <span class="rate" id="rate"></span>
         </div>
         <blockquote>“I’d tried Ollama and LM Studio for local models, but the context window and speed never fit my computer. GreenCube is noticeably faster and adapts itself to my PC. Worth the small one-time fee.”</blockquote>
-        <figcaption class="who"><span class="av" aria-hidden="true">AA</span>Alonso Andreu<span class="own" id="own"></span></figcaption>
+        <figcaption class="who"><span class="av" aria-hidden="true">AA</span>Alonso Andreu</figcaption>
       </figure>
     </div>
   </section>
@@ -167,8 +166,6 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
   const draw = (n) => '<span class="stars" role="img" aria-label="' + n + ' out of 5 stars" style="--v:' + n + '"><span>' + star.repeat(5) + '</span><span class="fg">' + star.repeat(5) + '</span></span>';
   if (RATING) $('rate').innerHTML = draw(RATING) + '<b>' + RATING + '</b>';
-  const MINE = 5;   // Alonso's own stars on his card (Hector, 15 Dec 2026)
-  if (MINE) $('own').innerHTML = draw(MINE);
 
   const look = {
     fonts: [{ family: 'Geist', weight: '300 700', src: 'url(https://greencube.app/fonts/geist-normal-latin.woff2)' }],
@@ -186,7 +183,7 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   const local = /^(localhost|127\.)/.test(location.hostname);
 
   // Where the buyer came from, in the same form /buy sends it, so sales stay traceable.
-  const ref = new URLSearchParams(location.search).get('ref') || '';
+  const q = new URLSearchParams(location.search), ref = q.get('ref') || q.get('client_reference_id') || '';   // the Buy buttons send client_reference_id
   let open = null;
   try { const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref }) }); if (res.ok) open = await res.json(); } catch (e) { /* handled below */ }
 
