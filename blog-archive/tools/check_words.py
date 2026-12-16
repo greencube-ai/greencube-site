@@ -10,6 +10,7 @@ DIR = os.path.join(os.path.dirname(__file__), 'words')
 EN = json.load(open(os.path.join(DIR, 'en.json'), encoding='utf-8'))
 OPTIONAL = {'an', 'The', 'm'}  # grammar helpers a language may not need
 NOT_TEXT = {'pcs', 'shell', 'units', 'semi', 'stop'}  # per-language extras, not translations of English
+ROLLING = {'pub', 'power', 'money', 'big_fits_pub'}  # sections only some languages have yet (translations wait until 5 Jan 2027): a language may leave them out, but if it has one it must match English
 bad = 0
 
 def walk(e, o, where, lang):
@@ -18,7 +19,9 @@ def walk(e, o, where, lang):
         if not isinstance(o, dict): bad += 1; print(lang, where, 'is not a group'); return
         for k in e:
             if k in NOT_TEXT and where == '': continue
-            if k not in o: bad += 1; print(lang, where + '/' + k, 'missing'); continue
+            if k not in o:
+                if not (k in ROLLING and where == ''): bad += 1; print(lang, where + '/' + k, 'missing')
+                continue
             walk(e[k], o[k], where + '/' + k, lang)
         for k in o:
             if k not in e and not (k in NOT_TEXT and where == ''): bad += 1; print(lang, where + '/' + k, 'not in English')

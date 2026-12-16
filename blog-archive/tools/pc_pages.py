@@ -166,6 +166,9 @@ def big_sentence(pc, lang):
         r = big[0]
         return tx(lang, 'big_crash', name=b['name'], gb=num(b['gb'], lang), writes=rng(r['writes'], lang), crash=num(r['crash'], lang), floor=BIG_FLOOR)
     if pc['vram'] >= BIG_FLOOR:
+        pub = next((v for m, v in public_models(pc) if m['id'] == INDEX_ID.get(BIG)), None)
+        if pub and 'big_fits_pub' in WD[lang]:  # we haven't run it on this card, but other people have
+            return tx(lang, 'big_fits_pub', name=b['name'], gb=num(b['gb'], lang), vram=pc['vram'], t=num(round(pub['t']), lang), tests=n_tests(pub['n'], lang))
         return tx(lang, 'big_fits', name=b['name'], gb=num(b['gb'], lang), vram=pc['vram'])
     ref = next((p for p in PCS if any(r['engine'] == BIG and r.get('crash') for r in text_runs(p))), None)
     tail = tx(lang, 'big_ref', ref=f'{ref["vendor"]} {ref["gpu"]}') if ref else ''
@@ -369,6 +372,151 @@ def outside(pc, lang):
     return (f'<h2>{O["h"]}</h2>\n<p>{fmt(lang, O["lead"], url="https://greencube.app/local-ai-index")}</p>\n'
             + ''.join(f'<p>{x}</p>\n' for x in parts) + lst)
 
+# ---------- Everything public about the card in one place (Hector, 16 Dec 2026) ----------
+# Other people's speeds come from the Local AI Index's own published data, so this page and the Index never disagree
+# and every filter the Index applies holds here too. Cards get these sections one at a time, each checked with Hector.
+INDEX = json.load(open(f'{SRC}/index-home/page.json', encoding='utf-8'))
+POWER = json.load(open(f'{SRC}/data/power.json', encoding='utf-8'))
+PUBLIC_CARDS = {'rtx-3060', 'rtx-2080-ti'}  # Hector 16 Dec: live, one card at a time
+INDEX_HOME = 'https://greencube.app/local-ai-index'
+INDEX_MODELS = 'https://greencube.app/local-ai-index/models'
+COMFY = 30  # tokens a second: far faster than anyone reads; the "smart and fast" pick must write at least this
+INDEX_ID = {'e2b': 'google/gemma-4-E2B-it', 'e4b': 'google/gemma-4-E4B-it', '12b': 'google/gemma-4-12B-it'}  # our engines' models in the Index
+
+def index_name(pc): return OUT_NAMES.get(pc['id'], {}).get('index', pc['gpu'])
+BLIND = {r[0]: r for r in INDEX['blind']}  # our own blind test, as the Index shows it: [model, English /30, Spanish /18, Catalan /12]
+BLIND_TIE = 9  # out of 60: a smaller gap in that test is a tie
+
+def suggested(pc): return BIG if pc['vram'] >= BIG_FLOOR else headline(pc)['engine']
+
+def blind_line(pc, lang, rows):
+    """When public tests rank a model that fits fully on this card above the one GreenCube suggests, but our own blind
+    test clearly says the opposite, say both. Otherwise nothing: the table already shows the public scores."""
+    P = WD[lang]['pub']
+    mod = {m['id']: m for m in INDEX['mod']}
+    ours = mod.get(INDEX_ID.get(suggested(pc)))
+    if not ours or ours['n'] not in BLIND or score(ours) is None: return ''
+    rivals = [m for m, v in rows if m is not ours and m['n'] in BLIND and score(m) is not None
+              and score(m) > score(ours) and (m.get('g') or 99) <= pc['vram']]
+    if not rivals: return ''
+    r = max(rivals, key=score)
+    bo, br = BLIND[ours['n']], BLIND[r['n']]
+    if sum(bo[1:4]) - sum(br[1:4]) < BLIND_TIE: return ''
+    return fmt(lang, P['blind'], cube=esc(ENG[suggested(pc)]['name']), rival=esc(r['n']), ours=esc(ours['n']), rs=score(r), os=score(ours),
+               rb=sum(br[1:4]), ob=sum(bo[1:4]), res=br[2], oes=bo[2], url=INDEX_HOME)
+
+def public_models(pc):
+    """[(model, speeds)] the Index has for this card, smartest first; [] until the card is rolled out."""
+    if pc['id'] not in PUBLIC_CARDS: return []
+    dev = index_name(pc)
+    rows = [(m, m['v'][dev]) for m in INDEX['mod'] if dev in (m.get('v') or {})]
+    return sorted(rows, key=lambda r: -(score(r[0]) if score(r[0]) is not None else -1))
+
+def score(m):
+    s = (m.get('s') or {}).get('all')
+    return None if s is None else round(s)
+
+def n_tests(n, lang):
+    one, many = WD[lang]['pub']['test']
+    return f'{num(n, lang)} {one if n == 1 else many}'
+
+def dec(x, lang, d=2):
+    th, dc = WD[lang]['num_sep']
+    return ''.join({',': th, '.': dc}.get(c, c) for c in f'{x:,.{d}f}')
+
+def money(x, cur, lang, d=2): return WD[lang]['money'][cur].format(x=dec(x, lang, d))
+def cap(s): return s[:1].upper() + s[1:]
+
+def public_section(pc, lang):
+    """Every model other people ran on this card, with three findings worked out from the numbers; '' if none."""
+    P = WD[lang].get('pub')
+    rows = public_models(pc)
+    if not P or not rows: return ''
+    the_name = f'{the(pc, lang)} {name(pc, lang)}'.strip()
+    tps = lambda v: num(int(v['t'] + 0.5), lang)  # 22.5 -> 23, as people round
+    facts = []
+    scored = [r for r in rows if score(r[0]) is not None]
+    if scored:
+        top, tv = scored[0]
+        facts.append(fmt(lang, P['smart'], model=esc(top['n']), sc=score(top), t=tps(tv)))
+        mix = next(((m, v) for m, v in scored if v['t'] >= COMFY), None)
+        if mix and mix[0] is not top:
+            m, v = mix
+            line = fmt(lang, P['mix'], model=esc(m['n']), sc=score(m), t=tps(v))
+            if m.get('moe') and (m.get('g') or 0) > pc['vram']:
+                line += fmt(lang, P['mix_moe'], mem=num(round(m['g']), lang), vram=pc['vram'])
+            facts.append(line)
+        fm, fv = max(scored, key=lambda r: r[1]['t'])
+        if fm is not top and (not mix or fm is not mix[0]) and score(fm) <= score(top) - 20:
+            facts.append(fmt(lang, P['fast'], model=esc(fm['n']), sc=score(fm), t=tps(fv)))
+
+    def mem(m):
+        if not m.get('g'): return '&ndash;'
+        s = f'{num(round(m["g"], 1), lang)} {gb(lang)}'
+        return s + (f' <small>({P["ram"]})</small>' if m['g'] > pc['vram'] else '')
+
+    def speed(v):
+        s = f'<b>{tps(v)}</b>'
+        lo, hi = round(v['lo']), round(v['hi'])
+        return s + (f' <small>({rng([lo, hi], lang)})</small>' if lo != hi else '')
+
+    def who(v):
+        srcs = {}
+        for r in v['r']: srcs.setdefault(r[0], r[7] if len(r) > 7 else '')
+        out = [P['ours'] if s == 'GreenCube' else f'<a href="{esc(u)}" rel="nofollow">{esc(s)}</a>' if u else esc(s)
+               for s, u in list(srcs.items())[:2]]
+        return WD[lang]['list_sep'].join(out) + (f' +{len(srcs) - 2}' if len(srcs) > 2 else '')
+
+    body = ''.join(f'<tr><td>{esc(m["n"])}</td><td>{score(m) if score(m) is not None else "&ndash;"}</td><td>{mem(m)}</td>'
+                   f'<td>{speed(v)}</td><td>{num(v["n"], lang)}</td><td>{who(v)}</td></tr>\n' for m, v in rows)
+    return (f'<h2>{fmt(lang, P["h"], name=the_name)}</h2>\n'
+            f'<p>{fmt(lang, P["lead"], n=len(rows), name=the_name, tests=n_tests(sum(v["n"] for _, v in rows), lang), url=INDEX_HOME)}</p>\n'
+            + (f'<ul>\n' + ''.join(f'<li>{x}</li>\n' for x in facts) + '</ul>\n' if facts else '')
+            + '<div class="tbl-wrap"><table>\n<thead><tr>' + ''.join(f'<th>{t}</th>' for t in P['th']) + '</tr></thead>\n<tbody>\n'
+            + body + '</tbody>\n</table></div>\n'
+            f'<p>{fmt(lang, P["score_note"], url=INDEX_MODELS)}</p>\n'
+            f'<p>{(blind_line(pc, lang, rows) + " ").lstrip()}{P["byo"]}</p>\n')
+
+def power_numbers(pc):
+    """(watts, seconds per answer, kWh per hour, kWh per answer, {place: (price, currency)}) or None.
+    A card gets the electricity section only when someone measured a whole PC with it while it wrote: we never guess
+    what the rest of a PC draws."""
+    C, h = POWER['cards'].get(pc['id']), headline(pc)
+    if pc['id'] not in PUBLIC_CARDS or not C or not C.get('measured') or not h: return None
+    w = C['measured']['hi']                      # the highest peak measured: an upper limit
+    sec = ANSWER / mid(h['writes'])              # a normal answer at the speed we measured on this card
+    prices = {k: (v, p['cur']) for p in POWER['prices'].values() for k, v in p['per_kwh'].items()}
+    return w, sec, w / 1000, w * sec / 3.6e6, prices
+
+def power_section(pc, lang):
+    P, x = WD[lang].get('power'), power_numbers(pc)
+    if not P or not x: return ''
+    w, sec, kwh_h, kwh_a, prices = x
+    C = POWER['cards'][pc['id']]; M = C['measured']
+    the_name = f'{the(pc, lang)} {name(pc, lang)}'.strip()
+    rows = ''.join(f'<tr><td>{esc(cap(POWER["places"][k][lang]))}</td><td>{money(prices[k][0], prices[k][1], lang)}</td>'
+                   f'<td><b>{money(prices[k][0] * kwh_h, prices[k][1], lang)}</b></td><td>{money(prices[k][0] * kwh_a * 1000, prices[k][1], lang)}</td></tr>\n'
+                   for k in POWER['order'][lang])
+    f0 = POWER['focus'][lang][0]; v0, cur0 = prices[f0]; plus = POWER['plus'][cur0]
+    n = plus / (v0 * kwh_a); n = round(n, -4) if n >= 100000 else round(n, -3)
+    return (f'<h2>{fmt(lang, P["h"], name=the_name)}</h2>\n'
+            f'<p>{fmt(lang, P["lead"], name=the_name, w=w, m_url=M["url"], m_who=esc(M["who"]), m_lo=M["lo"], m_hi=M["hi"], m_when=date(M["date"], lang), s_url=C["spec_url"], s_w=C["spec_w"], sec=num(round(sec, 1), lang), tokens=num(ANSWER, lang))}</p>\n'
+            '<div class="tbl-wrap"><table>\n<thead><tr>' + ''.join(f'<th>{t}</th>' for t in P['th']) + '</tr></thead>\n<tbody>\n'
+            + rows + '</tbody>\n</table></div>\n'
+            f'<p><strong>{fmt(lang, P["fun"], place=POWER["places"][f0][lang], price=money(plus, cur0, lang, 0), n=num(n, lang), plus_url=POWER["plus"]["url"])}</strong></p>\n'
+            f'<p>{fmt(lang, P["note"], eu_url=POWER["prices"]["eu"]["url"], us_url=POWER["prices"]["us"]["url"])}</p>\n')
+
+def power_faq(pc, lang):
+    P, x = WD[lang].get('power'), power_numbers(pc)
+    if not P or not x: return None
+    w, sec, kwh_h, kwh_a, prices = x
+    (k1, k2) = POWER['focus'][lang][:2]
+    f = {}
+    for i, k in ((1, k1), (2, k2)):
+        v, cur = prices[k]
+        f.update({f'h{i}': money(v * kwh_h, cur, lang), f'k{i}': money(v * kwh_a * 1000, cur, lang), f'place{i}': POWER['places'][k][lang]})
+    return {'q': fmt(lang, P['q'], a=name(pc, lang, art=True)), 'a': fmt(lang, P['a'], w=w, **f)}
+
 def pages(lang):
     """[(slug, meta, body)] for every measured PC in this language."""
     L = WD[lang]['pc']
@@ -391,6 +539,7 @@ def pages(lang):
         faq += words_for(pc, lang).get('faq', [])  # a card's own questions, from its real searches
         if big_sentence(pc, lang):
             faq.append({'q': L['q_big'].format(a=a), 'a': big_sentence(pc, lang)})
+        if power_faq(pc, lang): faq.append(power_faq(pc, lang))
         latest = max(r['date'] for r in pc['runs'])
         latest = latest if len(latest) > 7 else latest + '-01'
         meta = {'title': title[0].upper() + title[1:], 'description': desc, 'date': latest, 'lang': lang, 'kind': 'pc',
@@ -412,7 +561,10 @@ def pages(lang):
         body += f'<h2>{L["h_meas"]}</h2>\n' + measured_table(pc, lang)
         body += f'<h2>{L["h_mean"]}</h2>\n' + ''.join(f'<div class="card {t}">\n<h3>{esc(hd)}</h3>\n<p>{x}</p>\n</div>\n' for t, hd, x in insights(pc, lang))
         body += f'<h2>{L["h_cmp"]}</h2>\n' + compare(pc, lang)
-        body += outside(pc, lang)
+        extra = public_section(pc, lang) + power_section(pc, lang)
+        body += outside(pc, lang) + extra
+        if extra:  # the page now shows other people's data too: it was updated when the newest of it was read
+            meta['modified'] = max([meta['date'], INDEX['read']] + [p['read'] for p in POWER['prices'].values()])
         spec = (tx(lang, 'spec_laptop') if pc['kind'] == 'laptop' else f'{pc["vendor"]} {pc["gpu"]}',
                 L['none'] if not pc['vram'] else f'{pc["vram"]} {gb(lang)}', f'{pc["ram"]} {gb(lang)}', re.sub(r'(\d+) threads', lambda m: f"{m[1]} {after(lang, m[1], tx(lang, 'threads'))}", pc['cpu']))
         body += (f'<h2>{L["h_pc"]}</h2>\n<p>' + tx(lang, 'pc_lead')

@@ -3,12 +3,12 @@
 > Real test: Cube 4B (Gemma 4 E4B) wrote 53–55 tokens a second on a desktop with an NVIDIA RTX 3060 (12 GB) and 32 GB of RAM. What it means for chat, study and pictures.
 
 Canonical: https://blog.greencube.app/blog/ai-on-rtx-3060  
-Published: 2026-10-06  
+Published: 2026-10-06 · Updated: 2026-12-16  
 Author: Hector Gras
 
 - **Yes.** On a desktop with an NVIDIA RTX 3060 (12 GB) and 32 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 53–55 tokens a second. You read about 5, so answers come out faster than you can read them.
 - Can an RTX 3060 make AI pictures? Yes. One picture (512×512) took 28 s on the graphics card.
-- Can an RTX 3060 run Gemma 4 12B? It should. Cube 12B (Gemma 4 12B) is a 6.4 GB file and this card has 12 GB, which leaves room for a long conversation too. We haven't measured it on this card yet.
+- Can an RTX 3060 run Gemma 4 12B? Yes. Cube 12B (Gemma 4 12B) is a 6.4 GB file and this card has 12 GB, which leaves room for a long conversation too. We haven't run it on this card ourselves, but other people have: Gemma 4 12B wrote 38 tokens a second in 3 tests.
 - [GreenCube](https://greencube.app/) runs these models: it checks your PC and picks the one that fits, so you don't have to guess.
 
 - **53–55** tokens a second with Cube 4B (Gemma 4 E4B)
@@ -56,7 +56,7 @@ Cube 4B (Gemma 4 E4B) is a 4.2 GB file and the card has 12 GB of its own memory 
 
 ### The bigger Cube 12B (Gemma 4 12B)
 
-It should. Cube 12B (Gemma 4 12B) is a 6.4 GB file and this card has 12 GB, which leaves room for a long conversation too. We haven't measured it on this card yet.
+Yes. Cube 12B (Gemma 4 12B) is a 6.4 GB file and this card has 12 GB, which leaves room for a long conversation too. We haven't run it on this card ourselves, but other people have: Gemma 4 12B wrote 38 tokens a second in 3 tests.
 
 ### Pictures
 
@@ -75,6 +75,56 @@ On llama.cpp's shared test (Llama 2 7B at 4-bit, a bigger model than the ones ab
 Just above it: RTX 3070 (79). Just below it: Intel B580 (74).
 
 In Steam's November 2026 hardware survey, 3.7% of gaming PCs had the RTX 3060: number 2 of the 96 graphics chips on that list. In July it was 3.9%.
+
+## Every model other people ran on the RTX 3060
+
+We measured [GreenCube](https://greencube.app/) above. Other people have run 16 models on the RTX 3060, in 66 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
+
+- **The smartest:** Inkling 2 Mini, with a score of 83, writes 23 tokens a second.
+- **Smart and fast:** Qwen3.6 35B A3B scores 77 and still writes 41 tokens a second. It needs 23 GB and the card has 12, so part of it waits in RAM. It stays fast because only a small part of the model works on each word.
+- **The fastest:** Llama 3.2 1B writes 188 tokens a second, but scores only 21. Speed alone doesn't make a model useful.
+
+| Model | Score | Memory it needs | Tokens a second | Tests | Who measured it |
+| --- | --- | --- | --- | --- | --- |
+| Inkling 2 Mini | 83 | 16.6 GB (part in RAM) | **23** | 1 | [GitHub: jakejharris/jjh-inkling-2-mini-12gb](https://github.com/jakejharris/jjh-inkling-2-mini-12gb) |
+| Qwen3.6 35B A3B | 77 | 22.7 GB (part in RAM) | **41** (32–41) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
+| Gemma 4 26B A4B | 72 | 16.9 GB (part in RAM) | **40** (35–41) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
+| Qwen3.5 9B | 66 | 5.7 GB | **55** (54–55) | 2 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
+| Mistral Small 4 119B (2603) | 64 | 73.8 GB (part in RAM) | **12** (5–19) | 4 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013) |
+| gpt-oss 20B | 61 | 12.1 GB (part in RAM) | **50** (32–58) | 4 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
+| Qwen3 14B | 61 | 9 GB | **31** | 1 | [Hardware Corner](https://www.hardware-corner.net/gpu-llm-benchmarks/rtx-3060-12gb/) |
+| Qwen3.5 4B | 60 | 2.7 GB | **84** (83–85) | 2 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
+| Gemma 4 12B | 59 | 7.1 GB | **38** (33–40) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks), [Hugging Face posts](https://huggingface.co/superkuh/gemma-4-12b-Q4_K_M-GGUF) |
+| Qwen3 8B | 56 | 5 GB | **55** | 1 | [Hardware Corner](https://www.hardware-corner.net/gpu-llm-benchmarks/rtx-3060-12gb/) |
+| Qwen3 Coder 30B A3B | 48 | 18.6 GB (part in RAM) | **43** (35–46) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
+| Gemma 4 E4B | 42 | 5 GB | **53** (52–54) | 2 | our test |
+| Qwen2.5 14B | 36 | 9 GB | **25** | 1 | [LocalScore](https://www.localscore.ai/accelerator/43) |
+| Llama 3.1 8B | 29 | 4.9 GB | **44** (37–50) | 2 | [LocalScore](https://www.localscore.ai/accelerator/43) |
+| Llama 3.2 1B | 21 | 0.8 GB | **188** | 1 | [LocalScore](https://www.localscore.ai/accelerator/43) |
+| Llama 2 7B | – | 3.8 GB | **68** (10–76) | 33 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013) |
+
+Score: the share of questions a model gets right on six public tests (science, maths, general knowledge, coding, using tools and following instructions), out of 100. [How the Index scores models](https://greencube.app/local-ai-index/models).
+
+**Why [GreenCube](https://greencube.app/) suggests Cube 12B (Gemma 4 12B) on this card:** public tests score Qwen3.5 9B higher (66 against 59), but all six are in English. In [our own blind test](https://greencube.app/local-ai-index) (30 questions in English, Spanish and Catalan, thinking off for every model, run with GreenCube's engine settings on a cloud graphics card), Gemma 4 12B scored 45 of 60 and Qwen3.5 9B 31. In Spanish it was 15 against 7 of 18. And since version 0.1.54 you can also bring your own .gguf model file.
+
+## What AI costs in electricity on the RTX 3060
+
+While it writes, a whole PC with the RTX 3060 draws at most about 229 W: [Jeff Geerling measured 202–229 W](https://github.com/geerlingguy/ai-benchmarks/issues/40) at its peak (December 2025). The card itself is rated at [170 W](https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/). With 229 W, and the 7.4 s this PC took for a normal answer (400 tokens), the electricity costs:
+
+| Where | Price per kWh | One hour of non-stop writing | 1,000 answers |
+| --- | --- | --- | --- |
+| The USA | $0.18 | **$0.04** | $0.09 |
+| The EU (average) | €0.28 | **€0.06** | €0.13 |
+| Germany | €0.36 | **€0.08** | €0.17 |
+| Ireland | €0.39 | **€0.09** | €0.18 |
+| Italy | €0.31 | **€0.07** | €0.15 |
+| France | €0.25 | **€0.06** | €0.12 |
+| Spain | €0.25 | **€0.06** | €0.12 |
+| The Netherlands | €0.24 | **€0.06** | €0.12 |
+
+**In the USA, $20, one month of [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), pays for the electricity of about 230,000 answers on this PC.**
+
+These are upper limits: the card only works this hard while it writes, and most of the time it waits for you. Prices for homes, all taxes included: [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), first half of 2026, homes using 2,500–4,999 kWh a year; the USA: [EIA](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a), September 2026.
 
 ## The test PC
 
@@ -127,4 +177,8 @@ On the card, by far: 49.6–55.4 tokens a second against 6.7–7.3 on the proces
 
 ### Can an RTX 3060 run Gemma 4 12B?
 
-It should. Cube 12B (Gemma 4 12B) is a 6.4 GB file and this card has 12 GB, which leaves room for a long conversation too. We haven't measured it on this card yet.
+Yes. Cube 12B (Gemma 4 12B) is a 6.4 GB file and this card has 12 GB, which leaves room for a long conversation too. We haven't run it on this card ourselves, but other people have: Gemma 4 12B wrote 38 tokens a second in 3 tests.
+
+### How much electricity does AI use on an RTX 3060?
+
+At most about 229 W for the whole PC while it writes. That is about $0.04 for an hour of non-stop writing and $0.09 for 1,000 answers in the USA, and €0.06 and €0.13 in the EU (average).

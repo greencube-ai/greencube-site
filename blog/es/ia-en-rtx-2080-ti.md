@@ -3,7 +3,7 @@
 > Prueba real: Cube 4B (Gemma 4 E4B) escribía 65–71 tokens por segundo en un sobremesa con una NVIDIA RTX 2080 Ti (11 GB) y 128 GB de RAM. Qué significa para chatear, estudiar e imágenes.
 
 Canonical: https://blog.greencube.app/blog/es/ia-en-rtx-2080-ti  
-Published: 2026-10-14  
+Published: 2026-10-14 · Updated: 2026-12-16  
 Author: Hector Gras
 
 - **Sí.** En un sobremesa con una NVIDIA RTX 2080 Ti (11 GB) y 128 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 65–71 tokens por segundo. Más rápido de lo que lees.
@@ -76,6 +76,52 @@ Justo por encima: RX 6900 XT (108). Justo por debajo: Intel B70 (107).
 
 En la encuesta de hardware de Steam de noviembre de 2026, un 0,2% de los PCs gaming tenía la RTX 2080 Ti: puesto 85 de 96 en esa lista. En julio era un 0,2%.
 
+## Todos los modelos que otras personas han probado en la RTX 2080 Ti
+
+Arriba está lo que medimos con [GreenCube](https://greencube.app/es/). Otras personas han probado 14 modelos en la RTX 2080 Ti, en 60 pruebas en total, reunidas en el [GreenCube Local AI Index](https://greencube.app/local-ai-index). Cada velocidad es el resultado del medio, con el más bajo y el más alto entre paréntesis.
+
+- **El más listo:** Qwen4 35B A3B, con 86 puntos, escribe 63 tokens por segundo.
+- **El más rápido:** Llama 3.2 1B escribe 222 tokens por segundo, pero solo saca 21 puntos. La velocidad sola no hace útil a un modelo.
+
+| Modelo | Puntos | Memoria que necesita | Tokens por segundo | Pruebas | Quién lo midió |
+| --- | --- | --- | --- | --- | --- |
+| Qwen4 35B A3B | 86 | 23 GB (parte en la RAM) | **63** (61–64) | 4 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Laguna S 2.1 | 81 | 71,8 GB (parte en la RAM) | **18** (18–19) | 2 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Ornith 1.5 35B A3B | 80 | 21,9 GB (parte en la RAM) | **57** (47–78) | 10 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Flint v1.1 | 79 | 23,4 GB (parte en la RAM) | **56** (52–58) | 4 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Qwen3.6 35B A3B | 77 | 22,7 GB (parte en la RAM) | **70** (57–72) | 14 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Qwen3 Coder Next | 70 | 48,5 GB (parte en la RAM) | **41** | 3 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Qwen3.5 9B | 66 | 5,7 GB | **82** (79–127) | 9 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Nemotron 3.5 Lightning 30B A3B | 55 | 18,9 GB (parte en la RAM) | **62** (58–65) | 2 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Gemma 4 E4B | 42 | 5 GB | **72** (68–76) | 2 | nuestra prueba |
+| Qwen2.5 14B | 36 | 9 GB | **40** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
+| Llama 3.1 8B | 29 | 4,9 GB | **73** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
+| Llama 3.2 1B | 21 | 0,8 GB | **222** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
+| Ornith 1.5 122B | – | 79,7 GB (parte en la RAM) | **19** (18–19) | 3 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Llama 2 7B | – | 3,8 GB | **104** (98–109) | 4 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/10879#discussioncomment-14234638) |
+
+Puntos: el porcentaje de preguntas que un modelo acierta en seis pruebas públicas (ciencia, matemáticas, cultura general, programación, uso de herramientas y seguir instrucciones), sobre 100. [Cómo puntúa el Index](https://greencube.app/local-ai-index/models).
+
+**Por qué [GreenCube](https://greencube.app/es/) propone Cube 12B (Gemma 4 12B) con esta tarjeta:** las pruebas públicas dan más puntos a Qwen3.5 9B (66 frente a 59), pero las seis son en inglés. En [nuestra propia prueba a ciegas](https://greencube.app/local-ai-index) (30 preguntas en inglés, español y catalán, sin modo de razonamiento en ningún modelo, con los ajustes del motor de GreenCube en una tarjeta gráfica en la nube), Gemma 4 12B sacó 45 de 60 y Qwen3.5 9B 31. En español fueron 15 frente a 7 de 18. Y desde la versión 0.1.54 también puedes usar tu propio archivo de modelo .gguf.
+
+## Lo que cuesta la IA en electricidad con la RTX 2080 Ti
+
+Mientras escribe, un PC entero con la RTX 2080 Ti gasta como mucho unos 308 W: [Jeff Geerling midió entre 258 y 308 W](https://github.com/geerlingguy/ai-benchmarks/issues/46) en el pico (diciembre de 2025). La tarjeta sola tiene una potencia de [250 W](https://web.archive.org/web/2020/https://www.nvidia.com/en-us/geforce/graphics-cards/rtx-2080-ti/). Con 308 W y los 5,9 s que tardó este PC en una respuesta normal (400 tokens), la electricidad cuesta:
+
+| Dónde | Precio por kWh | Una hora escribiendo sin parar | 1.000 respuestas |
+| --- | --- | --- | --- |
+| España | 0,25 € | **0,08 €** | 0,13 € |
+| La UE (media) | 0,28 € | **0,09 €** | 0,14 € |
+| Portugal | 0,24 € | **0,07 €** | 0,12 € |
+| Francia | 0,25 € | **0,08 €** | 0,13 € |
+| Italia | 0,31 € | **0,10 €** | 0,16 € |
+| Alemania | 0,36 € | **0,11 €** | 0,18 € |
+| EE. UU. | 0,18 US$ | **0,06 US$** | 0,09 US$ |
+
+**En España, 23 €, lo que cuesta un mes de [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), paga la electricidad de unas 180.000 respuestas en este PC.**
+
+Son límites máximos: la tarjeta solo trabaja así de fuerte mientras escribe, y casi todo el tiempo está esperándote. Precios para hogares, con todos los impuestos: [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), primer semestre de 2026, hogares que gastan de 2.500 a 4.999 kWh al año; EE. UU.: [EIA](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a), septiembre de 2026.
+
 ## El PC de la prueba
 
 El PC de un tester real, usado como lo usa siempre, no una máquina de laboratorio:
@@ -128,3 +174,7 @@ En la tarjeta, de largo: 75,6 tokens por segundo frente a 13,5 en el procesador,
 ### ¿Puede una RTX 2080 Ti ejecutar Gemma 4 12B?
 
 Debería. Cube 12B (Gemma 4 12B) ocupa 6,4 GB y esta tarjeta tiene 11, así que queda sitio también para una conversación larga. Aún no la hemos medido con esta tarjeta.
+
+### ¿Cuánta electricidad gasta la IA con una RTX 2080 Ti?
+
+Como mucho unos 308 W todo el PC mientras escribe. Eso son unos 0,08 € por una hora escribiendo sin parar y 0,13 € por cada 1.000 respuestas en España, y 0,09 € y 0,14 € en la UE (media).

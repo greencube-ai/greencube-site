@@ -3,7 +3,7 @@
 > Real test: Cube 4B (Gemma 4 E4B) wrote 65–71 tokens a second on a desktop with an NVIDIA RTX 2080 Ti (11 GB) and 128 GB of RAM. What it means for chat, study and pictures.
 
 Canonical: https://blog.greencube.app/blog/ai-on-rtx-2080-ti  
-Published: 2026-10-14  
+Published: 2026-10-14 · Updated: 2026-12-16  
 Author: Hector Gras
 
 - **Yes.** On a desktop with an NVIDIA RTX 2080 Ti (11 GB) and 128 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 65–71 tokens a second. You read about 5, so answers come out faster than you can read them.
@@ -76,6 +76,53 @@ Just above it: RX 6900 XT (108). Just below it: Intel B70 (107).
 
 In Steam's November 2026 hardware survey, 0.2% of gaming PCs had the RTX 2080 Ti: number 85 of the 96 graphics chips on that list. In July it was 0.2%.
 
+## Every model other people ran on the RTX 2080 Ti
+
+We measured [GreenCube](https://greencube.app/) above. Other people have run 14 models on the RTX 2080 Ti, in 60 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
+
+- **The smartest:** Qwen4 35B A3B, with a score of 86, writes 63 tokens a second.
+- **The fastest:** Llama 3.2 1B writes 222 tokens a second, but scores only 21. Speed alone doesn't make a model useful.
+
+| Model | Score | Memory it needs | Tokens a second | Tests | Who measured it |
+| --- | --- | --- | --- | --- | --- |
+| Qwen4 35B A3B | 86 | 23 GB (part in RAM) | **63** (61–64) | 4 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Laguna S 2.1 | 81 | 71.8 GB (part in RAM) | **18** (18–19) | 2 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Ornith 1.5 35B A3B | 80 | 21.9 GB (part in RAM) | **57** (47–78) | 10 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Flint v1.1 | 79 | 23.4 GB (part in RAM) | **56** (52–58) | 4 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Qwen3.6 35B A3B | 77 | 22.7 GB (part in RAM) | **70** (57–72) | 14 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Qwen3 Coder Next | 70 | 48.5 GB (part in RAM) | **41** | 3 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Qwen3.5 9B | 66 | 5.7 GB | **82** (79–127) | 9 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Nemotron 3.5 Lightning 30B A3B | 55 | 18.9 GB (part in RAM) | **62** (58–65) | 2 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Gemma 4 E4B | 42 | 5 GB | **72** (68–76) | 2 | our test |
+| Qwen2.5 14B | 36 | 9 GB | **40** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
+| Llama 3.1 8B | 29 | 4.9 GB | **73** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
+| Llama 3.2 1B | 21 | 0.8 GB | **222** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
+| Ornith 1.5 122B | – | 79.7 GB (part in RAM) | **19** (18–19) | 3 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Llama 2 7B | – | 3.8 GB | **104** (98–109) | 4 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/10879#discussioncomment-14234638) |
+
+Score: the share of questions a model gets right on six public tests (science, maths, general knowledge, coding, using tools and following instructions), out of 100. [How the Index scores models](https://greencube.app/local-ai-index/models).
+
+**Why [GreenCube](https://greencube.app/) suggests Cube 12B (Gemma 4 12B) on this card:** public tests score Qwen3.5 9B higher (66 against 59), but all six are in English. In [our own blind test](https://greencube.app/local-ai-index) (30 questions in English, Spanish and Catalan, thinking off for every model, run with GreenCube's engine settings on a cloud graphics card), Gemma 4 12B scored 45 of 60 and Qwen3.5 9B 31. In Spanish it was 15 against 7 of 18. And since version 0.1.54 you can also bring your own .gguf model file.
+
+## What AI costs in electricity on the RTX 2080 Ti
+
+While it writes, a whole PC with the RTX 2080 Ti draws at most about 308 W: [Jeff Geerling measured 258–308 W](https://github.com/geerlingguy/ai-benchmarks/issues/46) at its peak (December 2025). The card itself is rated at [250 W](https://web.archive.org/web/2020/https://www.nvidia.com/en-us/geforce/graphics-cards/rtx-2080-ti/). With 308 W, and the 5.9 s this PC took for a normal answer (400 tokens), the electricity costs:
+
+| Where | Price per kWh | One hour of non-stop writing | 1,000 answers |
+| --- | --- | --- | --- |
+| The USA | $0.18 | **$0.06** | $0.09 |
+| The EU (average) | €0.28 | **€0.09** | €0.14 |
+| Germany | €0.36 | **€0.11** | €0.18 |
+| Ireland | €0.39 | **€0.12** | €0.19 |
+| Italy | €0.31 | **€0.10** | €0.16 |
+| France | €0.25 | **€0.08** | €0.13 |
+| Spain | €0.25 | **€0.08** | €0.13 |
+| The Netherlands | €0.24 | **€0.08** | €0.12 |
+
+**In the USA, $20, one month of [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), pays for the electricity of about 220,000 answers on this PC.**
+
+These are upper limits: the card only works this hard while it writes, and most of the time it waits for you. Prices for homes, all taxes included: [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), first half of 2026, homes using 2,500–4,999 kWh a year; the USA: [EIA](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a), September 2026.
+
 ## The test PC
 
 A real tester's own PC, used the way they normally use it, not a lab machine:
@@ -128,3 +175,7 @@ On the card, by far: 75.6 tokens a second against 13.5 on the processor, about 5
 ### Can an RTX 2080 Ti run Gemma 4 12B?
 
 It should. Cube 12B (Gemma 4 12B) is a 6.4 GB file and this card has 11 GB, which leaves room for a long conversation too. We haven't measured it on this card yet.
+
+### How much electricity does AI use on an RTX 2080 Ti?
+
+At most about 308 W for the whole PC while it writes. That is about $0.06 for an hour of non-stop writing and $0.09 for 1,000 answers in the USA, and €0.09 and €0.14 in the EU (average).
