@@ -1893,7 +1893,7 @@
   //  buyer's email. The app checks it when the user signs in — there is no
   //  license key to pass around anymore.
   // ====================================================================
-  const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/4gMdRb3wh9BV2HUe4m3Nm02?locale=vi';
+  const STRIPE_CHECKOUT_URL = '/vi/checkout';   // our own payment page (16 Dec 2026); it falls back to Stripe's page if it cannot open
 
   const buyBtn = document.getElementById('buy-btn');
   const status = document.getElementById('buy-status');
@@ -1920,7 +1920,7 @@
   let warmed = false;
   function warmCheckout() {
     if (warmed) return; warmed = true;
-    const l = document.createElement('link'); l.rel = 'preconnect'; l.href = 'https://buy.stripe.com'; document.head.appendChild(l);
+    const l = document.createElement('link'); l.rel = 'preconnect'; l.href = 'https://js.stripe.com'; document.head.appendChild(l);
   }
   function unstep() {
     if (onGet && location.pathname !== base) history.replaceState(null, '', base + location.search);

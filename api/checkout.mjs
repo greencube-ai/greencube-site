@@ -5,21 +5,25 @@
 //   STRIPE_PUBLISHABLE_KEY  the public key the page needs
 //   STRIPE_PRICE_ID         the GreenCube price (EUR and USD 19.99); without it a plain EUR 19.99 line is used (tests)
 const API = 'https://api.stripe.com/v1/checkout/sessions';
+// The site's languages (folders like /es/); after paying, the buyer lands on the download page in their own language.
+const LANGS = new Set(['es', 'pt', 'fr', 'de', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'ar', 'hi', 'id', 'vi', 'th', 'ja', 'ko', 'zh', 'zh-tw']);
 
 export async function POST(request) {
   // .trim(): a value pasted into Vercel can carry a stray tab or space (it did, 15 Dec)
   const key = (process.env.STRIPE_CHECKOUT_KEY || '').trim(), pub = (process.env.STRIPE_PUBLISHABLE_KEY || '').trim();
   const price = (process.env.STRIPE_PRICE_ID || '').trim();
   if (!key || !pub) return Response.json({ error: 'not set up' }, { status: 503 });
-  let ref = '';
-  try { ref = String((await request.json()).ref || ''); } catch { /* no body: a sale without a source is still a sale */ }
+  let ref = '', lang = '';
+  try { const b = await request.json(); ref = String(b.ref || ''); lang = String(b.lang || '').toLowerCase(); } catch { /* no body: a sale without a source is still a sale */ }
+  if (lang === 'pt-br') lang = 'pt'; else if (lang === 'zh-cn') lang = 'zh';
+  const home = LANGS.has(lang) ? '/' + lang : '';
   const body = new URLSearchParams({
     ui_mode: 'elements',
     mode: 'payment',
     'line_items[0][quantity]': '1',
     allow_promotion_codes: 'true',
     'adaptive_pricing[enabled]': 'true',
-    return_url: new URL('/download?paid=1', request.url).href,
+    return_url: new URL(home + '/download?paid=1', request.url).href,
   });
   if (price) body.set('line_items[0][price]', price);
   else {

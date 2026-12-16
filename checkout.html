@@ -21,13 +21,14 @@ a { color: inherit; }
 .page { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; border-bottom: 1.5px solid var(--ink); }
 
 /* left: what you are buying, on our graph paper */
-.what { padding: clamp(20px, 4vh, 40px) clamp(32px, 5.5vw, 96px) 40px; border-right: 1.5px solid var(--ink); }
+.what { padding: clamp(20px, 4vh, 40px) clamp(32px, 5.5vw, 96px) 40px; border-inline-end: 1.5px solid var(--ink); }
+.faces, .stars, .sum { direction: ltr; } .sum { unicode-bidi: isolate; } [dir="rtl"] .back svg { transform: scaleX(-1); }
 .what-in { max-width: 640px; }
 .top { display: flex; align-items: center; gap: 12px; }
 .back { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; text-decoration: none; }
 .back:hover { background: rgba(26, 26, 26, .07); }
 .logo { display: inline-flex; align-items: center; gap: 11px; font: 600 21px/1 var(--display); letter-spacing: -.01em; }
-.logo i { width: 18px; height: 18px; border: 2.7px solid currentColor; border-radius: 4px; transform: rotate(-24deg); }
+.logo i { width: 18px; height: 18px; border: 2.7px solid currentColor; border-radius: 4px; }
 h1 { margin-top: clamp(22px, 6vh, 64px); font: 500 18px/1.4 var(--sans); color: var(--soft); }
 .price { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; }
 .price .sum { font: 600 clamp(72px, min(9.2vw, 12.5vh), 148px)/.92 var(--display); letter-spacing: -.05em; }
@@ -94,7 +95,7 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
 
 @media (max-width: 860px) {
   .page { display: block; border-bottom: 0; }
-  .what { padding: 18px 22px 36px; border-right: 0; border-bottom: 1.5px solid var(--ink); }
+  .what { padding: 18px 22px 36px; border-inline-end: 0; border-bottom: 1.5px solid var(--ink); }
   h1 { margin-top: 18px; font-size: 16px; }
   .price .sum { font-size: 76px; } .price small { font-size: 28px; } .price small::after { bottom: -11px; height: 11px; }
   .never { margin-top: 20px; font-size: 16px; }
@@ -181,14 +182,15 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   };
   const list = { layout: { type: 'accordion', defaultCollapsed: false, radios: 'if_multiple', spacedAccordionItems: false }, wallets: { link: 'never' } };
   const local = /^(localhost|127\.)/.test(location.hostname);
+  const STRIPE_PAGE = 'https://buy.stripe.com/4gMdRb3wh9BV2HUe4m3Nm02';   // Stripe's own payment page, in this page's language
 
   // Where the buyer came from, in the same form /buy sends it, so sales stay traceable.
   const q = new URLSearchParams(location.search), ref = q.get('ref') || q.get('client_reference_id') || '';   // the Buy buttons send client_reference_id
   let open = null;
-  try { const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref }) }); if (res.ok) open = await res.json(); } catch (e) { /* handled below */ }
+  try { const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref, lang: document.documentElement.lang }) }); if (res.ok) open = await res.json(); } catch (e) { /* handled below */ }
 
   if (!open && !local) {   // our page must never stop a sale: use Stripe's own page
-    location.replace('https://buy.stripe.com/4gMdRb3wh9BV2HUe4m3Nm02' + (ref ? '?client_reference_id=' + encodeURIComponent(ref) : '')); return;
+    location.replace(STRIPE_PAGE + (ref ? (STRIPE_PAGE.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(ref) : '')); return;
   }
   if (!open) {             // design preview on this laptop, with Stripe's public sample key: nothing can be paid
     const el = Stripe('pk_test_TYooMQauvdEDq54NiTphI7jx', { developerTools: { assistant: { enabled: false } } }).elements({ mode: 'payment', amount: 1999, currency: 'eur', locale: 'en', ...look });
