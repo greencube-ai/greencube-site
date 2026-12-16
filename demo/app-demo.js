@@ -196,6 +196,7 @@
     if (b.type === 'plan') return planHtml(T.jobs.tidy);
     if (b.type === 'found') return '<div class="gd-inbox gd-found">' + b.files.map(([n, where]) => '<div class="gx-row"><span class="gf-ic"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/></svg></span><div><b>' + esc(n) + '</b><p>' + esc(where) + '</p></div><button type="button" class="gf-show" data-agent="show-folder" data-where="' + esc(where) + '">' + esc(U.show_folder || 'Show in folder') + '</button></div>').join('') + (b.more ? '<div class="gf-more">' + esc(b.more) + '</div>' : '') + '</div>';
     if (b.type === 'subs') return subsHtml(T.jobs.subs);
+    if (b.type === 'term') return '<div class="gd-term" dir="ltr"><div class="gtm-bar"><i></i><i></i><i></i><span>' + esc(b.title || 'Terminal') + '</span></div><div class="gtm-body">' + b.lines.map(([k, t]) => '<div class="gtm-' + k + '">' + esc(t) + '</div>').join('') + '</div></div>';
     if (b.type === 'image') return '<figure class="gd-fig gd-pic"><img src="' + B + '/demo/' + b.src + '" width="512" height="512" alt="' + esc(b.alt || '') + '" loading="lazy"/></figure>';
     return '';
   }
@@ -456,8 +457,10 @@
         images: ['#FBC3A6', SV('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>')] };
       // persona icons: a student cap, a briefcase, a house
       const PC = [['#C9D8B4', SV('<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>')], ['#C3D3F2', SV('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/>')], ['#FBC3A6', SV('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>')]];
+      // by story, so a language that still has the old three keeps its icons; the coder gets a terminal prompt
+      const PCI = { student: PC[0], work: PC[1], home: PC[2], coder: ['#C3D3F2', SV('<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>')] };
       root.insertAdjacentHTML('beforeend', '<div class="gd-tour on" role="dialog" aria-label="' + esc(U.tour.title) + '"><div class="gt-in"><img class="gt-pw" src="' + B + '/img/turtle.svg" alt="" width="64" height="56"/><h3>' + esc(U.tour.title) + '</h3>' +
-        '<p class="gt-sub">' + esc(U.tour.sub) + '</p>' + (SIDE ? '<p class="gt-side">' + esc(U.tour.side || U.tour.ask) + '</p></div></div>' : (U.personas ? '<p class="gt-ask">' + esc(U.personas_ask) + '</p><div class="gt-opts">' + U.personas.map((p, i) => '<button type="button" data-persona="' + p.id + '"><span class="gt-ic" style="--c:' + PC[i % 3][0] + '" aria-hidden="true">' + PC[i % 3][1] + '</span><span class="gt-t"><b>' + esc(p.title) + '</b><small>' + esc(p.sub) + '</small></span></button>').join('') + '</div></div></div>' :
+        '<p class="gt-sub">' + esc(U.tour.sub) + '</p>' + (SIDE ? '<p class="gt-side">' + esc(U.tour.side || U.tour.ask) + '</p></div></div>' : (U.personas ? '<p class="gt-ask">' + esc(U.personas_ask) + '</p><div class="gt-opts">' + U.personas.map((p, i) => '<button type="button" data-persona="' + p.id + '"><span class="gt-ic" style="--c:' + (PCI[p.id] || PC[i % 3])[0] + '" aria-hidden="true">' + (PCI[p.id] || PC[i % 3])[1] + '</span><span class="gt-t"><b>' + esc(p.title) + '</b><small>' + esc(p.sub) + '</small></span></button>').join('') + '</div></div></div>' :
         '<p class="gt-ask">' + esc(U.tour.ask) + '</p><div class="gt-opts">' +
         ['agent', 'make', 'images'].map((k) => '<button type="button" data-tour="' + k + '"><span class="gt-ic" style="--c:' + TC[k][0] + '" aria-hidden="true">' + TC[k][1] + '</span><span class="gt-t"><b>' +
           esc(U.tour[k][0]) + '</b><small>' + esc(U.tour[k][1]) + '</small></span></button>').join('') + '</div></div></div>')));
