@@ -1302,27 +1302,46 @@
     .w-keep b { font: 600 clamp(34px, 4.4vw, 54px)/1 var(--display); letter-spacing: -.035em; color: var(--olive-deep); }
     @media (max-width: 820px) { .w-row { grid-template-columns: 1fr auto; } .w-row .w-track { grid-column: 1 / -1; grid-row: 2; } .w-money { padding: 26px 18px 22px; } }
     /* #compare: one plain table to screenshot (Hector 16 Dec). A small green cube marks our column, so a cropped image still says whose it is */
-    .gct { max-width: 760px; margin: 38px auto 0; padding: 10px 10px 0; background: #FDFBF5; border: 1px solid rgba(40,40,20,.10); border-radius: 22px; text-align: left; box-shadow: 0 24px 50px -36px rgba(60,60,30,.45); }
-    .gct table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
-    .gct caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .gct th, .gct td { padding: 15px 18px; border-bottom: 1px solid #ECE6D6; }
-    .gct thead th { font: 700 16px/1.2 var(--sans); color: var(--ink-soft); text-align: center; padding-top: 16px; }
-    .gct thead th.gc { color: #2F5A1E; background: #EAF2DF; border-radius: 14px 14px 0 0; }
-    .gct-logo { display: inline-flex; align-items: center; gap: 7px; font: 800 16px/1 var(--display); }
-    .gct-logo .mark { display: inline-block; width: 15px; height: 15px; border: 2.6px solid #4E8A32; border-radius: 4px; }
-    .gct tbody th { font: 700 16px/1.25 var(--sans); color: var(--ink); text-align: left; }
-    .gct tbody th small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
-    .gct td { font: 700 clamp(22px, 2.6vw, 30px)/1 var(--display); letter-spacing: -.02em; color: #8A8474; text-align: center; }
-    .gct td.gc { color: #2F5A1E; background: #EAF2DF; font-weight: 800; }
-    .gct tbody tr:last-child th, .gct tbody tr:last-child td { border-bottom: 0; }
-    .gct tbody tr:last-child td.gc { border-radius: 0 0 14px 14px; }
-    .gct figcaption { padding: 12px 8px 13px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); text-align: center; border-top: 1px solid #ECE6D6; margin-top: 8px; }
-    #compare .w-fine a { color: var(--olive-deep); }
+    .vs { max-width: 820px; margin: 30px auto 0; padding: 16px 14px 0; background: #FDFBF5; border: 1px solid rgba(40,40,20,.10); border-radius: 24px; text-align: left; box-shadow: 0 24px 50px -36px rgba(60,60,30,.45); }
+    .vs-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 2px 6px 12px; }
+    .vs-brand { display: inline-flex; align-items: center; gap: 8px; font: 800 15px/1 var(--display); color: var(--ink); }
+    .vs .mark { display: inline-block; width: 14px; height: 14px; border: 2.6px solid #4E8A32; border-radius: 4px; flex: none; }
+    .vs-pick { display: inline-flex; padding: 3px; border-radius: 999px; background: #F1ECDF; }
+    .vs-pick button { border: 0; cursor: pointer; padding: 8px 14px; border-radius: 999px; background: transparent; font: 700 13.5px/1 var(--sans); color: var(--ink-soft); transition: background .25s, color .25s; }
+    .vs-pick button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 8px -4px rgba(60,60,30,.4); }
+    .vs table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+    .vs caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .vs th, .vs td { padding: 14px 14px; border-bottom: 1px solid #ECE6D6; vertical-align: middle; }
+    .vs thead th { font: 700 15px/1.2 var(--sans); color: var(--ink-soft); text-align: left; padding-top: 12px; }
+    .vs thead th.gc { color: #2F5A1E; background: #EAF2DF; border-radius: 14px 14px 0 0; }
+    .vs thead th.gc span { display: inline-flex; align-items: center; gap: 7px; font: 800 15px/1 var(--display); }
+    .vs tbody th { font: 700 16px/1.25 var(--sans); color: var(--ink); text-align: left; width: 31%; }
+    .vs tbody th small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+    .vs td { width: 23%; color: #8A8474; }
+    .vs td.gc { background: #EAF2DF; color: #2F5A1E; }
+    .vs tbody tr:last-child th, .vs tbody tr:last-child td { border-bottom: 0; }
+    .vs tbody tr:last-child td.gc { border-radius: 0 0 14px 14px; }
+    .vs tbody tr { transition: background .2s; }
+    .vs tbody tr:hover th, .vs tbody tr:hover td:not(.gc) { background: #F7F3E8; }
+    .vs-n { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font: 700 clamp(21px, 2.4vw, 28px)/1 var(--display); letter-spacing: -.02em; }
+    .vs-n small { font: 700 11.5px/1 var(--sans); letter-spacing: 0; color: var(--ink-soft); }
+    .vs td.gc .vs-n { font-weight: 800; }
+    .vs-bar { display: block; height: 6px; margin-top: 9px; border-radius: 999px; background: #ECE6D6; overflow: hidden; }
+    .vs-bar i { display: block; height: 100%; width: calc(var(--f, 0) * 100%); border-radius: inherit; background: #C9C2B0; transition: width .9s cubic-bezier(.2,.8,.2,1); }
+    .vs td.gc .vs-bar { background: #D8E7C6; }
+    .vs td.gc .vs-bar i { background: #4E8A32; }
+    .vs-x { display: inline-block; font: 800 11.5px/1 var(--sans); letter-spacing: .01em; padding: 5px 8px; border-radius: 999px; background: #4E8A32; color: #fff; transform: rotate(-3deg); animation: vs-pop .45s cubic-bezier(.3,1.6,.5,1) both; }
+    .vs-best { display: inline-block; font: 800 10.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border-radius: 999px; background: #F1ECDF; color: var(--ink-soft); }
+    @keyframes vs-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } }
+    .vs figcaption { padding: 12px 8px 13px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); text-align: center; border-top: 1px solid #ECE6D6; margin-top: 6px; }
     @media (max-width: 640px) {
-      .gct { padding: 6px 4px 0; border-radius: 18px; }
-      .gct th, .gct td { padding: 12px 8px; } .gct thead th { font-size: 13.5px; } .gct-logo { font-size: 13.5px; gap: 5px; } .gct-logo .mark { width: 12px; height: 12px; border-width: 2.2px; }
-      .gct tbody th { font-size: 14px; } .gct tbody th small { font-size: 11px; } .gct td { font-size: 22px; }
+      .vs { padding: 10px 6px 0; border-radius: 18px; }
+      .vs-top { justify-content: center; } .vs-brand { display: none; }
+      .vs th, .vs td { padding: 11px 6px; } .vs thead th, .vs thead th.gc span { font-size: 12.5px; gap: 5px; } .vs .mark { width: 11px; height: 11px; border-width: 2.2px; }
+      .vs tbody th { font-size: 13.5px; } .vs tbody th small { font-size: 10.5px; } .vs-n { font-size: 19px; } .vs-x, .vs-best { font-size: 9.5px; padding: 4px 5px; }
     }
+    @media (prefers-reduced-motion: reduce) { .vs-bar i { transition: none; } .vs-x { animation: none; } }
+    #compare .w-fine a { color: var(--olive-deep); }
 
     /* mini chat, round 2: the answers are playable */
     .w-spin { display: inline-block; width: 16px; height: 16px; margin-right: 9px; vertical-align: -3px; border-radius: 50%;
@@ -1580,9 +1599,7 @@
     @media (min-width: 761px) { .hero h1 { font-size: clamp(40px, 5.5vw, 86px); white-space: nowrap; } }  /* one line (Hector 16 Dec) */
     @media (max-width: 760px) { .hero h1 { text-wrap: balance; } }  /* phone: no lone "PC." */
     /* one accent in the headline (Hector 16 Dec): a hand-drawn green highlighter behind "your PC", drawn in after the words land */
-    .hero h1 .hh { white-space: nowrap; padding: 0 .05em; margin: 0 -.05em; background: no-repeat 0 92% / 100% .46em url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23C6DDA4' d='M3 7C44 3 92 6 134 4S186 4 198 6L196 15C152 18 98 14 56 17S14 18 4 15Z'/%3E%3C/svg%3E"); animation: hh-in .6s cubic-bezier(.6,0,.2,1) .7s both; }
     @keyframes hh-in { from { background-size: 0 .46em; } to { background-size: 100% .46em; } }
-    @media (prefers-reduced-motion: reduce) { .hero h1 .hh { animation: none; } }
     /* the yellow marker sits on "you." (no capitals) */
     .hero h1 em { text-transform: none !important; }
     .hero .hero-what { text-wrap: balance; }
@@ -1800,7 +1817,7 @@
   </svg>
   <div class="wrap">
     <h1>
-      <span class="rv-mask hl-1"><span>Run AI models on <span class="hh">your PC</span>.</span></span>
+      <span class="rv-mask hl-1"><span>Run AI models on your PC.</span></span>
     </h1>
     <p class="hero-what rv">GreenCube adapts every AI model to your PC and runs it <span class="mk mk-yellow">the best way it can</span>.</p>
     <ul class="hero-chips rv">
@@ -1876,225 +1893,38 @@
 </script>
 
 <!-- =========== 1 · NO LIMITS — the turtle walks across while everything it does goes by =========== -->
-<section class="sec feat" id="what" aria-label="What GreenCube does">
-  <div class="feat-stick">
-    <div class="sec-wrap sec-top">
-      <div>
-        <h2 class="sec-head">One app. All of this.</h2>
-      </div>
-      <p class="sec-sub">It runs on your PC, so use it as much as you want.</p>
-    </div>
-    <div class="track-wrap">
-      <div class="track">
-      <article class="make t-jasmine">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="24" width="62" height="46" rx="7" fill="#FAE289"/><path d="M14 28l29 21 29-21" fill="#FFFDF8"/><circle cx="72" cy="68" r="15" fill="#FA9F75"/><path d="M79 64H67l5-5M67 64l5 5"/></svg>
-        </div>
-        <span class="make-kind">Email</span>
-        <p class="make-say">Finds it and writes the reply.</p>
-        <span class="make-out">It only sends when you press Send</span>
-      </article>
-      <article class="make t-sage">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 30a6 6 0 0 1 6-6h18l7 7h35a6 6 0 0 1 6 6v33a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z" fill="#8EA674"/><path d="M24 44h26M24 54h36M24 64h18" stroke="#FFFDF8" stroke-width="3"/><circle cx="74" cy="66" r="13" fill="#FFFDF8"/><path d="M69 62a7 7 0 1 1-1 7M68 57v6h6"/></svg>
-        </div>
-        <span class="make-kind">Folders</span>
-        <p class="make-say">&ldquo;Clean up my Downloads.&rdquo;</p>
-        <span class="make-out">Shows the plan first. Undo puts it all back</span>
-      </article>
-      <article class="make t-wisteria">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 50l11-24h46l11 24v20a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="#8EABE1"/><path d="M14 50h20l4 8h20l4-8h20" fill="#FFFDF8"/><path d="M36 38l8 7 16-14" stroke-width="3"/></svg>
-        </div>
-        <span class="make-kind">Inbox</span>
-        <p class="make-say">Archive and unsubscribe in one go.</p>
-        <span class="make-out">Only after you say yes</span>
-      </article>
-      <article class="make t-tangerine">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 20h40a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H32l-12 10V54h-6a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8z" fill="#FA9F75"/><path d="M18 31h30M18 40h20" stroke="#FFFDF8" stroke-width="3"/><path d="M62 78V54l18-4v22" /><circle cx="56" cy="78" r="7" fill="#FAE289"/><circle cx="74" cy="72" r="7" fill="#FAE289"/></svg>
-        </div>
-        <span class="make-kind">Messages</span>
-        <p class="make-say">WhatsApp, music and your bookings.</p>
-        <span class="make-out">It writes it, you send it</span>
-      </article>
-      <article class="make t-sage">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M14 22h46a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H32l-12 10v-10h-6a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="#FFFDF8"/>
-            <path d="M18 34h34M18 43h24" stroke="#4E5F3A" stroke-width="3" opacity=".6"/>
-            <path d="M44 50h36a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-4v9l-11-9H44a8 8 0 0 1-8-8V58a8 8 0 0 1 8-8z" fill="#8EA674"/>
-            <path d="M47 61h28" stroke-width="3"/>
-          </svg>
-        </div>
-        <span class="make-kind">Chat</span>
-        <p class="make-say">Ask all day.</p>
-        <span class="make-out">No limit, no &ldquo;come back later&rdquo;</span>
-      </article>
-      <article class="make t-wisteria">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="10" y="16" width="76" height="60" rx="8" fill="#2B2B2B"/>
-            <path d="M10 28h76" stroke="#FFFDF8" stroke-width="1.6" opacity=".3"/>
-            <path d="M22 40h14" stroke="#8EABE1" stroke-width="3.2"/><path d="M40 40h22" stroke="#FA9F75" stroke-width="3.2"/>
-            <path d="M28 50h26" stroke="#C6D9A8" stroke-width="3.2"/><path d="M28 60h16" stroke="#FAE289" stroke-width="3.2"/>
-            <path d="M22 70h10" stroke="#8EABE1" stroke-width="3.2"/>
-            <path d="M68 50l-6 6 6 6M76 50l6 6-6 6" stroke="#FFFDF8" stroke-width="2.6"/>
-          </svg>
-        </div>
-        <span class="make-kind">Code</span>
-        <p class="make-say">Describe an app. It builds it.</p>
-        <span class="make-out">Code for hours, no message limit</span>
-      </article>
-      <article class="make t-tangerine">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="12" y="16" width="72" height="60" rx="8" fill="#FDF3E2"/>
-            <circle cx="62" cy="34" r="8" fill="#FAE289"/>
-            <path d="M12 62c14-10 26-12 38-4s22 6 34-2v12a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="#8EA674"/>
-            <path d="M12 52c10-6 20-7 30-2" stroke="#6A8050" stroke-width="2" opacity=".5"/>
-            <path d="M26 84l6-8M70 84l-6-8" />
-          </svg>
-        </div>
-        <span class="make-kind">Images</span>
-        <p class="make-say">As many pictures as you want.</p>
-        <span class="make-out">No limit on how many. Needs 12 GB of RAM.</span>
-      </article>
-      <article class="make t-sage">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="12" y="20" width="72" height="54" rx="7" fill="#FFFDF8"/>
-            <path d="M12 32h72"/><circle cx="20" cy="26" r="1.6" fill="#1A1A1A"/><circle cx="26" cy="26" r="1.6" fill="#1A1A1A"/>
-            <rect x="21" y="40" width="26" height="24" rx="4" fill="#FA9F75"/>
-            <path d="M54 43h20" stroke-width="4"/><path d="M54 52h16M54 59h12" stroke="#A8492A" stroke-width="3" opacity=".55"/>
-          </svg>
-        </div>
-        <span class="make-kind">Web pages</span>
-        <p class="make-say">Web pages to open and share.</p>
-        <span class="make-out">For a club, a project, a Discord</span>
-      </article>
-      <article class="make t-tangerine">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="24" y="16" width="56" height="38" rx="6" fill="#F3D461"/>
-            <rect x="16" y="26" width="56" height="38" rx="6" fill="#FFFDF8"/>
-            <path d="M26 38h22" stroke-width="4"/><path d="M26 47h34" stroke="#8A6B1C" stroke-width="3" opacity=".55"/>
-            <path d="M26 55h26" stroke="#8A6B1C" stroke-width="3" opacity=".55"/>
-            <path d="M44 64v12M34 80h20"/>
-          </svg>
-        </div>
-        <span class="make-kind">Slides</span>
-        <p class="make-say">Real PowerPoint files.</p>
-        <span class="make-out">15 styles and 6 colour themes</span>
-      </article>
-      <article class="make t-jasmine">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="34" y="10" width="28" height="18" rx="4" fill="#FAE289"/>
-            <path d="M48 28v6M26 34h44M26 34v8M70 34v8"/>
-            <rect x="12" y="42" width="28" height="18" rx="4" fill="#8EA674"/>
-            <rect x="56" y="42" width="28" height="18" rx="4" fill="#FA9F75"/>
-            <path d="M26 60v6l12 6M70 60v6l-12 6"/>
-            <circle cx="48" cy="78" r="10" fill="#8EABE1"/>
-            <circle cx="48" cy="78" r="3.5" fill="#1A1A1A" stroke="none"/>
-          </svg>
-        </div>
-        <span class="make-kind">Diagrams</span>
-        <p class="make-say">Graphs, flowcharts, circuits and cells.</p>
-        <span class="make-out">Drawn neatly, ready for your notes</span>
-      </article>
-      <article class="make t-sage">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="30" y="18" width="46" height="58" rx="6" fill="#8EA674" transform="rotate(9 53 47)"/>
-            <rect x="20" y="20" width="46" height="58" rx="6" fill="#FFFDF8" transform="rotate(-6 43 49)"/>
-            <path d="M31 42c4-7 17-7 20 0" transform="rotate(-6 43 49)"/>
-            <path d="M34 56h16M37 63h10" stroke="#4E5F3A" stroke-width="3" opacity=".6" transform="rotate(-6 43 49)"/>
-            <path d="M41 30v4" stroke-width="3" transform="rotate(-6 43 49)"/>
-          </svg>
-        </div>
-        <span class="make-kind">Study</span>
-        <p class="make-say">Flashcards and quizzes from your notes.</p>
-        <span class="make-out">Also tables, checklists and timelines</span>
-      </article>
-      <article class="make t-wisteria">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M24 12h34l14 14v52a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#FFFDF8"/>
-            <path d="M58 12v14h14"/>
-            <path d="M28 38h26" stroke-width="4"/>
-            <path d="M28 48h36M28 56h36M28 64h24" stroke="#3D5E93" stroke-width="3" opacity=".55"/>
-          </svg>
-        </div>
-        <span class="make-kind">Documents</span>
-        <p class="make-say">Real Word documents.</p>
-        <span class="make-out">Essays and notes, saved as .docx</span>
-      </article>
-      <article class="make t-jasmine">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="30" y="12" width="44" height="58" rx="6" fill="#FA9F75" transform="rotate(8 52 41)"/>
-            <path d="M22 18h30l12 12v48a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" fill="#FFFDF8"/>
-            <path d="M52 18v12h12" />
-            <path d="M24 44h30M24 52h30M24 60h20" stroke="#8A6B1C" stroke-width="3" opacity=".55"/>
-            <path d="M30 12v18a6 6 0 0 0 12 0V14" stroke-width="2.6"/>
-          </svg>
-        </div>
-        <span class="make-kind">Files</span>
-        <p class="make-say">Drop in PDFs and photos.</p>
-        <span class="make-out">As many as you like</span>
-      </article>
-      </div>
-    </div>
-    <div class="guide">
-      <div class="gbody">
-  <svg class="turtle" viewBox="0 0 120 104" aria-hidden="true">
-    <g class="tt-bob" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-      <ellipse class="tt-leg a" cx="40" cy="91" rx="12" ry="8" fill="#AFCB7C"/>
-      <ellipse class="tt-leg b" cx="80" cy="92" rx="12" ry="8" fill="#AFCB7C"/>
-      <g transform="rotate(15 39 63) translate(15.4 11) scale(.55 .9)">
-        <path d="M20,78 C10,54 24,30 47,30 C62,30 69,44 67,60 C65,78 44,88 20,78 Z" fill="#6F8B52" vector-effect="non-scaling-stroke"/>
-        <path d="M27,71 C21,55 31,38 46,38 C57,38 61,48 59,60 C57,71 42,77 27,71 Z" fill="#8EA674" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
-      </g>
-      <ellipse cx="68" cy="69" rx="24" ry="22" fill="#AFCB7C"/>
-      <ellipse cx="74" cy="73" rx="13" ry="15" fill="#F4ECD6" stroke-width="1.8"/>
-      <g class="tt-arm"><ellipse cx="92" cy="66" rx="6.5" ry="11" fill="#AFCB7C" transform="rotate(-35 92 66)"/></g>
-      <circle cx="80" cy="37" r="25" fill="#AFCB7C"/>
-      <g stroke="none">
-        <g class="tt-eyes"><circle cx="89" cy="34" r="3.4" fill="#1A1A1A"/><circle cx="101.5" cy="33.5" r="2.5" fill="#1A1A1A"/></g>
-        <circle cx="90.2" cy="32.8" r="1" fill="#fff"/>
-        <ellipse cx="95" cy="43" rx="4.5" ry="2.6" fill="#FA9F75" opacity=".6"/>
-      </g>
-      <path d="M92,47 q3,2.2 6,0" fill="none" stroke-width="2"/>
-    </g>
-  </svg>
-      </div>
-    </div>
-  </div>
-</section>
-
 <div class="gcwhy">
 
-<!-- GreenCube against the free apps (Hector 16 Dec): a chart people can screenshot, in a GreenCube frame. Numbers: blog-archive/data/app-tests.json,
-     Gemma 4 E4B, installed apps on one laptop, median of 5 rounds. Bars on one axis, 0-50 s (--f = seconds / 50). "x faster" = against the fastest rival. -->
+<!-- GreenCube vs competitors (Hector 16 Dec): five tests, two models, the apps as they install on one 16 GB laptop with no
+     graphics card. Medians, from ~/greencube-bench/app-vs-app-1213/results-night.jsonl (13-14 Dec night): writing = tokens a
+     second over 40 answers; reading = seconds before the first word of the long-report summary; code edit and long summary =
+     whole answer, 5 rounds. Context: GreenCube's own log on this laptop (8K-16K, sized to free memory), Ollama's documented
+     default under 24 GB of graphics memory (4K); LM Studio's default not measured yet. Bars: longer = better in every row. -->
 <section class="w-sec w-center" id="compare">
   <div class="w">
-    <h2 class="w-h2">Same model, same laptop. <em>Edits in half the time.</em></h2>
-    <figure class="gct" aria-labelledby="gct-t">
+    <h2 class="w-h2">GreenCube vs competitors</h2>
+    <figure class="vs" aria-labelledby="vs-t" data-vs>
+      <div class="vs-top">
+        <span class="vs-brand"><span class="mark" aria-hidden="true"></span>Same model, same laptop</span>
+        <div class="vs-pick" role="tablist" aria-label="Model">
+          <button type="button" role="tab" aria-selected="true" data-m="e4b">Gemma 4 E4B</button>
+          <button type="button" role="tab" aria-selected="false" data-m="e2b">Gemma 4 E2B</button>
+        </div>
+      </div>
       <table>
-        <caption id="gct-t">GreenCube vs Ollama vs LM Studio, same 16 GB laptop</caption>
-        <thead><tr><th scope="col"><span class="sr">Test</span></th><th scope="col" class="gc"><span class="gct-logo"><span class="mark" aria-hidden="true"></span>GreenCube</span></th><th scope="col">Ollama</th><th scope="col">LM&nbsp;Studio</th></tr></thead>
+        <caption id="vs-t">GreenCube vs Ollama vs LM Studio on the same 16 GB laptop</caption>
+        <thead><tr><th scope="col"><span class="sr">Test</span></th><th scope="col" class="gc"><span><span class="mark" aria-hidden="true"></span>GreenCube</span></th><th scope="col">Ollama</th><th scope="col">LM&nbsp;Studio</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Writing speed<small>Gemma 4 E4B, tokens/s</small></th><td class="gc" title="14.6 tokens/s, median of 40 answers">15</td><td title="12.2 tokens/s, median of 40 answers">12</td><td title="9.4 tokens/s, median of 40 answers">9</td></tr>
-          <tr><th scope="row">Writing speed<small>Gemma 4 E2B, tokens/s</small></th><td class="gc" title="25.0 tokens/s, median of 40 answers">25</td><td title="19.6 tokens/s, median of 40 answers">20</td><td title="18.8 tokens/s, median of 40 answers">19</td></tr>
-          <tr><th scope="row">Code edit<small>Gemma 4 E4B, seconds</small></th><td class="gc" title="14.2 s, median of 5 runs">14</td><td title="28.7 s, median of 5 runs">29</td><td title="32.1 s, median of 5 runs">32</td></tr>
-          <tr><th scope="row">Long answer<small>Gemma 4 E4B, seconds</small></th><td class="gc" title="27.9 s, median of 5 runs">28</td><td title="49.1 s, median of 5 runs">49</td><td title="38.5 s, median of 5 runs">38</td></tr>
+          <tr data-k="write"><th scope="row">Writing speed<small>tokens a second</small></th><td class="gc"></td><td></td><td></td></tr>
+          <tr data-k="read"><th scope="row">Reading speed<small>seconds to start answering a long report</small></th><td class="gc"></td><td></td><td></td></tr>
+          <tr data-k="code"><th scope="row">Code edits<small>seconds for the whole edit</small></th><td class="gc"></td><td></td><td></td></tr>
+          <tr data-k="sum"><th scope="row">Long summary<small>seconds to summarise a long report</small></th><td class="gc"></td><td></td><td></td></tr>
+          <tr data-k="ctx"><th scope="row">Context length<small>tokens it keeps in mind, as installed</small></th><td class="gc"></td><td></td><td></td></tr>
         </tbody>
       </table>
-      <figcaption>Same 16 GB laptop, no graphics card &middot; installed apps &middot; medians of 5 rounds &middot; Dec 2026 &middot; greencube.app</figcaption>
+      <figcaption>16 GB laptop, no graphics card &middot; installed apps &middot; medians &middot; Dec 2026 &middot; greencube.app</figcaption>
     </figure>
-    
-<p class="w-fine"><a href="https://blog.greencube.app/blog/ollama-vs-greencube">All results</a></p>
+    <p class="w-fine"><a href="https://blog.greencube.app/blog/ollama-vs-greencube">All results</a></p>
   </div>
 </section>
 
@@ -2327,7 +2157,7 @@
         <h3>Product</h3>
         <ul>
           <li><a href="/buy">Get GreenCube</a></li>
-          <li><a href="/#what">What it does</a></li>
+          <li><a href="/#compare">GreenCube vs competitors</a></li>
           <li><a href="/connections">What it connects to</a></li>
           <li><a href="/what-you-get">Will it run on my computer?</a></li>
         </ul>
@@ -2536,71 +2366,71 @@
   })();
 </script>
 <script>
-  // "No limits to hit". The section's inside sticks while you scroll through it:
-  // first the turtle appears on its own at the left; then it walks the full
-  // width to the right while the cards come in from the right edge and travel
-  // left past it, leaning like a slow wheel. Under reduced motion none of this
-  // runs and the row simply scrolls sideways.
+  // GreenCube vs competitors: the numbers for the model picked. Each cell gets its number and a bar; in every row a longer
+  // bar is better (for times, the fastest is full). GreenCube's cell gets "2x faster" where it wins; the best cell in a row
+  // that GreenCube does not win is marked "Best". Numbers count up when the table comes into view or the model changes.
   (() => {
-    const sec = document.querySelector('.feat');
-    if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const wrap = sec.querySelector('.track-wrap');
-    const track = sec.querySelector('.track');
-    const cards = [...track.children];
-    const guide = sec.querySelector('.guide');
-    const body = guide.querySelector('.gbody');
-    const turtle = body.querySelector('.turtle');
-    sec.classList.add('pin-on');
-
-    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-    let W = 0, tw = 0, intro = 0, outro = 0, lastY = scrollY, idle = 0, queued = false;
-
-    const measure = () => {
-      W = wrap.clientWidth;
-      tw = track.scrollWidth;
-      intro = innerHeight * 0.4;
-      outro = innerHeight * 0.3;
-      sec.style.height = (innerHeight + intro + tw + outro) + 'px';
-      paint();
+    const fig = document.querySelector('[data-vs]');
+    if (!fig) return;
+    // [GreenCube, Ollama, LM Studio]; null = not measured yet.
+    const DATA = {
+      e4b: { write: [14.6, 12.2, 9.4], read: [8.4, 18.1, 5.1], code: [14.2, 28.7, 32.1], sum: [27.9, 49.1, 38.5], ctx: [16384, 4096, null] },
+      e2b: { write: [25.0, 19.6, 18.8], read: [4.4, 4.9, 2.2], code: [8.4, 16.3, 15.8], sum: [16.1, 23.7, 20.9], ctx: [16384, 4096, null] },
     };
-
-    const paint = () => {
-      queued = false;
-      const s = clamp(-sec.getBoundingClientRect().top, 0, intro + tw + outro);
-
-      // the turtle appears first, before anything moves
-      const shown = clamp((s + innerHeight * 0.25) / (intro * 0.8), 0, 1);
-      body.style.opacity = shown;
-
-      // then the walk and the row share one clock
-      const along = clamp(s - intro, 0, tw);
-      const peek = Math.min(W * 0.22, tw);   // the first cards already show at the right edge on arrival (Hector 11 Nov)
-      track.style.transform = `translateX(${W - peek - along * (tw - peek) / tw}px)`;
-      const room = guide.clientWidth - body.clientWidth;
-      body.style.translate = `${room * (along / tw)}px ${(1 - shown) * 12}px`;
-
-      const mid = innerWidth / 2;
-      cards.forEach((c) => {
-        const b = c.getBoundingClientRect();
-        const off = clamp((b.left + b.width / 2 - mid) / innerWidth, -1, 1);
-        c.style.transform = `translateY(${off * off * 46}px) rotate(${off * 7}deg)`;
+    const MORE = { write: true, ctx: true };
+    const WORD = { write: 'faster', read: 'faster', code: 'faster', sum: 'faster', ctx: 'more' };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = (k, v) => {
+      if (v == null) return '\u2014';
+      if (k === 'ctx') return Math.round(v / 1024) + 'K';
+      if (k === 'read') return v.toFixed(1);
+      return String(Math.round(v));
+    };
+    const unit = { write: '', read: 's', code: 's', sum: 's', ctx: '' };
+    let model = 'e4b';
+    let seen = false;
+    const draw = (animate) => {
+      fig.querySelectorAll('tbody tr').forEach((tr) => {
+        const k = tr.dataset.k;
+        const vals = DATA[model][k];
+        const known = vals.filter((v) => v != null);
+        const best = MORE[k] ? Math.max(...known) : Math.min(...known);
+        const rivals = vals.slice(1).filter((v) => v != null);
+        const rivalBest = MORE[k] ? Math.max(...rivals) : Math.min(...rivals);
+        const ratio = MORE[k] ? vals[0] / rivalBest : rivalBest / vals[0];
+        tr.querySelectorAll('td').forEach((td, i) => {
+          const v = vals[i];
+          const f = v == null ? 0 : (MORE[k] ? v / best : best / v);
+          let badge = '';
+          if (i === 0 && v === best && ratio >= 1.1 && k !== 'ctx') badge = '<span class="vs-x">' + (Math.round(ratio * 10) / 10) + '\u00d7 ' + WORD[k] + '</span>';
+          else if (i === 0 && v === best) badge = '<span class="vs-x">most</span>';
+          else if (i > 0 && v === best) badge = '<span class="vs-best">Best</span>';
+          const prefix = k === 'ctx' && i === 0 ? '<small>up to</small>' : '';
+          td.title = v == null ? 'Not measured yet' : (k === 'ctx' && i === 0 ? '8K to 16K on this laptop, sized to its free memory' : '');
+          td.innerHTML = '<span class="vs-n">' + prefix + '<span data-v="' + (v ?? '') + '">' + show(k, v) + '</span>' + (v != null && unit[k] ? '<small>' + unit[k] + '</small>' : '') + badge + '</span><span class="vs-bar"><i></i></span>';
+          const bar = td.querySelector('.vs-bar i');
+          if (animate && !still) { bar.style.setProperty('--f', 0); requestAnimationFrame(() => requestAnimationFrame(() => bar.style.setProperty('--f', f))); }
+          else bar.style.setProperty('--f', f);
+          const num = td.querySelector('[data-v]');
+          if (animate && !still && v != null && k !== 'ctx') {
+            const t0 = performance.now();
+            const tick = (t) => { const p = Math.min(1, (t - t0) / 800); num.textContent = show(k, v * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+            requestAnimationFrame(tick);
+          }
+        });
       });
     };
-
-    addEventListener('scroll', () => {
-      const y = scrollY;
-      if (y !== lastY) {
-        turtle.classList.toggle('back', y < lastY);
-        turtle.classList.add('walking');
-        clearTimeout(idle);
-        idle = setTimeout(() => turtle.classList.remove('walking'), 160);
-        lastY = y;
-      }
-      if (!queued) { queued = true; requestAnimationFrame(paint); }
-    }, { passive: true });
-    addEventListener('resize', measure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    measure();
+    draw(false);
+    fig.querySelectorAll('.vs-pick button').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.m === model) return;
+      model = b.dataset.m;
+      fig.querySelectorAll('.vs-pick button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      draw(true);
+    }));
+    if ('IntersectionObserver' in window && !still) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !seen) { seen = true; draw(true); io.disconnect(); } }, { threshold: .35 });
+      io.observe(fig);
+    }
   })();
 </script>
 <script src="/tier-quiz.js" defer></script>
