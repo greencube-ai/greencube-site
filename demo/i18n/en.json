@@ -302,6 +302,75 @@
     ]
    },
    {
+    "id": "work",
+    "title": "Freelance designer",
+    "sub": "Invoices to find, subscriptions to check",
+    "recent": "Admin day",
+    "steps": [
+     {
+      "u": "anything urgent in my email?",
+      "say": "One thing: your accountant needs your invoices.",
+      "block": {
+       "type": "mail",
+       "from": "Javier (accountant)",
+       "when": "Today, 8:05",
+       "c": "#C3D3F2",
+       "subject": "Invoices for your tax return",
+       "body": "Hi,\n\nCan you send me all of this year’s invoices by Friday? I need them for your tax return.\n\nPDFs are fine.\n\nThanks,\nJavier"
+      }
+     },
+     {
+      "u": "find this year’s invoices for me",
+      "say": "I found 9 invoices from this year, in your Downloads and Documents. Show in folder opens each one where it is:",
+      "block": {
+       "type": "found",
+       "files": [
+        [
+         "Invoice_2026-01_Nordline.pdf",
+         "Downloads"
+        ],
+        [
+         "Invoice_2026-03_Studio-Mar.pdf",
+         "Downloads"
+        ],
+        [
+         "Invoice_2026-04_Nordline.pdf",
+         "Documents › Work"
+        ],
+        [
+         "Invoice_2026-06_Casa-Lumen.pdf",
+         "Downloads"
+        ],
+        [
+         "Invoice_2026-09_Studio-Mar.pdf",
+         "Documents › Work"
+        ]
+       ],
+       "more": "+ 4 more"
+      }
+     },
+     {
+      "u": "tell Javier he’ll have them by Friday",
+      "say": "Here’s the reply. It only goes when you press Send.",
+      "block": {
+       "type": "draft",
+       "to": "To: Javier",
+       "subject": "Re: Invoices for your tax return",
+       "body": "Hi Javier,\n\nI’ve found all nine invoices for this year. You’ll have them by Friday.\n\nThanks!"
+      }
+     },
+     {
+      "u": "and what am I paying for every month?",
+      "say": "From the receipts in your email, you pay for 4 things:",
+      "block": {
+       "type": "subs"
+      },
+      "wait": true
+     }
+    ],
+    "until": "0.1.55"
+   },
+   {
     "id": "coder",
     "title": "Software engineer",
     "sub": "Your coding agent, on a model on your PC",
@@ -316,47 +385,43 @@
        {
         "id": "opencode",
         "name": "OpenCode",
-        "cmd": "opencode"
+        "cmd": "opencode",
+        "blurb": "Open source coding agent for the terminal"
        },
        {
         "id": "pi",
         "name": "Pi",
-        "cmd": "pi"
+        "cmd": "pi",
+        "blurb": "A small agent you make your own"
        },
        {
         "id": "byo",
         "name": "Bring your own",
-        "cmd": ""
-       }
-      ],
-      "say": "Setting you up in the terminal with Cube 4B, on this PC.",
-      "byo_say": "Point your tool at GreenCube. It runs Cube 4B on this PC:",
-      "block": {
-       "type": "agent",
-       "task": "fix the failing tests",
-       "answer": "The loop started at the second line, so the first line was never added. It starts at 0 now, and both tests pass.",
-       "byo": [
-        [
-         "Server address",
-         "http://127.0.0.1:8484/v1"
-        ],
-        [
-         "Model",
-         "greencube"
-        ],
-        [
-         "API key",
-         "any text"
+        "cmd": "",
+        "blurb": "Any coding tool that talks to an OpenAI-style server.",
+        "byo": [
+         [
+          "Server address",
+          "http://127.0.0.1:8484/v1"
+         ],
+         [
+          "Model",
+          "greencube"
+         ],
+         [
+          "API key",
+          "greencube"
+         ]
         ]
-       ]
-      },
-      "after": "Have fun coding."
+       }
+      ]
      },
      {
       "u": "is it faster than Ollama?",
-      "say": "Same model, same laptop: GreenCube writes 15 tokens a second, Ollama 12 and LM Studio 9. Edits take half the time."
+      "say": "On the same graphics card and model, GreenCube makes code edits 2.5× faster than Ollama: 51 tokens a second against 20."
      }
-    ]
+    ],
+    "from": "0.1.55"
    }
   ],
   "personas_again": "see another day",
@@ -364,7 +429,25 @@
   "p_show": "Here’s the email from {from}:",
   "show_folder": "Show in folder",
   "shown_folder": "Opened {where} in File Explorer",
-  "terminal": "Terminal"
+  "terminal": "Terminal",
+  "code": {
+   "title": "Use your favourite coding agent with your model.",
+   "sub": "Which one is yours? GreenCube sets it up in the terminal and runs {model} for it, on this PC.",
+   "installed": "Installed",
+   "folder": "Project folder",
+   "change": "Change",
+   "setting": "Setting you up in the terminal with {model}…",
+   "connecting": "Loading the model and connecting {agent} to it.",
+   "change_agent": "Change agent",
+   "change_folder": "Change folder",
+   "fun": "Have fun coding.",
+   "runs": "{agent} runs on {model}, on this PC.",
+   "back": "Back",
+   "byo_text": "Point any app that talks to an OpenAI-style server at GreenCube. It runs {model} on this PC, and only apps on this PC can reach it.",
+   "open_terminal": "Open a terminal",
+   "sped": "Sped up",
+   "nav": "Code"
+  }
  },
  "jobs": {
   "slides": {

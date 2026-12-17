@@ -51,6 +51,10 @@
   }
 
   let T = null, U = null, JOBS = null;
+  // The app version on the download page. A story marked from/until a version shows only when it is true for the
+  // app people get today, so the demo never shows a feature before it ships. Set it the day a new version goes out.
+  const SHIPS = '0.1.54';
+  const atLeast = (v, w) => { const a = v.split('.').map(Number), b = w.split('.').map(Number); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return true; };
   const ICON = { slides: '🖼️', quiz: '❓', cards: '🃏' }, AGENT = ['tidy', 'mail', 'subs'], IMG_FILES = ['09', '01', '02', '03', '05', '08', '10', '12'];
   let picked = false, busy = false, job = 'slides', style = 'comic', deckName = 'full', theme = 'wisteria', started = false, typer = null, data = null, ready = null;
   const paraDecks = (d) => { for (const k of Object.keys(d.decks)) if (k.startsWith('full|')) d.decks['para' + k.slice(4)] = d.decks[k].map((sc) => Object.assign({}, sc, { it: sc.it.map((i) => {
@@ -201,70 +205,91 @@
     if (b.type === 'found') return '<div class="gd-inbox gd-found">' + b.files.map(([n, where]) => '<div class="gx-row"><span class="gf-ic"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/></svg></span><div><b>' + esc(n) + '</b><p>' + esc(where) + '</p></div><button type="button" class="gf-show" data-agent="show-folder" data-where="' + esc(where) + '">' + esc(U.show_folder || 'Show in folder') + '</button></div>').join('') + (b.more ? '<div class="gf-more">' + esc(b.more) + '</div>' : '') + '</div>';
     if (b.type === 'subs') return subsHtml(T.jobs.subs);
     if (b.type === 'term') return '<div class="gd-term" dir="ltr"><div class="gtm-bar"><i></i><i></i><i></i><span>' + esc(b.title || 'Terminal') + '</span></div><div class="gtm-body">' + b.lines.map(([k, t]) => '<div class="gtm-' + k + '">' + esc(t) + '</div>').join('') + '</div></div>';
-    if (b.type === 'agent') return agentShell(P.tool, b);
     if (b.type === 'image') return '<figure class="gd-fig gd-pic"><img src="' + B + '/demo/' + b.src + '" width="512" height="512" alt="' + esc(b.alt || '') + '" loading="lazy"/></figure>';
     return '';
   }
-  // the coder's terminal: GreenCube's Code panel opens a terminal, the agent starts as it really looks (OpenCode 2.5 and
-  // Pi 1.10, from their own start screens), then fixes a small bug: reads the file, edits one line, runs the tests.
-  // "Bring your own" shows what to paste into any tool, then a plain terminal. Still for people who ask for less motion.
-  const OC_FONT = { o: ['....', '####', '#..#', '#..#', '####'], p: ['....', '####', '#..#', '####', '#...'], e: ['....', '####', '####', '#...', '####'],
-    n: ['....', '###.', '#..#', '#..#', '#..#'], c: ['....', '####', '#...', '#...', '####'], d: ['...#', '####', '#..#', '#..#', '####'] };
-  const ocLogo = () => {
-    let x = 0, r = '';
-    [...'opencode'].forEach((ch, i) => { OC_FONT[ch].forEach((row, y) => [...row].forEach((px, j) => { if (px === '#') r += '<rect x="' + (x + j) + '" y="' + y + '" width="1" height="1" fill="' + (i < 4 ? '#8B8B8B' : '#F2F2F2') + '"/>'; })); x += 5; });
-    return '<svg class="oc-logo" viewBox="0 0 39 5" aria-label="opencode" shape-rendering="crispEdges">' + r + '</svg>';
-  };
-  const PI_LOGO = '<svg class="pi-logo" viewBox="0 0 3 4" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="2" height="1" fill="#E58B76"/><rect x="0" y="1" width="1" height="3" fill="#3F7FB0"/><rect x="1" y="1" width="1" height="1" fill="#E58B76"/><rect x="2" y="2" width="1" height="2" fill="#F1C75B"/></svg>';
-  const DIFF = [['-', '  for (let i = 1; i < lines.length; i++) {'], ['+', '  for (let i = 0; i < lines.length; i++) {']];
-  function agentShell(tool) {
-    return '<div class="gd-ag" data-tool="' + esc(tool.id) + '" dir="ltr"><div class="gag-bar"><span class="gag-ic" aria-hidden="true">&gt;_</span><b>' + esc(tool.id === 'byo' ? (U.terminal || 'Terminal') : tool.name) + '</b><span>Cube 4B · shop</span></div><div class="gag-body"></div></div>';
+  // the coder's Code screen, as in the app: pick an agent, GreenCube sets it up, and the agent runs full size in the
+  // terminal. The terminal plays back real screens, recorded from OpenCode 2.5.1 and Pi 1.10.0 fixing this bug with
+  // Cube 4B on a laptop (demo/agents/<id>.json); the long waits while the model reads are shortened, and say so.
+  let C = null;  // filled by dress() once the page's words are in
+  const C_EN = { title: 'Use your favourite coding agent with your model.', sub: 'Which one is yours? GreenCube sets it up in the terminal and runs {model} for it, on this PC.',
+    installed: 'Installed', folder: 'Project folder', change: 'Change', setting: 'Setting you up in the terminal with {model}\u2026', connecting: 'Loading the model and connecting {agent} to it.',
+    change_agent: 'Change agent', change_folder: 'Change folder', fun: 'Have fun coding.', runs: '{agent} runs on {model}, on this PC.', back: 'Back',
+    byo_text: 'Point any app that talks to an OpenAI-style server at GreenCube. It runs {model} on this PC, and only apps on this PC can reach it.',
+    open_terminal: 'Open a terminal', sped: 'Sped up', nav: 'Code' };
+  const MODEL = 'Cube 4B', FOLDER = 'shop';
+  const fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  const TOOLS = () => ((U.personas || []).find((p) => p.id === 'coder')?.steps.find((x) => x.pick)?.pick) || [];
+  const TERM_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 9.5 3 2.5-3 2.5M12.5 15h4"/></svg>';
+  const PLUG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg>';
+  let codeEl = null, codeStep = -1;
+  async function typeText(el, text) { if (STILL) { el.textContent = text; return; } for (let i = el.textContent.length + 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(55); } }
+  function codeView() {
+    if (codeEl) return codeEl;
+    codeEl = document.createElement('div'); codeEl.className = 'gd-view gd-code'; codeEl.hidden = true;
+    root.querySelector('.gd-main').appendChild(codeEl);
+    codeEl.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-code]'); if (card) { codeRun(card.dataset.code); return; }
+      if (e.target.closest('.gc-again')) { codePick(); return; }
+      if (e.target.closest('.gc-open')) { codeTerminal(TOOLS().find((t) => t.id === 'byo')); return; }
+      if (e.target.closest('[data-agent]')) showView('chat');  // the window's own handler then runs the step, in the chat
+    });
+    return codeEl;
   }
-  async function typeText(el, text) { if (STILL) { el.textContent = text; return; } for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(55); } }
-  async function playAgent(el, tool, b) {
-    if (!el) return;
-    const body = el.querySelector('.gag-body');
-    const step = (ms) => wait(STILL ? 0 : ms);
-    const scroll = () => { chat.scrollTop = chat.scrollHeight; };
-    body.innerHTML = '<div class="ag-ps">PS C:\\Users\\you\\shop&gt; <span class="ag-typed"></span><i class="ag-cur"></i></div>';
-    if (tool.id === 'byo') {
-      el.insertAdjacentHTML('afterbegin', '<div class="ag-byo">' + b.byo.map(([k, v]) => '<div><span>' + esc(k) + '</span><code>' + esc(v) + '</code></div>').join('') + '</div>');
-      scroll(); return;
+  function codePick(n) {
+    if (n !== undefined) codeStep = n;
+    const v = codeView(); epoch++; busy = false;
+    v.innerHTML = '<div class="gc-pick"><h3>' + esc(C.title) + '</h3><p>' + esc(fill(C.sub, { model: MODEL })) + '</p><div class="gc-cards">' +
+      TOOLS().map((t) => t.id === 'byo'
+        ? '<button type="button" class="gc-card gc-byo" data-code="byo"><b>' + PLUG_SVG + esc(t.name) + '</b><span>' + esc(t.blurb || '') + '</span></button>'
+        : '<button type="button" class="gc-card" data-code="' + esc(t.id) + '"><span class="gc-top"><b>' + esc(t.name) + '</b><small>' + esc(C.installed) + '</small></span><span>' + esc(t.blurb || '') + '</span></button>').join('') +
+      '</div><p class="gc-folder">' + esc(C.folder) + ': <b>~\\' + FOLDER + '</b> <span class="gc-link">' + esc(C.change) + '</span></p></div>';
+    showView('code');
+  }
+  async function codeRun(id) {
+    const tool = TOOLS().find((t) => t.id === id); if (!tool || busy) return;
+    busy = true; if (P) P.tool = tool;
+    const v = codeView();
+    if (id === 'byo') {
+      v.innerHTML = '<div class="gc-pick gc-byo-pg"><button type="button" class="gc-again gc-back">\u2190 ' + esc(C.back) + '</button><h3>' + esc(tool.name) + '</h3><p>' + esc(fill(C.byo_text, { model: MODEL })) + '</p>' +
+        '<div class="gc-rows">' + (tool.byo || []).map(([k, val]) => '<div><span>' + esc(k) + '</span><code>' + esc(val) + '</code></div>').join('') + '</div>' +
+        '<button type="button" class="gc-open">' + TERM_SVG + esc(C.open_terminal) + '</button></div>';
+      busy = false; return;
     }
-    await step(500);
-    await typeText(body.querySelector('.ag-typed'), tool.cmd);
-    await step(650);
-    if (tool.id === 'opencode') {
-      el.classList.add('ag-dark');
-      body.innerHTML = '<div class="oc-home">' + ocLogo() + '<div class="oc-box"><div class="oc-in"><span class="oc-ph">Ask anything\u2026 "Fix broken tests"</span></div><div class="oc-meta"><b>Build</b> \u00b7 <span class="oc-m">Cube 4B</span> <span class="oc-dim">GreenCube</span></div></div>' +
-        '<div class="oc-hint"><span class="oc-dim">~/shop</span> <b>shift+tab</b> <span class="oc-dim">agents</span> <b>ctrl+p</b> <span class="oc-dim">commands</span></div><div class="oc-ver">2.5.1</div></div>';
-      scroll(); await step(1100);
-      const input = body.querySelector('.oc-in'); input.innerHTML = '<span class="ag-typed"></span><i class="ag-cur"></i>';
-      await typeText(input.querySelector('.ag-typed'), b.task); await step(500);
-      body.innerHTML = '<div class="oc-chat"><div class="oc-user">' + esc(b.task) + '</div></div>';
-      const log = body.querySelector('.oc-chat');
-      const add = async (html, ms) => { log.insertAdjacentHTML('beforeend', html); scroll(); await step(ms); };
-      await step(500);
-      await add('<div class="oc-tool"><span class="oc-dim">\u2192</span> Read <b>invoice.js</b></div>', 700);
-      await add('<div class="oc-tool"><span class="oc-dim">\u2192</span> Edit <b>invoice.js</b><div class="ag-diff">' + DIFF.map(([k, t]) => '<div class="ag-' + (k === '+' ? 'add' : 'del') + '">' + k + ' ' + esc(t) + '</div>').join('') + '</div></div>', 900);
-      await add('<div class="oc-tool"><span class="oc-dim">$</span> node --test<div class="ag-out"><span class="ag-ok">\u2714 adds every line</span><span class="ag-ok">\u2714 applies the discount</span><span class="oc-dim"># pass 2 \u00b7 fail 0</span></div></div>', 800);
-      await add('<div class="oc-say">' + esc(b.answer) + '</div>', 300);
-      await add('<div class="oc-box oc-low"><div class="oc-in"><i class="ag-cur"></i></div><div class="oc-meta"><b>Build</b> \u00b7 <span class="oc-m">Cube 4B</span> <span class="oc-dim">GreenCube</span></div></div>', 0);
-    } else {
-      body.innerHTML = '<div class="pi-head">' + PI_LOGO + '<div><div><b>v1.10.0</b></div><div class="pi-dim">escape interrupt \u00b7 ctrl+c/ctrl+d clear/exit \u00b7 / commands \u00b7 ! bash \u00b7 ctrl+o more</div></div></div>' +
-        '<div class="pi-dim">Press ctrl+o to show full startup help and loaded resources.</div><div class="pi-log"></div>' +
-        '<div class="pi-edit"><span class="ag-typed"></span><i class="ag-cur"></i></div><div class="pi-status"><span class="pi-dim">~\\shop</span><span class="pi-dim">0.0%/33k (auto)</span><span>greencube</span></div>';
-      scroll(); await step(1000);
-      await typeText(body.querySelector('.pi-edit .ag-typed'), b.task); await step(450);
-      body.querySelector('.pi-edit .ag-typed').textContent = '';
-      const log = body.querySelector('.pi-log');
-      const add = async (html, ms) => { log.insertAdjacentHTML('beforeend', html); scroll(); await step(ms); };
-      await add('<div class="pi-user">' + esc(b.task) + '</div>', 650);
-      await add('<div class="pi-tool"><b>read</b> <span class="pi-path">invoice.js</span></div>', 700);
-      await add('<div class="pi-tool"><b>edit</b> <span class="pi-path">invoice.js</span><div class="ag-diff">' + DIFF.map(([k, t]) => '<div class="ag-' + (k === '+' ? 'add' : 'del') + '">' + k + ' ' + esc(t) + '</div>').join('') + '</div></div>', 900);
-      await add('<div class="pi-tool"><b>$ node --test</b><div class="ag-out"><span class="ag-ok">\u2714 adds every line</span><span class="ag-ok">\u2714 applies the discount</span><span class="pi-dim"># pass 2 \u00b7 fail 0</span><span class="pi-dim">Took 0.4s</span></div></div>', 800);
-      await add('<div class="pi-say">' + esc(b.answer) + '</div>', 0);
+    v.innerHTML = '<div class="gc-setup"><span class="gc-spin" aria-hidden="true"></span><h3>' + esc(fill(C.setting, { model: MODEL })) + '</h3><p>' + esc(fill(C.connecting, { agent: tool.name })) + '</p></div>';
+    const data = fetch(B + '/demo/agents/' + id + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);  // no recording: plain terminal, never a hang
+    await wait(STILL ? 0 : 1400);
+    await codeTerminal(tool, await data);
+  }
+  async function codeTerminal(tool, R) {
+    const v = codeView(); busy = true;
+    v.innerHTML = '<div class="gc-term"><div class="gc-bar">' + TERM_SVG + '<b>' + esc(tool.id === 'byo' ? (U.terminal || 'Terminal') : tool.name) + '</b><span>\u00b7 ' + MODEL + ' \u00b7 ' + FOLDER + '</span>' +
+      '<button type="button" class="gc-again">' + esc(C.change_agent) + '</button><button type="button" aria-disabled="true">' + esc(C.change_folder) + '</button></div>' +
+      (tool.id === 'byo' ? '' : '<div class="gc-fun"><b>' + esc(C.fun) + '</b> ' + esc(fill(C.runs, { agent: tool.name, model: MODEL })) + '</div>') +
+      '<div class="gc-screen"><div class="gc-tty" dir="ltr"></div><span class="gc-fast" hidden>\u25b8\u25b8 ' + esc(C.sped) + '</span></div><div class="gc-next"></div></div>';
+    const tty = v.querySelector('.gc-tty'), fast = v.querySelector('.gc-fast');
+    const ps = 'PS C:\\Users\\you\\' + FOLDER + '> ';
+    tty.innerHTML = '<div><span class="gc-ps"></span><i class="ag-cur"></i></div>';
+    const line = tty.querySelector('.gc-ps');
+    line.textContent = ps;
+    if (!R) { busy = false; return; }
+    await wait(STILL ? 0 : 500);
+    await typeText(line, ps + tool.cmd); await wait(STILL ? 0 : 450);
+    // the recorded screens: a style table, then frames that each change a few rows
+    if (!document.getElementById('gc-css-' + tool.id)) {
+      const st = document.createElement('style'); st.id = 'gc-css-' + tool.id;
+      st.textContent = Object.entries(R.css).map(([k, c]) => '.gc-tty-' + tool.id + ' i.' + k + '{' + c + '}').join('');
+      document.head.appendChild(st);
     }
+    tty.className = 'gc-tty gc-tty-' + tool.id; tty.style.setProperty('--cols', R.cols);
+    tty.innerHTML = '<div></div>'.repeat(R.rows);
+    const rows = tty.children;
+    for (const f of R.frames) {
+      if (!STILL) { fast.hidden = !(f.r > 2); await wait(f.d); }
+      for (const i in f.l) rows[i].innerHTML = f.l[i];
+    }
+    fast.hidden = true; busy = false;
+    if (P && codeStep >= 0) { P.n = codeStep; personaNext(); }
   }
   async function pStep(n) {
     const s0 = P && P.steps[n]; if (!s0 || busy) return;
@@ -279,15 +304,8 @@
     const open = panel.classList.contains('on');
     if (open && b.type !== 'deck') { panel.classList.remove('on'); styles.classList.remove('on'); await wait(STILL ? 0 : 360); }
     chat.querySelectorAll('.gd-follow').forEach((f) => f.remove());
-    bubble('u', '<span>' + esc(s.pick ? P.tool.name : s.u) + '</span>');
-    const run = b.type === 'agent';
-    const said = run && P.tool.id === 'byo' ? s.byo_say : s.say;
-    const d = await reply('<div>' + esc(said) + '</div>' + blockHtml(b) + (s.after && !run ? '<div class="gd-after">' + esc(s.after) + '</div>' : ''), 1100);
-    if (run) {
-      await playAgent(d.querySelector('.gd-ag'), P.tool, b);
-      if (s.after) d.insertAdjacentHTML('beforeend', '<div class="gd-after">' + esc(s.after) + '</div>');
-      chat.scrollTop = chat.scrollHeight;
-    }
+    bubble('u', '<span>' + esc(s.u) + '</span>');
+    const d = await reply('<div>' + esc(s.say) + '</div>' + blockHtml(b) + (s.after ? '<div class="gd-after">' + esc(s.after) + '</div>' : ''), 1100);
     if (b.type === 'deck' && open) await openCard('slides');
     if (b.type === 'subs') stepChips([['subs-stop', T.jobs.subs.more]]);
     busy = false;
@@ -297,7 +315,7 @@
     if (!P) return;
     const n = P.n + 1;
     const s = P.steps[n];
-    if (s && s.pick) stepChips(s.pick.map((t, i) => ['pp-' + n + '-' + i, t.name]));  // a choice: one button per tool
+    if (s && s.pick) codePick(n);  // the coding agent is picked on the Code screen, as in the app
     else if (s) stepChips([['ps-' + n, s.u]]);
     else { P = null; if (U.personas_again) stepChips([['ps-again', U.personas_again]]); }
   }
@@ -316,6 +334,8 @@
     list = list.filter(([a]) => !AG_DONE.has(a)); if (!list.length) return;
     const f = document.createElement('div'); f.className = 'gd-follow';
     f.innerHTML = list.map(([a, t]) => '<button type="button" data-agent="' + a + '">' + esc(t) + '</button>').join('');
+    const onCode = codeEl && !codeEl.hidden && codeEl.querySelector('.gc-next');
+    if (onCode) { onCode.innerHTML = ''; onCode.appendChild(f); return; }
     chat.appendChild(f); chat.scrollTop = chat.scrollHeight;
   }
   const SUBS_C = ['#FBC3A6', '#C3D3F2', '#F9DD5E', '#C9D8B4'];
@@ -327,7 +347,6 @@
   async function agentAct(a, btn) {
     if (a === 'show-folder') { btn.textContent = (U.shown_folder || 'Opened {where} in File Explorer').replace('{where}', btn.dataset.where.split(' › ').pop()); btn.disabled = true; btn.classList.add('done'); return; }
     if (a === 'ps-again') { AG_DONE.delete(a); (btn.closest('.gd-follow') || btn).remove(); showTour(); return; }
-    if (a.startsWith('pp-')) { const [n, i] = a.slice(3).split('-').map(Number); if (!P || busy) return; P.tool = P.steps[n].pick[i]; (btn.closest('.gd-follow') || btn).remove(); pStep(n); return; }
     if (a.startsWith('ps-')) { const n = +a.slice(3); AG_DONE.add(a); (btn.closest('.gd-follow') || btn).remove(); pStep(n); return; }
     if (a.startsWith('next-')) {
       // the next section: on /buy and /get the list beside the window marks it too
@@ -497,11 +516,15 @@
     o.innerHTML = '<button type="button" class="gi-x">' + esc(U.back) + '</button><img src="' + B + '/demo/img-' + IMG_FILES[i] + '.webp" width="512" height="512" alt="' + esc(T.images[i][0] + ', ' + U.made_by) + '"/>' +
       '<div class="gi-meta"><b>' + esc(T.images[i][0]) + '</b><p>“' + esc(T.images[i][1]) + '”</p></div>';
   }
+  // leaving the Code screen stops a recording that is still playing
+  function epochCode() { if (codeEl && codeEl.querySelector('.gc-tty') && busy && !P) { epoch++; busy = false; } }
   function showView(name) {
     const chatOn = name === 'chat';
     ['.gd-chat', '.gd-chips', '.gd-compose', '.gd-foot'].forEach((q) => { root.querySelector(q).hidden = !chatOn; });
     root.querySelector('.gd-arts').hidden = name !== 'artifacts';
     root.querySelector('.gd-imgs').hidden = name !== 'images';
+    if (codeEl) codeEl.hidden = name !== 'code';
+    if (name !== 'code') epochCode();
     root.querySelectorAll('.gd-nav[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
     if (!chatOn) panel.classList.remove('on');
     if (name === 'artifacts') renderArts();
@@ -547,6 +570,11 @@
     set('.gd-hello p', U.hello_sub); set('.gd-foot', U.foot); set('.gd-new', U.new_chat); set('.gd-rec', U.recents);
     set('.gd-nav:not([data-tab])', U.search); set('.gd-style', U.style); set('.gd-save', U.save);
     root.querySelector('[data-tab=images]').textContent = U.images;
+    C = Object.assign({}, C_EN, U.code || {});
+    if (!root.querySelector('[data-tab=code]')) {
+      root.querySelector('[data-tab=artifacts]').insertAdjacentHTML('afterend', '<button type="button" class="gd-nav" data-tab="code"></button>');
+    }
+    root.querySelector('[data-tab=code]').textContent = C.nav;
     root.querySelector('[data-tab=artifacts]').innerHTML = esc(U.artifacts) + ' <span class="gd-count">' + ARTS.length + '</span>';
     const navs = root.querySelectorAll('.gd-side .gd-nav'); navs[navs.length - 1].textContent = U.settings;
     root.querySelectorAll('.gd-recents .gd-r').forEach((r, i) => { if (U.recent_seed[i]) r.textContent = U.recent_seed[i]; });
@@ -574,7 +602,7 @@
     }
   }
   ready = fetch(B + '/demo/i18n/' + lang + '.json').then((r) => r.json()).catch(() => fetch(B + '/demo/i18n/en.json').then((r) => r.json())).then((t) => {
-    T = t; U = t.ui; JOBS = ['slides', 'tidy', 'mail', 'subs', 'quiz', 'cards', 'diagram'].filter((k) => t.jobs[k]); dress();
+    T = t; U = t.ui; if (U.personas) U.personas = U.personas.filter((p) => (!p.from || atLeast(SHIPS, p.from)) && (!p.until || !atLeast(SHIPS, p.until))); JOBS = ['slides', 'tidy', 'mail', 'subs', 'quiz', 'cards', 'diagram'].filter((k) => t.jobs[k]); dress();
   });
 
   chips.addEventListener('click', (e) => { const b = e.target.closest('button[data-job]'); if (b && !busy) { picked = true; choose(b.dataset.job); } });
@@ -589,7 +617,7 @@
     const to = e.target.closest('[data-tour]'); if (to) { pickTour(to.dataset.tour); return; }
     if (e.target.closest('[data-tours]')) { showTour(); return; }
     if (e.target.closest('.gt-side')) { const r1 = document.querySelector('[data-side-list] [data-demo]'); if (r1) r1.click(); return; }
-    const tb = e.target.closest('[data-tab]'); if (tb) { showView(tb.dataset.tab); return; }
+    const tb = e.target.closest('[data-tab]'); if (tb) { if (tb.dataset.tab === 'code' && !(codeEl && codeEl.innerHTML)) codePick(); else showView(tb.dataset.tab); return; }
     const ip = e.target.closest('[data-ipick]'); if (ip) { if (!drawing) { pickImage(+ip.dataset.ipick); setTimeout(() => { if (!drawing) drawImage(); }, 700); } return; }
     if (e.target.closest('.gi-go, .gi-in')) { drawImage(); return; }
     const bg = e.target.closest('[data-big]'); if (bg) { bigImage(+bg.dataset.big); return; }

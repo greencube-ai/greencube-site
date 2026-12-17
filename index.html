@@ -1680,6 +1680,8 @@
     .cmp-brand { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; font: 700 16px/1 var(--display); color: var(--ink); }
 
     /* ---- one app, every job ---- */
+    /* Parts that show what 0.1.55 adds (coding agents, voice, the new memory window). Delete this line the day 0.1.55 ships. */
+    [data-from="0.1.55"] { display: none !important; }
     .use-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 36px 0 0; }
     .use-tabs button { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px 12px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; cursor: pointer;
       font: 650 17px/1 var(--display); letter-spacing: -.01em; color: var(--ink); transition: transform .15s, box-shadow .15s, background .2s; }
@@ -2072,7 +2074,7 @@
           <p class="cmp-unit">Tokens a second. Higher is faster.</p>
         </div>
       </div>
-      <figcaption class="cmp-foot"><span class="cmp-brand"><span class="cube" aria-hidden="true"></span>greencube.app</span><span data-vs-setup>Gemma 4 12B on an NVIDIA T4</span><span>Same model file in every app</span><span>Dec 2026</span></figcaption>
+      <figcaption class="cmp-foot"><span class="cmp-brand"><span class="cube" aria-hidden="true"></span>greencube.app</span><span data-vs-setup>Gemma 4 12B on an NVIDIA T4</span><span>Same model file in every app</span><span>Google Colab, 1 run each, Dec 2026</span></figcaption>
     </figure>
     <p class="v2-fine"><a href="https://blog.greencube.app/blog/ollama-vs-greencube">All results</a></p>
   </div>
@@ -2085,12 +2087,12 @@
     <p class="v2-sub">All of it runs on your PC, on the model GreenCube fitted to it.</p>
     <div class="use-tabs" role="tablist" aria-label="What you can do with it">
       <button type="button" role="tab" id="ut-model" aria-controls="up-model" aria-selected="true" style="--t:#FBEFC9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Any model</button>
-      <button type="button" role="tab" id="ut-code" aria-controls="up-code" aria-selected="false" tabindex="-1" style="--t:#C3D3F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>Coding</button>
+      <button type="button" role="tab" data-from="0.1.55" id="ut-code" aria-controls="up-code" aria-selected="false" tabindex="-1" style="--t:#C3D3F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>Coding</button>
       <button type="button" role="tab" id="ut-study" aria-controls="up-study" aria-selected="false" tabindex="-1" style="--t:#F9DD5E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/></svg>Study</button>
       <button type="button" role="tab" id="ut-files" aria-controls="up-files" aria-selected="false" tabindex="-1" style="--t:#C9D8B4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Private files</button>
       <button type="button" role="tab" id="ut-office" aria-controls="up-office" aria-selected="false" tabindex="-1" style="--t:#FBC3A6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5V20M8 20h8M7 12.5l3-3 2.5 2 4-4"/></svg>Office files</button>
       <button type="button" role="tab" id="ut-jobs" aria-controls="up-jobs" aria-selected="false" tabindex="-1" style="--t:#CFE4EF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg>Everyday jobs</button>
-      <button type="button" role="tab" id="ut-voice" aria-controls="up-voice" aria-selected="false" tabindex="-1" style="--t:#F6D3C8"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Voice</button>
+      <button type="button" role="tab" data-from="0.1.55" id="ut-voice" aria-controls="up-voice" aria-selected="false" tabindex="-1" style="--t:#F6D3C8"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Voice</button>
     </div>
     <div class="use-card">
 
@@ -2099,10 +2101,11 @@
           <div class="ua-fit" aria-hidden="true">
             <div class="ua-fit-h"><span class="ua-gguf">GGUF</span><b>gemma-4-E4B-it-Q4_K_XL.gguf</b><small>4.2 GB</small></div>
             <p class="ua-fit-k">Fitted to this PC</p>
+            <p><i></i>This PC<span>16 GB memory, Intel graphics</span></p>
             <p><i></i>Where it runs<span>Built-in graphics, all 42 layers</span></p>
-            <p><i></i>Memory window<span>34,304 tokens</span></p>
-            <p><i></i>Cache<span>8-bit, half the memory</span></p>
-            <p><i></i>Room left for your apps<span>1.7 GB</span></p>
+            <p data-from="0.1.55"><i></i>Memory window<span>34,304 tokens</span></p>
+            <p data-from="0.1.55"><i></i>Cache<span>8-bit, half the memory</span></p>
+            <p data-from="0.1.55"><i></i>Room left for your apps<span>1.7 GB</span></p>
             <span class="ua-ready">Ready. Nothing to set up.</span>
           </div>
         </div>
@@ -2112,7 +2115,7 @@
         </div>
       </div>
 
-      <div class="use-panel" role="tabpanel" id="up-code" aria-labelledby="ut-code" style="--t:#C3D3F2" hidden>
+      <div class="use-panel" role="tabpanel" data-from="0.1.55" id="up-code" aria-labelledby="ut-code" style="--t:#C3D3F2" hidden>
         <div class="use-art">
           <div class="ua-term" aria-hidden="true">
             <div class="ua-tbar"><span>Terminal</span><span>my-shop</span></div>
@@ -2204,7 +2207,7 @@
         </div>
       </div>
 
-      <div class="use-panel" role="tabpanel" id="up-voice" aria-labelledby="ut-voice" style="--t:#F6D3C8" hidden>
+      <div class="use-panel" role="tabpanel" data-from="0.1.55" id="up-voice" aria-labelledby="ut-voice" style="--t:#F6D3C8" hidden>
         <div class="use-art">
           <div class="ua-chat ua-voice" aria-hidden="true">
             <p class="ua-q"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Explain this chart in simple words</p>
@@ -2660,7 +2663,7 @@
   // One app, every job: tabs (arrow keys move between them), the flashcard turns over, and "Try it in the demo" opens that
   // person's day in the demo window at the top.
   (() => {
-    const tabs = [...document.querySelectorAll('.use-tabs [role="tab"]')];
+    const tabs = [...document.querySelectorAll('.use-tabs [role="tab"]')].filter((t) => getComputedStyle(t).display !== 'none');
     const show = (t) => tabs.forEach((x) => {
       const on = x === t, p = document.getElementById(x.getAttribute('aria-controls'));
       x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
