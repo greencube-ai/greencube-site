@@ -16,7 +16,11 @@
   const chat = $('.gd-chat'), input = $('.gd-input'), send = $('.gd-send'), chips = $('.gd-chips'), panel = $('.gd-panel');
   const pTitle = $('.gd-ph b'), pKind = $('.gd-ph small'), body = $('.gd-pb'), styleBtn = $('.gd-style'), styles = $('.gd-styles'), recents = $('.gd-recents');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // the window's X starts over: it bumps the epoch, and every pause of the story that was playing then ends it (STOP)
+  let epoch = 0;
+  const STOP = { stop: true };
+  const wait = (ms) => { const e = epoch; return new Promise((r, no) => setTimeout(() => (e === epoch ? r() : no(STOP)), ms)); };
+  addEventListener('unhandledrejection', (ev) => { if (ev.reason === STOP) ev.preventDefault(); });
   const FONTS = { Georgia: 'Georgia,"Times New Roman",serif', Arial: 'Arial,Helvetica,sans-serif', 'Arial Black': '"Arial Black","Arial Bold",Arial,sans-serif',
     'Palatino Linotype': '"Palatino Linotype",Palatino,Georgia,serif', 'Trebuchet MS': '"Trebuchet MS","Segoe UI",sans-serif', Bahnschrift: 'Bahnschrift,"DIN Alternate","Segoe UI",sans-serif',
     'Segoe UI': '"Segoe UI",-apple-system,Arial,sans-serif', Consolas: 'Consolas,"SF Mono",Menlo,monospace', 'Ink Free': '"Ink Free","Segoe Print","Bradley Hand","Comic Sans MS",cursive',
@@ -216,7 +220,7 @@
   function agentShell(tool) {
     return '<div class="gd-ag" data-tool="' + esc(tool.id) + '" dir="ltr"><div class="gag-bar"><span class="gag-ic" aria-hidden="true">&gt;_</span><b>' + esc(tool.id === 'byo' ? (U.terminal || 'Terminal') : tool.name) + '</b><span>Cube 4B · shop</span></div><div class="gag-body"></div></div>';
   }
-  async function typeInto(el, text) { if (STILL) { el.textContent = text; return; } for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(55); } }
+  async function typeText(el, text) { if (STILL) { el.textContent = text; return; } for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(55); } }
   async function playAgent(el, tool, b) {
     if (!el) return;
     const body = el.querySelector('.gag-body');
@@ -228,7 +232,7 @@
       scroll(); return;
     }
     await step(500);
-    await typeInto(body.querySelector('.ag-typed'), tool.cmd);
+    await typeText(body.querySelector('.ag-typed'), tool.cmd);
     await step(650);
     if (tool.id === 'opencode') {
       el.classList.add('ag-dark');
@@ -236,7 +240,7 @@
         '<div class="oc-hint"><span class="oc-dim">~/shop</span> <b>shift+tab</b> <span class="oc-dim">agents</span> <b>ctrl+p</b> <span class="oc-dim">commands</span></div><div class="oc-ver">2.5.1</div></div>';
       scroll(); await step(1100);
       const input = body.querySelector('.oc-in'); input.innerHTML = '<span class="ag-typed"></span><i class="ag-cur"></i>';
-      await typeInto(input.querySelector('.ag-typed'), b.task); await step(500);
+      await typeText(input.querySelector('.ag-typed'), b.task); await step(500);
       body.innerHTML = '<div class="oc-chat"><div class="oc-user">' + esc(b.task) + '</div></div>';
       const log = body.querySelector('.oc-chat');
       const add = async (html, ms) => { log.insertAdjacentHTML('beforeend', html); scroll(); await step(ms); };
@@ -251,7 +255,7 @@
         '<div class="pi-dim">Press ctrl+o to show full startup help and loaded resources.</div><div class="pi-log"></div>' +
         '<div class="pi-edit"><span class="ag-typed"></span><i class="ag-cur"></i></div><div class="pi-status"><span class="pi-dim">~\\shop</span><span class="pi-dim">0.0%/33k (auto)</span><span>greencube</span></div>';
       scroll(); await step(1000);
-      await typeInto(body.querySelector('.pi-edit .ag-typed'), b.task); await step(450);
+      await typeText(body.querySelector('.pi-edit .ag-typed'), b.task); await step(450);
       body.querySelector('.pi-edit .ag-typed').textContent = '';
       const log = body.querySelector('.pi-log');
       const add = async (html, ms) => { log.insertAdjacentHTML('beforeend', html); scroll(); await step(ms); };
@@ -504,13 +508,40 @@
     if (name === 'images') renderImages();
   }
 
+  // the title bar's square: the window fills the screen (a dimmed page behind it); again, Esc, a click outside or a
+  // double click on the bar puts it back
+  const MAX_SVG = '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" rx="1"/></svg>';
+  const RESTORE_SVG = '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="3" width="5.5" height="5.5" rx="1"/><path d="M3.2 3V2.2a.7.7 0 0 1 .7-.7h4a.7.7 0 0 1 .7.7v4a.7.7 0 0 1-.7.7H7"/></svg>';
+  let dim = null;
+  function bigWindow(on) {
+    const big = on === undefined ? !root.classList.contains('gd-max') : on;
+    if (big === root.classList.contains('gd-max')) return;
+    if (big && !dim) { dim = document.createElement('div'); dim.className = 'gd-dim'; dim.addEventListener('click', () => bigWindow(false)); root.before(dim); }
+    root.classList.toggle('gd-max', big); document.documentElement.classList.toggle('gd-maxed', big);
+    const b = root.querySelector('.gt-max');
+    if (b) { b.innerHTML = big ? RESTORE_SVG : MAX_SVG; b.setAttribute('aria-label', big ? (U.win_small || 'Make the window smaller') : (U.win_big || 'Make the window bigger')); }
+    chat.scrollTop = chat.scrollHeight;
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('gd-max')) bigWindow(false); });
+  // the X: whatever is playing stops, the chat is empty again and the three stories are back to pick from
+  let HELLO = '';
+  function restart() {
+    epoch++; busy = false; P = null; clearInterval(typer); clearInterval(imgTyper); drawing = false;
+    root.querySelector('.gi-big')?.remove();
+    panel.classList.remove('on'); styles.classList.remove('on');
+    showView('chat'); chat.innerHTML = HELLO; started = false;
+    input.classList.add('ph'); input.textContent = U.placeholder;
+    showTour();
+  }
+
   // the words of the window itself, in the page's language
   function dress() {
     const set = (q, t, scope) => { const e = (scope || root).querySelector(q); if (e) e.textContent = t; };
     // a Windows title bar, so the window reads as the real app
     if (!root.querySelector('.gd-title')) root.insertAdjacentHTML('afterbegin', '<div class="gd-title"><span class="gt-name" aria-hidden="true"><i></i>GreenCube</span>' +
-      '' + '<span class="gt-ctl" aria-hidden="true">' +
-      '<span><svg viewBox="0 0 10 10"><path d="M1 5.5h8"/></svg></span><span><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" rx="1"/></svg></span><span class="x"><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></span></span></div>');
+      '<span class="gt-ctl"><span aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1 5.5h8"/></svg></span>' +
+      '<button type="button" class="gt-max" aria-label="' + esc(U.win_big || 'Make the window bigger') + '">' + MAX_SVG + '</button>' +
+      '<button type="button" class="x gt-x" aria-label="' + esc(U.win_restart || 'Back to the start') + '"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button></span></div>');
     const h = new Date().getHours();
     set('.gd-hello h3', U.greet[h < 5 ? 0 : h < 12 ? 1 : h < 19 ? 2 : 3] + ', ' + U.name + '.');
     set('.gd-hello p', U.hello_sub); set('.gd-foot', U.foot); set('.gd-new', U.new_chat); set('.gd-rec', U.recents);
@@ -523,6 +554,7 @@
     send.setAttribute('aria-label', U.send); root.querySelector('.gd-ph .x').setAttribute('aria-label', U.close);
     set('.gd-hint span', U.hint, box); set('.gd-label', U.label, box);
     renderChips();
+    if (!HELLO) HELLO = chat.innerHTML;
     // the screen before anything runs: what this is, that it is private and offline, and three tours to pick from
     if (U.tour && !root.querySelector('.gd-tour')) {
       const SV = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
@@ -551,6 +583,8 @@
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (T && !busy) run(job); } });
   root.addEventListener('click', async (e) => {
     if (!T) return;
+    if (e.target.closest('.gt-max')) { bigWindow(); return; }
+    if (e.target.closest('.gt-x')) { restart(); return; }
     const pe = e.target.closest('[data-persona]'); if (pe) { pickPersona(pe.dataset.persona); return; }
     const to = e.target.closest('[data-tour]'); if (to) { pickTour(to.dataset.tour); return; }
     if (e.target.closest('[data-tours]')) { showTour(); return; }
@@ -579,6 +613,7 @@
       body.querySelector('.qz-score').textContent = U.quiz_score.replace('{n}', done.length).replace('{r}', right);
     }
   });
+  root.addEventListener('dblclick', (e) => { if (e.target.closest('.gd-title') && !e.target.closest('button')) bigWindow(); });
   root.addEventListener('keydown', (e) => { if (!e.target.closest('.fd-card')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fcAct('flip'); } else if (e.key === 'ArrowRight') fcAct('next'); else if (e.key === 'ArrowLeft') fcAct('prev'); });
   // "What you get" cards with a demo (data-demo): a click shows that job in this window. On /buy the window sits in a
   // pop-up (<dialog id="gd-pop">); on /get the page scrolls to it.

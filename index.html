@@ -1301,47 +1301,48 @@
     .w-keep span { font-weight: 600; color: var(--ink-soft); }
     .w-keep b { font: 600 clamp(34px, 4.4vw, 54px)/1 var(--display); letter-spacing: -.035em; color: var(--olive-deep); }
     @media (max-width: 820px) { .w-row { grid-template-columns: 1fr auto; } .w-row .w-track { grid-column: 1 / -1; grid-row: 2; } .w-money { padding: 26px 18px 22px; } }
-    /* #compare: one plain table to screenshot (Hector 16 Dec). A small green cube marks our column, so a cropped image still says whose it is */
-    .vs { max-width: 820px; margin: 30px auto 0; padding: 16px 14px 0; background: #FDFBF5; border: 1px solid rgba(40,40,20,.10); border-radius: 24px; text-align: left; box-shadow: 0 24px 50px -36px rgba(60,60,30,.45); }
-    .vs-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 2px 6px 12px; }
-    .vs-brand { display: inline-flex; align-items: center; gap: 8px; font: 800 15px/1 var(--display); color: var(--ink); }
-    .vs .mark { display: inline-block; width: 14px; height: 14px; border: 2.6px solid #4E8A32; border-radius: 4px; flex: none; }
+    /* #compare (Hector 17 Dec): clean like Ollama's speed charts, in our fonts and colours, and wide. A small green cube marks
+       GreenCube in every chart and in the caption, so a cropped screenshot still says whose it is */
+    #compare.w-sec { padding-top: 56px; }
+    #compare .w { max-width: 1160px; }
+    .vs-lede { margin: 16px auto 0; font: 600 clamp(19px, 1.9vw, 24px)/1.35 var(--sans); color: var(--ink-soft); }
+    .vs-lede b { color: #2F5A1E; }
+    .vs { margin: 34px 0 0; background: #FDFBF5; border: 1px solid rgba(40,40,20,.12); border-radius: 24px; text-align: left; overflow: hidden; box-shadow: 0 30px 60px -44px rgba(60,60,30,.45); }
+    .vs .mark { display: inline-block; width: 13px; height: 13px; border: 2.6px solid #4E8A32; border-radius: 4px; flex: none; }
+    .vs-top { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 18px 26px; border-bottom: 1px solid #ECE6D6; }
     .vs-pick { display: inline-flex; padding: 3px; border-radius: 999px; background: #F1ECDF; }
-    .vs-pick button { border: 0; cursor: pointer; padding: 8px 14px; border-radius: 999px; background: transparent; font: 700 13.5px/1 var(--sans); color: var(--ink-soft); transition: background .25s, color .25s; }
-    .vs-pick button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 8px -4px rgba(60,60,30,.4); }
-    .vs table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
-    .vs caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .vs th, .vs td { padding: 14px 14px; border-bottom: 1px solid #ECE6D6; vertical-align: middle; }
-    .vs thead th { font: 700 15px/1.2 var(--sans); color: var(--ink-soft); text-align: left; padding-top: 12px; }
-    .vs thead th.gc { color: #2F5A1E; background: #EAF2DF; border-radius: 14px 14px 0 0; }
-    .vs thead th.gc span { display: inline-flex; align-items: center; gap: 7px; font: 800 15px/1 var(--display); }
-    .vs tbody th { font: 700 16px/1.25 var(--sans); color: var(--ink); text-align: left; width: 31%; }
-    .vs tbody th small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
-    .vs td { width: 23%; color: #8A8474; }
-    .vs td.gc { background: #EAF2DF; color: #2F5A1E; }
-    .vs tbody tr:last-child th, .vs tbody tr:last-child td { border-bottom: 0; }
-    .vs tbody tr:last-child td.gc { border-radius: 0 0 14px 14px; }
-    .vs tbody tr { transition: background .2s; }
-    .vs tbody tr:hover th, .vs tbody tr:hover td:not(.gc) { background: #F7F3E8; }
-    .vs-n { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font: 700 clamp(21px, 2.4vw, 28px)/1 var(--display); letter-spacing: -.02em; }
-    .vs-n small { font: 700 11.5px/1 var(--sans); letter-spacing: 0; color: var(--ink-soft); }
-    .vs td.gc .vs-n { font-weight: 800; }
-    .vs-bar { display: block; height: 6px; margin-top: 9px; border-radius: 999px; background: #ECE6D6; overflow: hidden; }
-    .vs-bar i { display: block; height: 100%; width: calc(var(--f, 0) * 100%); border-radius: inherit; background: #C9C2B0; transition: width .9s cubic-bezier(.2,.8,.2,1); }
-    .vs td.gc .vs-bar { background: #D8E7C6; }
-    .vs td.gc .vs-bar i { background: #4E8A32; }
-    .vs-x { display: inline-block; font: 800 11.5px/1 var(--sans); letter-spacing: .01em; padding: 5px 8px; border-radius: 999px; background: #4E8A32; color: #fff; transform: rotate(-3deg); animation: vs-pop .45s cubic-bezier(.3,1.6,.5,1) both; }
-    .vs-best { display: inline-block; font: 800 10.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border-radius: 999px; background: #F1ECDF; color: var(--ink-soft); }
-    @keyframes vs-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } }
-    .vs figcaption { padding: 12px 8px 13px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); text-align: center; border-top: 1px solid #ECE6D6; margin-top: 6px; }
-    @media (max-width: 640px) {
-      .vs { padding: 10px 6px 0; border-radius: 18px; }
-      .vs-top { justify-content: center; } .vs-brand { display: none; }
-      .vs th, .vs td { padding: 11px 6px; } .vs thead th, .vs thead th.gc span { font-size: 12.5px; gap: 5px; } .vs .mark { width: 11px; height: 11px; border-width: 2.2px; }
-      .vs tbody th { font-size: 13.5px; } .vs tbody th small { font-size: 10.5px; } .vs-n { font-size: 19px; } .vs-x, .vs-best { font-size: 9.5px; padding: 4px 5px; }
-    }
-    @media (prefers-reduced-motion: reduce) { .vs-bar i { transition: none; } .vs-x { animation: none; } }
+    .vs-pick button { border: 0; cursor: pointer; padding: 9px 16px; border-radius: 999px; background: transparent; font: 700 14px/1 var(--sans); color: var(--ink-soft); transition: background .2s, color .2s; }
+    .vs-pick button small { font-weight: 600; font-size: 12.5px; color: var(--ink-mute); }
+    .vs-pick button[aria-checked="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 8px -4px rgba(60,60,30,.4); }
+    .vs-pick button:focus-visible { outline: 2px solid #4E8A32; outline-offset: 2px; }
+    .vs-chart { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 14px 48px; align-items: center; padding: 30px 34px; border-bottom: 1px solid #ECE6D6; }
+    .vs-head h3 { font: 600 clamp(26px, 2.6vw, 34px)/1.05 var(--display); letter-spacing: -.025em; color: var(--ink); }
+    .vs-unit { margin-top: 8px; font: 600 13px/1.4 var(--sans); color: var(--ink-mute); }
+    .vs-take { margin-top: 16px; font: 600 16.5px/1.35 var(--sans); color: var(--ink-soft); }
+    .vs-take b { font: 700 1.3em/1 var(--display); letter-spacing: -.02em; color: #2F5A1E; }
+    .vs-rows { display: grid; gap: 11px; }
+    .vs-row { display: grid; grid-template-columns: 116px 1fr; align-items: center; gap: 16px; }
+    .vs-name { display: flex; align-items: center; gap: 8px; font: 600 15px/1.2 var(--sans); color: var(--ink-soft); }
+    .vs-row.gc .vs-name { font: 700 15.5px/1.2 var(--display); color: var(--ink); }
+    .vs-track { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .vs-track i { flex: none; display: block; height: 30px; width: calc(var(--f, 0) * (100% - 96px)); min-width: 6px; background: #EFE8D8; border: 1px solid #1A1A1A; border-radius: 4px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+    .vs-row.gc .vs-track i { background: #4E8A32; }
+    .vs-val { flex: none; font: 700 18px/1 var(--display); letter-spacing: -.01em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .vs-val small { font: 600 12px/1 var(--sans); color: var(--ink-mute); }
+    .vs-row.gc .vs-val { font-size: 20px; }
+    .vs figcaption { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 6px; padding: 14px 18px; font-size: 13px; font-weight: 600; color: var(--ink-soft); text-align: center; }
+    .vs figcaption b { color: var(--ink); }
     #compare .w-fine a { color: var(--olive-deep); }
+    @media (max-width: 760px) {
+      .vs-top { justify-content: center; padding: 14px 10px; }
+      .vs-pick button { padding: 8px 11px; font-size: 13px; }
+      .vs-chart { grid-template-columns: 1fr; gap: 14px; padding: 22px 16px; }
+      .vs-row { grid-template-columns: 84px 1fr; gap: 10px; }
+      .vs-name, .vs-row.gc .vs-name { font-size: 13px; gap: 6px; }
+      .vs-track i { height: 24px; width: calc(var(--f, 0) * (100% - 80px)); }
+      .vs-val { font-size: 15.5px; } .vs-row.gc .vs-val { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .vs-track i { transition: none; } }
 
     /* mini chat, round 2: the answers are playable */
     .w-spin { display: inline-block; width: 16px; height: 16px; margin-right: 9px; vertical-align: -3px; border-radius: 50%;
@@ -1484,8 +1485,11 @@
     .hero-sun { position: absolute; left: 0; top: 0; width: 100%; height: 94vh; z-index: 0; pointer-events: none; display: block; }
     @media (min-width: 901px) { .hero > .hero-water { position: absolute; left: 32px; top: calc(94vh - 92px); bottom: auto; margin: 0; } }
     /* where the landscape ends, it fades into the page instead of a hard line */
-    .hero { padding-bottom: 260px; }
-    .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 640px; z-index: 1; pointer-events: none;
+    .hero { padding-bottom: 72px; }
+    /* the hills drawn smaller (Hector 17 Dec: "zoom it out, like the browser at 85-90%"): the picture fills the lower 87% of
+       the hero, anchored to the bottom, so it scales down; the sky above it is the hero's own gradient */
+    .hero-landscape { top: auto; bottom: 0; height: 87%; }
+    .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 300px; z-index: 1; pointer-events: none;
       background: linear-gradient(to bottom, rgba(245,241,232,0) 0%, rgba(245,241,232,.08) 12%, rgba(245,241,232,.2) 24%, rgba(245,241,232,.36) 36%,
         rgba(245,241,232,.54) 48%, rgba(245,241,232,.72) 60%, rgba(245,241,232,.86) 72%, rgba(245,241,232,.95) 84%, #F5F1E8 100%); }
     /* the one line under the headline, bigger (Hector 10 Nov) */
@@ -1895,34 +1899,36 @@
 <!-- =========== 1 · NO LIMITS — the turtle walks across while everything it does goes by =========== -->
 <div class="gcwhy">
 
-<!-- GreenCube vs competitors (Hector 16 Dec): five tests, two models, the apps as they install on one 16 GB laptop with no
-     graphics card. Medians, from ~/greencube-bench/app-vs-app-1213/results-night.jsonl (13-14 Dec night): writing = tokens a
-     second over 40 answers; reading = seconds before the first word of the long-report summary; code edit and long summary =
-     whole answer, 5 rounds. Context: GreenCube's own log on this laptop (8K-16K, sized to free memory), Ollama's documented
-     default under 24 GB of graphics memory (4K); LM Studio's default not measured yet. Bars: longer = better in every row. -->
+<!-- GreenCube vs competitors (Hector 17 Dec: Colab numbers, Ollama-style charts: plain bars, ours in our green, the number at the
+     end of each bar, one line saying what it means). Writing speed in tokens a second, same .gguf in every app, from
+     ~/greencube-bench/index-data/2026-12-13/app-vs-app/raw/{t4,l4}_4way_harness_verified.json (one 400-token answer per test;
+     "llama.cpp" = upstream llama-server with its defaults; GreenCube = 0.1.54's engine settings on the same build). -->
 <section class="w-sec w-center" id="compare">
   <div class="w">
     <h2 class="w-h2">GreenCube vs competitors</h2>
-    <figure class="vs" aria-labelledby="vs-t" data-vs>
+    <p class="vs-lede">Same model, same graphics card. Up to <b>3.3&times; faster</b>.</p>
+    <figure class="vs" data-vs aria-label="Writing speed of GreenCube, Ollama, LM Studio and llama.cpp">
       <div class="vs-top">
-        <span class="vs-brand"><span class="mark" aria-hidden="true"></span>Same model, same laptop</span>
-        <div class="vs-pick" role="tablist" aria-label="Model">
-          <button type="button" role="tab" aria-selected="true" data-m="e4b">Gemma 4 E4B</button>
-          <button type="button" role="tab" aria-selected="false" data-m="e2b">Gemma 4 E2B</button>
+        <div class="vs-pick" role="radiogroup" aria-label="Graphics card">
+          <button type="button" role="radio" aria-checked="true" data-card="t4">NVIDIA T4 <small>16 GB</small></button><button type="button" role="radio" aria-checked="false" data-card="l4">NVIDIA L4 <small>24 GB</small></button>
+        </div>
+        <div class="vs-pick" role="radiogroup" aria-label="Model">
+          <button type="button" role="radio" aria-checked="true" data-model="12b">Gemma 4 12B</button><button type="button" role="radio" aria-checked="false" data-model="e2b">Gemma 4 E2B</button>
         </div>
       </div>
-      <table>
-        <caption id="vs-t">GreenCube vs Ollama vs LM Studio on the same 16 GB laptop</caption>
-        <thead><tr><th scope="col"><span class="sr">Test</span></th><th scope="col" class="gc"><span><span class="mark" aria-hidden="true"></span>GreenCube</span></th><th scope="col">Ollama</th><th scope="col">LM&nbsp;Studio</th></tr></thead>
-        <tbody>
-          <tr data-k="write"><th scope="row">Writing speed<small>tokens a second</small></th><td class="gc"></td><td></td><td></td></tr>
-          <tr data-k="read"><th scope="row">Reading speed<small>seconds to start answering a long report</small></th><td class="gc"></td><td></td><td></td></tr>
-          <tr data-k="code"><th scope="row">Code edits<small>seconds for the whole edit</small></th><td class="gc"></td><td></td><td></td></tr>
-          <tr data-k="sum"><th scope="row">Long summary<small>seconds to summarise a long report</small></th><td class="gc"></td><td></td><td></td></tr>
-          <tr data-k="ctx"><th scope="row">Context length<small>tokens it keeps in mind, as installed</small></th><td class="gc"></td><td></td><td></td></tr>
-        </tbody>
-      </table>
-      <figcaption>16 GB laptop, no graphics card &middot; installed apps &middot; medians &middot; Dec 2026 &middot; greencube.app</figcaption>
+        <div class="vs-chart" data-k="write">
+          <div class="vs-head"><h3>Writing</h3><p class="vs-unit">Tokens a second &middot; higher is better</p><p class="vs-take"><b>1.3&times;</b> faster than Ollama.</p></div>
+          <div class="vs-rows"><div class="vs-row gc" title="GreenCube: 32.8 tokens a second"><span class="vs-name"><span class="mark" aria-hidden="true"></span>GreenCube</span><span class="vs-track"><i style="--f:1.000"></i><span class="vs-val">33 <small>tok/s</small></span></span></div><div class="vs-row" title="Ollama: 25.0 tokens a second"><span class="vs-name">Ollama</span><span class="vs-track"><i style="--f:0.762"></i><span class="vs-val">25 <small>tok/s</small></span></span></div><div class="vs-row" title="LM Studio: 24.3 tokens a second"><span class="vs-name">LM&nbsp;Studio</span><span class="vs-track"><i style="--f:0.741"></i><span class="vs-val">24 <small>tok/s</small></span></span></div><div class="vs-row" title="llama.cpp: 24.4 tokens a second"><span class="vs-name">llama.cpp</span><span class="vs-track"><i style="--f:0.744"></i><span class="vs-val">24 <small>tok/s</small></span></span></div></div>
+        </div>
+        <div class="vs-chart" data-k="code">
+          <div class="vs-head"><h3>Code edits</h3><p class="vs-unit">Tokens a second &middot; higher is better</p><p class="vs-take"><b>2.5&times;</b> faster than llama.cpp.</p></div>
+          <div class="vs-rows"><div class="vs-row gc" title="GreenCube: 51.5 tokens a second"><span class="vs-name"><span class="mark" aria-hidden="true"></span>GreenCube</span><span class="vs-track"><i style="--f:1.000"></i><span class="vs-val">52 <small>tok/s</small></span></span></div><div class="vs-row" title="Ollama: 20.3 tokens a second"><span class="vs-name">Ollama</span><span class="vs-track"><i style="--f:0.394"></i><span class="vs-val">20 <small>tok/s</small></span></span></div><div class="vs-row" title="LM Studio: 19.5 tokens a second"><span class="vs-name">LM&nbsp;Studio</span><span class="vs-track"><i style="--f:0.379"></i><span class="vs-val">20 <small>tok/s</small></span></span></div><div class="vs-row" title="llama.cpp: 20.5 tokens a second"><span class="vs-name">llama.cpp</span><span class="vs-track"><i style="--f:0.398"></i><span class="vs-val">20 <small>tok/s</small></span></span></div></div>
+        </div>
+        <div class="vs-chart" data-k="doc">
+          <div class="vs-head"><h3>Rewriting a document</h3><p class="vs-unit">Tokens a second &middot; higher is better</p><p class="vs-take"><b>1.9&times;</b> faster than Ollama.</p></div>
+          <div class="vs-rows"><div class="vs-row gc" title="GreenCube: 43.7 tokens a second"><span class="vs-name"><span class="mark" aria-hidden="true"></span>GreenCube</span><span class="vs-track"><i style="--f:1.000"></i><span class="vs-val">44 <small>tok/s</small></span></span></div><div class="vs-row" title="Ollama: 23.0 tokens a second"><span class="vs-name">Ollama</span><span class="vs-track"><i style="--f:0.526"></i><span class="vs-val">23 <small>tok/s</small></span></span></div><div class="vs-row" title="LM Studio: 22.2 tokens a second"><span class="vs-name">LM&nbsp;Studio</span><span class="vs-track"><i style="--f:0.508"></i><span class="vs-val">22 <small>tok/s</small></span></span></div><div class="vs-row" title="llama.cpp: 22.8 tokens a second"><span class="vs-name">llama.cpp</span><span class="vs-track"><i style="--f:0.522"></i><span class="vs-val">23 <small>tok/s</small></span></span></div></div>
+        </div>
+      <figcaption><span class="mark" aria-hidden="true"></span><b>greencube.app</b> &middot; <span data-vs-setup>Gemma 4 12B on an NVIDIA T4</span> &middot; same model file in every app &middot; Google Colab &middot; Dec 2026</figcaption>
     </figure>
     <p class="w-fine"><a href="https://blog.greencube.app/blog/ollama-vs-greencube">All results</a></p>
   </div>
@@ -2037,32 +2043,11 @@
         <p class="rev-feels" id="r-feels"></p>
         <p class="rev-spec" id="r-spec"></p>
         <p class="rev-note" id="r-note" hidden></p>
-        <a href="#tier-cards" class="go"><span>See what it can do</span><span aria-hidden="true">&darr;</span></a>
         <button class="again" type="button" id="again">Start again</button>
       </div>
     </div>
 
-    <div class="tt-wrap rv" id="tier-cards">
-      <table class="tier-table">
-        <caption>What GreenCube does on each kind of PC</caption>
-        <thead>
-          <tr><th scope="col">What it does</th><th scope="col" style="--tint:#FAE289"><i></i><b>Seed</b><small>8 GB RAM, no graphics card</small></th><th scope="col" style="--tint:#8EA674"><i></i><b>Sprout</b><small>16 GB RAM, or 8 GB with a 4 GB card</small></th><th scope="col" style="--tint:#FA9F75"><i></i><b>Bloom</b><small>An 8 GB card, or a 4 GB card with 16 GB RAM</small></th><th scope="col" style="--tint:#8EABE1"><i></i><b>Thrive</b><small>An 8 GB card with 24 GB RAM</small></th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Speed</th><td>Slow, but it works</td><td>Steady</td><td>Fast</td><td>The fastest</td></tr>
-          <tr><th scope="row">AI model</th><td>Cube 2B</td><td>Cube 4B</td><td>Cube 4B</td><td>The biggest your card can hold</td></tr>
-          <tr><th scope="row">Chat, PDFs and photos</th><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">Flashcards, quizzes and tables</th><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">PowerPoint and Word files</th><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">Slide decks the AI writes</th><td>Made from a document</td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">Web pages</th><td>Off at first, you can turn them on</td><td>Yes, after telling you the wait</td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">Images</th><td>Needs 12&nbsp;GB RAM</td><td>Yes*, about 2 minutes each</td><td>Yes*</td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">Apps it codes</th><td>Up to 8 files</td><td>Up to 12 files</td><td>Up to 24 files</td><td>Up to 48 files</td></tr>
-        </tbody>
-      </table>
-    </div>
     <p class="tt-note rv">Cube engines are built on Google&rsquo;s Gemma.</p>
-    <p class="tt-note rv">* Images need 12&nbsp;GB of RAM or more. Picture time measured on a 16&nbsp;GB laptop with Intel graphics. How much it can read at once (a chat plus your files) grows with free memory. Each tier is a starting point, not a lock: Settings &rarr; What your computer can do switches each part on or off.</p>
 
 
   </div>
@@ -2366,69 +2351,42 @@
   })();
 </script>
 <script>
-  // GreenCube vs competitors: the numbers for the model picked. Each cell gets its number and a bar; in every row a longer
-  // bar is better (for times, the fastest is full). GreenCube's cell gets "2x faster" where it wins; the best cell in a row
-  // that GreenCube does not win is marked "Best". Numbers count up when the table comes into view or the model changes.
+  // GreenCube vs competitors: pick a graphics card and a model; each chart redraws its four bars (the fastest app is the full
+  // bar) and says how GreenCube compares with the fastest other app; under 5 percent apart it says "about the same".
   (() => {
     const fig = document.querySelector('[data-vs]');
     if (!fig) return;
-    // [GreenCube, Ollama, LM Studio]; null = not measured yet.
-    const DATA = {
-      e4b: { write: [14.6, 12.2, 9.4], read: [8.4, 18.1, 5.1], code: [14.2, 28.7, 32.1], sum: [27.9, 49.1, 38.5], ctx: [16384, 4096, null] },
-      e2b: { write: [25.0, 19.6, 18.8], read: [4.4, 4.9, 2.2], code: [8.4, 16.3, 15.8], sum: [16.1, 23.7, 20.9], ctx: [16384, 4096, null] },
-    };
-    const MORE = { write: true, ctx: true };
-    const WORD = { write: 'faster', read: 'faster', code: 'faster', sum: 'faster', ctx: 'more' };
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const show = (k, v) => {
-      if (v == null) return '\u2014';
-      if (k === 'ctx') return Math.round(v / 1024) + 'K';
-      if (k === 'read') return v.toFixed(1);
-      return String(Math.round(v));
-    };
-    const unit = { write: '', read: 's', code: 's', sum: 's', ctx: '' };
-    let model = 'e4b';
-    let seen = false;
-    const draw = (animate) => {
-      fig.querySelectorAll('tbody tr').forEach((tr) => {
-        const k = tr.dataset.k;
-        const vals = DATA[model][k];
-        const known = vals.filter((v) => v != null);
-        const best = MORE[k] ? Math.max(...known) : Math.min(...known);
-        const rivals = vals.slice(1).filter((v) => v != null);
-        const rivalBest = MORE[k] ? Math.max(...rivals) : Math.min(...rivals);
-        const ratio = MORE[k] ? vals[0] / rivalBest : rivalBest / vals[0];
-        tr.querySelectorAll('td').forEach((td, i) => {
-          const v = vals[i];
-          const f = v == null ? 0 : (MORE[k] ? v / best : best / v);
-          let badge = '';
-          if (i === 0 && v === best && ratio >= 1.1 && k !== 'ctx') badge = '<span class="vs-x">' + (Math.round(ratio * 10) / 10) + '\u00d7 ' + WORD[k] + '</span>';
-          else if (i === 0 && v === best) badge = '<span class="vs-x">most</span>';
-          else if (i > 0 && v === best) badge = '<span class="vs-best">Best</span>';
-          const prefix = k === 'ctx' && i === 0 ? '<small>up to</small>' : '';
-          td.title = v == null ? 'Not measured yet' : (k === 'ctx' && i === 0 ? '8K to 16K on this laptop, sized to its free memory' : '');
-          td.innerHTML = '<span class="vs-n">' + prefix + '<span data-v="' + (v ?? '') + '">' + show(k, v) + '</span>' + (v != null && unit[k] ? '<small>' + unit[k] + '</small>' : '') + badge + '</span><span class="vs-bar"><i></i></span>';
-          const bar = td.querySelector('.vs-bar i');
-          if (animate && !still) { bar.style.setProperty('--f', 0); requestAnimationFrame(() => requestAnimationFrame(() => bar.style.setProperty('--f', f))); }
-          else bar.style.setProperty('--f', f);
-          const num = td.querySelector('[data-v]');
-          if (animate && !still && v != null && k !== 'ctx') {
-            const t0 = performance.now();
-            const tick = (t) => { const p = Math.min(1, (t - t0) / 800); num.textContent = show(k, v * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
-            requestAnimationFrame(tick);
-          }
+    // tokens a second: [GreenCube, Ollama, LM Studio, llama.cpp]
+    const DATA = {"t4_e2b": {"write": [90.2, 89.5, 66.8, 84.3], "code": [161.0, 87.5, 67.2, 81.1], "doc": [137.8, 87.4, 65.8, 80.0]}, "t4_12b": {"write": [32.8, 25.0, 24.3, 24.4], "code": [51.5, 20.3, 19.5, 20.5], "doc": [43.7, 23.0, 22.2, 22.8]}, "l4_e2b": {"write": [181.1, 114.7, 74.3, 115.7], "code": [282.1, 114.3, 78.5, 115.2], "doc": [233.7, 114.6, 76.9, 115.3]}, "l4_12b": {"write": [70.9, 34.6, 30.0, 34.4], "code": [113.5, 33.9, 29.3, 33.7], "doc": [93.2, 34.2, 29.5, 34.2]}};
+    const APPS = ['GreenCube', 'Ollama', 'LM Studio', 'llama.cpp'];
+    const CARD = { t4: 'an NVIDIA T4', l4: 'an NVIDIA L4' }, MODEL = { e2b: 'Gemma 4 E2B', '12b': 'Gemma 4 12B' };
+    let card = 't4', model = '12b';
+    const draw = () => {
+      const d = DATA[card + '_' + model];
+      fig.querySelectorAll('.vs-chart').forEach((ch) => {
+        const v = d[ch.dataset.k], top = Math.max(...v), best = Math.max(...v.slice(1)), who = APPS[1 + v.slice(1).indexOf(best)], r = v[0] / best;
+        ch.querySelectorAll('.vs-row').forEach((row, i) => {
+          row.querySelector('i').style.setProperty('--f', (v[i] / top).toFixed(3));
+          row.querySelector('.vs-val').innerHTML = Math.round(v[i]) + ' <small>tok/s</small>';
+          row.title = APPS[i] + ': ' + v[i].toFixed(1) + ' tokens a second';
         });
+        ch.querySelector('.vs-take').innerHTML = r < 1.05 ? 'About the same speed as ' + who + '.' : '<b>' + r.toFixed(1) + '&times;</b> faster than ' + who + '.';
       });
+      fig.querySelector('[data-vs-setup]').textContent = MODEL[model] + ' on ' + CARD[card];
     };
-    draw(false);
-    fig.querySelectorAll('.vs-pick button').forEach((b) => b.addEventListener('click', () => {
-      if (b.dataset.m === model) return;
-      model = b.dataset.m;
-      fig.querySelectorAll('.vs-pick button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-      draw(true);
+    const pick = (attr, set) => fig.querySelectorAll('[data-' + attr + ']').forEach((b) => b.addEventListener('click', () => {
+      set(b.dataset[attr]);
+      fig.querySelectorAll('[data-' + attr + ']').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      draw();
     }));
+    pick('card', (c) => { card = c; });
+    pick('model', (m) => { model = m; });
+    // the bars grow in once, when the charts come into view
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if ('IntersectionObserver' in window && !still) {
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !seen) { seen = true; draw(true); io.disconnect(); } }, { threshold: .35 });
+      const bars = [...fig.querySelectorAll('.vs-track i')], keep = bars.map((b) => b.style.getPropertyValue('--f'));
+      bars.forEach((b) => b.style.setProperty('--f', 0));
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); bars.forEach((b, i) => b.style.setProperty('--f', keep[i])); } }, { threshold: .25 });
       io.observe(fig);
     }
   })();

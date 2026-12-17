@@ -239,9 +239,19 @@
 .gt-name { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 .gt-name i { width: 11px; height: 11px; border: 1.5px solid var(--ink); border-radius: 3px; }
 .gt-ctl { display: flex; height: 100%; }
-.gt-ctl > span { width: 46px; display: grid; place-items: center; color: #3A3832; transition: background .15s; }
-.gt-ctl > span:hover { background: rgba(31,30,27,.07); }
-.gt-ctl > span.x:hover { background: #C42B1C; color: #fff; }
+.gt-ctl > span, .gt-ctl > button { width: 46px; display: grid; place-items: center; color: #3A3832; transition: background .15s; }
+.gt-ctl > button { height: 100%; border: 0; padding: 0; margin: 0; background: none; cursor: pointer; font: inherit; }
+.gt-ctl > button:hover { background: rgba(31,30,27,.07); }
+.gt-ctl > .x:hover { background: #C42B1C; color: #fff; }
+.gt-ctl > button:focus-visible { outline: 2px solid #4E8A32; outline-offset: -3px; }
+/* the square: the window fills the screen over a dimmed page (Hector 17 Dec) */
+.gd-win.gd-max { position: fixed !important; inset: 3vh 3vw; width: auto !important; height: auto !important; max-width: none !important; margin: 0 !important;
+  z-index: 2147483001; border-radius: 12px; }
+.gd-dim { display: none; }
+html.gd-maxed .gd-dim { display: block; position: fixed; inset: 0; z-index: 2147483000; background: rgba(28,28,22,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+html.gd-maxed { overflow: hidden; }
+html.gd-maxed .gd-home, html.gd-maxed .gd-wrap { z-index: 2147483000 !important; }
+@media (max-width: 860px) { .gd-win.gd-max { inset: 0; border-radius: 0; } }
 .gt-ctl svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1; }
 /* GreenCube's answers carry the turtle */
 .gd-msg.a { position: relative; padding-inline-start: 40px; }
