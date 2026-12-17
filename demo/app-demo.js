@@ -210,8 +210,9 @@
     return '';
   }
   // the coder's Code screen, as in the app: pick an agent, GreenCube sets it up, and the agent runs full size in the
-  // terminal. The terminal plays back real screens, recorded from OpenCode 2.5.1 and Pi 1.10.0 fixing this bug with
-  // Cube 4B on a laptop (demo/agents/<id>.json); the long waits while the model reads are shortened, and say so.
+  // terminal. The terminal plays back real screens of OpenCode 2.5.1 and Pi 1.10.0 (demo/agents/<id>.json) working on a
+  // small real project: the files really change, the tests and git really run. In this recording the model's words come
+  // from a script, like the rest of this demo; long waits are shortened, and say so.
   let C = null;  // filled by dress() once the page's words are in
   const C_EN = { title: 'Use your favourite coding agent with your model.', sub: 'Which one is yours? GreenCube sets it up in the terminal and runs {model} for it, on this PC.',
     installed: 'Installed', folder: 'Project folder', change: 'Change', setting: 'Setting you up in the terminal with {model}\u2026', connecting: 'Loading the model and connecting {agent} to it.',
