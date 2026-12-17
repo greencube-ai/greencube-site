@@ -218,7 +218,7 @@
     installed: 'Installed', folder: 'Project folder', change: 'Change', setting: 'Setting you up in the terminal with {model}\u2026', connecting: 'Loading the model and connecting {agent} to it.',
     change_agent: 'Change agent', change_folder: 'Change folder', fun: 'Have fun coding.', runs: '{agent} runs on {model}, on this PC.', back: 'Back',
     byo_text: 'Point any app that talks to an OpenAI-style server at GreenCube. It runs {model} on this PC, and only apps on this PC can reach it.',
-    open_terminal: 'Open a terminal', sped: 'Sped up 2.5\u00d7', nav: 'Code',
+    open_terminal: 'Open a terminal', sped: 'Sped up 5\u00d7', nav: 'Code',
     // the recorded session is one working morning in three tasks; the replay stops before each, and its button carries on
     tasks: { fix: 'The tests fail. Find the bug and fix it', feature: 'Add coupon codes, with a test', commit: 'Commit the work' } };
   const MODEL = 'Cube 4B', FOLDER = 'shop';
@@ -227,7 +227,7 @@
   const TERM_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 9.5 3 2.5-3 2.5M12.5 15h4"/></svg>';
   const PLUG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg>';
   let codeEl = null, codeStep = -1;
-  async function typeText(el, text) { if (STILL) { el.textContent = text; return; } for (let i = el.textContent.length + 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(55); } }
+  async function typeText(el, text, ms = 55) { if (STILL) { el.textContent = text; return; } for (let i = el.textContent.length + 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(ms); } }
   function codeView() {
     if (codeEl) return codeEl;
     codeEl = document.createElement('div'); codeEl.className = 'gd-view gd-code'; codeEl.hidden = true;
@@ -278,7 +278,7 @@
     line.textContent = ps;
     if (!R) { busy = false; return; }
     await wait(STILL ? 0 : 500);
-    await typeText(line, ps + tool.cmd); await wait(STILL ? 0 : 450);
+    await typeText(line, ps + tool.cmd, 22); await wait(STILL ? 0 : 450);
     // the recorded screens: a style table, then frames that each change a few rows
     if (!document.getElementById('gc-css-' + tool.id)) {
       const st = document.createElement('style'); st.id = 'gc-css-' + tool.id;
@@ -288,7 +288,7 @@
     tty.className = 'gc-tty gc-tty-' + tool.id; tty.style.setProperty('--cols', R.cols);
     tty.innerHTML = '<div></div>'.repeat(R.rows);
     fitTty(tty, R);
-    const rows = tty.children, next = v.querySelector('.gc-next'), my = epoch, PLAY = 2.5;  // the recording runs 2.5x faster than it happened
+    const rows = tty.children, next = v.querySelector('.gc-next'), my = epoch, PLAY = 5;  // the recording runs 5x faster than it happened
     for (const f of R.frames) {
       const task = f.m && C.tasks && C.tasks[f.m];
       if (task) {  // the next task waits for a click (or Enter), like the other stories' next steps
@@ -344,7 +344,7 @@
     if (!P) return;
     const n = P.n + 1;
     const s = P.steps[n];
-    if (s && s.pick) { const my = P; wait(STILL ? 0 : 3200).then(() => { if (P === my) codePick(n); }).catch(() => {}); }  // picked on the Code screen, as in the app, once the reply above it has been read
+    if (s && s.pick) { const my = P; wait(STILL ? 0 : 5000).then(() => { if (P === my) codePick(n); }).catch(() => {}); }  // picked on the Code screen, as in the app, once the reply above it has been read
     else if (s) stepChips([['ps-' + n, s.u]]);
     else { P = null; if (U.personas_again) stepChips([['ps-again', U.personas_again]]); }
   }
