@@ -3,7 +3,7 @@
 > Prueba real: Cube 4B (Gemma 4 E4B) escribía 42–44 tokens por segundo en un sobremesa con una AMD RX 6600 (8 GB) y 16 GB de RAM. Qué significa para chatear, estudiar e imágenes.
 
 Canonical: https://blog.greencube.app/blog/es/ia-en-rx-6600  
-Published: 2026-10-09  
+Published: 2026-10-09 · Updated: 2026-12-17  
 Author: Hector Gras
 
 - **Sí.** En un sobremesa con una AMD RX 6600 (8 GB) y 16 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 42–44 tokens por segundo. Más rápido de lo que lees.
@@ -84,6 +84,23 @@ En la prueba compartida de llama.cpp (Llama 2 7B en 4 bits, un modelo más grand
 Justo por encima: RX 7600 XT (53). Justo por debajo: RX Vega 56 (50).
 
 En la encuesta de hardware de Steam de noviembre de 2026, un 0,8% de los PCs gaming tenía la RX 6600: puesto 34 de 96 en esa lista. En julio era un 0,8%.
+
+## Todos los modelos que otras personas han probado en la RX 6600
+
+Arriba está lo que medimos con [GreenCube](https://greencube.app/es/). Otras personas han probado 3 modelos en la RX 6600, en 14 pruebas en total, reunidas en el [GreenCube Local AI Index](https://greencube.app/local-ai-index). Cada velocidad es el resultado del medio, con el más bajo y el más alto entre paréntesis.
+
+- **El más listo:** Llama 3.1 8B, con 29 puntos, escribe 10 tokens por segundo.
+- **Listo y rápido:** Llama 3.2 1B saca 21 puntos y aun así escribe 53 tokens por segundo.
+
+| Modelo | Puntos | Memoria que necesita | Tokens por segundo | Pruebas | Quién lo midió |
+| --- | --- | --- | --- | --- | --- |
+| Llama 3.1 8B | 29 | 4,9 GB | **10** | 1 | [LocalScore](https://www.localscore.ai/accelerator/1078) |
+| Llama 3.2 1B | 21 | 0,8 GB | **53** | 1 | [LocalScore](https://www.localscore.ai/accelerator/1078) |
+| Llama 2 7B | – | 3,8 GB | **48** (12–52) | 12 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013) |
+
+Puntos: el porcentaje de preguntas que un modelo acierta en seis pruebas públicas (ciencia, matemáticas, cultura general, programación, uso de herramientas y seguir instrucciones), sobre 100. [Cómo puntúa el Index](https://greencube.app/local-ai-index/models).
+
+Y desde la versión 0.1.54 también puedes usar tu propio archivo de modelo .gguf.
 
 ## El PC de la prueba
 

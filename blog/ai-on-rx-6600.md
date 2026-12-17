@@ -3,7 +3,7 @@
 > Real test: Cube 4B (Gemma 4 E4B) wrote 42–44 tokens a second on a desktop with an AMD RX 6600 (8 GB) and 16 GB of RAM. What it means for chat, study and pictures.
 
 Canonical: https://blog.greencube.app/blog/ai-on-rx-6600  
-Published: 2026-10-09  
+Published: 2026-10-09 · Updated: 2026-12-17  
 Author: Hector Gras
 
 - **Yes.** On a desktop with an AMD RX 6600 (8 GB) and 16 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 42–44 tokens a second. You read about 5, so answers come out faster than you can read them.
@@ -84,6 +84,23 @@ On llama.cpp's shared test (Llama 2 7B at 4-bit, a bigger model than the ones ab
 Just above it: RX 7600 XT (53). Just below it: RX Vega 56 (50).
 
 In Steam's November 2026 hardware survey, 0.8% of gaming PCs had the RX 6600: number 34 of the 96 graphics chips on that list. In July it was 0.8%.
+
+## Every model other people ran on the RX 6600
+
+We measured [GreenCube](https://greencube.app/) above. Other people have run 3 models on the RX 6600, in 14 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
+
+- **The smartest:** Llama 3.1 8B, with a score of 29, writes 10 tokens a second.
+- **Smart and fast:** Llama 3.2 1B scores 21 and still writes 53 tokens a second.
+
+| Model | Score | Memory it needs | Tokens a second | Tests | Who measured it |
+| --- | --- | --- | --- | --- | --- |
+| Llama 3.1 8B | 29 | 4.9 GB | **10** | 1 | [LocalScore](https://www.localscore.ai/accelerator/1078) |
+| Llama 3.2 1B | 21 | 0.8 GB | **53** | 1 | [LocalScore](https://www.localscore.ai/accelerator/1078) |
+| Llama 2 7B | – | 3.8 GB | **48** (12–52) | 12 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013) |
+
+Score: the share of questions a model gets right on six public tests (science, maths, general knowledge, coding, using tools and following instructions), out of 100. [How the Index scores models](https://greencube.app/local-ai-index/models).
+
+And since version 0.1.54 you can also bring your own .gguf model file.
 
 ## The test PC
 
