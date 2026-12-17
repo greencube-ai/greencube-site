@@ -1760,7 +1760,17 @@
     .ua-send { justify-self: end; padding: 7px 16px; font-size: 13.5px; }
     .ua-play { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 999px; background: #FBEFC9; font: 650 13px/1 var(--display); }
     .ua-play svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
-    .ua-voice .ua-a { display: block; }
+    .ua-fit { width: 100%; max-width: 430px; padding: 18px 20px 20px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); }
+    .ua-fit-h { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1.5px solid #E6DFCE; font: 650 15px/1.2 var(--display); }
+    .ua-fit-h b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ua-fit-h small { margin-left: auto; font: 550 13px/1 var(--sans); color: var(--ink-mute); white-space: nowrap; }
+    .ua-gguf { flex: none; padding: 5px 7px; border: 1.5px solid var(--ink); border-radius: 6px; background: #FBEFC9; font: 700 11px/1 var(--display); letter-spacing: .04em; }
+    .ua-fit-k { margin: 14px 0 4px; font: 650 12px/1 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: #2F5A1E; }
+    .ua-fit p:not(.ua-fit-k) { display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 0; font: 600 15px/1.2 var(--sans); color: var(--ink-soft); }
+    .ua-fit p + p:not(.ua-fit-k) { border-top: 1px dashed #E6DFCE; }
+    .ua-fit p i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink); background: #4E8A32 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/11px no-repeat; }
+    .ua-fit p span { margin-left: auto; text-align: right; font-weight: 650; color: var(--ink); }
+    .ua-ready { display: inline-block; margin-top: 14px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; font: 650 14px/1 var(--display); }
+
     .ua-mic { display: flex; align-items: center; gap: 14px; padding: 10px 20px 10px 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; box-shadow: 4px 4px 0 var(--ink); font: 650 15px/1 var(--display); }
     .ua-dot { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #4E8A32; color: #fff; border: 2px solid var(--ink); animation: ua-pulse 1.6s ease-in-out infinite; }
     .ua-dot svg { width: 20px; height: 20px; }
@@ -2079,7 +2089,7 @@
       <button type="button" role="tab" id="ut-files" aria-controls="up-files" aria-selected="false" tabindex="-1" style="--t:#C9D8B4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Private files</button>
       <button type="button" role="tab" id="ut-office" aria-controls="up-office" aria-selected="false" tabindex="-1" style="--t:#FBC3A6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5V20M8 20h8M7 12.5l3-3 2.5 2 4-4"/></svg>Office files</button>
       <button type="button" role="tab" id="ut-jobs" aria-controls="up-jobs" aria-selected="false" tabindex="-1" style="--t:#CFE4EF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg>Everyday jobs</button>
-      <button type="button" role="tab" id="ut-voice" aria-controls="up-voice" aria-selected="false" tabindex="-1" style="--t:#FBEFC9"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Voice</button>
+      <button type="button" role="tab" id="ut-model" aria-controls="up-model" aria-selected="false" tabindex="-1" style="--t:#FBEFC9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Any model</button>
     </div>
     <div class="use-card">
 
@@ -2175,17 +2185,21 @@
         </div>
       </div>
 
-      <div class="use-panel" role="tabpanel" id="up-voice" aria-labelledby="ut-voice" style="--t:#FBEFC9" hidden>
+      <div class="use-panel" role="tabpanel" id="up-model" aria-labelledby="ut-model" style="--t:#FBEFC9" hidden>
         <div class="use-art">
-          <div class="ua-chat ua-voice" aria-hidden="true">
-            <p class="ua-q"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Explain this chart in simple words</p>
-            <p class="ua-a">Sales went up every month, and fastest in June. <span class="ua-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>Read aloud</span></p>
+          <div class="ua-fit" aria-hidden="true">
+            <div class="ua-fit-h"><span class="ua-gguf">GGUF</span><b>gemma-4-E4B-it-Q4_K_XL.gguf</b><small>4.2 GB</small></div>
+            <p class="ua-fit-k">Fitted to this PC</p>
+            <p><i></i>Where it runs<span>Built-in graphics, all 42 layers</span></p>
+            <p><i></i>Memory window<span>34,304 tokens</span></p>
+            <p><i></i>Cache<span>8-bit, half the memory</span></p>
+            <p><i></i>Room left for your apps<span>1.7 GB</span></p>
+            <span class="ua-ready">Ready. Nothing to set up.</span>
           </div>
-          <div class="ua-mic" aria-hidden="true"><span class="ua-dot"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span class="ua-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Listening</b></div>
         </div>
         <div class="use-txt">
-          <h3>Talk to it. It talks back.</h3>
-          <ul><li>Speak instead of typing</li><li>Hear any answer read aloud</li><li>Your voice stays on your PC</li></ul>
+          <h3>Bring any model. GreenCube fits it to your PC.</h3>
+          <ul><li>Gemma, Qwen, Llama, Mistral or any GGUF file</li><li>Tuned to your memory and graphics card</li><li>Nothing to set up, no settings to learn</li></ul>
         </div>
       </div>
 
