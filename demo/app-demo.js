@@ -217,7 +217,9 @@
     installed: 'Installed', folder: 'Project folder', change: 'Change', setting: 'Setting you up in the terminal with {model}\u2026', connecting: 'Loading the model and connecting {agent} to it.',
     change_agent: 'Change agent', change_folder: 'Change folder', fun: 'Have fun coding.', runs: '{agent} runs on {model}, on this PC.', back: 'Back',
     byo_text: 'Point any app that talks to an OpenAI-style server at GreenCube. It runs {model} on this PC, and only apps on this PC can reach it.',
-    open_terminal: 'Open a terminal', sped: 'Sped up', nav: 'Code' };
+    open_terminal: 'Open a terminal', sped: 'Sped up', nav: 'Code',
+    // the recorded session is one working morning in three tasks; the replay stops before each, and its button carries on
+    tasks: { fix: 'The tests fail. Find the bug and fix it', feature: 'Add coupon codes, with a test', commit: 'Commit the work' } };
   const MODEL = 'Cube 4B', FOLDER = 'shop';
   const fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
   const TOOLS = () => ((U.personas || []).find((p) => p.id === 'coder')?.steps.find((x) => x.pick)?.pick) || [];
@@ -285,8 +287,16 @@
     tty.className = 'gc-tty gc-tty-' + tool.id; tty.style.setProperty('--cols', R.cols);
     tty.innerHTML = '<div></div>'.repeat(R.rows);
     fitTty(tty, R);
-    const rows = tty.children;
+    const rows = tty.children, next = v.querySelector('.gc-next'), my = epoch;
     for (const f of R.frames) {
+      const task = f.m && C.tasks && C.tasks[f.m];
+      if (task) {  // the next task waits for a click (or Enter), like the other stories' next steps
+        fast.hidden = true; busy = false;
+        next.innerHTML = '<div class="gd-follow"><button type="button" class="gc-task">' + esc(task) + '</button></div>';
+        await new Promise((go) => next.querySelector('.gc-task').addEventListener('click', go, { once: true }));
+        if (epoch !== my) return;
+        next.innerHTML = ''; busy = true;
+      }
       if (!STILL) { fast.hidden = !(f.r > 2); await wait(f.d); }
       for (const i in f.l) rows[i].innerHTML = f.l[i];
     }
@@ -633,10 +643,10 @@
   // demo, which kept asking about deck styles and then stopped.
   function advance() {
     if (!T || busy) return;
-    const next = chat.querySelector('.gd-follow button[data-agent^="ps-"]:not([data-agent="ps-again"])') || (codeEl && !codeEl.hidden && codeEl.querySelector('.gc-next button'));
+    const next = chat.querySelector('.gd-follow button[data-agent^="ps-"]:not([data-agent="ps-again"])') || (codeEl && !codeEl.hidden && codeEl.querySelector('.gc-next button:not([data-agent="ps-again"])'));
     if (next) { next.click(); return; }
     // a story that has ended waits for "see another day"; Enter must not start the free demo on top of it
-    if (!P && !chat.querySelector('.gd-follow [data-agent="ps-again"]')) run(job);
+    if (!P && !root.querySelector('.gd-follow [data-agent="ps-again"]')) run(job);
   }
   send.addEventListener('click', advance);
   input.addEventListener('click', () => { if (T && !busy) run(job); });
