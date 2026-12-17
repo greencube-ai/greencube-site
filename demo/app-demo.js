@@ -341,8 +341,9 @@
     const p = (U.personas || []).find((x) => x.id === id); if (!p || busy) return;
     if (!BACKUP) BACKUP = { cards: T.cards, quiz: T.quiz, jc: T.jobs.cards, jq: T.jobs.quiz };
     Object.assign(T, { cards: BACKUP.cards, quiz: BACKUP.quiz }); T.jobs.cards = BACKUP.jc; T.jobs.quiz = BACKUP.jq;
+    epoch++; clearInterval(typer); clearInterval(imgTyper); drawing = false;  // whatever the last story was still doing stops
     leaveTour(null); showView('chat'); AG_DONE.clear(); P = { id, steps: p.steps, n: -1 };
-    panel.classList.remove('on'); styles.classList.remove('on'); chat.innerHTML = ''; started = true;  // a new story: blank chat
+    clearPanel(); chat.innerHTML = ''; started = true;  // a new story: blank chat, and no deck left over from the last one
     const r = document.createElement('div'); r.className = 'gd-r on'; r.textContent = p.recent; recents.querySelectorAll('.gd-r').forEach((x) => x.classList.remove('on')); recents.prepend(r);
     pStep(0);
   }
@@ -567,10 +568,12 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('gd-max')) bigWindow(false); });
   // the X: whatever is playing stops, the chat is empty again and the three stories are back to pick from
   let HELLO = '';
+  // the side panel closes and forgets what it showed, so a deck from one story never shows up in the next
+  function clearPanel() { panel.classList.remove('on'); styles.classList.remove('on'); body.innerHTML = ''; pTitle.textContent = ''; pKind.textContent = ''; }
   function restart() {
     epoch++; busy = false; P = null; clearInterval(typer); clearInterval(imgTyper); drawing = false;
     root.querySelector('.gi-big')?.remove();
-    panel.classList.remove('on'); styles.classList.remove('on');
+    clearPanel();
     showView('chat'); chat.innerHTML = HELLO; started = false;
     input.classList.add('ph'); input.textContent = U.placeholder;
     showTour();

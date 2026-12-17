@@ -124,7 +124,8 @@
       if (sp.t && (mid(sp.t) >= 8 || !pick)) pick = { m: P.cubeName[k], sp: sp };
     });
 
-    var turtle = (document.querySelector('.wyg-turtle svg') || { outerHTML: '' }).outerHTML;
+    var tsvg = document.querySelector('.wyg-turtle svg');
+    var turtle = tsvg ? tsvg.outerHTML : '<img src="/img/turtle.svg" alt="" width="104" height="90">';  // pages without the big turtle use the small one
     var h = '<div class="pcr-in"><p class="pcr-k">' + W.kicker + '</p><h2>' + f(W.h, { pc: esc(pc) }) + '</h2><p class="pcr-ram">' + f(W.ram, { ram: ram }) + '</p>';
     if (pick) {
       var t = mid(pick.sp.t), wps = t * 0.75, x = wps / READ_WPS;
@@ -137,7 +138,7 @@
       + '<button type="button" class="pcr-restart" id="pcr-restart">&larr; ' + W.restart + '</button></div>';
 
     box.innerHTML = h; box.hidden = false; game.style.display = 'none';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    goTo(box.closest('section:not(.pcr)') || box);
     document.getElementById('pcr-restart').addEventListener('click', function () { var a = document.getElementById('again'); if (a) a.click(); });
     if (pick) {
       var el = document.getElementById('pcr-type'), go = function () { type(el, W.demo, mid(pick.sp.t)); };
@@ -145,9 +146,15 @@
       go();
     }
   }
+  // the page moves to where the check is, wherever a page puts it (on /what-you-get that is the top; on the homepage,
+  // halfway down), never to the top of the page
+  function goTo(el) {
+    var hd = document.querySelector('header'), y = el.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0) - 24;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
   document.addEventListener('tier:reveal', render);
   document.addEventListener('tier:reset', function () {
     clearInterval(timer); box.hidden = true; box.innerHTML = ''; game.style.display = '';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    goTo(game.closest('section') || game);
   });
 })();
