@@ -358,6 +358,7 @@
     .flat-tests { margin: 22px 0 0; font-size: 15.5px; color: var(--ink-soft); } .flat-tests a { font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 </style>
   <link rel="stylesheet" href="/mobile.css" />
+  <link rel="stylesheet" href="/pc-report.css?v=af6f2595" />
   <script src="/mobile.js" defer></script>
 <style id="lang-pick-css">
     .lang-pick { position: relative; }
@@ -457,27 +458,15 @@
       <p class="rev-feels" id="r-feels">Works well. Not fast.</p>
       <p class="rev-spec" id="r-spec"></p>
       <p class="rev-note" id="r-note" hidden></p>
-      <a href="#tiers" class="go"><span>See what it can do</span><span aria-hidden="true">&darr;</span></a>
+      <a href="#pcr" class="go"><span>See your report</span><span aria-hidden="true">&darr;</span></a>
       <button class="again" type="button" id="again">Start again</button>
     </div>
 
   </div>
 </section>
 
-<!-- the four tiers -->
-<section class="flat" id="tiers">
-  <div class="wrap">
-    <h2>The four tiers</h2>
-    <p>Your PC sets the speed. Same app, same price for everyone: &euro;19.99, once.</p>
-    <div class="flat-grid">
-      <div class="flat-tier" style="--nj:#FAE289"><h3>Seed</h3><p class="spec">8 GB of RAM, no graphics card</p><p>Chat, PDFs, photos, flashcards and PowerPoint work, just slower. Images need 12 GB of RAM.</p></div>
-      <div class="flat-tier" style="--nj:#8EA674"><h3>Sprout</h3><p class="spec">16 GB of RAM with no card, or 8 GB with a card</p><p>Steady speed: about 10 words a second on a laptop with no card. Writes slide decks. Images and web pages tell you the wait first (images need 12 GB of RAM).</p></div>
-      <div class="flat-tier" style="--nj:#FA9F75"><h3>Bloom</h3><p class="spec">A graphics card with 8 GB (RTX 3060, 4060, RX 6600), or a 4 to 6 GB card with 16 GB of RAM (GTX 1650, 1660)</p><p>Fast, thanks to the card: about 15 words a second on a tester&rsquo;s GTX 1650, 25 on a GTX 1660 Super. Images and web pages with no waiting message.</p></div>
-      <div class="flat-tier" style="--nj:#8EABE1"><h3>Thrive</h3><p class="spec">A graphics card with 8 GB or more and 24 GB of RAM or more</p><p>The fastest: about 40 words a second on a tester&rsquo;s RTX 5060. Reads the longest chats and documents.</p></div>
-    </div>
-    <p class="flat-tests">Real speeds, measured: <a href="https://blog.greencube.app/blog/can-my-pc-run-ai">7 PCs, from a GTX 1650 to an RTX 5060</a> &middot; <a href="https://blog.greencube.app/blog/gemma-4-requirements">Gemma 4 requirements</a> &middot; <a href="https://blog.greencube.app/blog/run-ai-on-8gb-ram">AI on an 8 GB laptop</a></p>
-  </div>
-</section>
+<!-- the personal report (pc-report.js) -->
+<section class="pcr" id="pcr" hidden aria-live="polite"></section>
 
 <footer>
   <div class="f-wrap">
@@ -565,6 +554,8 @@
 </footer>
 
 <script src="/tier-quiz.js" defer></script>
+<script src="/pc-report-data.js?v=6c0db897" defer></script>
+<script src="/pc-report.js?v=7db3c46b" defer></script>
 <script>
   // Brave (and any browser with no mail handler registered) silently does
   // nothing on a mailto:. Copy the address on click as well, so the click

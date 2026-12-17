@@ -3,7 +3,7 @@
 > Prueba real: Cube 4B (Gemma 4 E4B) escribía 10–11 tokens por segundo en un sobremesa con una AMD RX 580 (8 GB) y 16 GB de RAM. Qué significa para chatear, estudiar e imágenes.
 
 Canonical: https://blog.greencube.app/blog/es/ia-en-rx-580  
-Published: 2026-10-01  
+Published: 2026-10-01 · Updated: 2026-12-16  
 Author: Hector Gras
 
 - **Sí.** En un sobremesa con una AMD RX 580 (8 GB) y 16 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 10–11 tokens por segundo. Más rápido de lo que lees.
@@ -81,6 +81,22 @@ Justo por encima: RX 470 (40). Justo por debajo: RX 570 (37).
 
 En la encuesta de hardware de Steam de noviembre de 2026, un 0,6% de los PCs gaming tenía la RX 580: puesto 49 de 96 en esa lista. En julio era un 0,6%.
 
+## Lo que cuesta la IA en electricidad con la RX 580
+
+Mientras escribe, esta tarjeta sola gasta unos 160–162 W: [lo midió gradient.garden](https://gradient.garden/posts/running-llms-on-an-rx-580/) con el sensor de la propia tarjeta (octubre de 2026). El resto del PC no está contado, así que el coste real es algo mayor. Con 162 W y los 37,7 s que tardó este PC en una respuesta normal (400 tokens), la electricidad de la tarjeta cuesta como mínimo:
+
+| Dónde | Precio por kWh | Una hora escribiendo sin parar | 1.000 respuestas |
+| --- | --- | --- | --- |
+| España | 0,25 € | **0,04 €** | 0,43 € |
+| La UE (media) | 0,28 € | **0,05 €** | 0,48 € |
+| Portugal | 0,24 € | **0,04 €** | 0,40 € |
+| Francia | 0,25 € | **0,04 €** | 0,42 € |
+| Italia | 0,31 € | **0,05 €** | 0,53 € |
+| Alemania | 0,36 € | **0,06 €** | 0,61 € |
+| EE. UU. | 0,18 US$ | **0,03 US$** | 0,31 US$ |
+
+Precios para hogares, con todos los impuestos: [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), primer semestre de 2026, hogares que gastan de 2.500 a 4.999 kWh al año; EE. UU.: [EIA](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a), septiembre de 2026.
+
 ## El PC de la prueba
 
 El PC de un tester real, usado como lo usa siempre, no una máquina de laboratorio:
@@ -133,3 +149,7 @@ En la tarjeta, de largo: 10,1 tokens por segundo frente a 3,8 en el procesador, 
 ### ¿Puede una RX 580 ejecutar Gemma 4 12B?
 
 No con holgura. GreenCube solo propone la más grande, Cube 12B (Gemma 4 12B), con tarjetas de 10 GB de VRAM o más, y esta tiene 8. En una AMD RX 5700 XT de 8 GB respondió preguntas cortas y luego se colgó en un chat largo.
+
+### ¿Cuánta electricidad gasta la IA con una RX 580?
+
+La tarjeta sola gasta unos 162 W mientras escribe: como mínimo 0,04 € por una hora escribiendo sin parar y 0,43 € por cada 1.000 respuestas en España (0,05 € y 0,48 € en la UE (media)). El resto del PC suma un poco más.

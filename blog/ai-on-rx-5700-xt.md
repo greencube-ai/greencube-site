@@ -3,7 +3,7 @@
 > Real test: Cube 4B (Gemma 4 E4B) wrote 63–72 tokens a second on a desktop with an AMD RX 5700 XT (8 GB) and 48 GB of RAM. What it means for chat, study and pictures.
 
 Canonical: https://blog.greencube.app/blog/ai-on-rx-5700-xt  
-Published: 2026-09-22  
+Published: 2026-09-22 · Updated: 2026-12-16  
 Author: Hector Gras
 
 - **Yes.** On a desktop with an AMD RX 5700 XT (8 GB) and 48 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 63–72 tokens a second. You read about 5, so answers come out faster than you can read them.
@@ -81,6 +81,46 @@ Just above it: RX 9060 XT (71). Just below it: Intel Arc B580 (70).
 
 In Steam's November 2026 hardware survey, 0.6% of gaming PCs had the RX 5700 XT: number 51 of the 96 graphics chips on that list. In July it was 0.6%.
 
+## Every model other people ran on the RX 5700 XT
+
+We measured [GreenCube](https://greencube.app/) above. Other people have run 9 models on the RX 5700 XT, in 24 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
+
+- **The smartest:** Qwen3.5 9B, with a score of 66, writes 53 tokens a second.
+- **The fastest:** LFM3 1.7B writes 175 tokens a second, but scores only 43. Speed alone doesn't make a model useful.
+
+| Model | Score | Memory it needs | Tokens a second | Tests | Who measured it |
+| --- | --- | --- | --- | --- | --- |
+| Qwen3.5 9B | 66 | 5.7 GB | **53** (52–53) | 2 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/issues/30039), [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
+| Qwen3.5 4B | 60 | 2.7 GB | **84** (82–85) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
+| LFM3 1.7B | 43 | 1.1 GB | **175** (172–178) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
+| Phi 4 mini | 33 | 2.5 GB | **98** (91–104) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
+| Gemma 3 4B | 29 | 2.5 GB | **92** (89–95) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
+| Llama 3.1 8B | 29 | 4.9 GB | **60** (57–64) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
+| Mistral 7B v0.3 | 21 | 4.4 GB | **64** (61–68) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
+| DeepSeek R1 Distill Qwen 7B | – | 4.7 GB | **66** (63–68) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
+| Llama 2 7B | – | 3.8 GB | **70** (62–74) | 8 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013) |
+
+Score: the share of questions a model gets right on six public tests (science, maths, general knowledge, coding, using tools and following instructions), out of 100. [How the Index scores models](https://greencube.app/local-ai-index/models).
+
+And since version 0.1.54 you can also bring your own .gguf model file.
+
+## What AI costs in electricity on the RX 5700 XT
+
+While it writes, this card alone draws about 187–199 W: [Kextcache measured it](https://kextcache.com/rx-5700-xt-local-llm-review/) with the card’s own sensor (December 2026). The rest of the PC isn’t counted, so the real cost is a bit higher than this. With 199 W, and the 5.9 s this PC took for a normal answer (400 tokens), the card’s electricity costs at least:
+
+| Where | Price per kWh | One hour of non-stop writing | 1,000 answers |
+| --- | --- | --- | --- |
+| The USA | $0.18 | **$0.04** | $0.06 |
+| The EU (average) | €0.28 | **€0.06** | €0.09 |
+| Germany | €0.36 | **€0.07** | €0.12 |
+| Ireland | €0.39 | **€0.08** | €0.13 |
+| Italy | €0.31 | **€0.06** | €0.10 |
+| France | €0.25 | **€0.05** | €0.08 |
+| Spain | €0.25 | **€0.05** | €0.08 |
+| The Netherlands | €0.24 | **€0.05** | €0.08 |
+
+Prices for homes, all taxes included: [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), first half of 2026, homes using 2,500–4,999 kWh a year; the USA: [EIA](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a), September 2026.
+
 ## The test PC
 
 A real tester's own PC, used the way they normally use it, not a lab machine:
@@ -137,3 +177,7 @@ No. The RX 5700 XT (RDNA 1, 2019) has no dedicated AI cores; AMD added AI accele
 ### Can an RX 5700 XT run Gemma 4 12B?
 
 Only for short chats. The bigger Cube 12B (Gemma 4 12B) (6.4 GB) wrote 20–36 tokens a second on a short question, but once the chat reached 8,192 tokens (a long conversation) it crashed, with the card almost full. That is why GreenCube only suggests the 12B on cards with 10 GB or more.
+
+### How much electricity does AI use on an RX 5700 XT?
+
+The card alone draws about 199 W while it writes: at least $0.04 for an hour of non-stop writing and $0.06 for 1,000 answers in the USA (€0.06 and €0.09 in the EU (average)). The rest of the PC adds a little more.

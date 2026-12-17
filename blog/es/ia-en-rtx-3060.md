@@ -78,7 +78,7 @@ En la encuesta de hardware de Steam de noviembre de 2026, un 3,7% de los PCs gam
 
 ## Todos los modelos que otras personas han probado en la RTX 3060
 
-Arriba está lo que medimos con [GreenCube](https://greencube.app/es/). Otras personas han probado 16 modelos en la RTX 3060, en 66 pruebas en total, reunidas en el [GreenCube Local AI Index](https://greencube.app/local-ai-index). Cada velocidad es el resultado del medio, con el más bajo y el más alto entre paréntesis.
+Arriba está lo que medimos con [GreenCube](https://greencube.app/es/). Otras personas han probado 15 modelos en la RTX 3060, en 64 pruebas en total, reunidas en el [GreenCube Local AI Index](https://greencube.app/local-ai-index). Cada velocidad es el resultado del medio, con el más bajo y el más alto entre paréntesis.
 
 - **El más listo:** Inkling 2 Mini, con 83 puntos, escribe 23 tokens por segundo.
 - **Listo y rápido:** Qwen3.6 35B A3B saca 77 puntos y aun así escribe 41 tokens por segundo. Necesita 23 GB y la tarjeta tiene 12, así que una parte espera en la RAM. Sigue siendo rápido porque en cada palabra solo trabaja una pequeña parte del modelo.
@@ -97,7 +97,6 @@ Arriba está lo que medimos con [GreenCube](https://greencube.app/es/). Otras pe
 | Gemma 4 12B | 59 | 7,1 GB | **38** (33–40) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks), [Hugging Face posts](https://huggingface.co/superkuh/gemma-4-12b-Q4_K_M-GGUF) |
 | Qwen3 8B | 56 | 5 GB | **55** | 1 | [Hardware Corner](https://www.hardware-corner.net/gpu-llm-benchmarks/rtx-3060-12gb/) |
 | Qwen3 Coder 30B A3B | 48 | 18,6 GB (parte en la RAM) | **43** (35–46) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
-| Gemma 4 E4B | 42 | 5 GB | **53** (52–54) | 2 | nuestra prueba |
 | Qwen2.5 14B | 36 | 9 GB | **25** | 1 | [LocalScore](https://www.localscore.ai/accelerator/43) |
 | Llama 3.1 8B | 29 | 4,9 GB | **44** (37–50) | 2 | [LocalScore](https://www.localscore.ai/accelerator/43) |
 | Llama 3.2 1B | 21 | 0,8 GB | **188** | 1 | [LocalScore](https://www.localscore.ai/accelerator/43) |

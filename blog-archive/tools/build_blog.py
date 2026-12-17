@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'i18n'))
 import facts
 import pc_pages
+import pc_report
 import to_md
 import versus
 from i18n import LANGS as SITE_LANGS, NAMES  # the main site's languages: (menu label, html lang, ...), and their own names
@@ -1020,3 +1021,6 @@ for name in ('how-much-water-does-ai-use', 'ai-environmental-impact', 'does-chat
         pub, mod = (re.search(rf'"date{k}": *"([^"]+)"', h).group(1)[:10] for k in ('Published', 'Modified'))
         open(src[:-5] + '.md', 'w', encoding='utf-8', newline='\n').write(
             to_md.page(title, desc, url, re.search(r'<main[^>]*>(.*)</main>', h, re.S).group(1), pub, mod))
+
+# the personal report on /what-you-get reads the same data as the hardware pages and the Index
+pc_report.main()

@@ -78,7 +78,7 @@ In Steam's November 2026 hardware survey, 3.7% of gaming PCs had the RTX 3060: n
 
 ## Every model other people ran on the RTX 3060
 
-We measured [GreenCube](https://greencube.app/) above. Other people have run 16 models on the RTX 3060, in 66 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
+We measured [GreenCube](https://greencube.app/) above. Other people have run 15 models on the RTX 3060, in 64 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
 
 - **The smartest:** Inkling 2 Mini, with a score of 83, writes 23 tokens a second.
 - **Smart and fast:** Qwen3.6 35B A3B scores 77 and still writes 41 tokens a second. It needs 23 GB and the card has 12, so part of it waits in RAM. It stays fast because only a small part of the model works on each word.
@@ -97,7 +97,6 @@ We measured [GreenCube](https://greencube.app/) above. Other people have run 16 
 | Gemma 4 12B | 59 | 7.1 GB | **38** (33–40) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks), [Hugging Face posts](https://huggingface.co/superkuh/gemma-4-12b-Q4_K_M-GGUF) |
 | Qwen3 8B | 56 | 5 GB | **55** | 1 | [Hardware Corner](https://www.hardware-corner.net/gpu-llm-benchmarks/rtx-3060-12gb/) |
 | Qwen3 Coder 30B A3B | 48 | 18.6 GB (part in RAM) | **43** (35–46) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
-| Gemma 4 E4B | 42 | 5 GB | **53** (52–54) | 2 | our test |
 | Qwen2.5 14B | 36 | 9 GB | **25** | 1 | [LocalScore](https://www.localscore.ai/accelerator/43) |
 | Llama 3.1 8B | 29 | 4.9 GB | **44** (37–50) | 2 | [LocalScore](https://www.localscore.ai/accelerator/43) |
 | Llama 3.2 1B | 21 | 0.8 GB | **188** | 1 | [LocalScore](https://www.localscore.ai/accelerator/43) |

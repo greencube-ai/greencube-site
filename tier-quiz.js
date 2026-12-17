@@ -205,6 +205,8 @@
     document.querySelectorAll('.tier-table tr').forEach((r) => [...r.cells].forEach((c, i) => c.classList.toggle('yours', col > 0 && i === col)));
 
     show('rev');
+    // the personal report on /what-you-get (pc-report.js) listens for this; nothing else does
+    game.dispatchEvent(new CustomEvent('tier:reveal', { bubbles: true, detail: { gb, ramUnsure: state.ram === 'unsure', card: state.card, vram: state.vram, guessed: state.guessed, tier: key } }));
     const n = $('r-name');
     n.style.animation = 'none'; void n.offsetWidth; n.style.animation = '';
   }
@@ -216,6 +218,7 @@
     game.classList.remove('lit');
     document.querySelectorAll('.tier-card.yours, .flat-tier.yours, .tier-table .yours').forEach((c) => c.classList.remove('yours'));
     game.style.setProperty('--mk', '#8EA674');
+    game.dispatchEvent(new CustomEvent('tier:reset', { bubbles: true }));
     show('ram');
   });
 
