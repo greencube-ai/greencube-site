@@ -1844,12 +1844,6 @@
     #tiers { padding: 56px 0 72px; }
     #tiers .caps-head { font: 600 clamp(32px, 4.4vw, 56px)/1.02 var(--display); letter-spacing: -.035em; text-align: center; color: var(--ink); }
     #tiers .caps-head em { font-style: normal; color: var(--olive); }
-    /* zero setup: what GreenCube sets for you, one row of green ticks */
-    #tiers .zs-set { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; margin: 26px auto 34px; padding: 0; }
-    #tiers .zs-set li { position: relative; padding-left: 34px; font: 650 18px/24px var(--sans); color: var(--ink); }
-    #tiers .zs-set li::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--ink);
-      background: #4E8A32 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/15px no-repeat; }
-    @media (max-width: 600px) { #tiers .zs-set { gap: 10px 20px; } #tiers .zs-set li { font-size: 16px; } #tiers .caps-head em { display: block; } }
     #tiers .tiers-sub { margin: 14px auto 0; max-width: 54ch; text-align: center; font: 500 clamp(17px, 1.5vw, 20px)/1.45 var(--sans); color: var(--ink-soft); }
     #tiers #game { max-width: 1000px; margin-top: 38px; background: #FFFDF7; border: 2px solid var(--ink); border-radius: 30px; box-shadow: 8px 8px 0 var(--ink); }
     #tiers #game .opt { border: 2px solid var(--ink); background: #fff; font-family: var(--display); color: var(--ink); }
@@ -1859,6 +1853,39 @@
     @media (prefers-reduced-motion: reduce) { .cmp-track i, .ua-fc-in { transition: none; } .use-panel.on, .ua-dot, .ua-wave i { animation: none; } }
 
     /* 17 Dec (Hector): straight down the middle again; the sections differ in size instead, with more room between them */
+    /* Zero setup: two cards, the questions other apps leave to you and what GreenCube does when you open it */
+    #zero { padding: 110px 0 20px; }
+    #zero .w-h2 { font-size: clamp(40px, 5.4vw, 76px); }
+    .zs-pair { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; max-width: 980px; margin: 46px auto 0; text-align: left; align-items: center; }
+    .zs-card { border-radius: 24px; padding: 28px 32px 26px; }
+    .zs-top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .zs-top b { font: 700 24px/1 var(--display); letter-spacing: -.02em; }
+    .zs-top span { margin-left: auto; font: 650 12.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+    .zs-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .zs-card li { position: relative; padding-left: 38px; font: 600 19px/26px var(--sans); }
+    .zs-card li::before { content: ""; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; }
+    .zs-foot { margin: 22px 0 0; font: 600 15px/1 var(--sans); }
+    .zs-no { background: #ECE6DA; border: 2px dashed #B9B09C; color: #6E6858; }
+    .zs-no .zs-top b { color: #6E6858; } .zs-no .zs-top span { color: #9A927F; }
+    .zs-no li::before { border: 2px dashed #B9B09C; }
+    .zs-no .zs-foot { color: #9A927F; }
+    .zs-yes { background: #fff; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); color: var(--ink); padding: 32px 36px 30px; }
+    .zs-yes .zs-top { padding-bottom: 16px; margin-bottom: 22px; border-bottom: 2px solid #EAE4D6; }
+    .zs-yes .zs-top b { font-size: 28px; } .zs-yes .zs-top span { color: #4E8A32; }
+    .zs-yes li { font-size: 21px; font-weight: 650; }
+    .zs-yes li::before { border: 1.5px solid var(--ink); background: #4E8A32 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/15px no-repeat; }
+    .zs-zero { display: inline-block; padding: 9px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #BFE6DA; font: 700 16px/1 var(--display); }
+    /* the ticks land one after another when the cards come into view */
+    #zero:not(.zs-wait) .zs-yes li, #zero:not(.zs-wait) .zs-yes .zs-zero { transition: opacity .35s ease, transform .35s ease; transition-delay: calc(var(--i, 4) * 280ms + 150ms); }
+    #zero.zs-wait .zs-yes li, #zero.zs-wait .zs-yes .zs-zero { opacity: 0; transform: translateY(8px); }
+    @media (max-width: 760px) {
+      #zero { padding: 80px 0 10px; }
+      .zs-pair { grid-template-columns: 1fr; gap: 22px; margin-top: 32px; }
+      .zs-card { padding: 22px 22px 20px; } .zs-yes { padding: 24px 24px 22px; box-shadow: 6px 6px 0 var(--ink); }
+      .zs-card li { font-size: 17px; } .zs-yes li { font-size: 18.5px; }
+      .zs-top { flex-wrap: wrap; row-gap: 6px; } .zs-yes .zs-top b { font-size: 24px; } .zs-top span { font-size: 11px; letter-spacing: .04em; white-space: nowrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { #zero .zs-yes li, #zero .zs-yes .zs-zero { transition: none !important; } }
     #compare { padding: 120px 0 100px; }
     #compare .w-h2 { font-size: clamp(40px, 5.4vw, 76px); }
     #uses { padding: 100px 0 100px; }
@@ -2093,6 +2120,27 @@
 <!-- =========== 1 · NO LIMITS — the turtle walks across while everything it does goes by =========== -->
 <div class="gcwhy">
 
+<!-- Zero setup (Hector 17 Dec: right under the demo, our look, plain words): what you work out yourself in other apps,
+     and what GreenCube does for you when you open it. -->
+<section class="v2-sec" id="zero">
+  <div class="v2-w">
+    <h2 class="w-h2">Zero setup. <em>Just open it.</em></h2>
+    <p class="v2-sub">No settings to learn and nothing to pick. GreenCube checks your PC and gets the AI ready by itself.</p>
+    <div class="zs-pair">
+      <div class="zs-card zs-no">
+        <div class="zs-top"><b>Other apps</b><span>You work it out</span></div>
+        <ul><li>Which AI model?</li><li>Which version fits my PC?</li><li>Which settings make it fast?</li></ul>
+        <p class="zs-foot">Up to you.</p>
+      </div>
+      <div class="zs-card zs-yes">
+        <div class="zs-top"><img src="/img/turtle.svg" alt="" width="34" height="30"/><b>GreenCube</b><span>Does it for you</span></div>
+        <ul><li style="--i:0">Checks your PC</li><li style="--i:1">Picks the AI that fits it</li><li style="--i:2">Sets it up to run fast</li><li style="--i:3">Ready to go</li></ul>
+        <p class="zs-foot"><span class="zs-zero">0 settings</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- GreenCube vs competitors (Hector 17 Dec: big, clear, our look; Colab numbers; every rival as it comes). Tokens a second,
      same .gguf in every app, from ~/greencube-bench/index-data/2026-12-13/app-vs-app/raw/{t4,l4}_4way_harness_verified.json
      (one 400-token answer per test; "llama.cpp" = upstream llama-server with its defaults; GreenCube = 0.1.54's engine settings
@@ -2266,9 +2314,8 @@
 <section class="tiers" id="tiers" aria-label="How GreenCube runs on different computers">
   <div class="tiers-wrap">
     <div class="tiers-side">
-    <h2 class="caps-head rv">Zero setup. <em>Fitted to your PC.</em></h2>
-    <p class="tiers-sub rv">No settings, and no model files to choose. GreenCube reads your memory and graphics card, then picks the model and tunes how it runs. Two questions, and you see what it does on yours.</p>
-    <ul class="zs-set rv" aria-label="What GreenCube sets for you"><li>The model</li><li>Graphics card or processor</li><li>Memory window</li><li>Cache</li></ul>
+    <h2 class="caps-head rv">Check <em>your PC.</em></h2>
+    <p class="tiers-sub rv">Two questions, and you see what GreenCube does on yours.</p>
 
     </div>
     <div class="tiers-main">
@@ -2698,6 +2745,14 @@
       }, { threshold: .35 });
       io.observe(fig);
     }
+  })();
+
+  // Zero setup: GreenCube's ticks land one by one when the cards scroll into view
+  (() => {
+    const z = document.getElementById('zero'); if (!z || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    z.classList.add('zs-wait');
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { z.classList.remove('zs-wait'); io.disconnect(); } }, { threshold: .35 });
+    io.observe(z);
   })();
 
   // One app, every job: tabs (arrow keys move between them), the flashcard turns over, and "Try it in the demo" opens that
