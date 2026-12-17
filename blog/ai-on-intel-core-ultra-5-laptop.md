@@ -3,7 +3,7 @@
 > Real test: Cube 2B (Gemma 4 E2B) wrote 14–18 tokens a second on a laptop with no graphics card (Intel Core Ultra 5 125U) and 16 GB of RAM. What it means for chat, study and pictures.
 
 Canonical: https://blog.greencube.app/blog/ai-on-intel-core-ultra-5-laptop  
-Published: 2026-10-14  
+Published: 2026-10-14 · Updated: 2026-12-16  
 Author: Hector Gras
 
 - **Yes.** On a laptop with no graphics card (Intel Core Ultra 5 125U) and 16 GB of RAM, Cube 2B (Gemma 4 E2B) wrote 14–18 tokens a second. You read about 5, so answers come out faster than you can read them.
@@ -63,6 +63,26 @@ Our numbers above come from one PC. These come from other people's PCs, collecte
 llama.cpp's shared test (Llama 2 7B at 4-bit, a bigger model than the ones above) lists the built-in graphics of Intel Core Ultra 100 Series chips, the family this laptop's processor belongs to, at **8 tokens a second** (Vulkan 8): number 181 of the 185 graphics cards and chips in the [Index](https://greencube.app/local-ai-index/hardware).
 
 Just above it: Ryzen 3000 Series (8).
+
+## Every model other people ran on the Intel Core Ultra 5 laptop
+
+We measured [GreenCube](https://greencube.app/) above. Other people have run 6 models on the Intel Core Ultra 5 laptop, in 14 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
+
+- **The smartest:** LFM3 1.7B, with a score of 43, writes 30 tokens a second.
+- **Smart and fast:** Llama 3.2 1B scores 21 and still writes 60 tokens a second.
+
+| Model | Score | Memory it needs | Tokens a second | Tests | Who measured it |
+| --- | --- | --- | --- | --- | --- |
+| LFM3 1.7B | 43 | 1.1 GB | **30** (26–33) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
+| Qwen2.5 14B | 36 | 9 GB | **6** (6–7) | 3 | [LocalScore](https://www.localscore.ai/result/4464) |
+| Gemma 3 4B | 29 | 2.5 GB | **15** (14–15) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
+| Llama 3.1 8B | 29 | 4.9 GB | **9** (8–10) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
+| Llama 3.2 3B | 26 | 2 GB | **18** (13–22) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
+| Llama 3.2 1B | 21 | 0.8 GB | **60** (51–70) | 3 | [LocalScore](https://www.localscore.ai/result/4471) |
+
+Score: the share of questions a model gets right on six public tests (science, maths, general knowledge, coding, using tools and following instructions), out of 100. [How the Index scores models](https://greencube.app/local-ai-index/models).
+
+And since version 0.1.54 you can also bring your own .gguf model file.
 
 ## The test PC
 

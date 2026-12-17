@@ -3,7 +3,7 @@
 > Real test: Cube 4B (Gemma 4 E4B) wrote 56 tokens a second on a desktop with an NVIDIA RTX 5060 (8 GB) and 32 GB of RAM. What it means for chat, study and pictures.
 
 Canonical: https://blog.greencube.app/blog/ai-on-rtx-5060  
-Published: 2026-10-01  
+Published: 2026-10-01 · Updated: 2026-12-16  
 Author: Hector Gras
 
 - **Yes.** On a desktop with an NVIDIA RTX 5060 (8 GB) and 32 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 56 tokens a second. You read about 5, so answers come out faster than you can read them.
@@ -79,6 +79,23 @@ In Steam's November 2026 hardware survey, 3.2% of gaming PCs had the RTX 5060: n
 What owners posted about their own PCs:
 
 - RTX 5060 (8 GB) + 32 GB RAM: Qwen4 35B-A3B (community fine-tune), Q4_K_M, llama.cpp, at 30 steady, 35 peak tokens a second, [their post](https://x.com/hiwise_aigc/status/2130294794169807320), 8 December 2026.
+
+## Every model other people ran on the RTX 5060
+
+We measured [GreenCube](https://greencube.app/) above. Other people have run 3 models on the RTX 5060, in 4 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
+
+- **The smartest:** Qwen4 35B A3B, with a score of 86, writes 30 tokens a second.
+- **The fastest:** Llama 3.2 1B writes 185 tokens a second, but scores only 21. Speed alone doesn't make a model useful.
+
+| Model | Score | Memory it needs | Tokens a second | Tests | Who measured it |
+| --- | --- | --- | --- | --- | --- |
+| Qwen4 35B A3B | 86 | 23 GB (part in RAM) | **30** | 1 | [Posts on X](https://x.com/hiwise_aigc/status/2130294794169807320) |
+| Llama 3.2 1B | 21 | 0.8 GB | **185** | 1 | [LocalScore](https://www.localscore.ai/accelerator/3653) |
+| Llama 2 7B | – | 3.8 GB | **99** (97–101) | 2 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013#discussioncomment-17364014) |
+
+Score: the share of questions a model gets right on six public tests (science, maths, general knowledge, coding, using tools and following instructions), out of 100. [How the Index scores models](https://greencube.app/local-ai-index/models).
+
+And since version 0.1.54 you can also bring your own .gguf model file.
 
 ## The test PC
 

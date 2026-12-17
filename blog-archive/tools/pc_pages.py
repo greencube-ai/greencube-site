@@ -301,8 +301,8 @@ OUTSIDE = json.load(open(f'{SRC}/data/index_outside.json', encoding='utf-8'))
 REPORTS = json.load(open(f'{SRC}/data/index_reports.json', encoding='utf-8'))['rows']
 INDEX_HW = 'https://greencube.app/local-ai-index/hardware'
 OUT_NAMES = {  # where a PC's name on the board or in Steam's list is not its gpu field
-    'intel-core-ultra-5-laptop': {'board': 'Intel Core Ultra 100 Series', 'family': True, 'steam': None},
-    'intel-iris-xe-laptop': {'board': None, 'steam': 'Intel Iris Xe Graphics'},
+    'intel-core-ultra-5-laptop': {'board': 'Intel Core Ultra 100 Series', 'family': True, 'steam': None, 'index': 'Intel Core Ultra laptop'},
+    'intel-iris-xe-laptop': {'board': None, 'steam': 'Intel Iris Xe Graphics', 'index': 'Intel laptop, Iris Xe'},
 }
 
 def _best():
@@ -377,7 +377,10 @@ def outside(pc, lang):
 # and every filter the Index applies holds here too. Cards get these sections one at a time, each checked with Hector.
 INDEX = json.load(open(f'{SRC}/index-home/page.json', encoding='utf-8'))
 POWER = json.load(open(f'{SRC}/data/power.json', encoding='utf-8'))
-PUBLIC_CARDS = {'rtx-3060', 'rtx-2080-ti', 'rx-5700-xt', 'rx-580', 'gtx-1660-super'}  # Hector 16 Dec: live, one card at a time
+PUBLIC_CARDS = {
+    'rtx-3060', 'rtx-2080-ti', 'rx-5700-xt', 'rx-580', 'gtx-1660-super',
+    'rtx-5060', 'rx-6600', 'gtx-1650', 'intel-core-ultra-5-laptop', 'intel-iris-xe-laptop',
+}  # Hector 17 Dec: all 10 hardware pages enabled (shows public table whenever Index has >=2 public models)
 INDEX_HOME = 'https://greencube.app/local-ai-index'
 INDEX_MODELS = 'https://greencube.app/local-ai-index/models'
 COMFY = 30  # tokens a second: far faster than anyone reads; the "smart and fast" pick must write at least this
@@ -444,7 +447,7 @@ def public_section(pc, lang):
         if mix and mix[0] is not top:
             m, v = mix
             line = fmt(lang, P['mix'], model=esc(m['n']), sc=score(m), t=tps(v))
-            if m.get('moe') and (m.get('g') or 0) > pc['vram']:
+            if pc['vram'] > 0 and m.get('moe') and (m.get('g') or 0) > pc['vram']:
                 line += fmt(lang, P['mix_moe'], mem=num(round(m['g']), lang), vram=pc['vram'])
             facts.append(line)
         fm, fv = max(scored, key=lambda r: r[1]['t'])
@@ -454,7 +457,7 @@ def public_section(pc, lang):
     def mem(m):
         if not m.get('g'): return '&ndash;'
         s = f'{num(round(m["g"], 1), lang)} {gb(lang)}'
-        return s + (f' <small>({P["ram"]})</small>' if m['g'] > pc['vram'] else '')
+        return s + (f' <small>({P["ram"]})</small>' if pc['vram'] > 0 and m['g'] > pc['vram'] else '')
 
     def speed(v):
         s = f'<b>{tps(v)}</b>'

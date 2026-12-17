@@ -895,12 +895,12 @@ for lang in authors:
     url = author_url(lang)
     items = ''.join(f'<li><a href="{post_url(lang, s).replace(HOST, "")}"><h3>{esc(t)}</h3><p>{esc(own_meta[(lang, s)].get("teaser", d))}</p></a></li>'
                     for s, t, d, *_ in mine)
-    content = (f'<article class="list hub">\n<section class="hub-sec hub-allpage"><p class="kicker"><a href="{W["home"]}">{A["kicker"]}</a></p>'
-               + (f'<img class="author-photo" src="/blog/author/hector-256.webp" alt="{AUTHOR}" width="112" height="112"/>' if AVATAR else '') + f'<h1>{AUTHOR}</h1><p class="hub-sub">{A["role"]}</p>' + ''.join(f'<p>{x}</p>' for x in A['bio'])
-               + f'<p>{A["contact"]} <a href="mailto:support@greencube.app">support@greencube.app</a>.</p>'
-               f'<h2 class="hub-h" style="margin-top:36px !important">{A["tests"]}</h2><ul class="library">{items}</ul></section>\n</article>\n')
+    content = (f'<article class="list hub">\n<section class="hub-sec hub-allpage" style="padding:48px 0 64px;"><p class="kicker"><a href="{W["home"]}">{A["kicker"]}</a></p>'
+               + (f'<img class="author-photo" src="/blog/author/hector-256.webp?v=2" alt="{AUTHOR}" width="112" height="112"/>' if AVATAR else '') + f'<h1>{AUTHOR}</h1><p class="hub-sub">{A["role"]}</p>'
+               + ''.join(f'<p style="font-size:1.35rem;line-height:1.6;max-width:600px;margin:24px 0 20px;font-weight:500;">{x}</p>' for x in A['bio'])
+               + f'<p style="font-size:1.05rem;">{A["contact"]} <a href="mailto:hector.gras@greencube.app">hector.gras@greencube.app</a>.</p></section>\n</article>\n')
     ld = [{'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': url, 'inLanguage': html_lang(lang),
-           'mainEntity': {'@type': 'Person', 'name': AUTHOR, 'url': url, 'jobTitle': A['role'], **({'image': 'https://blog.greencube.app/blog/author/hector-256.webp'} if AVATAR else {}),
+           'mainEntity': {'@type': 'Person', 'name': AUTHOR, 'url': url, 'jobTitle': A['role'], **({'image': 'https://blog.greencube.app/blog/author/hector-256.webp?v=2'} if AVATAR else {}),
                           'worksFor': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'}}}]
     path = f'{OUT}/hector-gras.html' if lang == 'en' else f'{OUT}/{lang}/hector-gras.html'
     open(path, 'w', encoding='utf-8').write(page(A['title'], A['desc'], url, 'https://greencube.app/og.jpg?v=2', ld, content,

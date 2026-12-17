@@ -3,7 +3,7 @@
 > Prueba real: Cube 2B (Gemma 4 E2B) escribía 14–18 tokens por segundo en un portátil sin tarjeta gráfica (Intel Core Ultra 5 125U) y 16 GB de RAM. Qué significa para chatear, estudiar e imágenes.
 
 Canonical: https://blog.greencube.app/blog/es/ia-en-portatil-intel-core-ultra-5  
-Published: 2026-10-14  
+Published: 2026-10-14 · Updated: 2026-12-16  
 Author: Hector Gras
 
 - **Sí.** En un portátil sin tarjeta gráfica (Intel Core Ultra 5 125U) y 16 GB de RAM, Cube 2B (Gemma 4 E2B) escribía 14–18 tokens por segundo. Más rápido de lo que lees.
@@ -63,6 +63,26 @@ Los números de arriba vienen de un solo PC. Estos vienen de los PCs de otras pe
 La prueba compartida de llama.cpp (Llama 2 7B en 4 bits, un modelo más grande que los de arriba) registra los gráficos integrados de la familia Intel Core Ultra 100 Series en **8 tokens por segundo** (Vulkan 8): puesto 181 de 185 en el [Index](https://greencube.app/local-ai-index/hardware).
 
 Justo por encima: Ryzen 3000 Series (8).
+
+## Todos los modelos que otras personas han probado en el portátil con Intel Core Ultra 5
+
+Arriba está lo que medimos con [GreenCube](https://greencube.app/es/). Otras personas han probado 6 modelos en el portátil con Intel Core Ultra 5, en 14 pruebas en total, reunidas en el [GreenCube Local AI Index](https://greencube.app/local-ai-index). Cada velocidad es el resultado del medio, con el más bajo y el más alto entre paréntesis.
+
+- **El más listo:** LFM3 1.7B, con 43 puntos, escribe 30 tokens por segundo.
+- **Listo y rápido:** Llama 3.2 1B saca 21 puntos y aun así escribe 60 tokens por segundo.
+
+| Modelo | Puntos | Memoria que necesita | Tokens por segundo | Pruebas | Quién lo midió |
+| --- | --- | --- | --- | --- | --- |
+| LFM3 1.7B | 43 | 1,1 GB | **30** (26–33) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
+| Qwen2.5 14B | 36 | 9 GB | **6** (6–7) | 3 | [LocalScore](https://www.localscore.ai/result/4464) |
+| Gemma 3 4B | 29 | 2,5 GB | **15** (14–15) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
+| Llama 3.1 8B | 29 | 4,9 GB | **9** (8–10) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
+| Llama 3.2 3B | 26 | 2 GB | **18** (13–22) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
+| Llama 3.2 1B | 21 | 0,8 GB | **60** (51–70) | 3 | [LocalScore](https://www.localscore.ai/result/4471) |
+
+Puntos: el porcentaje de preguntas que un modelo acierta en seis pruebas públicas (ciencia, matemáticas, cultura general, programación, uso de herramientas y seguir instrucciones), sobre 100. [Cómo puntúa el Index](https://greencube.app/local-ai-index/models).
+
+Y desde la versión 0.1.54 también puedes usar tu propio archivo de modelo .gguf.
 
 ## El PC de la prueba
 
