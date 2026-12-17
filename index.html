@@ -1860,32 +1860,30 @@
     .zs-card { border-radius: 24px; padding: 28px 32px 26px; }
     .zs-top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
     .zs-top b { font: 700 24px/1 var(--display); letter-spacing: -.02em; }
-    .zs-top span { margin-left: auto; font: 650 12.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
     .zs-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
     .zs-card li { position: relative; padding-left: 38px; font: 600 19px/26px var(--sans); }
     .zs-card li::before { content: ""; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; }
     .zs-foot { margin: 22px 0 0; font: 600 15px/1 var(--sans); }
     .zs-no { background: #ECE6DA; border: 2px dashed #B9B09C; color: #6E6858; }
-    .zs-no .zs-top b { color: #6E6858; } .zs-no .zs-top span { color: #9A927F; }
+    .zs-no .zs-top b { color: #6E6858; }
     .zs-no li::before { border: 2px dashed #B9B09C; }
     .zs-no .zs-foot { color: #9A927F; }
     .zs-yes { background: #fff; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); color: var(--ink); padding: 32px 36px 30px; }
     .zs-yes .zs-top { padding-bottom: 16px; margin-bottom: 22px; border-bottom: 2px solid #EAE4D6; }
-    .zs-yes .zs-top b { font-size: 28px; } .zs-yes .zs-top span { color: #4E8A32; }
+    .zs-yes .zs-top b { font-size: 28px; }
     .zs-yes li { font-size: 21px; font-weight: 650; }
     .zs-yes li::before { border: 1.5px solid var(--ink); background: #4E8A32 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/15px no-repeat; }
-    .zs-zero { display: inline-block; padding: 9px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #BFE6DA; font: 700 16px/1 var(--display); }
     /* the ticks land one after another when the cards come into view */
-    #zero:not(.zs-wait) .zs-yes li, #zero:not(.zs-wait) .zs-yes .zs-zero { transition: opacity .35s ease, transform .35s ease; transition-delay: calc(var(--i, 4) * 280ms + 150ms); }
-    #zero.zs-wait .zs-yes li, #zero.zs-wait .zs-yes .zs-zero { opacity: 0; transform: translateY(8px); }
+    #zero:not(.zs-wait) .zs-yes li { transition: opacity .35s ease, transform .35s ease; transition-delay: calc(var(--i, 4) * 280ms + 150ms); }
+    #zero.zs-wait .zs-yes li { opacity: 0; transform: translateY(8px); }
     @media (max-width: 760px) {
       #zero { padding: 80px 0 10px; }
       .zs-pair { grid-template-columns: 1fr; gap: 22px; margin-top: 32px; }
       .zs-card { padding: 22px 22px 20px; } .zs-yes { padding: 24px 24px 22px; box-shadow: 6px 6px 0 var(--ink); }
       .zs-card li { font-size: 17px; } .zs-yes li { font-size: 18.5px; }
-      .zs-top { flex-wrap: wrap; row-gap: 6px; } .zs-yes .zs-top b { font-size: 24px; } .zs-top span { font-size: 11px; letter-spacing: .04em; white-space: nowrap; }
+      .zs-top { flex-wrap: wrap; row-gap: 6px; } .zs-yes .zs-top b { font-size: 24px; }
     }
-    @media (prefers-reduced-motion: reduce) { #zero .zs-yes li, #zero .zs-yes .zs-zero { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { #zero .zs-yes li { transition: none !important; } }
     #compare { padding: 120px 0 100px; }
     #compare .w-h2 { font-size: clamp(40px, 5.4vw, 76px); }
     #uses { padding: 100px 0 100px; }
@@ -2128,14 +2126,13 @@
     <p class="v2-sub">No settings to learn and nothing to pick. GreenCube checks your PC and gets the AI ready by itself.</p>
     <div class="zs-pair">
       <div class="zs-card zs-no">
-        <div class="zs-top"><b>Other apps</b><span>You work it out</span></div>
+        <div class="zs-top"><b>Other apps</b></div>
         <ul><li>Which AI model?</li><li>Which version fits my PC?</li><li>Which settings make it fast?</li></ul>
         <p class="zs-foot">Up to you.</p>
       </div>
       <div class="zs-card zs-yes">
-        <div class="zs-top"><img src="/img/turtle.svg" alt="" width="34" height="30"/><b>GreenCube</b><span>Does it for you</span></div>
+        <div class="zs-top"><img src="/img/turtle.svg" alt="" width="34" height="30"/><b>GreenCube</b></div>
         <ul><li style="--i:0">Checks your PC</li><li style="--i:1">Picks the AI that fits it</li><li style="--i:2">Sets it up to run fast</li><li style="--i:3">Ready to go</li></ul>
-        <p class="zs-foot"><span class="zs-zero">0 settings</span></p>
       </div>
     </div>
   </div>
