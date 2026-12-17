@@ -1892,9 +1892,12 @@
     @media (min-width: 1010px) { #uses .use-tabs { flex-wrap: nowrap; gap: 9px; } #uses .use-tabs button { padding: 11px 16px 11px 13px; font-size: 16px; gap: 8px; white-space: nowrap; } }  /* seven tabs, one row */
     #tiers { padding: 100px 0 130px; }
     #tiers .caps-head { font-size: clamp(30px, 3.6vw, 46px); }
-    #tiers #game { max-width: 820px; }
+    #tiers #game { max-width: 1160px; }
+    /* once someone answers, the box is the whole section: no title or line above it (Hector 17 Dec) */
+    #tiers.tt-asked .tiers-side { display: none; }
+    #tiers.tt-asked #game, #tiers.tt-asked .pcr { margin-top: 0; }
     #tiers .pcr { padding: 0; }
-    #tiers .pcr-in { max-width: 820px; padding: 0 28px; text-align: left; }
+    #tiers .pcr-in { max-width: 1160px; padding: 0 28px; text-align: left; }
     #tiers .pcr h2 { font-size: clamp(32px, 3.6vw, 50px); }
     @media (max-width: 760px) { #compare { padding: 80px 0 64px; } #uses { padding: 64px 0; } #tiers { padding: 64px 0 90px; } #tiers .pcr-in { padding: 0 18px; } }
   </style>
@@ -2781,6 +2784,22 @@
   })();
 </script>
 <script src="/tier-quiz.js" defer></script>
+<script>
+// Check your PC: the first answer takes away the title and its line; the box stays where the visitor is looking.
+(() => {
+  const t = document.getElementById('tiers'), g = document.getElementById('game'); if (!t || !g) return;
+  const set = (on) => {
+    if (t.classList.contains('tt-asked') === on) return;
+    const y = g.getBoundingClientRect().top;
+    t.classList.toggle('tt-asked', on);
+    if (on && g.offsetParent) window.scrollBy({ top: g.getBoundingClientRect().top - y, behavior: 'instant' });
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  };
+  g.addEventListener('click', (e) => { if (e.target.closest('.opt')) set(true); });
+  document.addEventListener('tier:reveal', () => set(true));
+  document.addEventListener('tier:reset', () => set(false));
+})();
+</script>
 <script src="/pc-report-data.js?v=6c0db897" defer></script>
 <script src="/pc-report.js?v=13eda082" defer></script>
 <script>
