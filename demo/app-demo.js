@@ -53,7 +53,8 @@
   let T = null, U = null, JOBS = null;
   // The app version on the download page. A story marked from/until a version shows only when it is true for the
   // app people get today, so the demo never shows a feature before it ships. Set it the day a new version goes out.
-  const SHIPS = '0.1.54';
+  // ?ships=0.1.55 on the page previews the next version's stories
+  const SHIPS = (/[?&]ships=([\d.]+)/.exec(location.search) || [])[1] || '0.1.54';
   const atLeast = (v, w) => { const a = v.split('.').map(Number), b = w.split('.').map(Number); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return true; };
   const ICON = { slides: '🖼️', quiz: '❓', cards: '🃏' }, AGENT = ['tidy', 'mail', 'subs'], IMG_FILES = ['09', '01', '02', '03', '05', '08', '10', '12'];
   let picked = false, busy = false, job = 'slides', style = 'comic', deckName = 'full', theme = 'wisteria', started = false, typer = null, data = null, ready = null;
@@ -283,6 +284,7 @@
     }
     tty.className = 'gc-tty gc-tty-' + tool.id; tty.style.setProperty('--cols', R.cols);
     tty.innerHTML = '<div></div>'.repeat(R.rows);
+    fitTty(tty, R);
     const rows = tty.children;
     for (const f of R.frames) {
       if (!STILL) { fast.hidden = !(f.r > 2); await wait(f.d); }
@@ -290,6 +292,22 @@
     }
     fast.hidden = true; busy = false;
     if (P && codeStep >= 0) { P.n = codeStep; personaNext(); }
+  }
+  // the recorded screen fills the terminal: the font is sized so all its columns and rows fit, whatever the window,
+  // and the space around it takes the agent's own background
+  function fitTty(tty, R) {
+    const scr = tty.parentElement;
+    const bgs = {}; Object.values(R.css).forEach((c) => { const m = /background:(#[0-9a-f]{6})/i.exec(c); if (m) bgs[m[1]] = (bgs[m[1]] || 0) + 1; });
+    const top = Object.entries(bgs).sort((a, b) => b[1] - a[1])[0]; scr.style.background = top && top[1] >= 3 ? top[0] : '';
+    const fit = () => {
+      if (!tty.isConnected) return;
+      const p = document.createElement('span'); p.textContent = 'M'.repeat(40); p.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-size:100px';
+      tty.appendChild(p); const cw = p.getBoundingClientRect().width / 4000; p.remove();
+      const w = scr.clientWidth - 20, h = scr.clientHeight - 14;
+      if (w > 0 && h > 0 && cw > 0) tty.style.fontSize = Math.max(6, Math.min(w / (R.cols * cw), h / (R.rows * 1.2))) + 'px';
+    };
+    fit();
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!tty.isConnected) ro.disconnect(); else fit(); }); ro.observe(scr); }
   }
   async function pStep(n) {
     const s0 = P && P.steps[n]; if (!s0 || busy) return;
@@ -524,6 +542,7 @@
     root.querySelector('.gd-arts').hidden = name !== 'artifacts';
     root.querySelector('.gd-imgs').hidden = name !== 'images';
     if (codeEl) codeEl.hidden = name !== 'code';
+    root.classList.toggle('gd-on-code', name === 'code');  // nothing from another story (a deck still opening) shows behind the Code screen
     if (name !== 'code') epochCode();
     root.querySelectorAll('.gd-nav[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
     if (!chatOn) panel.classList.remove('on');
@@ -566,7 +585,7 @@
       '<button type="button" class="gt-max" aria-label="' + esc(U.win_big || 'Make the window bigger') + '">' + MAX_SVG + '</button>' +
       '<button type="button" class="x gt-x" aria-label="' + esc(U.win_restart || 'Back to the start') + '"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button></span></div>');
     const h = new Date().getHours();
-    set('.gd-hello h3', U.greet[h < 5 ? 0 : h < 12 ? 1 : h < 19 ? 2 : 3] + ', ' + U.name + '.');
+    set('.gd-hello h3', U.greet[h < 5 ? 0 : h < 12 ? 1 : h < 19 ? 2 : 3] + '.');  // no name: it is the visitor's window, not ours
     set('.gd-hello p', U.hello_sub); set('.gd-foot', U.foot); set('.gd-new', U.new_chat); set('.gd-rec', U.recents);
     set('.gd-nav:not([data-tab])', U.search); set('.gd-style', U.style); set('.gd-save', U.save);
     root.querySelector('[data-tab=images]').textContent = U.images;

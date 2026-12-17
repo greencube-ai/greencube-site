@@ -102,6 +102,8 @@
   <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/pc-report.css?v=af6f2595" />
+  <script>if (/[?&]ships=0\.1\.55/.test(location.search)) document.documentElement.classList.add('ships-next');</script>
 
   <style>
     /* soft fade-in on load (no longer waits for the fonts) */
@@ -206,15 +208,13 @@
       color: var(--ink);
     }
     header.scrolled {
-      backdrop-filter: saturate(140%) blur(14px);
-      -webkit-backdrop-filter: saturate(140%) blur(14px);
-      background: rgba(245, 241, 232, 0.78);
+      background: #F5F1E8;  /* solid paper (Hector 17 Dec): a see-through bar smeared the card borders behind it */
       border-bottom-color: var(--line);
       padding: 14px 32px;
     }
     header.dark { color: var(--on-dark); }
     header.dark.scrolled {
-      background: rgba(15, 33, 24, 0.72);
+      background: #0F2118;
       border-bottom-color: var(--on-dark-line);
     }
     .brand {
@@ -1574,7 +1574,18 @@
       /* 29 Nov (Hector): more room under the headline, the line under it a bit bigger; Try it arrow turned 20deg towards the app */
     .hero .hero-what { margin-top: 30px !important; font-size: clamp(21px, 2.15vw, 31px) !important; }
     .hero > .try-it svg.long { rotate: -22deg; transform-origin: 50% 0; }
-</style>
+
+    /* 17 Dec (Hector): headline and the line under it bigger, and close together */
+    @media (min-width: 761px) {
+      .hero h1 { font-size: clamp(44px, 6.8vw, 124px) !important; line-height: 1 !important; }
+      .hero h1 .hl-1 { font-size: 1em !important; }
+      .hero .hero-what { margin-top: 14px !important; max-width: 1040px !important; font-size: clamp(24px, 2.75vw, 44px) !important; line-height: 1.2 !important; }
+    }
+    @media (max-width: 760px) {
+      .hero h1 .hl-1 { font-size: .9em !important; }
+      .hero .hero-what { margin-top: 12px !important; font-size: clamp(22px, 6.2vw, 28px) !important; }
+    }
+  </style>
   <style id="faq-big">
     /* 5 key questions, bigger text (Hector 22 Nov) */
     details.faq-item summary h3, .w-qs summary h3 { font-size: 19.5px !important; }
@@ -1681,7 +1692,7 @@
 
     /* ---- one app, every job ---- */
     /* Parts that show what 0.1.55 adds (coding agents, voice, the new memory window). Delete this line the day 0.1.55 ships. */
-    [data-from="0.1.55"] { display: none !important; }
+    html:not(.ships-next) [data-from="0.1.55"] { display: none !important; }  /* ?ships=0.1.55 previews them */
     .use-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 36px 0 0; }
     .use-tabs button { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px 12px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; cursor: pointer;
       font: 650 17px/1 var(--display); letter-spacing: -.01em; color: var(--ink); transition: transform .15s, box-shadow .15s, background .2s; }
@@ -1816,6 +1827,45 @@
     #tiers .tt-note { text-align: center; }
     @media (max-width: 760px) { #tiers #game { border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); } }
     @media (prefers-reduced-motion: reduce) { .cmp-track i, .ua-fc-in { transition: none; } .use-panel.on, .ua-dot, .ua-wave i { animation: none; } }
+
+    /* 17 Dec (Hector): not everything on one centred axis in boxes; the sections take turns left and right */
+    #compare .w-h2, #compare .v2-sub { text-align: left; margin-left: 0; }
+    #compare .v2-sub { max-width: none; }
+    #uses { text-align: left; }
+    #uses .v2-w { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 56px; align-items: start; }
+    #uses .use-side { position: sticky; top: 110px; }
+    #uses .w-h2 { text-align: left; }
+    #uses .v2-sub { margin-left: 0; text-align: left; }
+    #uses .use-tabs { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 10px; margin-top: 30px; }
+    #uses .use-tabs button { justify-content: flex-start; padding: 15px 20px; font-size: 18px; border-radius: 16px; }
+    #uses .use-tabs button[aria-selected="true"] { transform: translate(6px, -2px); }
+    #uses .use-card { margin-top: 0; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+    #uses .use-panel { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    #uses .use-card, #uses .use-panel > * { min-width: 0; }
+    #uses .use-art { min-height: 360px; border: 2px solid var(--ink); border-radius: 28px; box-shadow: 8px 8px 0 var(--ink); }
+    #uses .use-txt { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 44px; align-items: start; padding: 34px 6px 0; }
+    #uses .use-txt h3 { grid-column: 1; }
+    #uses .use-txt ul { grid-column: 2; grid-row: 1 / span 2; margin-top: 4px; }
+    #uses .use-txt .use-link { grid-column: 1; margin-top: 6px; }
+    #tiers .tiers-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 56px; align-items: center; }
+    #tiers .tiers-side { order: 2; }
+    #tiers .caps-head, #tiers .tiers-sub, #tiers .tt-note { text-align: left; margin-left: 0; }
+    #tiers #game { margin: 0; max-width: none; }
+    #tiers .pcr { padding: 0; }
+    #tiers .pcr-in { max-width: none; padding: 0; }
+    #tiers .pcr h2 { font-size: clamp(32px, 3.6vw, 50px); }
+    @media (max-width: 900px) {
+      #uses .v2-w { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      #uses .use-side { position: static; }
+      #uses .use-tabs { flex-direction: row; justify-content: flex-start; overflow-x: auto; gap: 8px; margin: 22px -16px 22px; padding: 4px 16px 12px; scrollbar-width: none; }
+      #uses .use-tabs button { flex: none; border-radius: 999px; padding: 10px 14px; font-size: 15px; }
+      #uses .use-tabs button[aria-selected="true"] { transform: translate(-2px, -2px); }
+      #uses .use-art { min-height: 0; border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); }
+      #uses .use-txt { grid-template-columns: minmax(0, 1fr); padding: 24px 4px 0; }
+      #uses .use-txt ul, #uses .use-txt .use-link { grid-column: 1; grid-row: auto; }
+      #tiers .tiers-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      #tiers .tiers-side { order: 0; }
+    }
   </style>
 </head>
 <body>
@@ -2083,6 +2133,7 @@
 <!-- One app, every job (Hector 17 Dec: tabs like Ollama's use cases, our own). -->
 <section class="v2-sec" id="uses">
   <div class="v2-w">
+    <div class="use-side">
     <h2 class="w-h2">One app. <em>Every job.</em></h2>
     <p class="v2-sub">All of it runs on your PC, on the model GreenCube fitted to it.</p>
     <div class="use-tabs" role="tablist" aria-label="What you can do with it">
@@ -2093,6 +2144,7 @@
       <button type="button" role="tab" id="ut-office" aria-controls="up-office" aria-selected="false" tabindex="-1" style="--t:#FBC3A6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5V20M8 20h8M7 12.5l3-3 2.5 2 4-4"/></svg>Office files</button>
       <button type="button" role="tab" id="ut-jobs" aria-controls="up-jobs" aria-selected="false" tabindex="-1" style="--t:#CFE4EF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg>Everyday jobs</button>
       <button type="button" role="tab" data-from="0.1.55" id="ut-voice" aria-controls="up-voice" aria-selected="false" tabindex="-1" style="--t:#F6D3C8"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Voice</button>
+    </div>
     </div>
     <div class="use-card">
 
@@ -2231,9 +2283,13 @@
 <!-- =========== THE FOUR TIERS — what your own machine does with it =========== -->
 <section class="tiers" id="tiers" aria-label="How GreenCube runs on different computers">
   <div class="tiers-wrap">
+    <div class="tiers-side">
     <h2 class="caps-head rv">Fitted to <em>your PC.</em></h2>
     <p class="tiers-sub rv">GreenCube reads your memory and graphics card, then picks the model and how it runs. Two questions, and you see what it does on yours.</p>
 
+    <p class="tt-note rv">Cube engines are built on Google&rsquo;s Gemma.</p>
+    </div>
+    <div class="tiers-main">
     <div id="game" class="rv">
       <div class="glow" aria-hidden="true"></div>
 
@@ -2278,8 +2334,9 @@
       </div>
     </div>
 
-    <p class="tt-note rv">Cube engines are built on Google&rsquo;s Gemma.</p>
-
+    <!-- the personal report (pc-report.js, as on /what-you-get) shows here in place of the check -->
+    <section class="pcr" id="pcr" hidden aria-live="polite"></section>
+    </div>
 
   </div>
 </section>
@@ -2689,6 +2746,8 @@
   })();
 </script>
 <script src="/tier-quiz.js" defer></script>
+<script src="/pc-report-data.js?v=6c0db897" defer></script>
+<script src="/pc-report.js?v=7db3c46b" defer></script>
 <script>
 /* Black Friday countdown (ends Mon 30 Nov 23:59, Spain time) as a small white flip clock. Unit names come from the
    browser in the page's language. After the end the tag, clock and crossed-out price hide themselves, even if the
