@@ -628,9 +628,19 @@
   });
 
   chips.addEventListener('click', (e) => { const b = e.target.closest('button[data-job]'); if (b && !busy) { picked = true; choose(b.dataset.job); } });
-  send.addEventListener('click', () => { if (T) run(job); });
+  // Enter and the send arrow: inside a story they take the story's next step (its button under the last answer);
+  // only outside a story do they start the job typed in the box. Before, Enter mid-story started the plain slides
+  // demo, which kept asking about deck styles and then stopped.
+  function advance() {
+    if (!T || busy) return;
+    const next = chat.querySelector('.gd-follow button[data-agent^="ps-"]:not([data-agent="ps-again"])') || (codeEl && !codeEl.hidden && codeEl.querySelector('.gc-next button'));
+    if (next) { next.click(); return; }
+    // a story that has ended waits for "see another day"; Enter must not start the free demo on top of it
+    if (!P && !chat.querySelector('.gd-follow [data-agent="ps-again"]')) run(job);
+  }
+  send.addEventListener('click', advance);
   input.addEventListener('click', () => { if (T && !busy) run(job); });
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (T && !busy) run(job); } });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); } });
   root.addEventListener('click', async (e) => {
     if (!T) return;
     if (e.target.closest('.gt-max')) { bigWindow(); return; }
