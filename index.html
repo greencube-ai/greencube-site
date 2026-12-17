@@ -1844,6 +1844,12 @@
     #tiers { padding: 56px 0 72px; }
     #tiers .caps-head { font: 600 clamp(32px, 4.4vw, 56px)/1.02 var(--display); letter-spacing: -.035em; text-align: center; color: var(--ink); }
     #tiers .caps-head em { font-style: normal; color: var(--olive); }
+    /* zero setup: what GreenCube sets for you, one row of green ticks */
+    #tiers .zs-set { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; margin: 26px auto 34px; padding: 0; }
+    #tiers .zs-set li { position: relative; padding-left: 34px; font: 650 18px/24px var(--sans); color: var(--ink); }
+    #tiers .zs-set li::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--ink);
+      background: #4E8A32 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/15px no-repeat; }
+    @media (max-width: 600px) { #tiers .zs-set { gap: 10px 20px; } #tiers .zs-set li { font-size: 16px; } #tiers .caps-head em { display: block; } }
     #tiers .tiers-sub { margin: 14px auto 0; max-width: 54ch; text-align: center; font: 500 clamp(17px, 1.5vw, 20px)/1.45 var(--sans); color: var(--ink-soft); }
     #tiers #game { max-width: 1000px; margin-top: 38px; background: #FFFDF7; border: 2px solid var(--ink); border-radius: 30px; box-shadow: 8px 8px 0 var(--ink); }
     #tiers #game .opt { border: 2px solid var(--ink); background: #fff; font-family: var(--display); color: var(--ink); }
@@ -2260,8 +2266,9 @@
 <section class="tiers" id="tiers" aria-label="How GreenCube runs on different computers">
   <div class="tiers-wrap">
     <div class="tiers-side">
-    <h2 class="caps-head rv">Fitted to <em>your PC.</em></h2>
-    <p class="tiers-sub rv">GreenCube reads your memory and graphics card, then picks the model and how it runs. Two questions, and you see what it does on yours.</p>
+    <h2 class="caps-head rv">Zero setup. <em>Fitted to your PC.</em></h2>
+    <p class="tiers-sub rv">No settings, and no model files to choose. GreenCube reads your memory and graphics card, then picks the model and tunes how it runs. Two questions, and you see what it does on yours.</p>
+    <ul class="zs-set rv" aria-label="What GreenCube sets for you"><li>The model</li><li>Graphics card or processor</li><li>Memory window</li><li>Cache</li></ul>
 
     </div>
     <div class="tiers-main">
