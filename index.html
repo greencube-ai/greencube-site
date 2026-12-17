@@ -1748,7 +1748,11 @@
     .ua-fc { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 22px 28px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); backface-visibility: hidden; }
     .ua-fc-back { transform: rotateY(180deg); background: #FFFDF0; }
     .ua-fc small { font: 650 12.5px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-mute); }
-    .ua-fc b { font: 650 24px/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); }
+    .ua-fc b { font: 650 24px/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); white-space: normal; text-wrap: balance; max-width: 100%; }
+    .ua-fc { white-space: normal; box-shadow: none; }
+    .ua-flash { filter: drop-shadow(6px 6px 0 var(--ink)); }  /* one shadow for the whole card, whichever side faces up */
+    #up-study .ua-flash { max-width: 460px; height: 270px; }
+    #up-study .ua-fc b { font-size: 27px; }
     .ua-fc em { font: italic 400 17px/1 'Instrument Serif', Georgia, serif; color: var(--ink-soft); }
     .ua-quiz { width: 100%; max-width: 420px; display: grid; gap: 8px; padding: 16px 18px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); }
     .ua-quiz small { font: 650 12px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-mute); }
@@ -2130,33 +2134,31 @@
     <h2 class="w-h2">One app. <em>Every job.</em></h2>
     <p class="v2-sub">All of it runs on your PC, on the model GreenCube fitted to it.</p>
     <div class="use-tabs" role="tablist" aria-label="What you can do with it">
-      <button type="button" role="tab" id="ut-model" aria-controls="up-model" aria-selected="true" style="--t:#DDD3F5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Any model</button>
+      <button type="button" role="tab" id="ut-jobs" aria-controls="up-jobs" aria-selected="true" style="--t:#BFE6DA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg>Everyday jobs</button>
       <button type="button" role="tab" data-from="0.1.55" id="ut-code" aria-controls="up-code" aria-selected="false" tabindex="-1" style="--t:#C3D3F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>Coding</button>
       <button type="button" role="tab" id="ut-study" aria-controls="up-study" aria-selected="false" tabindex="-1" style="--t:#F9DD5E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/></svg>Study</button>
       <button type="button" role="tab" id="ut-files" aria-controls="up-files" aria-selected="false" tabindex="-1" style="--t:#C9D8B4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Private files</button>
       <button type="button" role="tab" id="ut-office" aria-controls="up-office" aria-selected="false" tabindex="-1" style="--t:#FBC3A6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5V20M8 20h8M7 12.5l3-3 2.5 2 4-4"/></svg>Office files</button>
-      <button type="button" role="tab" id="ut-jobs" aria-controls="up-jobs" aria-selected="false" tabindex="-1" style="--t:#BFE6DA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg>Everyday jobs</button>
       <button type="button" role="tab" data-from="0.1.55" id="ut-voice" aria-controls="up-voice" aria-selected="false" tabindex="-1" style="--t:#F6C9D8"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Voice</button>
     </div>
     </div>
     <div class="use-card">
 
-      <div class="use-panel on" role="tabpanel" id="up-model" aria-labelledby="ut-model" style="--t:#DDD3F5">
+      <div class="use-panel on" role="tabpanel" id="up-jobs" aria-labelledby="ut-jobs" style="--t:#BFE6DA">
         <div class="use-art">
-          <div class="ua-fit" aria-hidden="true">
-            <div class="ua-fit-h"><span class="ua-gguf">GGUF</span><b>gemma-4-E4B-it-Q4_K_XL.gguf</b><small>4.2 GB</small></div>
-            <p class="ua-fit-k">Fitted to this PC</p>
-            <p><i></i>This PC<span>16 GB memory, Intel graphics</span></p>
-            <p><i></i>Where it runs<span>Built-in graphics, all 42 layers</span></p>
-            <p data-from="0.1.55"><i></i>Memory window<span>34,304 tokens</span></p>
-            <p data-from="0.1.55"><i></i>Cache<span>8-bit, half the memory</span></p>
-            <p data-from="0.1.55"><i></i>Room left for your apps<span>1.7 GB</span></p>
-            <span class="ua-ready">Ready. Nothing to set up.</span>
+          <div class="ua-folder" aria-hidden="true">
+            <div class="ua-fh"><b>Downloads</b><small>214 files, tidied</small><span class="ua-undo">Undo</span></div>
+            <p><i style="--c:#F9DD5E"></i>Photos<span>86</span></p>
+            <p><i style="--c:#C3D3F2"></i>Documents<span>41</span></p>
+            <p><i style="--c:#FBC3A6"></i>Installers<span>23</span></p>
+            <p><i style="--c:#C9D8B4"></i>Music<span>12</span></p>
           </div>
+          <div class="ua-mail" aria-hidden="true"><small>Reply to Marta</small><p>Hi Marta, Thursday at 10 works for me. See you then!</p><span class="ua-send">Send</span></div>
         </div>
         <div class="use-txt">
-          <h3>Bring any model. GreenCube fits it to your PC.</h3>
-          <ul><li>Gemma, Qwen, Llama, Mistral or any GGUF file</li><li>Tuned to your memory and graphics card</li><li>Nothing to set up, no settings to learn</li></ul>
+          <h3>Hand off the small jobs.</h3>
+          <ul><li>Answer email. You press Send</li><li>Tidy your Downloads. Undo puts it back</li><li>WhatsApp, Spotify and your bookings</li></ul>
+          <a class="use-link" href="/connections">See everything it connects to <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
 
@@ -2191,7 +2193,6 @@
               <span class="ua-fc ua-fc-back"><small>Answer</small><b>It turns food into energy the cell can use.</b><em>Tap to turn back</em></span>
             </span>
           </button>
-          <div class="ua-quiz" aria-hidden="true"><small>Quiz &middot; question 4 of 10</small><b>Which part of the cell holds the DNA?</b><span>Ribosome</span><span class="right">Nucleus <i>&#10003;</i></span><span>Cell wall</span></div>
         </div>
         <div class="use-txt">
           <h3>Turn your notes into flashcards, quizzes and slides.</h3>
@@ -2231,24 +2232,6 @@
         <div class="use-txt">
           <h3>PowerPoints, Word files and tables, made for you.</h3>
           <ul><li>Slides from your notes, in the style you pick</li><li>Save as PowerPoint or Word</li><li>Tables from messy text</li></ul>
-        </div>
-      </div>
-
-      <div class="use-panel" role="tabpanel" id="up-jobs" aria-labelledby="ut-jobs" style="--t:#BFE6DA" hidden>
-        <div class="use-art">
-          <div class="ua-folder" aria-hidden="true">
-            <div class="ua-fh"><b>Downloads</b><small>214 files, tidied</small><span class="ua-undo">Undo</span></div>
-            <p><i style="--c:#F9DD5E"></i>Photos<span>86</span></p>
-            <p><i style="--c:#C3D3F2"></i>Documents<span>41</span></p>
-            <p><i style="--c:#FBC3A6"></i>Installers<span>23</span></p>
-            <p><i style="--c:#C9D8B4"></i>Music<span>12</span></p>
-          </div>
-          <div class="ua-mail" aria-hidden="true"><small>Reply to Marta</small><p>Hi Marta, Thursday at 10 works for me. See you then!</p><span class="ua-send">Send</span></div>
-        </div>
-        <div class="use-txt">
-          <h3>Hand off the small jobs.</h3>
-          <ul><li>Answer email. You press Send</li><li>Tidy your Downloads. Undo puts it back</li><li>WhatsApp, Spotify and your bookings</li></ul>
-          <a class="use-link" href="/connections">See everything it connects to <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
 
