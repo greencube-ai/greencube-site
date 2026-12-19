@@ -54,7 +54,7 @@ From each app's own website, docs or GitHub page, checked on 21 and 23 October 2
 | **Msty** | Windows 10/11, macOS 11+, Linux | Free plan; Aurum $149 a year or $349 once | Knowledge Stacks | No product analytics or telemetry stated ([privacy](https://msty.ai/privacy/)) |
 | **KoboldCpp** | Windows, Linux, Mac (Apple chip) | AGPL-3.0, free; one .exe | Text search; PDFs not stated | Telemetry not mentioned |
 | **Atomic Chat** | Windows, macOS 13.6+, Linux; iPhone and Android | Apache 2.0, free | Files and PDFs | Its policy both denies telemetry and mentions PostHog statistics ([privacy](https://atomic.chat/privacy)) |
-| **[GreenCube](https://greencube.app/)** | Windows | €19.99 once; closed source | PDFs, notes, photos | "We never receive your chats, files, memories or images"; Online search starts off every time ([privacy](https://legal.greencube.app/privacy)) |
+| **[GreenCube](https://greencube.app/)** | Windows | €19.99 once; source-available ([GitHub](https://github.com/greencube-ai/greencube)) | PDFs, notes, photos | "We never receive your chats, files, memories or images"; Online search starts off every time ([privacy](https://legal.greencube.app/privacy)) |
 
 The full comparison, including phone apps and what each one sends online, is in [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot). Leaving LM Studio instead? See [LM Studio alternatives](https://blog.greencube.app/blog/lm-studio-alternatives).
 

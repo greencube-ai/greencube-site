@@ -111,7 +111,7 @@ This is the bigger difference. Ollama gives you the AI. GreenCube gives you the 
 | Your files | Finds files and tidies folders, with Undo | Not in its own app |
 | Reading your PDFs | Yes, and photos | Yes, and photos with models that can see |
 | Building your own apps | Not made for that | Yes: an API, a command line and links to coding tools |
-| Open source | No | Yes, MIT licence |
+| Open source | Source-available ([GitHub](https://github.com/greencube-ai/greencube)) | Yes, MIT licence |
 | Without internet | Yes, once it's set up | Yes, once the model is downloaded |
 | Where your chats go | They stay on your PC | They stay on your PC, unless you choose a cloud model |
 

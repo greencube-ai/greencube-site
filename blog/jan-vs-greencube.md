@@ -32,7 +32,7 @@ Both can run the same AI models on your computer. The difference is what you get
 
 ## What you get with each one
 
-Jan gives you a lot of freedom: you can read its code, swap models, and add a cloud AI when a question needs one. GreenCube gives you fewer choices and more finished work.
+Jan is free under Apache 2.0 and lets you swap models or add cloud AIs. GreenCube's full code is also public on [GitHub](https://github.com/greencube-ai/greencube) (source-available), while the app gives you fewer settings and more finished work.
 
 |  | GreenCube | Jan |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Jan gives you a lot of freedom: you can read its code, swap models, and add a cl
 | Searching the web | Optional online lookup | Yes, built in, with models that can use tools |
 | Cloud AI like ChatGPT | No, the AI runs on your PC | Yes, with your own API key |
 | Building your own apps | Not made for that | Yes: a local API that works like OpenAI's |
-| Open source | No | Yes, Apache 2.0 |
+| Open source | Source-available ([GitHub](https://github.com/greencube-ai/greencube)) | Yes, Apache 2.0 |
 | Without internet | Yes, once it's set up | Yes, once the model is downloaded |
 | Where your chats go | They stay on your PC | They stay on your computer, unless you use a cloud model |
 

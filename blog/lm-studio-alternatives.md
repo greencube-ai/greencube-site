@@ -51,7 +51,7 @@ This is the case [GreenCube](https://greencube.app/) is built for. It reads your
 | KoboldCpp ([GitHub](https://github.com/LostRuins/koboldcpp)) | Windows, Linux, Mac with Apple chip | AGPL-3.0, free; one .exe, chat in your browser | No | Text search; PDFs not stated |
 | PocketPal AI ([GitHub](https://github.com/a-ghorbani/pocketpal-ai)) | iPhone/iPad (iOS 15.1+), Android | MIT, free | No | Not stated |
 | Atomic Chat ([site](https://atomic.chat/offline-ai)) | Windows, macOS 13.6+, Linux; iPhone and Android | Apache 2.0, free | No | Yes: files and PDFs |
-| [GreenCube](https://greencube.app/) ([site](https://greencube.app)) | Windows | €19.99 once; closed source | **Yes**, from your card and RAM | Yes: PDFs, notes, photos |
+| [GreenCube](https://greencube.app/) ([site](https://greencube.app)) | Windows | €19.99 once; source-available ([GitHub](https://github.com/greencube-ai/greencube)) | **Yes**, from your card and RAM | Yes: PDFs, notes, photos |
 
 Eight of the nine are free to try. If you want to know what each one sends online, from their privacy pages, see [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot). If you're leaving a self-hosted chat page rather than a desktop app, [Open WebUI alternatives](https://blog.greencube.app/blog/openwebui-alternatives) is the better list.
 

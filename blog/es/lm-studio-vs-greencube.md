@@ -116,7 +116,7 @@ LM Studio era solo un sitio para chatear con modelos. Con Bionic también hace d
 | Tus archivos | Encuentra archivos y ordena carpetas, y puedes deshacerlo | En Bionic, cambia archivos y ordena carpetas, y puedes volver atrás |
 | Leer tus PDF | Sí, y fotos | Sí, y fotos con los modelos que pueden ver |
 | Crear tus propias apps | No está pensada para eso | Sí: una API, línea de comandos y un agente que programa en Bionic |
-| Código abierto | No | No |
+| Código abierto | Código visible ([GitHub](https://github.com/greencube-ai/greencube)) | No |
 | Sin internet | Sí, una vez instalada | Sí, una vez descargado el modelo |
 | Dónde quedan tus chats | En tu PC | En tu PC, salvo que elijas un modelo en la nube. LM Studio dice que esos no los guarda |
 
@@ -148,7 +148,7 @@ Sí, en casa y en el trabajo, mientras la IA funcione en tu propio ordenador. Su
 
 ### ¿LM Studio y GreenCube son de código abierto?
 
-No, ninguna de las dos. Las dos usan modelos de IA abiertos con llama.cpp, que sí es de código abierto. Si quieres que la propia app sea de código abierto, mira Ollama o Jan.
+LM Studio es de código cerrado. El código completo de GreenCube es público en [GitHub](https://github.com/greencube-ai/greencube) (licencia source-available) para que cualquiera pueda revisarlo, aunque es una app de pago y no MIT ni Apache 2.0. Las dos usan modelos abiertos con llama.cpp. Si quieres una app gratis con licencia MIT o Apache 2.0, mira Ollama o Jan.
 
 ### ¿LM Studio y GreenCube funcionan sin internet?
 

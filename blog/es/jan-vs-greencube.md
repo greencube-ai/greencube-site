@@ -32,7 +32,7 @@ Las dos pueden usar los mismos modelos de IA en tu ordenador. La diferencia es l
 
 ## Qué te da cada una
 
-Jan te da mucha libertad: puedes leer su código, cambiar de modelo y añadir una IA en la nube cuando una pregunta lo necesita. GreenCube te da menos opciones y más trabajo terminado.
+Jan es gratis bajo licencia Apache 2.0 y te deja cambiar de modelo o añadir IA en la nube. El código completo de GreenCube también es público en [GitHub](https://github.com/greencube-ai/greencube) (source-available), y la app te da menos ajustes y más trabajo terminado.
 
 |  | GreenCube | Jan |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Jan te da mucha libertad: puedes leer su código, cambiar de modelo y añadir un
 | Buscar en internet | Búsqueda online opcional | Sí, incluida, con los modelos que pueden usar herramientas |
 | IA en la nube como ChatGPT | No, la IA funciona en tu PC | Sí, con tu propia clave de API |
 | Crear tus propias apps | No está pensada para eso | Sí: una API local que funciona como la de OpenAI |
-| Código abierto | No | Sí, Apache 2.0 |
+| Código abierto | Código visible ([GitHub](https://github.com/greencube-ai/greencube)) | Sí, Apache 2.0 |
 | Sin internet | Sí, una vez instalada | Sí, una vez descargado el modelo |
 | Dónde quedan tus chats | En tu PC | En tu ordenador, salvo que uses un modelo en la nube |
 

@@ -116,7 +116,7 @@ LM Studio used to be only a place to chat with models. With Bionic it also makes
 | Your files | Finds files and tidies folders, with Undo | In Bionic, it edits files and organises folders, and you can roll changes back |
 | Reading your PDFs | Yes, and photos | Yes, and photos with models that can see |
 | Building your own apps | Not made for that | Yes: an API, a command line, and a coding agent in Bionic |
-| Open source | No | No |
+| Open source | Source-available ([GitHub](https://github.com/greencube-ai/greencube)) | No |
 | Without internet | Yes, once it's set up | Yes, once the model is downloaded |
 | Where your chats go | They stay on your PC | They stay on your PC, unless you choose a cloud model. LM Studio says it doesn't keep those |
 
@@ -148,7 +148,7 @@ Yes, at home and at work, as long as the AI runs on your own computer. Its cloud
 
 ### Are LM Studio and GreenCube open source?
 
-No, neither of them. Both run open AI models with llama.cpp, which is open source. If you want the app itself to be open source, look at Ollama or Jan.
+LM Studio is closed source. GreenCube's full source code is public and source-available on [GitHub](https://github.com/greencube-ai/greencube) so anyone can inspect it, though it is a paid app rather than MIT or Apache 2.0 open source. Both run open AI models with llama.cpp. If you want a free MIT or Apache 2.0 app, look at Ollama or Jan.
 
 ### Do LM Studio and GreenCube work offline?
 

@@ -111,7 +111,7 @@ Esta es la diferencia más grande. Ollama te da la IA. GreenCube te da la IA y a
 | Tus archivos | Encuentra archivos y ordena carpetas, y puedes deshacerlo | En su propia app no |
 | Leer tus PDF | Sí, y fotos | Sí, y fotos con los modelos que pueden ver |
 | Crear tus propias apps | No está pensada para eso | Sí: una API, línea de comandos y conexión con herramientas de programación |
-| Código abierto | No | Sí, licencia MIT |
+| Código abierto | Código visible ([GitHub](https://github.com/greencube-ai/greencube)) | Sí, licencia MIT |
 | Sin internet | Sí, una vez instalada | Sí, una vez descargado el modelo |
 | Dónde quedan tus chats | En tu PC | En tu PC, salvo que elijas un modelo en la nube |
 
