@@ -14,7 +14,7 @@ import base64, csv, hashlib, html, io, json, os, re, subprocess, sys, tempfile
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import index_parts as parts
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); SRC = os.path.join(ROOT, 'blog-archive', 'index-home'); OUT = os.path.join(ROOT, 'local-ai-index')
-EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-14', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
+EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-19', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
 EDGE = os.environ.get('EDGE', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
 # The side-by-side of GreenCube and other apps. Off until it is redone with the real app and several runs per job
 APP_TEST = '--with-app-test' in sys.argv

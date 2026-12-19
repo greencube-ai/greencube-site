@@ -1,8 +1,8 @@
 # GreenCube Local AI Index (December 2026 edition)
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. 278 models, 7,803 speed tests.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. 290 models, 7,827 speed tests.
 
-Published by GreenCube. Updated 2026-12-14. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
+Published by GreenCube. Updated 2026-12-19. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
 
 ## Quick answers
 
@@ -160,17 +160,17 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 ## Who ran the speed tests
 
 - oMLX users: 3,375 tests, https://omlx.ai/benchmarks
-- llama.cpp community tests: 1,372 tests, https://github.com/ggml-org/llama.cpp/discussions/15013
+- llama.cpp community tests: 1,373 tests, https://github.com/ggml-org/llama.cpp/discussions/15013
 - Local AI Registry: 616 tests, https://github.com/0xSero/local-ai-registry
-- LocalScore: 511 tests, https://www.localscore.ai
+- LocalScore: 513 tests, https://www.localscore.ai
 - LocalLLMAdvisor: 386 tests, https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks
 - john-rocky: 353 tests, https://github.com/john-rocky/apple-silicon-llm-bench
 - Hardware Corner: 301 tests, https://www.hardware-corner.net/gpu-llm-benchmarks/
 - Nitish Goud: 139 tests, https://huggingface.co/datasets/Nitish-Goud/local-llm-8gb-vram-benchmark
 - Khadim Hussain: 76 tests, https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus
 - GitHub: weklund/mlx-coding-bench: 65 tests, https://github.com/weklund/mlx-coding-bench
+- Hugging Face posts: 58 tests, https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF
 - llm-speed: 54 tests, https://llm-speed.com
-- Reddit posts: 52 tests, https://www.reddit.com/r/LocalLLaMA/comments/1rdx2c7/ran_3_popular_30b_moe_models_on_my_apple_silicon/
 
 ## About GreenCube
 
