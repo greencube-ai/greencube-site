@@ -1,6 +1,6 @@
 # GreenCube Local AI Index (December 2026 edition)
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. 290 models, 7,827 speed tests.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. 290 models, 7,833 speed tests.
 
 Published by GreenCube. Updated 2026-12-19. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
 
@@ -169,7 +169,7 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 - Nitish Goud: 139 tests, https://huggingface.co/datasets/Nitish-Goud/local-llm-8gb-vram-benchmark
 - Khadim Hussain: 76 tests, https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus
 - GitHub: weklund/mlx-coding-bench: 65 tests, https://github.com/weklund/mlx-coding-bench
-- Hugging Face posts: 58 tests, https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF
+- Hugging Face posts: 64 tests, https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF
 - llm-speed: 54 tests, https://llm-speed.com
 
 ## About GreenCube
