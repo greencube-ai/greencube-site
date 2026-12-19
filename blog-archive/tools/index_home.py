@@ -185,6 +185,10 @@ if ONE:
     print('wrote', ONE, os.path.getsize(ONE) // 1024, 'KB')
 else:
     D_ = drawn(); baked = bake(body); pg = page(baked, SCRIPTS); C_, rows = table(); md = markdown(D_)
-    low = (pg + data + md + C_).lower(); bad = [w for w in ('llmcheck', 'siliconscore', 'silicon score', 'llm-bench.io', 'artificialanalysis', 'artificial analysis', '—') if w in low]; assert not bad, bad      # sources we may not republish
+    # A model may carry one quoted outside number with its link (m['ext']: text, url, link text), shown under its note
+    # and never used in the score or the downloads. Only those exact quotes are exempt from the check below.
+    quoted = data
+    for q in (x for m in P['mod'] if m.get('ext') for x in m['ext']): quoted = quoted.replace(json.dumps(q, ensure_ascii=False)[1:-1], '')
+    low = (pg + quoted + md + C_).lower(); bad = [w for w in ('llmcheck', 'siliconscore', 'silicon score', 'llm-bench.io', 'artificialanalysis', 'artificial analysis', '—') if w in low]; assert not bad, bad      # sources we may not republish
     W(pg, OUT, 'index.html'); W(data, OUT, 'index-data.js'); W(app, OUT, 'index-app.js'); W(C_, OUT, 'data', CSV_NAME); W(md, ROOT, 'local-ai-index.md')
     print(f'index.html {len(pg.encode()) // 1024} KB, data {len(data.encode()) // 1024} KB, script {len(app) // 1024} KB, CSV {rows} rows, markdown {len(md) // 1024} KB | {M["solid"]} ranked of {len(P["mod"])} models, {len(P["dev"])} computers | GreenCube side-by-side shown: {APP_TEST}')
