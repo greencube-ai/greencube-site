@@ -86,8 +86,9 @@ def main():
         if lang.startswith('_'):
             continue
         path = os.path.join(ROOT, lang, 'checkout.html')
+        page = build(src, lang, w)   # first: a swap that no longer fits stops here, before the page is emptied
         with open(path, 'w', encoding='utf-8', newline='') as f:
-            f.write(build(src, lang, w))
+            f.write(page)
         print('wrote', os.path.relpath(path, ROOT))
 
 
