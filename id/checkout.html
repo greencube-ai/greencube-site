@@ -7,6 +7,15 @@
 <title>Bayar GreenCube: €19,99, sekali bayar</title>
 <meta name="theme-color" content="#F5F1E8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="https://js.stripe.com/endive/stripe.js" as="script">
+<script>
+  // Ask for the payment session first thing, while the page and Stripe's script still load: the payment options show sooner.
+  window.gcOpen = (() => {
+    const q = new URLSearchParams(location.search), ref = q.get('ref') || q.get('client_reference_id') || '';
+    return fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref, lang: document.documentElement.lang }) })
+      .then((res) => (res.ok ? res.json() : null)).catch(() => null);
+  })();
+</script>
 <style>
 @font-face { font-family: 'Geist'; font-weight: 300 700; font-display: swap; src: url('/fonts/geist-normal-latin.woff2') format('woff2'); }
 @font-face { font-family: 'General Sans'; font-weight: 500; font-display: swap; src: url('/fonts/general-sans-500.woff2') format('woff2'); }
@@ -66,7 +75,17 @@ input { width: 100%; height: 56px; padding: 0 17px; border: 1px solid #CFC9BC; b
 input::placeholder { color: #8A8577; }
 input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(142, 166, 116, .35); }
 .hint { margin-top: 10px; font-size: 14.5px; line-height: 1.45; color: var(--soft); }
-#pay-el { min-height: 240px; }
+/* the payment options' outline, shown until Stripe's own box is ready */
+.pay-wait { border: 1px solid #DDD8CE; border-radius: 12px; overflow: hidden; }
+.pay-ready .pay-wait { display: none; }
+.pay-wait i { display: block; border-radius: 6px; background: linear-gradient(90deg, #EFEBE3 30%, #F8F5EF 50%, #EFEBE3 70%) 0 0 / 300% 100%; animation: pw 1.4s linear infinite; }
+.pw-open { display: grid; gap: 10px; padding: 18px 18px 20px; border-bottom: 1px solid #DDD8CE; }
+.pw-head, .pw-row { display: flex; align-items: center; gap: 16px; } .pw-row { height: 58px; padding: 0 18px; } .pw-row + .pw-row { border-top: 1px solid #DDD8CE; }
+.pay-wait .r { flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; } .pay-wait .t { width: 90px; height: 14px; } .pay-wait .lb { width: 110px; height: 12px; margin-top: 6px; }
+.pay-wait .in { height: 48px; border-radius: 12px; } .pw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pw-head { margin-bottom: 4px; }
+@keyframes pw { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .pay-wait i { animation: none; } }
 #cur:not(:empty) { margin-bottom: 14px; }
 .code { margin: -10px 0 24px; font-size: 15px; color: var(--soft); }
 .code summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
@@ -147,6 +166,11 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
       <div class="block">
         <h2>Cara kamu ingin membayar</h2>
         <div id="cur"></div>
+        <div class="pay-wait" aria-hidden="true">
+          <div class="pw-open"><div class="pw-head"><i class="r"></i><i class="t"></i></div><i class="lb"></i><i class="in"></i>
+            <div class="pw-two"><i class="lb"></i><i class="lb"></i><i class="in"></i><i class="in"></i></div><i class="lb"></i><i class="in"></i></div>
+          <div class="pw-row"><i class="r"></i><i class="t"></i></div><div class="pw-row"><i class="r"></i><i class="t"></i></div><div class="pw-row"><i class="r"></i><i class="t"></i></div>
+        </div>
         <div id="pay-el"></div>
       </div>
       <details class="code"><summary>Aku punya kode</summary><div><input id="code" type="text" autocomplete="off" aria-label="Kode"><button type="button" id="use">Pakai</button></div><p class="hint" id="code-msg" role="status"></p></details>
@@ -163,6 +187,7 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
 (async () => {
   const $ = (id) => document.getElementById(id), msg = (t) => { $('msg').textContent = t; };
   const sums = (t) => document.querySelectorAll('.sum').forEach((e) => { e.textContent = t; });
+  $('form').addEventListener('submit', (e) => e.preventDefault());   // Pay never reloads the page, even before Stripe is ready
 
   // Stars: only ratings testers really gave. RATING = the testers' average (Hector, 15 Dec 2026: 4.7).
   const RATING = 4.7;
@@ -188,15 +213,15 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
 
   // Where the buyer came from, in the same form /buy sends it, so sales stay traceable.
   const q = new URLSearchParams(location.search), ref = q.get('ref') || q.get('client_reference_id') || '';   // the Buy buttons send client_reference_id
-  let open = null;
-  try { const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref, lang: document.documentElement.lang }) }); if (res.ok) open = await res.json(); } catch (e) { /* handled below */ }
+  const open = await window.gcOpen;   // asked for in <head>
 
-  if (!open && !local) {   // our page must never stop a sale: use Stripe's own page
-    location.replace(STRIPE_PAGE + (ref ? (STRIPE_PAGE.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(ref) : '')); return;
-  }
+  // Our page must never stop a sale: when it cannot work, use Stripe's own page.
+  const toStripe = () => location.replace(STRIPE_PAGE + (ref ? (STRIPE_PAGE.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(ref) : ''));
+  if (!open && !local) { toStripe(); return; }
+  const ready = () => $('pay-el').parentElement.classList.add('pay-ready');
   if (!open) {             // design preview on this laptop, with Stripe's public sample key: nothing can be paid
     const el = Stripe('pk_test_TYooMQauvdEDq54NiTphI7jx', { developerTools: { assistant: { enabled: false } } }).elements({ mode: 'payment', amount: 1999, currency: 'eur', locale: 'id', ...look });
-    el.create('payment', { ...list, wallets: { link: 'never', applePay: 'never', googlePay: 'never' }, fields: { billingDetails: { email: 'never' } } }).mount('#pay-el');
+    const pe = el.create('payment', { ...list, wallets: { link: 'never', applePay: 'never', googlePay: 'never' }, fields: { billingDetails: { email: 'never' } } }); pe.on('ready', ready); pe.mount('#pay-el');
     $('form').addEventListener('submit', (e) => { e.preventDefault(); msg("Ini pratinjau. Tidak ada yang ditagih."); });
     return;
   }
@@ -204,13 +229,15 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   const checkout = Stripe(open.key, { locale: 'id' }).initCheckoutElementsSdk({ clientSecret: open.clientSecret, elementsOptions: look, adaptivePricing: { allowed: true } });
   const show = (session) => sums(session.total.total.amount);
   checkout.on('change', show);
-  const loaded = await checkout.loadActions();
-  if (loaded.type === 'error') { msg(loaded.error.message); return; }
-  const actions = loaded.actions; show(actions.getSession());
+  // The boxes go in right away: Stripe fills them once the session is confirmed, while the rest of the page carries on.
   checkout.createCurrencySelectorElement().mount('#cur');
-  checkout.createPaymentElement(list).mount('#pay-el');
+  const box = checkout.createPaymentElement(list), shown = new Promise((r) => box.on('ready', () => { ready(); r(); }));
+  box.on('loaderror', toStripe); box.mount('#pay-el');
+  // The buttons work from the first moment: pressed before Stripe is ready, they wait for it (Pay also for the payment box).
+  const loading = checkout.loadActions();
 
   $('use').addEventListener('click', async () => {
+    const { actions } = await loading; if (!actions) return;
     const out = await actions.applyPromotionCode($('code').value.trim());
     $('code-msg').textContent = out.type === 'error' ? "Kode itu tidak berlaku." : "Selesai, harga barunya ada di atas.";
   });
@@ -219,10 +246,14 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
     const email = $('email').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg("Periksa email-mu."); $('email').focus(); return; }
     $('go').disabled = true;
+    const [{ actions }] = await Promise.all([loading, shown]); if (!actions) { $('go').disabled = false; return; }
     const set = await actions.updateEmail(email);
     const out = set.type === 'error' ? set : await actions.confirm();
     if (out.type === 'error') { msg(out.error.message); $('go').disabled = false; }
   });
+  const loaded = await loading;
+  if (loaded.type === 'error') { ready(); msg(loaded.error.message); return; }
+  show(loaded.actions.getSession());
 })();
 </script>
 </body>
