@@ -218,6 +218,7 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   // Our page must never stop a sale: when it cannot work, use Stripe's own page.
   const toStripe = () => location.replace(STRIPE_PAGE + (ref ? (STRIPE_PAGE.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(ref) : ''));
   if (!open && !local) { toStripe(); return; }
+  if (typeof Stripe !== 'function') { toStripe(); return; }   // Stripe's script did not load (network, a blocker)
   const ready = () => $('pay-el').parentElement.classList.add('pay-ready');
   if (!open) {             // design preview on this laptop, with Stripe's public sample key: nothing can be paid
     const el = Stripe('pk_test_TYooMQauvdEDq54NiTphI7jx', { developerTools: { assistant: { enabled: false } } }).elements({ mode: 'payment', amount: 1999, currency: 'eur', locale: 'ar', ...look });
@@ -237,7 +238,7 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   const loading = checkout.loadActions();
 
   $('use').addEventListener('click', async () => {
-    const { actions } = await loading; if (!actions) return;
+    const { actions } = await loading; if (!actions) { toStripe(); return; }
     const out = await actions.applyPromotionCode($('code').value.trim());
     $('code-msg').textContent = out.type === 'error' ? "هذا الرمز لا يعمل." : "تم، السعر الجديد في الأعلى.";
   });
@@ -246,13 +247,13 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
     const email = $('email').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg("تحقّق من بريدك الإلكتروني."); $('email').focus(); return; }
     $('go').disabled = true;
-    const [{ actions }] = await Promise.all([loading, shown]); if (!actions) { $('go').disabled = false; return; }
+    const [{ actions }] = await Promise.all([loading, shown]); if (!actions) { toStripe(); return; }
     const set = await actions.updateEmail(email);
     const out = set.type === 'error' ? set : await actions.confirm();
     if (out.type === 'error') { msg(out.error.message); $('go').disabled = false; }
   });
   const loaded = await loading;
-  if (loaded.type === 'error') { ready(); msg(loaded.error.message); return; }
+  if (loaded.type === 'error') { toStripe(); return; }
   show(loaded.actions.getSession());
 })();
 </script>
