@@ -150,24 +150,17 @@ BRIDGE_OF = {  # English slug -> group; anything not listed falls to BRIDGE_RULE
 BRIDGE_OF = {s: g for g, slugs in BRIDGE_OF.items() for s in slugs}
 BRIDGE_RULES = [('pc', r'^ai-on-'), ('compare', r'alternatives|-vs-|^best-|^ollama|^gemini|^rag-')]
 # What it makes, readable in a blink (Hector, 10 Nov: "understand it in .1 seconds", mock-ups, not a real screenshot):
-# four of the home page's own drawn tiles, taken from each language's home page so drawing, colour and translated
-# label always match the site. Tiles are matched by their drawing (each language orders them differently).
-# Will-it-run readers get the four PC levels instead.
+# four of the drawn tiles the home pages had until 17 Dec 2026, with their colour and translated label. They live in
+# blog-archive/data/home-tiles.json ({lang: {English kind: [tint class, drawing, label]}}), saved from the home pages
+# of 77b1ed4e, so a home page redesign can no longer empty them. Will-it-run readers get the four PC levels instead.
 BRIDGE_TILES = {'limits': ('Chat', 'Images', 'Slides', 'Code'), 'compare': ('Slides', 'Images', 'Diagrams', 'Web pages'),
                 'jobs': ('Slides', 'Diagrams', 'Study', 'Documents'), 'private': ('Chat', 'Files', 'Documents', 'Slides'),
                 'offline': ('Chat', 'Slides', 'Images', 'Files')}
-def _home_tiles(path):
-    s = open(path, encoding='utf-8').read(); i = s.find('id="what"'); j = s.find('</section>', i)
-    out = {}
-    for m in re.finditer(r'<article class="make (t-\w+)">(.*?)</article>', s[i:j], re.S):
-        svg = re.search(r'<svg.*?</svg>', m.group(2), re.S).group(0)
-        out[re.sub(r'\s+', ' ', svg)] = (m.group(1), re.search(r'make-kind">([^<]+)', m.group(2)).group(1).strip())
-    return out
-_EN_TILES = _home_tiles('index.html')
+_TILES = json.load(open('blog-archive/data/home-tiles.json', encoding='utf-8'))
+assert all(len(t) == 13 for t in _TILES.values()), 'every language keeps all 13 drawn tiles'
 def tiles_for(lang):
     """English kind -> (tint class, drawing, label in this language)"""
-    t = _EN_TILES if lang == 'en' else _home_tiles(f'{lang}/index.html')
-    return {kind: (tint, svg, t[svg][1]) for svg, (tint, kind) in _EN_TILES.items() if svg in t}
+    return {kind: tuple(v) for kind, v in _TILES[lang].items()}
 TILES = {}
 # where each group's main button goes (the second button goes to the other page)
 BRIDGE_URL = {'pc': ('what-you-get', 'buy'), 'limits': ('buy', 'what-you-get'), 'private': ('buy', 'your-data'),
