@@ -31,7 +31,7 @@ a { color: inherit; }
 
 /* left: what you are buying, on our graph paper */
 .what { padding: clamp(20px, 4vh, 40px) clamp(32px, 5.5vw, 96px) 40px; border-inline-end: 1.5px solid var(--ink); }
-.faces, .stars, .sum { direction: ltr; } .sum { unicode-bidi: isolate; } [dir="rtl"] .back svg { transform: scaleX(-1); }
+.stars, .sum { direction: ltr; } .sum { unicode-bidi: isolate; } [dir="rtl"] .back svg { transform: scaleX(-1); }
 .what-in { max-width: 640px; }
 .top { display: flex; align-items: center; gap: 12px; }
 .back { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; text-decoration: none; }
@@ -52,10 +52,6 @@ h1 { margin-top: clamp(22px, 6vh, 64px); font: 500 18px/1.4 var(--sans); color: 
 .proof { position: relative; display: grid; gap: 14px; margin-top: clamp(22px, 4vh, 44px); padding: 18px 24px 20px; max-width: 560px;
   background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
 .tt { position: absolute; bottom: 100%; inset-inline-end: 28px; width: 54px; height: auto; pointer-events: none; }  /* our turtle, sitting on the card */
-.faces { display: flex; }
-.faces > * { flex: 0 0 auto; width: 34px; height: 34px; margin-left: -12px; border-radius: 50%; border: 2px solid var(--card); display: grid; place-items: center; font: 600 12px/1 var(--display); letter-spacing: -.02em; background: var(--f); }
-.faces > *:first-child { margin-left: 0; }
-.faces > span { place-items: center start; padding-left: 5px; } .faces > .more { place-items: center; padding-left: 0; font-size: 16px; }  /* the next face covers the right side, so the letters sit left */
 .by { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .rate { display: inline-flex; align-items: center; gap: 8px; font: 600 18px/1 var(--display); }
 .proof blockquote { font-size: 16.5px; line-height: 1.55; }
@@ -109,7 +105,7 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   .price .sum { font-size: 72px; } .price small { font-size: 28px; } .price small::after { bottom: -11px; height: 11px; }
   .never { margin-top: 12px; font-size: 15.5px; }
   .gets { margin-top: 16px; gap: 8px; } .ico { flex-basis: 42px; width: 42px; height: 42px; border-radius: 12px; box-shadow: 2.5px 2.5px 0 var(--ink); } .ico svg { width: 20px; height: 20px; } .gets b { font-size: 17px; }
-  .proof { margin-top: 18px; padding: 14px 20px 16px; gap: 10px; } .proof blockquote { font-size: 15.5px; } .faces > * { width: 30px; height: 30px; margin-left: -10px; font-size: 10px; } .av { flex-basis: 30px; width: 30px; height: 30px; }
+  .proof { margin-top: 18px; padding: 14px 20px 16px; gap: 10px; } .proof blockquote { font-size: 15.5px; } .av { flex-basis: 30px; width: 30px; height: 30px; }
   .pay { padding-top: 18px; } .pay form { margin-top: 16px; }
 }
 
@@ -121,7 +117,7 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
   .never { margin-top: 20px; font-size: 16px; }
   .gets { gap: 14px; margin-top: 28px; } .ico { flex-basis: 48px; width: 48px; height: 48px; border-radius: 13px; } .ico svg { width: 22px; height: 22px; }
   .gets b { font-size: 17.5px; } .gets span.on-phone { display: block; font-size: 15px; }
-  .proof { margin-top: 48px; padding: 14px 16px 16px; gap: 12px; } .tt { width: 46px; inset-inline-end: 20px; } .rate { font-size: 16px; } .stars svg { width: 17px; height: 17px; } .faces > * { width: 30px; height: 30px; margin-left: -10px; font-size: 10px; }
+  .proof { margin-top: 48px; padding: 14px 16px 16px; gap: 12px; } .tt { width: 46px; inset-inline-end: 20px; } .rate { font-size: 16px; } .stars svg { width: 17px; height: 17px; }
   .pay { padding: 26px 22px 48px; } .pay-top { justify-content: center; } .pay form { margin: 18px auto 0; max-width: 560px; }
 }
 </style>
@@ -146,7 +142,6 @@ input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(1
       <figure class="proof">
         <img class="tt" src="/img/turtle.svg" alt="" width="54" height="47" aria-hidden="true">
         <div class="by">
-          <span class="faces" aria-hidden="true"><img src="/img/jack-price.webp" alt="" width="34" height="34"><span style="--f:#FBC3A6">AA</span><span style="--f:#C3D3F2">IS</span><span style="--f:#F9DD5E">MM</span><span style="--f:#C9D8B4">JF</span><span style="--f:#FBC3A6">MV</span><span class="more" style="--f:#C9D8B4">+</span></span>
           <span class="rate" id="rate"></span>
         </div>
         <blockquote>「ローカルモデル用にOllamaやLM Studioを試しましたが、コンテキストウィンドウも速度も自分のパソコンに合いませんでした。GreenCubeは明らかに速く、自分のPCに合わせて自動で調整してくれます。一度きりの小さな支払いの価値は十分あります。」</blockquote>
