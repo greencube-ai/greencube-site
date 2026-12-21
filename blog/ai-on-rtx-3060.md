@@ -3,7 +3,7 @@
 > Real test: Cube 4B (Gemma 4 E4B) wrote 53–55 tokens a second on a desktop with an NVIDIA RTX 3060 (12 GB) and 32 GB of RAM. What it means for chat, study and pictures.
 
 Canonical: https://blog.greencube.app/blog/ai-on-rtx-3060  
-Published: 2026-10-06 · Updated: 2026-12-16  
+Published: 2026-10-06 · Updated: 2026-12-17  
 Author: Hector Gras
 
 - **Yes.** On a desktop with an NVIDIA RTX 3060 (12 GB) and 32 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 53–55 tokens a second. You read about 5, so answers come out faster than you can read them.

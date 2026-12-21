@@ -605,7 +605,7 @@ for p in idx:
     modified = max(TODAY, published) if changed else (p['date_modified'] or p['sitemap_lastmod'] or published)[:10]
     url = f'{HOST}/blog/{slug}'
     cover = image(p['cover_image']) if p['cover_image'] else None
-    og = cover_of('en', slug)[1] if cover_of('en', slug) else (HOST + cover[0] if cover else 'https://greencube.app/og.jpg?v=2')
+    og = cover_of('en', slug)[1] if cover_of('en', slug) else (HOST + cover[0] if cover else 'https://greencube.app/og.jpg?v=3')
     ld = [{
         '@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title, 'description': desc,
         'image': og, 'datePublished': published, 'dateModified': modified, 'inLanguage': 'en',
@@ -696,7 +696,7 @@ for lang, slug, meta, body in own:
     faq = [(f['q'], f['a']) for f in meta.get('faq', [])]
     ld = [{
         '@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title, 'description': desc,
-        'image': (cover_of(lang, group_key(lang, slug, meta)) or (0, 'https://greencube.app/og.jpg?v=2'))[1], 'datePublished': published, 'dateModified': meta.get('modified', published),
+        'image': (cover_of(lang, group_key(lang, slug, meta)) or (0, 'https://greencube.app/og.jpg?v=3'))[1], 'datePublished': published, 'dateModified': meta.get('modified', published),
         'inLanguage': html_lang(lang), 'mainEntityOfPage': url,
         'author': {'@type': 'Person', 'name': AUTHOR, 'url': author_url(lang)},
         'publisher': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app',
@@ -735,7 +735,7 @@ for lang, slug, meta, body in own:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     framed.append((path, lang, slug))
     md = lang in MD_LANGS
-    open(path, 'w', encoding='utf-8').write(page(f'{title} | {W["kicker"]}', desc, url, (cover_of(lang, group_key(lang, slug, meta)) or (0, 'https://greencube.app/og.jpg?v=2'))[1], ld, content, lang=lang, alts=alts, md=md, vs=vs, menu=menu, google_noindex=hide))
+    open(path, 'w', encoding='utf-8').write(page(f'{title} | {W["kicker"]}', desc, url, (cover_of(lang, group_key(lang, slug, meta)) or (0, 'https://greencube.app/og.jpg?v=3'))[1], ld, content, lang=lang, alts=alts, md=md, vs=vs, menu=menu, google_noindex=hide))
     if md:  # a plain markdown copy at <address>.md (noindex via vercel.json, never in the sitemap)
         open(path[:-5] + '.md', 'w', encoding='utf-8', newline='\n').write(
             to_md.page(title, desc, url, body, published, meta.get('modified'), AUTHOR, faq))
@@ -866,7 +866,7 @@ def list_page(lang, entries, url, path):
            f'<div class="hub-topics">{"".join(topics)}</div></section>\n' if topics else '')
         + guides
         + '</article>\n')
-    open(path, 'w', encoding='utf-8').write(page(L['title'], L['desc'], url, 'https://greencube.app/og.jpg?v=2',
+    open(path, 'w', encoding='utf-8').write(page(L['title'], L['desc'], url, 'https://greencube.app/og.jpg?v=3',
         [{'@context': 'https://schema.org', '@type': 'Blog', 'name': L['kicker'], 'url': url, 'inLanguage': html_lang(lang)}],
         content, og_type='website', lang=lang, alts=all_langs(home_url, [l for l in BLOG_LANGS if listings[l]])))
 
@@ -896,7 +896,7 @@ for lang in authors:
            'mainEntity': {'@type': 'Person', 'name': AUTHOR, 'url': url, 'jobTitle': A['role'], **({'image': 'https://blog.greencube.app/blog/author/hector-256.webp?v=2'} if AVATAR else {}),
                           'worksFor': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'}}}]
     path = f'{OUT}/hector-gras.html' if lang == 'en' else f'{OUT}/{lang}/hector-gras.html'
-    open(path, 'w', encoding='utf-8').write(page(A['title'], A['desc'], url, 'https://greencube.app/og.jpg?v=2', ld, content,
+    open(path, 'w', encoding='utf-8').write(page(A['title'], A['desc'], url, 'https://greencube.app/og.jpg?v=3', ld, content,
         og_type='profile', lang=lang, alts=all_langs(author_url, authors)))
 
 for lang in BLOG_LANGS[1:]:
@@ -941,7 +941,7 @@ for i, (meta, body) in enumerate(cl):
            + (f'<a href="{cl_path(newer["version"])}">{esc(newer["version"])} &rarr;</a>' if newer else '<span></span>') + '</nav>\n')
     title = f'GreenCube {v}: {meta["title"]}'
     ld = [{'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title, 'description': meta['summary'],
-           'image': 'https://greencube.app/og.jpg?v=2', 'datePublished': meta['date'], 'dateModified': meta.get('modified', meta['date']),
+           'image': 'https://greencube.app/og.jpg?v=3', 'datePublished': meta['date'], 'dateModified': meta.get('modified', meta['date']),
            'inLanguage': 'en', 'mainEntityOfPage': url,
            'author': {'@type': 'Person', 'name': AUTHOR, 'url': author_url('en')},
            'publisher': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app',
@@ -951,7 +951,7 @@ for i, (meta, body) in enumerate(cl):
                f'<p class="byline">{nice_date(meta["date"])}' + (f' &middot; {esc(meta["size"])}' if meta.get('size') else '')
                + f'</p>\n{cl_body(body)}\n{nav}{CL_CTA}</article>\n{CL_VIEW}')
     os.makedirs(f'{OUT}/changelog', exist_ok=True)
-    html_out = page(f'{title} | GreenCube changelog', meta['summary'], url, 'https://greencube.app/og.jpg?v=2', ld, content)
+    html_out = page(f'{title} | GreenCube changelog', meta['summary'], url, 'https://greencube.app/og.jpg?v=3', ld, content)
     if i > 0:  # only the newest update page is for search; older ones stay online for readers (noindex, out of the sitemap). Hector, 10 Dec 2026
         html_out = html_out.replace('<link rel="canonical"', '<meta name="robots" content="noindex, follow" />\n  <link rel="canonical"', 1)
     open(f'{OUT}{cl_path(v)[5:]}.html', 'w', encoding='utf-8').write(html_out)
@@ -972,7 +972,7 @@ if cl:
                f'and what we measured before and after. {len(cl)} updates since {nice_date(cl[-1][0]["date"])}.</p>\n'
                f'<ol class="cl-rows">\n{rows}</ol>\n{start}{CL_CTA}</article>\n')
     ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'GreenCube changelog', 'description': desc, 'url': url, 'inLanguage': 'en'}]
-    open(f'{OUT}/changelog/index.html', 'w', encoding='utf-8').write(page('GreenCube changelog: every update | GreenCube blog', desc, url, 'https://greencube.app/og.jpg?v=2', ld, content, og_type='website'))
+    open(f'{OUT}/changelog/index.html', 'w', encoding='utf-8').write(page('GreenCube changelog: every update | GreenCube blog', desc, url, 'https://greencube.app/og.jpg?v=3', ld, content, og_type='website'))
     cl_urls.insert(0, f'  <url><loc>{url}</loc><lastmod>{max(m.get("modified", m["date"]) for m, _ in cl)}</lastmod></url>')
 
 # ---------- sitemap ----------

@@ -3,7 +3,7 @@
 > Real test: Cube 2B (Gemma 4 E2B) wrote 14–18 tokens a second on a laptop with no graphics card (Intel Core Ultra 5 125U) and 16 GB of RAM. What it means for chat, study and pictures.
 
 Canonical: https://blog.greencube.app/blog/ai-on-intel-core-ultra-5-laptop  
-Published: 2026-10-14 · Updated: 2026-12-16  
+Published: 2026-10-14 · Updated: 2026-12-17  
 Author: Hector Gras
 
 - **Yes.** On a laptop with no graphics card (Intel Core Ultra 5 125U) and 16 GB of RAM, Cube 2B (Gemma 4 E2B) wrote 14–18 tokens a second. You read about 5, so answers come out faster than you can read them.

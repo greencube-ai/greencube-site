@@ -3,7 +3,7 @@
 > Prueba real: Cube 4B (Gemma 4 E4B) escribía 56 tokens por segundo en un sobremesa con una NVIDIA RTX 5060 (8 GB) y 32 GB de RAM. Qué significa para chatear, estudiar e imágenes.
 
 Canonical: https://blog.greencube.app/blog/es/ia-en-rtx-5060  
-Published: 2026-10-01 · Updated: 2026-12-16  
+Published: 2026-10-01 · Updated: 2026-12-17  
 Author: Hector Gras
 
 - **Sí.** En un sobremesa con una NVIDIA RTX 5060 (8 GB) y 32 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 56 tokens por segundo. Más rápido de lo que lees.

@@ -3,7 +3,7 @@
 > Prueba real: Cube 4B (Gemma 4 E4B) escribía 37–38 tokens por segundo en un sobremesa con una NVIDIA GTX 1660 Super (6 GB) y 16 GB de RAM. Qué significa para chatear, estudiar e imágenes.
 
 Canonical: https://blog.greencube.app/blog/es/ia-en-gtx-1660-super  
-Published: 2026-10-14 · Updated: 2026-12-16  
+Published: 2026-10-14 · Updated: 2026-12-17  
 Author: Hector Gras
 
 - **Sí.** En un sobremesa con una NVIDIA GTX 1660 Super (6 GB) y 16 GB de RAM, Cube 4B (Gemma 4 E4B) escribía 37–38 tokens por segundo. Más rápido de lo que lees.

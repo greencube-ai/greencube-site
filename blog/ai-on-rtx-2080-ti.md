@@ -3,7 +3,7 @@
 > Real test: Cube 4B (Gemma 4 E4B) wrote 65–71 tokens a second on a desktop with an NVIDIA RTX 2080 Ti (11 GB) and 128 GB of RAM. What it means for chat, study and pictures.
 
 Canonical: https://blog.greencube.app/blog/ai-on-rtx-2080-ti  
-Published: 2026-10-14 · Updated: 2026-12-16  
+Published: 2026-10-14 · Updated: 2026-12-17  
 Author: Hector Gras
 
 - **Yes.** On a desktop with an NVIDIA RTX 2080 Ti (11 GB) and 128 GB of RAM, Cube 4B (Gemma 4 E4B) wrote 65–71 tokens a second. You read about 5, so answers come out faster than you can read them.
