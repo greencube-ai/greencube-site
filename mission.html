@@ -638,7 +638,17 @@
 
     .m-say { font: 600 clamp(22px, 2.6vw, 32px)/1.22 var(--display); letter-spacing: -.022em; color: var(--ink); margin-top: 22px; max-width: 30ch; }
     #started .m-say { margin-top: 34px; }
-    #started .w-walls { margin-top: 36px; }
+    .m-walls { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; }
+    .m-walls div { border-radius: 24px; padding: 26px 26px 28px; background: color-mix(in srgb, #FA9F75 20%, #fff); }
+    .m-walls h3 { font: 600 clamp(21px, 2vw, 25px)/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); }
+    .m-walls p { font-size: 16px; line-height: 1.55; color: var(--ink-soft); margin-top: 8px; }
+    #started .m-say + .m-walls + .m-say { margin-top: 38px; }
+    .m-open { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .m-open li { border-radius: 24px; padding: 26px 24px 28px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); border-top: 8px solid var(--c); }
+    .m-open small { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--olive-deep); }
+    .m-open h3 { font: 600 22px/1.2 var(--display); letter-spacing: -.018em; color: var(--ink); margin-top: 10px; }
+    .m-open p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); margin-top: 8px; }
+    .m-open a { display: inline-block; margin-top: 6px; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .m-pcs { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .m-pcs li { border-radius: 22px; padding: 24px 22px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
     .m-pcs small { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--olive-deep); }
@@ -652,7 +662,7 @@
     @media (max-width: 980px) { .m-free { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 760px) {
       .m-hero { min-height: auto; padding: 128px 0 96px; }
-      .m-beliefs, .m-pcs, .m-free { grid-template-columns: 1fr; }
+      .m-beliefs, .m-pcs, .m-free, .m-walls, .m-open { grid-template-columns: 1fr; }
       .m-band { padding: 70px 0; }
     }
   </style>
@@ -827,9 +837,24 @@
     <h2 class="w-h2">Three things <em>we won&rsquo;t change.</em></h2>
     <ol class="m-beliefs">
       <li class="rv"><b>1</b><h3>AI should make you more.</h3><p>It helps you learn faster, build more and think bigger. You stay in charge. It&rsquo;s a tool for you, not a replacement for you.</p></li>
-      <li class="rv"><b>2</b><h3>It should be for everyone.</h3><p>Not only for people who can pay &euro;20 every month, or who own a &euro;3,000 computer. A student&rsquo;s laptop counts as much as a gaming PC.</p></li>
+      <li class="rv"><b>2</b><h3>It should be for everyone.</h3><p>Not only for people who can pay &euro;20 every month, or who own a &euro;3,000 computer. A student&rsquo;s old laptop counts as much as a gaming PC.</p></li>
       <li class="rv"><b>3</b><h3>It should have no limits.</h3><p>No message caps. No &ldquo;come back in 5 hours&rdquo;. No credits. Use it as much as you want, for as long as you want.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="w-sec" id="started">
+  <div class="w">
+    <span class="w-eyebrow">Why we started</span>
+    <h2 class="w-h2">We just wanted AI <em>that was ours.</em></h2>
+    <p class="m-say">We used AI for everything: studying, writing, building things. And every time, the same four things got in the way.</p>
+    <div class="m-walls">
+      <div class="rv"><h3>It got expensive.</h3><p>&euro;20 a month for one, &euro;20 for another. It adds up fast, and it never ends.</p></div>
+      <div class="rv"><h3>It kept cutting us off.</h3><p>&ldquo;You&rsquo;ve reached your limit&rdquo;, right in the middle of the work. Come back in five hours.</p></div>
+      <div class="rv"><h3>We didn&rsquo;t know where our data went.</h3><p>Notes, ideas, private questions, all sent to someone else&rsquo;s computer. Kept for who knows how long, read by who knows who.</p></div>
+      <div class="rv"><h3>It stopped when they did.</h3><p>When their servers went down, so did our day.</p></div>
+    </div>
+    <p class="m-say">So we built the opposite. AI that runs on your own PC. You pay once, use it as much as you want, and your chats stay with you.</p>
   </div>
 </section>
 
@@ -847,11 +872,25 @@
   </div>
 </section>
 
+<section class="w-sec" id="open">
+  <div class="w">
+    <span class="w-eyebrow">Open</span>
+    <h2 class="w-h2">Built in the open, <em>for everyone.</em></h2>
+    <p class="w-sub">AI this important shouldn&rsquo;t be locked inside a few companies. GreenCube runs on open-source models and an open-source engine, and our own code is public too.</p>
+    <ul class="m-open">
+      <li class="rv" style="--c:#FAE289"><small>The models</small><h3>Open-source AI models</h3><p>GreenCube runs open-source models like Gemma, Qwen and Llama, that anyone can download. Or bring any model you like.</p></li>
+      <li class="rv" style="--c:#8EABE1"><small>The engine</small><h3>An open-source engine</h3><p>Under the hood is llama.cpp, the free, open-source engine much of local AI runs on. We tune it for your PC.</p></li>
+      <li class="rv" style="--c:#8EA674"><small>Our code</small><h3>Public on GitHub</h3><p>Anyone can read GreenCube&rsquo;s code, check that it really runs on your PC, and build it for their own use. <a href="https://github.com/greencube-ai/greencube" target="_blank" rel="noopener">See the code</a></p></li>
+    </ul>
+    <p class="w-fine m-fine">GreenCube&rsquo;s own code is source-available: free to read, check and build for yourself, not to resell.</p>
+  </div>
+</section>
+
 <section class="w-sec" id="every-pc">
   <div class="w">
     <span class="w-eyebrow">Where we&rsquo;re going</span>
-    <h2 class="w-h2">The best way to run AI, <em>on every computer.</em></h2>
-    <p class="m-say">That&rsquo;s our goal. GreenCube reads your PC and adapts each AI model to it, so it runs the best way it can. Use the models it picks, or bring any model you like.</p>
+    <h2 class="w-h2">For everyone, <em>on every computer.</em></h2>
+    <p class="m-say">Our goal: the best way to run AI, on whatever PC you have. GreenCube reads your PC and adapts each AI model to it. Use the models it picks, or bring any model you like.</p>
     <ul class="m-pcs">
       <li class="rv"><small>8 GB laptop</small><h3>No graphics card needed</h3><p>Small models that write about as fast as you read.</p></li>
       <li class="rv"><small>16 GB laptop or PC</small><h3>Room to grow</h3><p>Bigger models for writing, studying and code.</p></li>
@@ -861,20 +900,11 @@
   </div>
 </section>
 
-<section class="w-sec" id="started">
-  <div class="w">
-    <span class="w-eyebrow">Why we started</span>
-    <h2 class="w-h2">Every AI tool <em>hit the same three walls.</em></h2>
-    <div class="w-walls"><div class="rv"><h4>Usage limits</h4><p>Cut off in the middle of the work.</p></div><div class="rv"><h4>Servers going down</h4><p>Their computer breaks, your day stops.</p></div><div class="rv"><h4>Your ideas, on their servers</h4><p>Everything you type goes into a box a company keeps.</p></div></div>
-    <p class="m-say">So we built the opposite: AI that runs on your own PC, with no meter and nobody watching.</p>
-  </div>
-</section>
-
 <section class="w-sec" id="glance">
   <div class="w">
     <span class="w-eyebrow">Who we are</span>
     <h2 class="w-h2">GreenCube <em>at a glance.</em></h2>
-    <ul class="w-rows"><li><h3>What it is</h3><p>An app that runs AI models on your Windows PC. It adapts every model to your PC and runs it the best way it can. It chats, writes, reads your files and makes slides, images, diagrams and websites.</p></li><li><h3>Who makes it</h3><p>Hector Gras, the founder, with Edunexis SL, a company in Spain.</p></li><li><h3>How it works</h3><p>It runs on your own PC and works fully offline once installed. Your chats stay on your computer.</p></li><li><h3>What it costs</h3><p>&euro;19.99 once. No subscription, no credits. 15-day refund.</p></li><li><h3>Contact</h3><p><a href="mailto:support@greencube.app">support@greencube.app</a></p></li></ul>
+    <ul class="w-rows"><li><h3>What it is</h3><p>An app that runs AI models on your Windows PC. It adapts every model to your PC and runs it the best way it can. It chats, writes, reads your files and makes slides, images, diagrams and websites.</p></li><li><h3>Who makes it</h3><p>Hector Gras, the founder, with Edunexis SL, a company in Spain.</p></li><li><h3>How it works</h3><p>It runs on your own PC and works fully offline once installed. Your chats stay on your computer.</p></li><li><h3>Its code</h3><p>Public on <a href="https://github.com/greencube-ai/greencube" target="_blank" rel="noopener">GitHub</a>, source-available.</p></li><li><h3>What it costs</h3><p>&euro;19.99 once. No subscription, no credits. 15-day refund.</p></li><li><h3>Contact</h3><p><a href="mailto:support@greencube.app">support@greencube.app</a></p></li></ul>
   </div>
 </section>
 
