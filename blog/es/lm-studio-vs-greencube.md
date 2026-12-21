@@ -8,7 +8,7 @@ Author: Hector Gras
 
 Probadas en el mismo portátil, diciembre de 2026
 
-LM Studio es una app gratis para usar modelos de IA en tu ordenador. Los modelos los eliges tú. Desde julio tiene una segunda app, Bionic, que hace documentos y escribe código. GreenCube es un asistente de IA para Windows. Cuesta 19,99 € una sola vez, elige la IA por ti y hace presentaciones, documentos y respuestas a correos en tu propio PC.
+LM Studio es una app gratis para usar modelos de IA en tu ordenador. Los modelos los eliges tú. Desde julio tiene una segunda app, Bionic, que hace documentos y escribe código. GreenCube adapta cada modelo de IA a tu PC con Windows y lo ejecuta lo mejor que puede. Cuesta 19,99 € una sola vez, elige la IA por ti y hace presentaciones, documentos y respuestas a correos en tu propio PC.
 
 Les dimos a las dos las mismas tareas y los mismos modelos de IA. GreenCube fue más rápida al cambiar código, LM Studio fue más rápida al escribir un cuento, y lo demás dependió del modelo.
 

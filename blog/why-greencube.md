@@ -1,4 +1,4 @@
-# Why GreenCube? A Local AI Assistant That Does Things on Your PC
+# Why GreenCube? AI Models That Run on Your PC, Set Up for It
 
 > What GreenCube is, what it does for you on your own Windows PC, how we test it, and how it compares with ChatGPT, Claude, Gemini, Ollama, LM Studio and Jan.
 
@@ -6,7 +6,7 @@ Canonical: https://blog.greencube.app/blog/why-greencube
 Published: 2026-12-08 · Updated: 2026-12-15  
 Author: Hector Gras
 
-- [GreenCube](https://greencube.app/) is a local AI assistant: the AI runs on your own Windows PC, not on a company's servers.
+- [GreenCube](https://greencube.app/) is local AI: the models run on your own Windows PC, not on a company's servers.
 - It chats, makes slides, documents, flashcards and quizzes, reads your PDFs and photos, and helps with your email and files.
 - It works with no internet, keeps your chats on your computer, and costs €19.99 once.
 - There's nothing to set up: it picks the right AI for your PC by itself.
@@ -55,7 +55,7 @@ Some of what we've measured:
 | want a free app and like choosing models | LM Studio or Jan ([LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube), [Jan vs GreenCube](https://blog.greencube.app/blog/jan-vs-greencube)) |
 | are a developer who wants an API | Ollama ([Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube)) |
 | are on a Mac or Linux | Ollama, LM Studio or Jan |
-| are on Windows and want an assistant that does things, privately, with nothing to set up | [GreenCube](https://greencube.app/) |
+| are on Windows and want AI models set up for their PC, privately, with nothing to do | [GreenCube](https://greencube.app/) |
 
 ## The price
 
@@ -65,11 +65,11 @@ Some of what we've measured:
 
 ### What is GreenCube?
 
-GreenCube is a local AI assistant for Windows. The AI runs on your own PC, so it works with no internet and keeps your chats on your computer. It chats, makes slides, documents, flashcards and quizzes, reads your PDFs and photos, and helps with your email and files.
+GreenCube runs AI models on your Windows PC and adapts each one to it. The AI runs on your own PC, so it works with no internet and keeps your chats on your computer. It chats, makes slides, documents, flashcards and quizzes, reads your PDFs and photos, and helps with your email and files.
 
-### What is a local AI assistant?
+### What is local AI?
 
-An AI assistant whose AI model runs on your own computer instead of a company's servers. It works offline, nobody counts your messages, and your chats stay on your machine. The trade-off is that a model that fits on a PC is smaller than the biggest cloud models.
+AI whose model runs on your own computer instead of a company's servers. It works offline, nobody counts your messages, and your chats stay on your machine. The trade-off is that a model that fits on a PC is smaller than the biggest cloud models.
 
 ### How much does GreenCube cost?
 
@@ -77,7 +77,7 @@ An AI assistant whose AI model runs on your own computer instead of a company's 
 
 ### Is GreenCube right for me?
 
-If you are on Windows and want an AI assistant that works privately on your own PC, makes finished files and helps with your email and files, yes. For the very hardest maths or code, a big cloud AI like ChatGPT is stronger, and GreenCube runs on Windows.
+If you are on Windows and want AI models that run privately on your own PC, set up and tuned for it, with finished files made in the same app, yes. For the very hardest maths or code, a big cloud AI like ChatGPT is stronger, and GreenCube runs on Windows.
 
 ### How do you test GreenCube?
 

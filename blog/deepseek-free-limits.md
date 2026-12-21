@@ -9,7 +9,7 @@ Author: Hector Gras
 - DeepSeek's chat is still free, but since 15-16 November 2026 users hit a daily quota. DeepSeek hasn't published how big it is or said when it might go.
 - Two more rules came at the same time: one message tops out at about 40,000 characters, and long chats left alone for 7 days can't be continued.
 - There's no paid plan to lift the quota. The only paid route is DeepSeek's API, billed per use.
-- Locked out until tomorrow again? A DeepSeek model running on your own PC has no quota: the small R1 fits an 8 GB graphics card. [GreenCube](https://greencube.app/) is a local AI assistant that works the same way.
+- Locked out until tomorrow again? A DeepSeek model running on your own PC has no quota: the small R1 fits an 8 GB graphics card. [GreenCube](https://greencube.app/) runs AI models on your own PC the same way.
 
 DeepSeek has not announced any of these limits, so this page puts together what users and the press reported, what DeepSeek's own pages say, and a test by an independent site. Everything was read on 9 December 2026 and is linked where it's used.
 
@@ -58,7 +58,7 @@ On the free app and website, DeepSeek may use your messages to improve its model
 
 **The daily quota.** Long chats and big pastes are the heaviest use, so start a new chat when you change topic. If you run out often and want to stay with DeepSeek's models, the API is the paid way out.
 
-**Or run DeepSeek on your own PC.** A model on your own computer has no quota, no length rule and no expiry, because nobody pays for servers per message. The small DeepSeek R1 8B is a 5.2 GB download that fits an 8 GB graphics card or 16 GB of RAM; the real V4 models need about 128 GB of memory. Which one fits your PC, and how fast it runs, is in [DeepSeek requirements](https://blog.greencube.app/blog/deepseek-requirements). [GreenCube](https://greencube.app/) is a local AI assistant built on the same idea: no quota on chats, PDFs or pictures, it works offline after one download, and it's €19.99 once. The honest trade-off is that a model that fits a normal PC is much smaller than the DeepSeek in the app, so it won't match it on the hardest questions. Other apps for this are in [DeepSeek alternatives](https://blog.greencube.app/blog/deepseek-alternatives).
+**Or run DeepSeek on your own PC.** A model on your own computer has no quota, no length rule and no expiry, because nobody pays for servers per message. The small DeepSeek R1 8B is a 5.2 GB download that fits an 8 GB graphics card or 16 GB of RAM; the real V4 models need about 128 GB of memory. Which one fits your PC, and how fast it runs, is in [DeepSeek requirements](https://blog.greencube.app/blog/deepseek-requirements). [GreenCube](https://greencube.app/) is built on the same idea: it runs AI models on your own PC, with no quota on chats, PDFs or pictures, it works offline after one download, and it's €19.99 once. The honest trade-off is that a model that fits a normal PC is much smaller than the DeepSeek in the app, so it won't match it on the hardest questions. Other apps for this are in [DeepSeek alternatives](https://blog.greencube.app/blog/deepseek-alternatives).
 
 DeepSeek isn't alone here. [ChatGPT Free](https://blog.greencube.app/blog/chatgpt-free-limits) caps files and pictures, [Gemini](https://blog.greencube.app/blog/gemini-free-limits) has a 5-hour meter and a weekly cap, and [Claude](https://blog.greencube.app/blog/claude-usage-limit) resets every 5 hours with a weekly cap too. What makes DeepSeek different is that it publishes none of its limits and has no plan you can pay for when you hit them.
 
@@ -86,4 +86,4 @@ Not as a person. DeepSeek has no paid plan for its chat app. The only paid optio
 
 ### Is there a DeepSeek with no limits?
 
-Yes, one that runs on your own PC. The small DeepSeek R1 8B is a 5.2 GB download that fits an 8 GB graphics card, and nothing counts your messages. GreenCube is a local AI assistant that works the same way: no quota, works offline, 19.99 euros once. The catch: models that fit a normal PC are much smaller than the DeepSeek in the app.
+Yes, one that runs on your own PC. The small DeepSeek R1 8B is a 5.2 GB download that fits an 8 GB graphics card, and nothing counts your messages. GreenCube runs AI models on your own PC the same way: no quota, works offline, 19.99 euros once. The catch: models that fit a normal PC are much smaller than the DeepSeek in the app.

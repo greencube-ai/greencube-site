@@ -9,7 +9,7 @@ Author: Hector Gras
 - El chat de DeepSeek sigue siendo gratis, pero desde el 15-16 de noviembre de 2026 los usuarios chocan con una cuota diaria. DeepSeek no ha publicado de cuánto es ni ha dicho si la quitará.
 - A la vez llegaron dos reglas más: un mensaje no puede pasar de unos 40.000 caracteres, y los chats largos que llevan 7 días parados ya no se pueden continuar.
 - No hay plan de pago para quitar la cuota. La única vía de pago es la API de DeepSeek, que se cobra por uso.
-- ¿Otra vez bloqueado hasta mañana? Un modelo de DeepSeek en tu propio PC no tiene cuota: el pequeño R1 cabe en una tarjeta gráfica de 8 GB. [GreenCube](https://greencube.app/es/) es un asistente de IA local que funciona igual.
+- ¿Otra vez bloqueado hasta mañana? Un modelo de DeepSeek en tu propio PC no tiene cuota: el pequeño R1 cabe en una tarjeta gráfica de 8 GB. [GreenCube](https://greencube.app/es/) ejecuta modelos de IA en tu propio PC de la misma forma.
 
 DeepSeek no ha anunciado ninguno de estos límites, así que esta página junta lo que han contado los usuarios y la prensa, lo que dicen las propias páginas de DeepSeek y una prueba de una web independiente. Todo se consultó el 9 de diciembre de 2026 y está enlazado donde se usa.
 
@@ -58,7 +58,7 @@ En la app y la web gratis, DeepSeek puede usar tus mensajes para mejorar sus mod
 
 **La cuota diaria.** Los chats largos y los textos grandes son lo que más gasta, así que empieza un chat nuevo cuando cambies de tema. Si te quedas sin cuota a menudo y quieres seguir con los modelos de DeepSeek, la API es la salida de pago.
 
-**O usa DeepSeek en tu propio PC.** Un modelo en tu ordenador no tiene cuota, ni tope de longitud, ni caducidad, porque nadie paga servidores por cada mensaje. El pequeño DeepSeek R1 8B es una descarga de 5,2 GB que cabe en una tarjeta gráfica de 8 GB o en 16 GB de RAM; los V4 de verdad necesitan unos 128 GB de memoria. Cuál cabe en tu PC y a qué velocidad va está en [requisitos de DeepSeek](https://blog.greencube.app/blog/es/requisitos-deepseek). [GreenCube](https://greencube.app/es/) es un asistente de IA local con la misma idea: sin cuota en chats, PDF ni imágenes, funciona sin internet después de una descarga y cuesta 19,99 € una vez. Lo que pierdes, dicho claro: un modelo que cabe en un PC normal es mucho más pequeño que el DeepSeek de la app, así que no llegará a su nivel en las preguntas más difíciles. Más opciones sin límites en [IA sin límites](https://blog.greencube.app/blog/es/ia-sin-limites).
+**O usa DeepSeek en tu propio PC.** Un modelo en tu ordenador no tiene cuota, ni tope de longitud, ni caducidad, porque nadie paga servidores por cada mensaje. El pequeño DeepSeek R1 8B es una descarga de 5,2 GB que cabe en una tarjeta gráfica de 8 GB o en 16 GB de RAM; los V4 de verdad necesitan unos 128 GB de memoria. Cuál cabe en tu PC y a qué velocidad va está en [requisitos de DeepSeek](https://blog.greencube.app/blog/es/requisitos-deepseek). [GreenCube](https://greencube.app/es/) parte de la misma idea: ejecuta modelos de IA en tu propio PC, sin cuota en chats, PDF ni imágenes, funciona sin internet después de una descarga y cuesta 19,99 € una vez. Lo que pierdes, dicho claro: un modelo que cabe en un PC normal es mucho más pequeño que el DeepSeek de la app, así que no llegará a su nivel en las preguntas más difíciles. Más opciones sin límites en [IA sin límites](https://blog.greencube.app/blog/es/ia-sin-limites).
 
 DeepSeek no es el único. [ChatGPT gratis](https://blog.greencube.app/blog/es/limite-chatgpt-gratis) limita archivos e imágenes, [Gemini](https://blog.greencube.app/blog/es/limite-gemini-gratis) tiene un contador de 5 horas y un tope semanal, y Claude se reinicia cada 5 horas, también con tope semanal. Lo que distingue a DeepSeek es que no publica ninguno de sus límites y no tiene ningún plan que puedas pagar cuando llegas a ellos.
 
@@ -86,4 +86,4 @@ Como particular, no. DeepSeek no tiene plan de pago para su app de chat. La úni
 
 ### ¿Hay algún DeepSeek sin límites?
 
-Sí, el que funciona en tu propio PC. El pequeño DeepSeek R1 8B es una descarga de 5,2 GB que cabe en una tarjeta gráfica de 8 GB, y nadie cuenta tus mensajes. GreenCube es un asistente de IA local que funciona igual: sin cuota, sin internet, 19,99 euros una vez. La pega: los modelos que caben en un PC normal son mucho más pequeños que el DeepSeek de la app.
+Sí, el que funciona en tu propio PC. El pequeño DeepSeek R1 8B es una descarga de 5,2 GB que cabe en una tarjeta gráfica de 8 GB, y nadie cuenta tus mensajes. GreenCube ejecuta modelos de IA en tu propio PC de la misma forma: sin cuota, sin internet, 19,99 euros una vez. La pega: los modelos que caben en un PC normal son mucho más pequeños que el DeepSeek de la app.

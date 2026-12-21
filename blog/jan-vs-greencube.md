@@ -1,6 +1,6 @@
 # Jan AI vs GreenCube: Which Local AI App Should You Use? (2026)
 
-> Jan is a free, open-source app for chatting with AI on your computer. GreenCube is an AI assistant for Windows that chooses the AI and makes slides and documents. What each one does, so you can choose.
+> Jan is a free, open-source app for chatting with AI on your computer. GreenCube runs AI models on your Windows PC, picks and tunes them for it, and makes slides and documents. What each one does, so you can choose.
 
 Canonical: https://blog.greencube.app/blog/jan-vs-greencube  
 Published: 2026-12-08 · Updated: 2026-12-14  
@@ -8,7 +8,7 @@ Author: Hector Gras
 
 Checked against Jan's own docs, December 2026
 
-Jan is a free, open-source app for chatting with AI on your computer. It works on Windows, Mac and Linux, and you can add cloud models like ChatGPT and Claude. GreenCube is an AI assistant for Windows. It costs €19.99 once, chooses the AI for you, and makes slides, documents and email replies on your own PC.
+Jan is a free, open-source app for chatting with AI on your computer. It works on Windows, Mac and Linux, and you can add cloud models like ChatGPT and Claude. GreenCube runs AI models on your Windows PC and adapts each one to it. It costs €19.99 once, chooses the AI for you, and makes slides, documents and email replies on your own PC.
 
 Both can run the same AI models on your computer. The difference is what you get back: with Jan it's mostly an answer in the chat, and with GreenCube it can be a finished file.
 

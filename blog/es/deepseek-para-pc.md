@@ -9,7 +9,7 @@ Author: Hector Gras
 - La app de chat de DeepSeek solo existe para el móvil (iPhone y Android). En un PC con Windows o en un Mac, se chatea en el navegador, en chat.deepseek.com.
 - La única descarga para escritorio en la web de DeepSeek es DeepSeek Harness, una app de agentes de código abierto para Windows y Mac con chip de Apple. Necesita una clave de la API de DeepSeek, que se cobra por uso.
 - Han circulado instaladores falsos de "DeepSeek para Windows" con malware. Descarga solo desde deepseek.com y el GitHub de DeepSeek.
-- ¿Quieres DeepSeek en tu PC, sin internet y sin cuota? El pequeño DeepSeek R1 funciona con una tarjeta gráfica de 8 GB. [GreenCube](https://greencube.app/es/) es un asistente de IA local que ejecuta la IA en tu propio PC de la misma forma.
+- ¿Quieres DeepSeek en tu PC, sin internet y sin cuota? El pequeño DeepSeek R1 funciona con una tarjeta gráfica de 8 GB. [GreenCube](https://greencube.app/es/) ejecuta modelos de IA en tu propio PC de la misma forma.
 
 Todo lo que cuenta esta página sobre las apps de DeepSeek sale de su página de descargas, su página de DeepSeek Harness y la guía de Harness, consultadas el 9 de diciembre de 2026.
 
@@ -44,7 +44,7 @@ Hay una forma de tener DeepSeek de verdad en tu ordenador: sus modelos son abier
 
 Lo que cabe depende de tu PC. El pequeño DeepSeek R1 8B es una descarga de 5,2 GB que cabe en una tarjeta gráfica de 8 GB o en 16 GB de RAM; piensa en voz alta antes de responder y brilla en matemáticas y lógica. Los DeepSeek V4 completos son mucho más grandes y necesitan unos 128 GB de memoria. Los tamaños, y las velocidades que publican sus dueños, están en [requisitos de DeepSeek](https://blog.greencube.app/blog/es/requisitos-deepseek).
 
-Para ejecutarlo necesitas una app que ejecute modelos en local. Ollama y LM Studio son gratis y te dejan elegir DeepSeek R1 de una lista. [GreenCube](https://greencube.app/es/) es un asistente de IA local que lo configura por ti: elige el modelo que cabe en tu PC, funciona sin internet después de una descarga y cuesta 19,99 € una vez. En todos los casos lo que pierdes es lo mismo, dicho claro: un modelo que cabe en un PC normal es mucho más pequeño que el DeepSeek de la web, así que no llegará a su nivel en las preguntas más difíciles. Más opciones sin límites en [IA sin límites](https://blog.greencube.app/blog/es/ia-sin-limites).
+Para ejecutarlo necesitas una app que ejecute modelos en local. Ollama y LM Studio son gratis y te dejan elegir DeepSeek R1 de una lista. [GreenCube](https://greencube.app/es/) ejecuta modelos de IA en tu PC y lo configura por ti: elige el modelo que cabe en tu PC, funciona sin internet después de una descarga y cuesta 19,99 € una vez. En todos los casos lo que pierdes es lo mismo, dicho claro: un modelo que cabe en un PC normal es mucho más pequeño que el DeepSeek de la web, así que no llegará a su nivel en las preguntas más difíciles. Más opciones sin límites en [IA sin límites](https://blog.greencube.app/blog/es/ia-sin-limites).
 
 ## ¿Cuál te conviene?
 
@@ -72,4 +72,4 @@ Descarga solo desde deepseek.com, cuyos instaladores salen de download.deepseek.
 
 ### ¿Puedo usar DeepSeek sin internet en mi PC?
 
-Sí, con sus modelos abiertos. El pequeño DeepSeek R1 8B es una descarga de 5,2 GB que cabe en una tarjeta gráfica de 8 GB o en 16 GB de RAM, y una vez descargado no necesita internet. Los DeepSeek V4 completos necesitan unos 128 GB de memoria. Apps como Ollama y LM Studio los ejecutan; GreenCube es un asistente de IA local que ejecuta la IA en tu propio PC sin nada que configurar.
+Sí, con sus modelos abiertos. El pequeño DeepSeek R1 8B es una descarga de 5,2 GB que cabe en una tarjeta gráfica de 8 GB o en 16 GB de RAM, y una vez descargado no necesita internet. Los DeepSeek V4 completos necesitan unos 128 GB de memoria. Apps como Ollama y LM Studio los ejecutan; GreenCube ejecuta modelos de IA en tu propio PC sin nada que configurar.
