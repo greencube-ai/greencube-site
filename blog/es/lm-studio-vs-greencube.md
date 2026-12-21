@@ -148,7 +148,7 @@ Sí, en casa y en el trabajo, mientras la IA funcione en tu propio ordenador. Su
 
 ### ¿LM Studio y GreenCube son de código abierto?
 
-LM Studio es de código cerrado. El código completo de GreenCube es público en [GitHub](https://github.com/greencube-ai/greencube) (licencia source-available) para que cualquiera pueda revisarlo, aunque es una app de pago y no MIT ni Apache 2.0. Las dos usan modelos abiertos con llama.cpp. Si quieres una app gratis con licencia MIT o Apache 2.0, mira Ollama o Jan.
+LM Studio es de código cerrado. El código completo de GreenCube es público en GitHub (github.com/greencube-ai/greencube, licencia source-available) para que cualquiera pueda revisarlo, aunque es una app de pago y no MIT ni Apache 2.0. Las dos usan modelos abiertos con llama.cpp. Si quieres una app gratis con licencia MIT o Apache 2.0, mira Ollama o Jan.
 
 ### ¿LM Studio y GreenCube funcionan sin internet?
 

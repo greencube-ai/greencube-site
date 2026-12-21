@@ -148,7 +148,7 @@ Yes, at home and at work, as long as the AI runs on your own computer. Its cloud
 
 ### Are LM Studio and GreenCube open source?
 
-LM Studio is closed source. GreenCube's full source code is public and source-available on [GitHub](https://github.com/greencube-ai/greencube) so anyone can inspect it, though it is a paid app rather than MIT or Apache 2.0 open source. Both run open AI models with llama.cpp. If you want a free MIT or Apache 2.0 app, look at Ollama or Jan.
+LM Studio is closed source. GreenCube's full source code is public and source-available on GitHub (github.com/greencube-ai/greencube) so anyone can inspect it, though it is a paid app rather than MIT or Apache 2.0 open source. Both run open AI models with llama.cpp. If you want a free MIT or Apache 2.0 app, look at Ollama or Jan.
 
 ### Do LM Studio and GreenCube work offline?
 
