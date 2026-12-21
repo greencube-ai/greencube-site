@@ -93,9 +93,10 @@ def main():
     out = '/* Made by blog-archive/tools/pc_report.py from the Local AI Index, our tests and data/power.json. Do not edit. */\nwindow.PCR=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
     open(f'{ROOT}/pc-report-data.js', 'w', encoding='utf-8', newline='\n').write(out)
     print(f'pc-report-data.js: {len(devs)} devices, {len(mods)} models, {sum(len(v) for v in meas.values())} measured pairs, {len(cards)} quiz cards mapped, {len(out) // 1024} KB')
-    # the pages that load the report ask for these files by version, so a browser never keeps an old copy
+    # the pages that load the report ask for these files by version, so a browser never keeps an old copy.
+    # Hashed with LF line ends, as git stores and the site serves them, so a Windows checkout gives the same versions
     import hashlib
-    ver = {f: hashlib.sha256(open(f'{ROOT}/{f}', 'rb').read()).hexdigest()[:8] for f in ('pc-report-data.js', 'pc-report.js', 'pc-report.css')}
+    ver = {f: hashlib.sha256(open(f'{ROOT}/{f}', 'rb').read().replace(b'\r\n', b'\n')).hexdigest()[:8] for f in ('pc-report-data.js', 'pc-report.js', 'pc-report.css')}
     for page in PAGES:
         path = f'{ROOT}/{page}'
         h = open(path, encoding='utf-8', newline='').read()
