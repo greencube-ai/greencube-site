@@ -1,4 +1,4 @@
-# Does ChatGPT train on your data? Free, Plus, Temporary Chat and Business, checked (2026)
+# Does ChatGPT train on your data? Every plan checked
 
 > Yes on Free, Go, Plus and Pro, unless you switch it off. Temporary Chat isn't used, and Business, Enterprise and the API aren't by default. How to turn it off in a minute, and what happens to deleted chats.
 
