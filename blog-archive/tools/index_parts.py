@@ -7,15 +7,9 @@ def _read(*p): return open(os.path.join(ROOT, *p), encoding='utf-8').read()
 
 
 def hills():
-    """the drawing behind the homepage's hero, without its soft shadows"""
-    home = _read('index.html'); i = home.find('class="hero-landscape"'); s = home[home.rfind('<svg', 0, i):home.find('</svg>', i) + 6]
-    pencil = re.search(r'<filter id="gcPencil".*?</filter>', s, re.S)[0]; pine = re.search(r'<symbol id="gcPine".*?</symbol>', s, re.S)[0]
-    g = s[s.find('<g filter="url(#gcPencil)">'):]; depth = 0
-    for t in re.finditer(r'<g\b|</g>', g):
-        depth += 1 if t[0] != '</g>' else -1
-        if depth == 0: g = g[:t.end()]; break
-    g = re.sub(r'<!--.*?-->', '', re.sub(r'<(?:rect|ellipse)[^>]*gcSoft[^>]*/>', '', g), flags=re.S)
-    return f'<svg class="hills" viewBox="0 560 1440 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>{pencil}{pine}</defs>{g}</svg>'
+    """the hills drawing of the homepage's old hero, without its soft shadows; kept in its own file (21 Dec 2026)
+    so a homepage redesign cannot break the Index"""
+    return _read('blog-archive', 'index-home', 'hills.svg').strip()
 
 
 def hills2(): return hills().replace('gcPencil', 'gcPencil2').replace('gcPine', 'gcPine2')   # a second one on the same page
