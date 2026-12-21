@@ -40,7 +40,7 @@ Very little. Writing a million tokens, about 750,000 words, costs 5 to 15 US cen
 
 ### What is the easiest way to run AI on my own PC?
 
-Model runners such as Ollama, LM Studio and Jan let you choose, download and run models yourself, and suit people who like to pick and tune. GreenCube is a local AI assistant for Windows: it reads your PC, sets itself up for it, and does real jobs such as writing your emails, tidying your files and making PowerPoints, with nothing to set up, for €19.99 once. Why GreenCube.
+Model runners such as Ollama, LM Studio and Jan let you choose, download and tune models yourself. GreenCube runs AI models on your Windows PC with nothing to set up: it reads your PC and adapts each model to it, so it runs the best way it can, whether it is one GreenCube suggests or a model file you bring. €19.99 once. Why GreenCube.
 
 ## The best open models
 
@@ -174,7 +174,7 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 
 ## About GreenCube
 
-GreenCube is a private local AI assistant for Windows. It runs on your own PC, sets itself up for your hardware, and writes your emails, tidies your files and makes PowerPoints and flashcards. 100% private, works offline, €19.99 once.
+GreenCube runs AI models on your Windows PC. It reads your PC and adapts every model to it, so each one runs the best way it can: the models it suggests, or a model file you bring. 100% private, works offline, €19.99 once.
 
 - Why GreenCube: https://blog.greencube.app/blog/why-greencube
 - Price: https://greencube.app/buy

@@ -34,7 +34,7 @@ FOOT = re.search(r'<footer>.*?</footer>', _read('index.html'), re.S)[0].replace(
 
 def end():
     """the last block of every page, above the footer"""
-    return '''<div class="gc">@@HILLS2@@<div class="wrap">@@TURTLE2@@<div><h2>Local AI on your PC, with nothing to set up.</h2><p>GreenCube reads your Windows PC and sets itself up for it. Then it writes your emails, tidies your files and makes PowerPoints and flashcards. 100% private, works offline, €19.99 once.</p><div class="acts"><a class="btn k" href="/buy">Buy now</a><a class="btn w" href="https://blog.greencube.app/blog/why-greencube">Why GreenCube</a></div></div></div></div>'''.replace('@@HILLS2@@', hills2()).replace('@@TURTLE2@@', turtle('turtle2'))
+    return '''<div class="gc">@@HILLS2@@<div class="wrap">@@TURTLE2@@<div><h2>Run AI models on your PC, with nothing to set up.</h2><p>GreenCube reads your Windows PC and adapts every AI model to it, so each one runs the best way it can. Use the models it suggests or bring your own. 100% private, works offline, €19.99 once.</p><div class="acts"><a class="btn k" href="/buy">Buy now</a><a class="btn w" href="https://blog.greencube.app/blog/why-greencube">Why GreenCube</a></div></div></div></div>'''.replace('@@HILLS2@@', hills2()).replace('@@TURTLE2@@', turtle('turtle2'))
 
 
 def css(extra=''): return ''.join(_read('blog-archive', 'index-home', f) for f in ('header.css', 'style.css', 'footer.css')) + extra
