@@ -40,7 +40,7 @@ def build(src, lang, w):
         ('<title>Pay for GreenCube: €19.99 once</title>', '<title>%s</title>' % w['title'].replace('{sum}', sum_)),
         ('aria-label="What you are buying"', 'aria-label="%s"' % w['what']),
         ('href="/buy" aria-label="Back"', 'href="/%s/buy" aria-label="%s"' % (lang, w['back'])),
-        ('<h1>Your private AI assistant for your PC</h1>', '<h1>%s</h1>' % w['h1']),
+        ('<h1>Run AI models on your PC</h1>', '<h1>%s</h1>' % w['h1']),
         ('<span class="sum">€19.99</span><small>once.</small>', '<span class="sum">%s</span><small>%s</small>' % (sum_, w['once'])),
         ('<p class="never">Tax included. No subscription, ever.</p>', '<p class="never">%s</p>' % w['never']),
         ('<b>15 days to change your mind, full refund</b>', '<b>%s</b>' % w['t_refund']),
