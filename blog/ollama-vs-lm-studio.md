@@ -1,16 +1,16 @@
 # Ollama vs LM Studio: differences and which is faster (2026)
 
-> We timed Ollama and LM Studio on the same laptop with the same AI models. LM Studio won with long texts, Ollama with short questions. Memory, price and Macs too.
+> Ollama vs LM Studio: speed and memory on the same laptop, NVIDIA, AMD and Mac support, APIs for coding tools, MCP and price. Checked 21 December 2026.
 
 Canonical: https://blog.greencube.app/blog/ollama-vs-lm-studio  
-Published: 2026-08-13 · Updated: 2026-12-14  
+Published: 2026-08-13 · Updated: 2026-12-21  
 Author: Hector Gras
 
-Timed side by side on the same laptop, December 2026
+Timed on the same laptop, facts checked 21 December 2026
 
 Both apps run AI models on your own computer, for free. Ollama is open source, works in the background and connects to other programs. LM Studio gives you a full window to find models, chat and change settings, and its second app, Bionic, makes documents and writes code.
 
-We gave both the same jobs and the same AI models. LM Studio was faster with long texts. Ollama was faster with short questions and stories, and it used less memory.
+We gave both the same jobs and the same model files. LM Studio was faster with long texts. Ollama was faster with short questions and stories, and it used less memory.
 
 ## Pick Ollama if
 
@@ -18,6 +18,7 @@ We gave both the same jobs and the same AI models. LM Studio was faster with lon
 - you want AI in the background for other programs
 - your computer is short on memory
 - you have an Intel Mac
+- you want to run it in Docker
 
 [Go to ollama.com](https://ollama.com)
 
@@ -27,12 +28,13 @@ We gave both the same jobs and the same AI models. LM Studio was faster with lon
 - you mostly work with long documents
 - you want your laptop's built-in graphics used without changing a setting
 - you want an app that also makes slides and documents
+- you want MCP tools in the chat
 
 [Go to lmstudio.ai](https://lmstudio.ai)
 
 ## Don't want to choose a model at all?
 
-GreenCube reads your Windows PC, picks an AI that fits and sets it up. Then it makes slides, Word documents and flashcards with it. It costs €19.99 once.
+GreenCube reads your Windows PC and sets up a model that fits it, on your graphics card or processor, with nothing to configure. You can also bring any GGUF file. It costs €19.99 once.
 
 [Get GreenCube](https://greencube.app/buy)[Click around it first](https://blog.greencube.app/blog/ollama-vs-lm-studio#try)
 
@@ -51,6 +53,8 @@ It uses the graphics built into the laptop as soon as you install it, and those 
 ### How to get the same from Ollama
 
 Ollama leaves built-in graphics off. Set `OLLAMA_IGPU_ENABLE` to `1` and restart it. When we did, the report got faster with all three models and the short questions got slower. After that, the two apps were about as fast as each other.
+
+**What this test left out:** Ollama's own Gemma 4 downloads come with a small helper model, about 100 MB for E2B and E4B, that guesses the next few words so the big model writes faster (you can see it as the “draft” part of the download in [Ollama’s registry](https://registry.ollama.ai/v2/library/gemma4/manifests/e4b)). We gave both apps the same plain model files, so Ollama ran Gemma 4 without it, and with its own download it may write faster than here. Its Llama 3.2 3B download has no helper, so those results stand. LM Studio uses a helper only if you pick one yourself ([docs](https://lmstudio.ai/docs/app/advanced/speculative-decoding)). Next we time both apps exactly as they come.
 
 Every time, every word count, and how we tested
 
@@ -88,7 +92,7 @@ Seconds and words written, the middle of five rounds. The faster of the first tw
 
 **The laptop:** Intel Core Ultra 5 125U, 16 GB of memory, built-in Intel graphics, no separate card.
 
-**The apps:** Ollama 0.40.22 and LM Studio's engine without its window (llmster 0.1.5), on the night of 13 to 14 December 2026, taking turns, with no other programs busy. Both loaded the same model files, with thinking off and the context set to 8,192 tokens. The rest was as it installs. Both were timed through their API, from sending the message to the last word. Bionic runs its local models on LM Studio's engine too, but we haven't timed Bionic itself.
+**The apps:** Ollama 0.40.22 and LM Studio's engine without its window (llmster 0.1.5), on the night of 13 to 14 December 2026, taking turns, with no other programs busy. Both loaded the same model files, with thinking off and the context set to 8,192 tokens, so Ollama ran Gemma 4 without the helper model its own download adds. The rest was as it installs. Both were timed through their API, from sending the message to the last word. Bionic runs its local models on LM Studio's engine too, but we haven't timed Bionic itself.
 
 **Memory:** how much more memory the laptop was using with the app and the model running.
 
@@ -111,6 +115,23 @@ Then the card decides most of the speed in either app, above all whether the mod
 
 So pick a model that fits on your card with about 1.5 GB to spare. The [Local AI Index](https://greencube.app/local-ai-index) shows which ones fit yours and how fast they write.
 
+## Do they work with NVIDIA, AMD and Intel graphics?
+
+- **NVIDIA:** both. Ollama needs a card with compute capability 5.0 or newer and driver 550 or newer ([docs](https://docs.ollama.com/gpu)). LM Studio runs NVIDIA cards on its CUDA engine, RTX 50 cards included since version 0.3.15, and recommends at least 4 GB of graphics memory ([docs](https://lmstudio.ai/docs/app/system-requirements)).
+- **AMD:** both. Ollama uses AMD’s ROCm v7 on Linux and Windows, and Vulkan, on by default, for cards ROCm doesn’t cover, such as some RX 6000 cards on Windows ([docs](https://docs.ollama.com/windows)). LM Studio uses ROCm on Linux, and its release notes name a Vulkan engine for other graphics ([changelog](https://lmstudio.ai/changelog/lmstudio)).
+- **Intel graphics built into a laptop:** LM Studio used them as soon as we installed it. Ollama left them off until we set `OLLAMA_IGPU_ENABLE` to `1`, as above.
+- **Mac:** Ollama uses Metal on Apple chips, offers MLX versions of some models, and runs on the processor only on Intel Macs ([docs](https://docs.ollama.com/macos)). LM Studio runs llama.cpp and Apple’s MLX, on Apple chips only.
+
+## Which one connects better to other apps?
+
+Both run a local server that other programs talk to: Ollama on port 11434, LM Studio on port 1234. By default both listen only on your own computer and ask for no key. LM Studio can also require an API token ([docs](https://lmstudio.ai/docs/developer/core/authentication)).
+
+- **Apps made for OpenAI:** both. Ollama covers chat, the Responses API, embeddings and speech ([docs](https://docs.ollama.com/api/openai-compatibility)). LM Studio covers chat, the Responses API and embeddings, next to its own API ([docs](https://lmstudio.ai/docs/developer/rest)).
+- **Claude Code and other Anthropic tools:** both, through `/v1/messages`. Ollama supports part of it, without prompt caching, PDFs or tool_choice ([docs](https://docs.ollama.com/api/anthropic-compatibility)). LM Studio added it in version 0.4.1 ([blog](https://lmstudio.ai/blog/claudecode)).
+- **MCP tools:** LM Studio connects MCP servers in its chat since version 0.3.17, and through its own API ([docs](https://lmstudio.ai/docs/app/mcp)). We found no MCP setting in Ollama’s docs.
+- **Several requests at once:** LM Studio answers up to 4 at the same time by default on its llama.cpp engine ([docs](https://lmstudio.ai/docs/app/advanced/parallel-requests)). Ollama answers one at a time per model unless you raise `OLLAMA_NUM_PARALLEL`, and each extra one needs more memory ([docs](https://docs.ollama.com/faq)).
+- **A server without a window:** Ollama runs in the background anyway and has a Docker image, with NVIDIA cards on Linux and on Windows through WSL2 ([docs](https://docs.ollama.com/faq)). LM Studio has llmster, its engine without the window, since version 0.4.0 ([docs](https://lmstudio.ai/docs/developer)).
+
 ## Ollama or LM Studio for documents?
 
 LM Studio is easier with a long file. You attach a PDF, a Word file or a text file to the chat. If it fits in the chat's memory, LM Studio reads all of it, and if it's very long it looks for the passages that match your question ([docs](https://lmstudio.ai/docs/app/basics/rag)).
@@ -123,25 +144,33 @@ Ollama's window also takes PDFs and text files. On a PC with less than 24 GB of 
 | --- | --- | --- |
 | Price | Free on your own computer. Its cloud models cost extra, by use or from $20 a month | Free on your own computer, [also at work](https://lmstudio.ai/blog/free-for-work). Its cloud models cost extra, with credits or from $20 a month |
 | Open source | Yes, MIT licence | No |
-| Windows | Yes, Windows | Yes, if the processor has AVX2 |
+| Windows | Windows 10 22H2 or newer | Yes, on a processor with AVX2, or on ARM (Snapdragon X) |
 | Mac | Apple chips, and Intel on the processor only. macOS 14 or newer | Apple chips only. macOS 14 or newer |
-| Linux | Yes | Yes |
+| Linux | Yes | Yes, x64 and ARM64, as an AppImage. Ubuntu 20.04 or newer |
+| NVIDIA cards | Compute capability 5.0 or newer, driver 550 or newer | Yes, on its CUDA engine |
+| AMD cards | ROCm v7 on Linux and Windows, Vulkan for the rest, on by default | ROCm on Linux, and a Vulkan engine |
+| Model files | Its own library, or a GGUF file you import | GGUF and MLX, found on Hugging Face from inside the app |
+| Helper model for faster writing | Comes with some downloads, such as Gemma 4 | If you pick one yourself |
 | How you use it | A command line, an API, and a simple chat window on Windows and Mac | A full window with chat, model search and settings, plus a command line and an API |
 | Slides and documents | Not in its own app, which answers in text | Yes, in Bionic |
 | Your files and email | Not in its own app | Bionic edits files, organises folders and connects to Gmail |
 | Writing code | Connects to coding tools such as Codex and VS Code | A coding agent in Bionic, and it connects to tools such as Codex |
+| API for other apps | Its own, plus OpenAI- and Anthropic-style, port 11434 | Its own, plus OpenAI- and Anthropic-style, port 1234 |
+| MCP tools | Not in its docs | Yes, since 0.3.17 |
+| Several requests at once | One per model, unless you change it | Up to 4 by default |
+| Newest version | 0.40.25, 19 December 2026 | 0.4.32, 19 December 2026 |
 | Without internet | Yes, once the model is downloaded | Yes, once the model is downloaded |
 | What goes online | Not what you write, with a local model. It may collect limited data about your device and use | Not what you write, with a local model. No telemetry, but it goes online to update and to download models |
 
-The facts come from each app's own pages, checked on 14 December 2026. Ollama: [prices](https://ollama.com/pricing), [Mac](https://docs.ollama.com/macos), [Windows](https://docs.ollama.com/windows), [privacy](https://ollama.com/privacy) and [chat window](https://ollama.com/blog/new-app). LM Studio: [prices](https://lmstudio.ai/pricing), [requirements](https://lmstudio.ai/docs/app/system-requirements), [Bionic](https://lmstudio.ai/docs/bionic) and [privacy](https://lmstudio.ai/app-privacy).
+The facts come from each app's own pages. Graphics, model files, APIs, MCP, requests at once and versions were checked on 21 December 2026: Ollama [graphics](https://docs.ollama.com/gpu), [FAQ](https://docs.ollama.com/faq), [releases](https://github.com/ollama/ollama/releases); LM Studio [developer docs](https://lmstudio.ai/docs/developer), [changelog](https://lmstudio.ai/changelog/lmstudio). The rest was checked on 14 December 2026. Ollama: [prices](https://ollama.com/pricing), [Mac](https://docs.ollama.com/macos), [Windows](https://docs.ollama.com/windows), [privacy](https://ollama.com/privacy) and [chat window](https://ollama.com/blog/new-app). LM Studio: [prices](https://lmstudio.ai/pricing), [requirements](https://lmstudio.ai/docs/app/system-requirements), [Bionic](https://lmstudio.ai/docs/bionic) and [privacy](https://lmstudio.ai/app-privacy).
 
-## And GreenCube in the same test?
+## And GreenCube?
 
-We ran GreenCube on the same laptop that night. With the two Gemma models it edited the code in about half the time of both apps. It took about twice as long with the story, because it writes a second draft. All its times are in [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube) and [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube), and there are more apps to choose from in [LM Studio alternatives](https://blog.greencube.app/blog/lm-studio-alternatives).
+GreenCube is a Windows app that picks the model and its settings for your PC by itself, and runs any GGUF file you bring. We timed it on the same laptop that night, but there Ollama ran our model file instead of its own Gemma 4 download, so we’ll show that race once all three are timed exactly as they come. What each one does is in [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube) and [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube), and there are more apps to choose from in [LM Studio alternatives](https://blog.greencube.app/blog/lm-studio-alternatives).
 
-## An AI that's yours
+## Run AI models on your PC
 
-GreenCube picks the AI that fits your PC and sets itself up. You pay €19.99 once, and you can get a refund within 15 days.
+GreenCube picks the model that fits your PC and sets itself up. You pay €19.99 once, and you can get a refund within 15 days.
 
 [Get GreenCube](https://greencube.app/buy)[Will it run on my PC?](https://greencube.app/what-you-get)
 
@@ -149,7 +178,7 @@ GreenCube picks the AI that fits your PC and sets itself up. You pay €19.99 on
 
 ### Is Ollama or LM Studio faster?
 
-It depends on the job. We timed both on a 16 GB laptop with no graphics card, with the same three AI models. LM Studio finished a two-page report first with all three. Ollama finished short questions and a 300-word story first with all three, and it used less memory. On a PC with a graphics card it can be different, and we haven't timed that yet.
+It depends on the job. We timed both on a 16 GB laptop with no graphics card, with the same three AI models. LM Studio finished a two-page report first with all three. Ollama finished short questions and a 300-word story first with all three, and it used less memory. Both ran the same plain model files. Ollama's own Gemma 4 download adds a small helper model that can make it write faster, and we haven't timed that yet, nor a PC with a graphics card.
 
 ### What is the difference between Ollama and LM Studio?
 
@@ -166,6 +195,14 @@ If your laptop has no separate graphics card, set OLLAMA_IGPU_ENABLE to 1 and re
 ### Do Ollama and LM Studio work on an Intel Mac?
 
 Ollama does, on the processor only, with macOS 14 or newer. LM Studio needs a Mac with an Apple chip.
+
+### Do Ollama and LM Studio work with AMD graphics cards?
+
+Yes, both. Ollama uses AMD's ROCm v7 on Linux and Windows, and Vulkan, switched on by default, for cards ROCm doesn't cover, such as some RX 6000 cards on Windows. LM Studio uses ROCm on Linux, and its release notes name a Vulkan engine for other graphics. Checked on their own pages on 21 December 2026.
+
+### Can I use Claude Code with Ollama or LM Studio?
+
+Yes, both. Each has an Anthropic-style /v1/messages endpoint, so you point Claude Code at http://localhost:11434 for Ollama or http://localhost:1234 for LM Studio. Ollama supports part of it: no prompt caching, no PDFs and no tool_choice. LM Studio added it in version 0.4.1.
 
 ### Do Ollama and LM Studio send data online?
 
