@@ -9,10 +9,10 @@ four pages below it (hardware, models, long-chats, methods), which come from ind
 The lists are drawn by app.js. So that search engines and slow phones get them too, the page is opened once in a
 headless Edge and what it drew for the starting computer (RTX 3060, 32 GB) is written into the HTML.
 """
-import base64, csv, hashlib, html, io, json, os, re, subprocess, sys, tempfile
+import base64, csv, hashlib, html, io, json, os, re, sys, tempfile
 
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import index_parts as parts
+import edge_dom, index_parts as parts
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); SRC = os.path.join(ROOT, 'blog-archive', 'index-home'); OUT = os.path.join(ROOT, 'local-ai-index')
 EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-19', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
 EDGE = os.environ.get('EDGE', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
@@ -127,8 +127,8 @@ def drawn():
     from html.parser import HTMLParser
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         W(page(body, f'<script>{data}</script><script>{app}</script>').replace('href="/fonts/fonts.css"', 'href=""'), d, 'p.html')
-        r = subprocess.run([EDGE, '--headless=new', '--disable-gpu', '--disable-extensions', f'--user-data-dir={d}/prof', '--window-size=1280,900', '--virtual-time-budget=4000', '--dump-dom', 'file:///' + os.path.join(d, 'p.html').replace(os.sep, '/')], capture_output=True, timeout=120)
-    t = r.stdout.decode('utf-8'); assert '</html>' in t, r.stderr.decode(errors='replace')[-800:]
+        t = edge_dom.dom(EDGE, 'file:///' + os.path.join(d, 'p.html').replace(os.sep, '/'), os.path.join(d, 'prof'))
+    assert '</html>' in t, t[-800:]
     VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}; starts = [0] + [m.end() for m in re.finditer('\n', t)]; out = {}
     class X(HTMLParser):
         st = []
