@@ -40,6 +40,10 @@ def end():
 def css(extra=''): return ''.join(_read('blog-archive', 'index-home', f) for f in ('header.css', 'style.css', 'footer.css')) + extra
 
 
+# the Index's own share picture (Hector 21 Dec 2026: not the homepage's); bump ?v= whenever og-index.jpg changes
+OG_IMAGE, OG_ALT = 'https://greencube.app/og-index.jpg?v=1', 'Local AI Index: can I run AI locally? Speed and smarts of open AI models on your computer'
+
+
 def page(url, title, desc, body, scripts, ld=(), extra_css='', alternate=''):
     e = html.escape
     return f'''<!DOCTYPE html>
@@ -47,14 +51,17 @@ def page(url, title, desc, body, scripts, ld=(), extra_css='', alternate=''):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(title)} | GreenCube</title>
+<title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#CFE4EF">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://greencube.app/og.jpg?v=2">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(OG_ALT)}">
 <meta property="og:site_name" content="GreenCube">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">{alternate}

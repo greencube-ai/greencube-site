@@ -19,7 +19,7 @@ UPDATED, UPDATED_HUMAN = '2026-12-19', '19 December 2026'   # the day these page
 CSV_NAME = 'local-ai-index-2026-12.csv'          # our own measurements
 CSV_ALL = 'local-ai-index-2026-12-all.csv'       # every model and computer, written by index_home.py
 URL = 'https://greencube.app/local-ai-index'
-CITE = f'GreenCube Local AI Index, {EDITION} edition. GreenCube, 2026. {URL}'
+CITE = f'Local AI Index. GreenCube, 2026. {URL}'
 esc = html.escape
 
 
@@ -325,7 +325,7 @@ o_fam = families([(m['model'], m['pulls']) for m in CHAT], OLLAMA_FAM); h_fam = 
 QWEN = dict(h_fam)['Qwen (Alibaba)'] / sum(m['downloads'] for m in OD['hf']) * 100
 
 MODELS = dict(
-    title='Open-source AI models ranked by score and memory', desc=f'{len(RANKED)} open-source AI models ranked by the questions they get right, with the memory each one needs, its licence, its maker and how it does on real jobs.',
+    title='Open-source AI models ranked by score and memory | Local AI Index', desc=f'{len(RANKED)} open-source AI models ranked by the questions they get right, with the memory each one needs, its licence, its maker and how it does on real jobs.',
     h1='Every open AI model, <em>ranked</em>', lead=f'{len(RANKED)} models you can download, by the share of test questions they get right, with who makes each one, the memory it needs and its licence.',
     say=f"The smartest one that fits a 24 GB card is <b>{esc(fit(24)[0]['n'])}</b>. It gets {pct(fit(24)[0])} of the questions right. On an 8 GB card it’s <b>{esc(fit(8)[0]['n'])}</b>, with {pct(fit(8)[0])}.",
     board=model_board, under=key((C_CARD, 'Fits a 24 GB graphics card'), (C_CPU, 'Needs more memory'))
@@ -427,7 +427,7 @@ DATASET = {
     'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{URL}/data/{CSV_NAME}'}]}
 
 METHODS = dict(
-    title='Pictures, energy and how we test | Local AI Index', desc='How long a home PC takes to make a picture with AI, what the electricity costs, and how every number in the GreenCube Local AI Index is measured.', ld=[DATASET],
+    title='Pictures, energy and how we test | Local AI Index', desc='How long a home PC takes to make a picture with AI, what the electricity costs, and how every number in the Local AI Index is measured.', ld=[DATASET],
     h1='Pictures, energy and <em>how we test</em>', lead='How long a home PC takes to make a picture, what the electricity costs, and where every number in the Index comes from.',
     say=f'A million tokens is about 750,000 words. Writing that many costs <b>{cents(ENERGY[0][1]):.0f} to 15 cents</b> of electricity on a home graphics card.',
     board=f"<div class=\"sheet pad lg\" id=\"pictures\"><h2>Seconds to make one picture</h2>{key((C_CARD, 'Graphics card'), (C_CPU, 'Graphics built into the processor'))}{pic_bars}</div>",
@@ -457,7 +457,7 @@ def body(slug, p):
 {parts.hills()}
 <div class="wrap">
  <div>
-  <p class="kick"><a href="/local-ai-index">GreenCube Local AI Index</a>, {EDITION}</p>
+  <p class="kick"><a href="/local-ai-index">Local AI Index</a></p>
   <h1>{p['h1']}</h1>
   <p class="ans">{p['lead']}</p>
   <nav class="jumps" aria-label="On this page">{jump}</nav>
@@ -467,7 +467,7 @@ def body(slug, p):
 <div class="wrap board">{p['board']}{p['under']}</div>
 {secs}<section class="s tint last" id="dig" style="--c:#CFE4EF"><div class="wrap"><h2>More from the Index</h2>
  <div class="links">{links}</div>
- <div class="cite"><p>Updated {UPDATED_HUMAN}. Free to quote with a link: GreenCube Local AI Index, {EDITION}, greencube.app/local-ai-index.</p><a class="btn w" href="/local-ai-index/data/{CSV_ALL}" download>Download all the data</a></div>
+ <div class="cite"><p>Updated {UPDATED_HUMAN}. Free to quote with a link: Local AI Index, greencube.app/local-ai-index.</p><a class="btn w" href="/local-ai-index/data/{CSV_ALL}" download>Download all the data</a></div>
 </div></section>
 {parts.end()}
 </main>

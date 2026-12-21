@@ -106,10 +106,10 @@ body = re.sub(r'@@(\w+)@@', lambda m: fill[m[1]], body); assert '@@' not in body
 most = max(sum(m['tr']) for m in P['mod'] if m.get('tr')); assert most < len(M['basket']), 'the page says no model has taken all six'
 app = R(SRC, 'app.js'); data = 'window.INDEX=' + json.dumps(P, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'; css = parts.css()
 nmac = sum(d['k'] == 'Mac' for d in P['dev'])
-TITLE = 'Local AI Index: can I run AI locally on my PC?'
+TITLE = 'Local AI Index'
 DESC = f'Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. {len(P["mod"])} models, {M["tests"]:,} speed tests.'
 plain = lambda a: html.unescape(re.sub('<[^>]+>', '', a))
-LD = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': f'GreenCube Local AI Index, {EDITION} edition', 'description': f'How fast {M["tested"]} open-source AI models write on {len(P["dev"])} graphics cards, Macs, laptops and mini PCs, from {M["tests"]:,} published speed tests, and what share of public test questions {M["solid"]} ranked models get right. Each row says whether the speed was tested or worked out.',
+LD = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'Local AI Index', 'description': f'How fast {M["tested"]} open-source AI models write on {len(P["dev"])} graphics cards, Macs, laptops and mini PCs, from {M["tests"]:,} published speed tests, and what share of public test questions {M["solid"]} ranked models get right. Each row says whether the speed was tested or worked out.',
        'url': URL, 'creator': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'}, 'publisher': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'}, 'datePublished': '2026-12-08', 'dateModified': EDITION_DATE, 'isAccessibleForFree': True,
        'keywords': ['local AI', 'open-source AI models', 'LLM speed', 'tokens per second', 'GPU', 'Mac', 'VRAM'], 'variableMeasured': ['writing speed (tokens per second)', 'share of test questions answered right (%)', 'memory needed at 4-bit (GB)'], 'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{URL}/data/{CSV_NAME}'}]},
       {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in QA]}]
@@ -162,7 +162,7 @@ def table():
 
 def markdown(d):
     """plain copy for readers and AI tools that don't run scripts"""
-    L = [f'# GreenCube Local AI Index ({EDITION} edition)', '', f'> Can I run AI locally? {DESC}', '', f'Published by GreenCube. Updated {EDITION_DATE}. Web page: {URL}. Data: {URL}/data/{CSV_NAME}. Free to quote with a link to the web page.', '', '## Quick answers', '']
+    L = ['# Local AI Index', '', f'> Can I run AI locally? {DESC}', '', f'Published by GreenCube. Updated {EDITION_DATE}. Web page: {URL}. Data: {URL}/data/{CSV_NAME}. Free to quote with a link to the web page.', '', '## Quick answers', '']
     for q, a in QA: L += [f'### {plain(q)}', '', plain(a), '']
     L += ['## The best open models', '', 'Score: share of questions right, averaged over six public tests: ' + fill['BASKET'] + '. A model is ranked when at least two tests were run by somebody other than its maker.', '', '| # | Model | Maker | Score | Give or take | Memory at 4-bit |', '|---|---|---|---|---|---|']
     L += [f"| {m['q']['all']} | {m['n']} | {m['m']} | {pc(m)} | {max(1, round(m['se']))} | {m['g'] + 1:,.0f} GB |" for m in top[:60]]
