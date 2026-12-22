@@ -1,6 +1,6 @@
-# Gemini free limits (2026): how many images, files and prompts you get
+# Gemini free limits: how many images and files you can upload
 
-> Gemini Free: up to 10 files or photos per prompt at 100 MB each, no fixed number of pictures, and an allowance that refreshes every 5 hours up to a weekly cap.
+> How many photos, PDFs and files you can upload to Gemini for free, how many pictures it makes, and when the limit resets. From Google's own help pages.
 
 Canonical: https://blog.greencube.app/blog/gemini-free-limits  
 Published: 2026-12-07 · Updated: 2026-12-13  
