@@ -85,4 +85,5 @@ def dom(edge, url, profile, size='1280,900', timeout=60):
             browser._send({'id': 1, 'method': 'Browser.close'}); browser.close()
         except OSError:
             pass
-        proc.wait(timeout=30)
+        try: proc.wait(timeout=10)
+        except subprocess.TimeoutExpired: proc.kill(); proc.wait()   # the page is already read; a busy laptop closes Edge slowly

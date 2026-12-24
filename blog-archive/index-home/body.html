@@ -5,11 +5,12 @@
 <div class="wrap">
  <div>
   <p class="kick">Can I run AI locally? Local AI Index</p>
+  <p class="fresh"><b>Updated @@DAY@@</b> <span>@@NMOD@@ models</span> <span>@@NDEV@@ computers</span> <span>@@NT@@ speed tests</span></p>
   <h1>How well does AI run on <span class="pick"><em id="devName"></em><span class="chev" aria-hidden="true">@@CH@@</span><select id="dev" aria-label="Choose a computer"></select></span></h1>
   <p class="ram">with <span class="pick"><b id="ramName"></b><span class="chev" aria-hidden="true">@@CH@@</span><select id="ram" aria-label="Choose how much memory it has"></select></span> running <span class="pick"><b id="pickName"></b><span class="chev" aria-hidden="true">@@CH@@</span><select id="pick" aria-label="Choose a model"></select></span></p>
   <p class="seen" id="seen"></p>
   <p class="ans" id="ans" aria-live="polite"></p>
-  <div class="acts"><button class="btn y" id="findB" type="button">Find your model</button></div>
+  <div class="acts"><button class="btn y" id="findB" type="button">Find your model</button><button class="txtbtn" id="copyL" type="button">Copy link to this</button></div>
  </div>
  <div class="say">
   <div class="bub" id="bub"><div class="txt"><span class="ghost" id="ghost"></span><span aria-hidden="true"><span id="live"></span><span class="cur"></span></span></div>
@@ -37,10 +38,10 @@
  <p class="sub">A higher score usually means slower writing. Move the slider to what matters more to you and we name one model. It is never more than 20 points behind the smartest one.</p>
  <div class="mixr"><label for="mixw">Smarter</label><input type="range" id="mixw" min="0" max="100" step="5" value="35" aria-label="Smarter or faster"><span>Faster</span><p id="cAns" aria-live="polite"></p></div>
  <div class="plotw"><div class="yl">Score, % right</div><svg id="plot" role="img" aria-label="Score against writing speed for every model on this computer"></svg><div id="tip" hidden></div></div>
- <div class="key flat"><span><i class="d pk"></i><span id="kPick"></span></span><span><i class="d" style="background:#EE7F45"></i>In colour: nothing else is both smarter and faster</span><span><i class="d g"></i>Other models</span><span><i class="d g o"></i>Worked out, not tested</span></div>
+ <div class="key flat"><span><i class="d pk"></i><span id="kPick"></span></span><span><i class="d" style="background:#E8743B"></i>Nothing else is both smarter and faster</span><span><i class="d g"></i>Other models</span><span><i class="d g o"></i>Worked out, not tested</span></div>
  <h3 class="h3">Every computer, and the model to run on it</h3>
- <div class="pr hdp"><span class="p1">Computer</span><span class="p2">Model</span><span class="p3">Score</span><span class="p4">Tokens/s</span></div>
- <div id="pairs"></div>
+ <div class="sheet pad"><div class="pr hdp"><span class="p1">Computer</span><span class="p2">Model</span><span class="p3">Score</span><span class="p4">Writes, tokens a second</span></div>
+ <div id="pairs"></div><div class="key flat"><span><i class="d sq sp"></i>Tested</span><span><i class="d sq sp wo"></i>Worked out, not tested</span></div></div>
  <button class="txtbtn" id="allPairs" type="button"></button>
 </div></section>
 
@@ -50,8 +51,9 @@
  <div class="kinds" id="cards" role="group" aria-label="What it has to fit in"></div>
  <div class="chips sk" id="skills" role="group" aria-label="Which skill"></div>
  <p class="say1" id="topAns" aria-live="polite"></p>
- <div class="key flat" id="makers" hidden><span><i class="d st"></i>Striped: worked out from its other tests</span></div>
+ <div class="sheet pad rank"><div class="rr rh" id="rankH" role="group" aria-label="Order by"></div>
  <div id="rankL"></div>
+ <div class="key flat"><span><i class="wh"></i>Score, and how sure we are of it</span><span><i class="nb">87</i>Bold: tested</span><span><i class="nb wo">87</i>Light: worked out from its other tests</span><span>Darker blue is better</span></div></div>
  <button class="txtbtn" id="allTop" type="button"></button>
  <p class="note" id="early"></p>
  <p class="note">Under each name is the smallest card it runs well on, in a PC with 32 GB of RAM, or the memory a bigger machine needs. Well means 10 tokens a second or more. A model bigger than the card partly sits in RAM. A gap of @@SERR@@ points or less is too close to call.</p>
@@ -65,8 +67,8 @@
 <section class="s tint" id="big" style="--c:#DDD6F3"><div class="wrap">
  <h2>Big machines running <span class="pick"><em id="gName"></em><span class="chev" aria-hidden="true">@@CH@@</span><select id="gMod" aria-label="Choose a big model"></select></span></h2>
  <p class="sub" id="gSub"></p>
- <div class="key flat" id="gKey"></div>
- <div id="gBars"></div>
+ <div class="sheet pad"><div class="key flat" id="gKey"></div>
+ <div id="gBars"></div></div>
  <button class="txtbtn" id="gAll" type="button"></button>
  <p class="note">Tokens a second for one person. Click a bar to see who tested it. Testers used different versions and settings, so a small gap means nothing. Linked means separate computers joined by a fast cable, sharing one model.</p>
 </div></section>
@@ -75,7 +77,7 @@
  <h2>The fastest computers for <span class="pick"><em id="modName"></em><span class="chev" aria-hidden="true">@@CH@@</span><select id="mod" aria-label="Choose a model"></select></span></h2>
  <p class="sub" id="modSub"></p>
  <div class="kinds" id="kinds" role="group" aria-label="Kinds of computer"></div>
- <div id="bars"></div>
+ <div class="sheet pad"><div id="bars"></div></div>
  <button class="txtbtn" id="allBars" type="button"></button>
 </div></section>
 
@@ -90,13 +92,13 @@
  <div class="duo">
   <div><h3>The same model can do twice as well in another harness</h3>
    <p class="note">Score out of 100 on 274 office, research and engineering tasks. Qwen3.8 27B gets 65 in OpenCode and 26 in Goose, partly because it kept asking for a file reader Goose doesn’t have.</p>
-   <div class="key flat"><span><i class="d" style="background:#4A80E8"></i>Gemma 4 31B</span><span><i class="d" style="background:#EE7F45"></i>Qwen3.8 27B</span></div>
+   <div class="sheet pad"><div class="key flat"><span><i class="d" style="background:#3F78E0"></i>Gemma 4 31B</span><span><i class="d" style="background:#E8743B"></i>Qwen3.8 27B</span></div>
    <div class="dr hdd"><span></span><span class="dl ax0"><b style="left:0">0</b><b style="left:50%">50</b><b style="left:100%">100</b></span><span class="dv">Gemma</span><span class="dv">Qwen</span></div>
-   <div id="hOffice"></div>
+   <div id="hOffice"></div></div>
    <p class="note"><a href="https://arxiv.org/abs/2605.27922" target="_blank" rel="noopener">Harness-Bench</a>, CC BY 4.0. One run per task.</p></div>
   <div><h3>In public tests, oMLX is a quarter faster on Macs. On PCs, Ollama and llama.cpp tie</h3>
    <p class="note">Writing speed for the same model on the same computer. llama.cpp is 100.</p>
-   <div id="appBars"></div>
+   <div class="sheet pad"><div id="appBars"></div></div>
    <p class="note">The middle of @@APPN@@ matched pairs. vLLM is built to serve many people at once, and this is one person. LM Studio has only three matched tests so far, too few to say.</p></div>
  </div>
  <details class="own mt"><summary>Three more harness tests: small models, real bugs and time</summary>

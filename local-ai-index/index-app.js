@@ -6,9 +6,9 @@ const TOP=D.mod.filter(m=>m.q.all).sort((a,b)=>a.q.all-b.q.all);
 /* the six public tests behind the score, then everything else a model can be sorted by */
 const SK={sci:0,math:1,know:2,cod:3,tool:4,inst:5};
 const TEST={all:['Overall score','Score: the share of questions a model gets right, averaged over six public tests.','all-round use'],sci:['Science','GPQA Diamond, hard science questions.','science'],math:['Maths','OTIS Mock AIME, competition maths.','maths'],know:['General knowledge','MMLU-Pro, questions from 14 subjects.','general knowledge'],cod:['Coding','SWE-bench Verified, fixing real bugs. Mostly the makers’ own numbers.','coding'],tool:['Using tools','BFCL, calling the right tool the right way.','using tools'],inst:['Following instructions','IFBench, doing exactly what was asked. Mostly the makers’ own numbers.','following instructions'],eu:['European languages','Rank on EuroEval, set tests across European languages.','European languages'],fact:['Fewest made-up facts','Rank on Vectara: how often a summary says something the text did not.','fewest made-up facts'],own:['Our blind test','Rank in our blind test: 30 new questions, names hidden.','our blind test'],chat:['Votes: chat','Votes, not a test: on Arena people pick the answer they like more.','votes on chat'],code:['Votes: coding','Votes, not a test: Arena, coding questions.','votes on coding'],es:['Votes: Spanish','Votes, not a test: Arena, chats in Spanish.','votes on Spanish'],de:['Votes: German','Votes, not a test: Arena, chats in German.','votes on German'],fr:['Votes: French','Votes, not a test: Arena, chats in French.','votes on French']},VOTE=['chat','code','es','de','fr'];
-const KN=[['Graphics cards','#C98A0A'],['Macs','#4A80E8'],['Laptops, mini PCs and no card','#DE5C8E'],['Several cards or linked computers','#7A4FD0']];
+const KN=[['Graphics cards','#E8743B'],['Macs','#3F78E0'],['Laptops, mini PCs and no card','#1F9E84'],['Several cards or linked computers','#7A4FD0']];
 /* one colour per maker, the same in every chart */
-const pcT=x=>Math.round(x)+'%',MK={Alibaba:'#EE7F45',Google:'#4A80E8',Mistral:'#C08600',DeepSeek:'#7A4FD0',NVIDIA:'#2A9D86','Moonshot AI':'#B8327A','Z.ai':'#6E9418','Thinking Machines':'#E0559B'},mc=m=>MK[m.m]||'#A79F8A';
+const pcT=x=>Math.round(x)+'%',MK={Alibaba:'#E8743B',Google:'#3F78E0',Mistral:'#C08600',DeepSeek:'#7A4FD0',NVIDIA:'#2A9D86','Moonshot AI':'#B8327A','Z.ai':'#6E9418','Thinking Machines':'#E0559B'},mc=m=>MK[m.m]||'#A79F8A';
 /* how a speed feels: slower than you read, keeps up, runs well, very fast */
 const FEEL=[[5,'#D94F3D','Slower than you read'],[10,'#DFA016','Keeps up'],[50,'#2E93C9','Runs well'],[1e9,'#7A4FD0','Very fast']],feel=t=>FEEL.find(f=>t<f[0])[1];
 const PAIR=['RTX 4060','RTX 3060','RTX 5070 Ti','RTX 4090','RTX 5090','RTX 4060 Laptop','Intel Core Ultra laptop','Apple M4','Apple M5 Max','AMD Ryzen AI Max+ (Radeon 8060S)','NVIDIA DGX Spark','2x NVIDIA DGX Spark','Apple M5 Ultra'],COMMON=['RTX 4060','RTX 3060','RTX 5060 Ti','RTX 5070','RTX 5070 Ti','RTX 4090','RTX 5090','RTX 4060 Laptop','Apple M4','Apple M4 Pro','Apple M5','Apple M5 Max','AMD Ryzen AI Max+ (Radeon 8060S)','Intel Core Ultra laptop','2x RTX 3090','RTX PRO 6000','NVIDIA DGX Spark','2x NVIDIA DGX Spark','Apple M5 Ultra'];
@@ -99,7 +99,7 @@ function rate(m){if(S.test==='all'){const s=m.s.all;return s==null?'<div class="
 let best=null;
 function row(m){const d=dev(S.dev),v=m.v[S.dev],x=spd(m,d),f=fit(m,d),o=S.open===m.k;
  return`<div class="grid row ${o?'open':''} ${S.pick===m.k?'mine':''}" data-k="${esc(m.k)}"><div class="c1"><button class="nm" type="button" aria-expanded="${o}">${esc(m.n)}<small>${S.pick===m.k?'Your pick. ':best&&best.m===m?'<u>Our pick here</u> ':''}${esc(m.m)}, ${mon(m.d)}</small></button></div>
- <div class="c2 fit">${meter(m,d)}<span><span class="num">${m.g.toFixed(1)} GB</span>, ${f.t}</span></div>
+ <div class="c2 fit">${meter(m,d)}<span>${m.est?'about ':''}<span class="num">${m.g.toFixed(1)} GB</span>, ${f.t}</span></div>
  <div class="c3 spd">${v?`<div class="n t num">${f1(v.t)}</div>${v.n<2?track(v.t,0,0,'one'):track(v.t,v.lo,v.hi,'')}`:x?`<div class="n t w num"><span>about </span>${f1(x.t)}</div>${track(x.t,x.t/band(m,d),x.t*band(m,d),'est')}`:`<div class="n" aria-hidden="true">–</div><div class="trk"><span class="nt">No test yet</span></div>`}</div>
  <div class="c4 rds num">${v&&v.p?th(v.p):'–'}</div>${rate(m)}
  <svg class="cv" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>${o?detail(m,v,d):''}`}
@@ -137,15 +137,16 @@ function tops(){const u=S.sk,i=SK[u],val=m=>u==='all'?m.s.all:m.t[i];
  $('cards').innerHTML=CARD.map(c=>`<button type="button" class="one" data-c="${c[0]}" aria-pressed="${S.card===c[0]}">${c[1]}</button>`).join('');
  $('skills').innerHTML=['all',...Object.keys(SK)].map(k=>`<button type="button" data-s="${k}" aria-pressed="${u===k}">${TEST[k][0]}</button>`).join('');
  const ok=m=>!S.card||needs(m)<=S.card,L=D.mod.filter(m=>m.q.all&&ok(m)).sort((a,b)=>a.q[u]-b.q[u]),V=S.allTop?L:L.slice(0,15),E=D.mod.filter(m=>m.early&&ok(m)&&m.d>='2026-05').sort((a,b)=>b.s.all-a.s.all).slice(0,6);
- $('rankL').innerHTML=V.map(m=>{const w=u!=='all'&&!m.tr[i];return`<button type="button" class="hb sc ${w?'wo':''}" data-m="${esc(m.k)}" title="${esc(m.n)}: ${Math.round(val(m))}% right${u==='all'?`, from ${m.tn.length} tests`:w?', worked out from its other tests':''}"><span class="lb"><b>${esc(m.n)}</b><small><q>${esc(m.m)}, </q>${needT(m)}</small></span><span class="b"><i style="width:calc((100% - 60px)*${(val(m)/100).toFixed(3)});--k:${mc(m)}"></i><b class="num">${pcT(val(m))}</b></span></button>`}).join('');
+ const low=Math.max(0,Math.floor((Math.min(...V.map(m=>m.s.all-m.se))-1)/10)*10),x=v=>(100*(Math.max(low,Math.min(100,v))-low)/(100-low)).toFixed(1),tk=[...Array((100-low)/10+1).keys()].map(k=>low+10*k).filter(t=>low>40||t%20===0),ks=Object.keys(SK),SH={sci:'Science',math:'Maths',know:'Knowledge',cod:'Coding',tool:'Tools',inst:'Instructions'};
+ $('rankH').innerHTML=`<span></span><span>Model</span><button type="button" data-s="all" aria-pressed="${u==='all'}">Score</button><span class="rx">${tk.map(t=>`<i style="left:${x(t)}%">${t}</i>`).join('')}</span>${ks.map(k=>`<button type="button" data-s="${k}" aria-pressed="${u===k}" title="Order by ${TEST[k][0].toLowerCase()}">${SH[k]}</button>`).join('')}`;
+ $('rankL').innerHTML=V.map((m,n)=>`<button type="button" class="rr" data-m="${esc(m.k)}"><span class="ri num">${n+1}</span><span class="rn"><b>${esc(m.n)}</b><small>${esc(m.m)}, ${needT(m)}</small></span><b class="rs num">${pcT(m.s.all)}</b><span class="rx" title="${pcT(m.s.all)} right, give or take ${Math.max(1,Math.round(m.se))} points, from ${m.tn.length} tests">${tk.map(t=>`<s style="left:${x(t)}%"></s>`).join('')}<u style="left:${x(m.s.all-m.se)}%;right:${(100-x(m.s.all+m.se)).toFixed(1)}%"></u><i style="left:${x(m.s.all)}%"></i></span>${ks.map((k,q)=>{const v=m.t[q],h=Math.max(0,Math.min(1,(v-20)/80));return`<span class="rk6 num ${m.tr[q]?'':'wo'} ${u===k?'on':''}" data-l="${TEST[k][0].replace('General knowledge','Knowledge').replace('Following instructions','Instruct.').replace('Using tools','Tools')}" style="--h:${(h*h*62).toFixed(0)}%" title="${TEST[k][0]}: ${v}% right${m.tr[q]?'':', worked out from its other tests'}">${v}</span>`}).join('')}</button>`).join('');
  const gap=u==='all'?D.meta.serr:4,lead=L.slice(1).filter(m=>val(L[0])-val(m)<=gap),j=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
  $('topAns').innerHTML=`${S.card?`On ${S.card===8?'an':'a'} ${S.card} GB ${S.card>32?'machine':'card'}, `:''}<b>${esc(L[0].n)}</b> is first${u==='all'?'':' in '+tname(u)} with ${pcT(val(L[0]))}. `+(lead.length>4?`The next ${lead.length} are too close behind to call.`:lead.length?`${j(lead.map(m=>`${esc(m.n)} (${pcT(val(m))})`))} ${lead.length>1?'are':'is'} too close behind to call.`:L[1]?`${esc(L[1].n)} is next with ${pcT(val(L[1]))}.`:'')+(u==='all'&&!S.card?' '+D.duel:'');
- $('makers').hidden=u==='all';
  $('allTop').hidden=L.length<=15;$('allTop').textContent=S.allTop?'Show fewer':`Show all ${L.length} models`;
  $('early').textContent=(E.length?`Not ranked yet, because fewer than two outsiders have tested them: ${E.map(m=>`${m.n} (about ${pcT(m.s.all)})`).join(', ')}. `:'')+(S.card?'':D.wait.map(w=>w[1]).join(' '))}
 
 /* big models on big machines: every version people run, also with guessing ahead */
-const GK=[['Macs','#4A80E8'],['Mini PCs, like the DGX Spark','#DE5C8E'],['Graphics cards','#C98A0A'],['Servers','#7A4FD0']],UNIT=[[476,'M5 Ultra Mac with 512 GB','M5 Ultra Macs with 512 GB'],[120,'DGX Spark','DGX Sparks'],[94,'RTX PRO 6000','RTX PRO 6000 cards'],[23,'RTX 3090','RTX 3090 cards']],NUM=['','one','two','three','four','five','six','seven','eight'];
+const GK=[['Macs','#3F78E0'],['Mini PCs, like the DGX Spark','#1F9E84'],['Graphics cards','#E8743B'],['Servers','#7A4FD0']],UNIT=[[476,'M5 Ultra Mac with 512 GB','M5 Ultra Macs with 512 GB'],[120,'DGX Spark','DGX Sparks'],[94,'RTX PRO 6000','RTX PRO 6000 cards'],[23,'RTX 3090','RTX 3090 cards']],NUM=['','one','two','three','four','five','six','seven','eight'];
 function big(){const b=D.big.find(x=>x.k===S.g),m=mod(b.k),R=b.r,mx=Math.max(...R.map(r=>r[3])),V=S.gAll?R:R.slice(0,14),un=UNIT.map(([c,a,z])=>[Math.ceil((m.g+1)/c),a,z]).filter(x=>x[0]<=8).map(x=>`${NUM[x[0]]} ${x[0]>1?x[2]:x[1]}`);
  $('gName').textContent=m.n;$('gMod').value=b.k;
  $('gSub').innerHTML=`${m.s.all!=null?`It gets ${m.early?'about ':''}<b>${pcT(m.s.all)}</b> of test questions right. `:''}At 4-bit it needs about <b>${th(Math.ceil(m.g+1))} GB</b>${un.length?`: ${un.length>1?un.slice(0,-1).join(', ')+' or '+un[un.length-1]:un[0]}`:', more than eight of any machine we list'}.`;
@@ -186,9 +187,9 @@ function combo(){const d=dev(S.dev),P=pairs(d,S.ram),b=pick(d,S.ram),sv=$('plot'
  const F=P.filter(p=>p.m.q.all&&!P.some(o=>o!==p&&o.s>=p.s&&o.t>=p.t&&(o.s>p.s||o.t>p.t))).sort((x,y)=>x.t-y.t);
  h+=`<path d="${F.map((p,i)=>`${i?'L':'M'}${X(p.t).toFixed(1)} ${Y(p.s).toFixed(1)}`).join('')}" fill="none" stroke="#1A1A1A" stroke-width="1.5" opacity=".35"/>`;
  hits=P.map(p=>({p,x:X(p.t),y:Y(p.s)}));
- for(const q of hits){const f=F.includes(q.p);h+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${f?6:4.5}" ${q.p.x?`fill="#fff" stroke="${f?mc(q.p.m):'#C9C1AF'}" stroke-width="${f?2.5:2}"`:`fill="${f?mc(q.p.m):'#C9C1AF'}" stroke="#fff" stroke-width="1.5"`}/>`}
+ for(const q of hits){const f=F.includes(q.p);h+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${f?6:4.5}" ${q.p.x?`fill="#fff" stroke="${f?'#E8743B':'#C9C1AF'}" stroke-width="${f?2.5:2}"`:`fill="${f?'#E8743B':'#C9C1AF'}" stroke="#fff" stroke-width="1.5"`}/>`}
  const bq=hits.find(q=>q.p.m===b.m);h+=`<circle cx="${bq.x}" cy="${bq.y}" r="10" fill="#F9DD5E" stroke="#1A1A1A" stroke-width="2"/>`;
- const pq=S.pick&&hits.find(q=>q.p.m.k===S.pick&&q!==bq);if(pq)h+=`<circle cx="${pq.x}" cy="${pq.y}" r="9" fill="${mc(pq.p.m)}" stroke="#1A1A1A" stroke-width="2"/>`;
+ const pq=S.pick&&hits.find(q=>q.p.m.k===S.pick&&q!==bq);if(pq)h+=`<circle cx="${pq.x}" cy="${pq.y}" r="9" fill="#fff" stroke="#1A1A1A" stroke-width="2"/>`;
  /* names: the pick first, then the trade-offs that have clear space */
  const box=[],cw=sm?7:7.6;
  const put=(q,c)=>{const w=q.p.m.n.length*cw+8;
@@ -200,8 +201,8 @@ function combo(){const d=dev(S.dev),P=pairs(d,S.ram),b=pick(d,S.ram),sv=$('plot'
  put(bq,1);if(pq){put(pq,1);box.push([pq.x-11,pq.y-11,pq.x+11,pq.y+11])}box.push([bq.x-12,bq.y-12,bq.x+12,bq.y+12]);
  for(const q of hits.filter(q=>F.includes(q.p)&&q!==bq&&q!==pq).sort((x,y)=>y.p.s-x.p.s).slice(0,sm?5:12))put(q,0);
  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.setAttribute('height',H);sv.innerHTML=h}
-function picks(){const V=S.allPairs?D.dev:PAIR.map(dev).filter(Boolean),R=V.map(d=>({d,b:pick(d,d.r0)})).filter(r=>r.b);
- $('pairs').innerHTML=R.map(({d,b})=>`<button type="button" class="pr ${d.n===S.dev?'me':''}" data-d="${esc(d.n)}"><span class="p1">${esc(d.s)}<small>${d.v?d.v+(d.k==='several cards'?' GB in all':' GB card'):d.r0+' GB'}</small></span><span class="p2">${esc(b.m.n)}</span><span class="p3"><span class="bx"><i style="width:${b.s}%;background:${mc(b.m)}"></i></span><b class="num">${pcT(b.s)}</b></span><span class="p4 num">${b.x?'about ':''}<b>${f1(b.t)}</b></span></button>`).join('');
+function picks(){const V=S.allPairs?D.dev:PAIR.map(dev).filter(Boolean),R=V.map(d=>({d,b:pick(d,d.r0)})).filter(r=>r.b),mx=Math.max(...R.map(r=>r.b.t));
+ $('pairs').innerHTML=R.map(({d,b})=>`<button type="button" class="pr ${d.n===S.dev?'me':''}" data-d="${esc(d.n)}"><span class="p1">${esc(d.s)}<small>${d.v?d.v+(d.k==='several cards'?' GB in all':' GB card'):d.r0+' GB'}</small></span><span class="p2">${esc(b.m.n)}</span><span class="p3"><b class="num">${pcT(b.s)}</b></span><span class="p4 num"><i class="${b.x?'wo':''}" style="width:calc((100% - 92px)*${(b.t/mx).toFixed(3)})"></i>${b.x?'about ':''}<b>${f1(b.t)}</b></span></button>`).join('');
  $('allPairs').textContent=S.allPairs?'Show fewer':`Show all ${D.dev.filter(d=>pick(d,d.r0)).length} computers`}
 function tip(e){const r=$('plot').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let n=null,bd=26;for(const q of hits){const z=Math.hypot(q.x-x,q.y-y);if(z<bd){bd=z;n=q}}
  const t=$('tip');if(!n){t.hidden=true;return}
@@ -211,7 +212,7 @@ function tip(e){const r=$('plot').getBoundingClientRect(),x=e.clientX-r.left,y=e
 /* apps and harnesses */
 const H=D.harn,hbar=(n,v,mx,s,tail,c)=>`<div class="ab"><span>${esc(n)}</span><span class="b"><i style="width:calc((100% - ${tail||58}px)*${(v/mx).toFixed(3)});background:${c||MK.Alibaba}"></i><b class="num">${s}</b></span></div>`;
 /* one colour per app */
-const AC={GreenCube:'#4F7A2C',Ollama:'#4A80E8','LM Studio':'#DE5C8E','llama.cpp':'#C08600',oMLX:'#2A9D86',MLX:'#2A9D86'},JOB=['Chat in English','Chat in Spanish','Editing code','Rewriting a text'];
+const AC={GreenCube:'#4F7A2C',Ollama:'#3F78E0','LM Studio':'#7A4FD0','llama.cpp':'#E8743B',oMLX:'#1F9E84',MLX:'#1F9E84'},JOB=['Chat in English','Chat in Spanish','Editing code','Rewriting a text'];
 /* our own runs: the same computer and model file, every app as it comes. The order is the average over the four jobs */
 function ours(){if(!D.ours.length)return;const pcs=[...new Set(D.ours.map(o=>o.pc))],L=D.ours.filter(o=>o.pc===S.opc),o=L.find(o=>o.m===S.om)||L[0],av=r=>r[1]+r[2]+r[3]+r[4],R=[...o.r].sort((a,b)=>av(b)-av(a)),mx=Math.max(...R.flatMap(r=>r.slice(1))),lap=/Laptop/.test(o.pc);
  const chip=(a,on,k)=>a.map(x=>`<button type="button" class="one" data-${k}="${esc(x)}" aria-pressed="${x===on}">${esc(x)}</button>`).join('');
@@ -224,13 +225,21 @@ function apps(){const g=w=>[{a:'llama.cpp',r:100},...D.apps.filter(a=>a.w===w&&a
  const mk=(id,a,mx,f,t)=>{$(id).innerHTML=a.map(([n,v])=>hbar(n,v,mx,f(v),t)).join('')};
  mk('hSmall',H.small,100,v=>v);mk('hCode',H.code,100,v=>Math.round(v)+'%');mk('hTime',H.time,14,v=>v+' min',84)}
 
-/* four cards under the board. Each small picture is the real answer, with its names on */
-function jump(){const d=dev(S.dev),b=pick(d,S.ram),a=auto(),o=D.ours.find(x=>x.pc===D.ours[0].pc&&x.m==='Gemma 4 12B'),ts=o&&[...o.r].sort((x,y)=>y[1]-x[1]),bar=(n,w,v,c)=>`<span class="mb"><q>${esc(n)}</q><i><u style="width:${Math.max(3,w).toFixed(0)}%;background:${c}"></u></i><b class="num">${v}</b></span>`,
-  card=(h,c,t,s,p)=>`<a class="jc" href="${h}" style="--c:var(--${c})"><b>${t}</b><span>${s}</span><em class="mini">${p}</em></a>`;
- $('jump').innerHTML=`<button type="button" class="jc" id="findC" style="--c:var(--peach)"><b>Find your model</b><span>Four questions, one answer</span><em class="mini go"><u>${esc(d.s)}</u><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2.5 8L7 12.5 11.5 8" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><u class="on">${a?esc(a.m.n):'Nothing yet'}</u></em></button>`
- +card('#combo','sky','Best combination',b?`${esc(b.m.n)} on ${esc(nm(d))}`:`No speeds on ${esc(nm(d))} yet`,b?bar('Answers right',b.s,pcT(b.s),'#EE7F45')+bar('Speed',100*fast(b.t),f1(b.t)+' tok/s','#4A80E8'):'')
- +card('#best','butter','Best models','Share of test questions right',TOP.slice(0,4).map(m=>bar(m.n,m.s.all,pcT(m.s.all),mc(m))).join(''))
- +(o?card('#apps','sage','Apps and harnesses',`${o.m} chatting in English, tokens a second`,ts.map(r=>bar(r[0],100*r[1]/ts[0][1],f1(r[1]),AC[r[0]])).join('')):card('#apps','sage','Apps and harnesses','Qwen3.8 27B, score out of 100 in each harness',H.office.slice(0,4).map(r=>bar(r[0],r[2],Math.round(r[2]),MK.Alibaba)).join('')))}
+/* one card per section under the board, in page order. Each picture is a small copy of the real thing, with its words on */
+function mini(d,b){const P=pairs(d,S.ram);if(!b||P.length<3)return'';const mx=Math.max(...P.map(p=>p.t))*1.15,mn=Math.min(...P.map(p=>p.t))*.85,ls=Math.min(...P.map(p=>p.s)),hs=Math.max(...P.map(p=>p.s)),X=t=>14+276*Math.log(t/mn)/Math.log(mx/mn),Y=s=>84-66*(s-ls)/(hs-ls||1),bx=X(b.t),by=Y(b.s),e=bx>170;
+ return`<svg viewBox="0 0 300 112" aria-hidden="true"><path d="M8 6v86h286" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/>${P.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.s).toFixed(1)}" r="3.5" fill="#1A1A1A" opacity=".24"/>`).join('')}<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7.5" fill="#F9DD5E" stroke="#1A1A1A" stroke-width="2"/><text x="${(bx+(e?-13:13)).toFixed(1)}" y="${(by+4.5).toFixed(1)}" text-anchor="${e?'end':'start'}" class="t1">${esc(b.m.n)}</text><text x="14" y="107">slower</text><text x="294" y="107" text-anchor="end">faster</text></svg>`}
+function jump(){const d=dev(S.dev),b=pick(d,S.ram),a=auto(),m=mod(S.mod),g=D.big.find(x=>x.k===S.g),row=(n,v,i)=>`<span class="ml">${i?`<i>${i}</i>`:''}<q>${esc(n)}</q><b class="num">${v}</b></span>`,
+  bar=(n,v,w,c)=>`<span class="mb"><q>${esc(n)}</q><i><u style="width:${Math.max(3,w).toFixed(0)}%;background:${c}"></u></i><b class="num">${v}</b></span>`,
+  go='<svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v10.5M2.5 7.8L7 12.3l4.5-4.5" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  card=(h,c,t,s,p)=>`<a class="jc" href="${h}" style="--c:var(--${c})"><b>${t}</b>${go}<span>${s}</span><em class="mini">${p}</em></a>`,
+  big3=[3,0,1,2].map(k=>g.r.find(r=>r[2]===k)).filter(Boolean).slice(0,3).sort((x,y)=>y[3]-x[3]),
+  fs=D.dev.filter(x=>m.v[x.n]).sort((x,y)=>m.v[y.n].t-m.v[x.n].t),top=fs.slice(0,3),mt=top.length?m.v[top[0].n].t:1,hi=H.office[0],lo=H.office[H.office.length-1];
+ $('jump').innerHTML=`<button type="button" class="jc" id="findC" style="--c:var(--peach)"><b>Find your model</b><span>Answer four questions, get one model.</span><em class="mini qs"><q>${esc(d.s)}</q><q>${S.ram} GB of ${memW(d)}</q><q>Everyday use</q><q>Smarter first</q><q class="on">${a?esc(a.m.n):'Nothing yet'}</q></em></button>`
+ +card('#combo','sky','Smarter or faster?',b?`Every model that fits ${esc(nm(d))}, and our pick.`:`No speeds on ${esc(nm(d))} yet.`,mini(d,b))
+ +card('#best','butter','Best models','Ranked by how many test questions they get right.',TOP.slice(0,3).map((m,i)=>row(m.n,pcT(m.s.all),i+1)).join(''))
+ +card('#big','lilac','Big machines',`${esc(mod(g.k).n)} on Macs, mini PCs and servers. Tokens a second.`,big3.map(r=>row(r[0],f1(r[3]))).join(''))
+ +card('#every','sky2','Fastest computers',`For ${esc(m.n)}. Tokens a second.`,top.map(x=>bar(x.s,f1(m.v[x.n].t),100*m.v[x.n].t/mt,KN[kOf(x)][1])).join(''))
+ +card('#apps','sage','Apps and harnesses','The same model scores very differently in another harness.',`<span class="vs"><span><b class="num">${Math.round(hi[2])}</b>in ${hi[0]}</span><span><b class="num">${Math.round(lo[2])}</b>in ${lo[0]}</span></span><span class="cap">Qwen3.8 27B, out of 100</span>`)}
 
 /* find your model: four answers in, one model out, by the same rule as the rest of the page */
 const F={dev:'RTX 3060',ram:32,use:'all',w:0},USES=['all','cod','math','sci','inst','tool','know','eu','fact'],UN={all:'A bit of everything',cod:'Coding',math:'Maths',sci:'Science',inst:'Following instructions',tool:'Using tools',know:'General knowledge',eu:'European languages',fact:'Summaries you can trust'},WS=[[0,'Best answers'],[35,'A bit of both'],[100,'Speed']];
@@ -294,7 +303,7 @@ $('mod').onchange=e=>setMod(e.target.value);
 $('allBars').onclick=()=>{S.allBars=!S.allBars;bars()};
 $('gMod').onchange=e=>{S.g=e.target.value;S.gAll=false;big()};$('gAll').onclick=()=>{S.gAll=!S.gAll;big()};
 $('toHow').onclick=()=>{$('howS').open=true};
-$('skills').onclick=e=>{const b=e.target.closest('button');if(b){S.sk=b.dataset.s;S.allTop=false;tops()}};
+$('rankH').onclick=$('skills').onclick=e=>{const b=e.target.closest('button');if(b){S.sk=b.dataset.s;S.allTop=false;tops()}};
 $('allTop').onclick=()=>{S.allTop=!S.allTop;tops()};
 $('allPairs').onclick=()=>{S.allPairs=!S.allPairs;picks()};
 $('cards').onclick=e=>{const b=e.target.closest('button');if(b){S.card=+b.dataset.c;S.allTop=false;tops()}};
@@ -324,8 +333,13 @@ $('fA').onclick=e=>{const a=e.target.closest('.alt');if(a){F.w=+a.dataset.w;find
  if(e.target.closest('#fGo')){S.w=F.w;$('mixw').value=F.w;S.test=F.u;$('test').value=F.u;S.my=F.dev;setDev(F.dev);S.ram=F.ram;$('ram').value=F.ram;mix();setPick(F.k);$('find').close();scrollTo({top:0,behavior:'instant'})}};
 $('find').onclick=e=>{if(e.target===$('find'))$('find').close()};
 if(READ.hit){S.dev=S.my=READ.hit.d.n;$('dev').value=$('dev2').value=S.dev}
+/* greencube.app/local-ai-index?pc=rtx-3060&ram=32&model=qwen4-35b-a3b opens on that computer and model */
+const slug=s=>s.toLowerCase().replace(/\+/g,' plus').replace(/×/g,'x').replace(/[^a-z0-9.]+/g,'-').replace(/^-|-$/g,''),ASK=new URLSearchParams(location.search),askD=ASK.get('pc')&&D.dev.find(d=>slug(d.s)===slug(ASK.get('pc'))),askM=ASK.get('model')&&D.mod.find(m=>slug(m.n)===slug(ASK.get('model')));
+const linkTo=()=>{const d=dev(S.dev),m=S.pick&&mod(S.pick);return'https://greencube.app/local-ai-index?pc='+slug(d.s)+(S.ram!==d.r0?'&ram='+S.ram:'')+(m?'&model='+slug(m.n):'')};
+$('copyL').onclick=async()=>{const b=$('copyL'),u=linkTo();try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch(e){prompt('Copy this link',u)}setTimeout(()=>b.textContent='Copy link to this',2200)};
 window.indexPage={S,setDev,setPick,choose,matchChip,spd,mod,dev,fit,D};
 pickOpts();ramOpts();hero();seen();board();tops();blind();big();bars();mix();apps();ours();jump();
+if(askD){setDev(askD.n);const g=+ASK.get('ram');if(askD.r.includes(g)){S.ram=g;$('ram').value=g;hero();board();mix();jump()}}if(askM)setPick(askM.k);
 let lw=$('plot').clientWidth;const ro=new ResizeObserver(()=>{const w=$('plot').clientWidth;if(w&&w!==lw){lw=w;combo()}});ro.observe($('plot'));
 /* every drop-down opens our own list: always white, and you can type to search. Phones keep their own */
 let PO=null;
