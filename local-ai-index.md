@@ -113,19 +113,19 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 
 | Computer | Model | Score | Tokens a second |
 |---|---|---|---|
-| RTX 4060 (8 GB card) | Qwen4 35B A3B | 86% | about 37 |
-| RTX 3060 (12 GB card) | Qwen4 35B A3B | 86% | about 37 |
-| RTX 5070 Ti (16 GB card) | Qwen4 35B A3B | 86% | about 37 |
-| RTX 4090 (24 GB card) | Qwen4 35B A3B | 86% | about 115 |
+| RTX 4060 (8 GB card) | Qwen4 35B A3B | 86% | ~37 |
+| RTX 3060 (12 GB card) | Qwen4 35B A3B | 86% | ~37 |
+| RTX 5070 Ti (16 GB card) | Qwen4 35B A3B | 86% | ~37 |
+| RTX 4090 (24 GB card) | Qwen4 35B A3B | 86% | ~115 |
 | RTX 5090 (32 GB card) | Qwen4 35B A3B | 86% | 143 |
-| RTX 4060 laptop (8 GB card) | Qwen3.5 9B | 66% | about 44 |
-| Intel Core Ultra laptop (16 GB) | Qwen3.5 4B | 60% | about 16 |
-| M4 Mac (24 GB) | Inkling 2 Mini | 83% | about 14 |
-| M5 Max Mac (48 GB) | Qwen4 35B A3B | 86% | about 71 |
-| Ryzen AI Max+ (128 GB) | Qwen4 35B A3B | 86% | about 34 |
-| DGX Spark (128 GB) | Qwen4 35B A3B | 86% | about 31 |
+| RTX 4060 laptop (8 GB card) | Qwen3.5 9B | 66% | ~44 |
+| Intel Core Ultra laptop (16 GB) | Qwen3.5 4B | 60% | ~16 |
+| M4 Mac (24 GB) | Inkling 2 Mini | 83% | ~14 |
+| M5 Max Mac (48 GB) | Qwen4 35B A3B | 86% | ~71 |
+| Ryzen AI Max+ (128 GB) | Qwen4 35B A3B | 86% | ~34 |
+| DGX Spark (128 GB) | Qwen4 35B A3B | 86% | ~31 |
 | 2 DGX Sparks, linked (256 GB) | Qwen3.8 Flash Next | 87% | 54 |
-| M5 Ultra Mac (512 GB) | Qwen4 35B A3B | 86% | about 95 |
+| M5 Ultra Mac (512 GB) | Qwen4 35B A3B | 86% | ~95 |
 
 ## Big models on big machines (tokens a second, one person)
 

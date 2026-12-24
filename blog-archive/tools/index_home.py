@@ -55,7 +55,7 @@ P['harn'] = dict(office=[['OpenCode', 59.3, 65.1], ['Codex', 58.9, 62.4], ['Herm
 LIC = {'apache-2.0': 'Apache 2.0', 'mit': 'MIT', 'gemma': 'Gemma', 'other': 'the maker’s own', 'llama3.1': 'Llama 3.1', 'llama3.2': 'Llama 3.2', 'llama3.3': 'Llama 3.3', 'llama2': 'Llama 2', 'llama3': 'Llama 3'}
 BACK = {'Cuda': 'CUDA', 'Vulkan': 'Vulkan', 'Metal': 'Metal', 'Rocm': 'ROCm', 'Sycl': 'SYCL'}
 for m in P['mod']:
-    m['lic'] = LIC.get(m['lic'], m['lic']); m.pop('dl', None); m.pop('est', None); m.pop('no', None)
+    m['lic'] = LIC.get(m['lic'], m['lic']); m.pop('dl', None); m.pop('no', None); m.get('est') or m.pop('est', None)
     for v in m['v'].values():
         v['r'] = v['r'][:5]
         for r in v['r']: r[1] = f'llama.cpp ({BACK[r[1]]})' if r[1] in BACK else r[1]
@@ -98,7 +98,7 @@ chev = '<svg viewBox="0 0 14 14"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" str
 # ---------- put it together ----------
 if not APP_TEST: P['ours'] = []
 body = R(SRC, 'body.html'); body = body if APP_TEST else re.sub(r'<!--ours-->.*?<!--/ours-->', '', body, flags=re.S)
-fill = {'HILLS': parts.hills(), 'CH': chev, 'TURTLE': parts.turtle('turtle'), 'FOOT': parts.FOOT, 'CSV': CSV_NAME, 'HEAD': parts.head('/local-ai-index'),
+fill = {'DAY': (lambda y, m, d: f"{int(d)} {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(m) - 1]} {y}")(*EDITION_DATE.split('-')), 'NMOD': str(len(P['mod'])), 'NDEV': str(len(P['dev'])), 'HILLS': parts.hills(), 'CH': chev, 'TURTLE': parts.turtle('turtle'), 'FOOT': parts.FOOT, 'CSV': CSV_NAME, 'HEAD': parts.head('/local-ai-index'),
         'BASKET': ', '.join(f'{b} ({a.lower()})' for a, b, _ in M['basket'][:-1]) + f" and {M['basket'][-1][1]} ({M['basket'][-1][0].lower()})", 'NTEST': str(len({t.rstrip('*') for m in P['mod'] for t in m.get('tn', [])})), 'NHID': str(M['nhid']), 'H50': f"{M['hid50']:.0f}", 'H80': f"{M['hid80']:.0f}",
         'ODD': str(M['odd']), 'BAD': str(M['bad']), 'LONG': long, 'ASIDE': str(M['aside']), 'SWAP': str(M['swap']), 'SERR': str(M['serr']), 'AGREE': str(M['agree']), 'NAG': str(M['nagree']), 'E50': str(M['e50']), 'E80': str(M['e80']), 'S50': str(M['s50']),
         'APPN': (lambda a: ', '.join(map(str, a[:-1])) + ' and ' + str(a[-1]))([a['n'] for a in P['apps'] if a['n'] >= 10]), 'NT': f"{M['tests']:,}", 'SRC': src, 'QA': qa}
@@ -148,7 +148,7 @@ def bake(body):
         i = m[2]
         if m[1] == 'select' or i in SKIP or not d.get(i, '').strip(): continue
         k = m.end() - len(m[1]) - 3; body = body[:k] + d[i] + body[k:]; n += 1
-    need = [x for x in ('rows', 'rankL', 'pairs', 'gBars', 'bars', 'ans', 'bTitle', 'topAns', 'jump', 'appBars', 'early') if x not in d]; assert not need, need
+    need = [x for x in ('rows', 'rankL', 'pairs', 'gBars', 'bars', 'ans', 'bTitle', 'topAns', 'jump', 'appBars') if x not in d]; assert not need, need
     assert 'undefined' not in body and 'NaN' not in body; print('drawn parts kept in the page:', n); return body
 
 # ---------- the table for spreadsheets: the same numbers app.js shows ----------
