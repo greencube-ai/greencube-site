@@ -53,8 +53,8 @@
   let T = null, U = null, JOBS = null;
   // The app version on the download page. A story marked from/until a version shows only when it is true for the
   // app people get today, so the demo never shows a feature before it ships. Set it the day a new version goes out.
-  // 0.1.54 since 20 Dec 2026: that is the download again. ?ships=0.1.56 on the page previews the next version's stories
-  const SHIPS = (/[?&]ships=([\d.]+)/.exec(location.search) || [])[1] || '0.1.54';
+  // ?ships=0.1.57 on the page previews the next version's stories
+  const SHIPS = (/[?&]ships=([\d.]+)/.exec(location.search) || [])[1] || '0.1.56';
   const atLeast = (v, w) => { const a = v.split('.').map(Number), b = w.split('.').map(Number); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return true; };
   const ICON = { slides: '🖼️', quiz: '❓', cards: '🃏' }, AGENT = ['tidy', 'mail', 'subs'], IMG_FILES = ['09', '01', '02', '03', '05', '08', '10', '12'];
   let picked = false, busy = false, job = 'slides', style = 'comic', deckName = 'full', theme = 'wisteria', started = false, typer = null, data = null, ready = null;
