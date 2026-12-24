@@ -57,7 +57,7 @@
   const SHIPS = (/[?&]ships=([\d.]+)/.exec(location.search) || [])[1] || '0.1.56';
   const atLeast = (v, w) => { const a = v.split('.').map(Number), b = w.split('.').map(Number); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return true; };
   const ICON = { slides: '🖼️', quiz: '❓', cards: '🃏' }, AGENT = ['tidy', 'mail', 'subs'], IMG_FILES = ['09', '01', '02', '03', '05', '08', '10', '12'];
-  let picked = false, busy = false, job = 'slides', style = 'comic', deckName = 'full', theme = 'wisteria', started = false, typer = null, data = null, ready = null;
+  let picked = false, busy = false, job = 'slides', style = 'notebook', deckName = 'full', deckCard = null, theme = 'wisteria', started = false, typer = null, data = null, ready = null;
   const paraDecks = (d) => { for (const k of Object.keys(d.decks)) if (k.startsWith('full|')) d.decks['para' + k.slice(4)] = d.decks[k].map((sc) => Object.assign({}, sc, { it: sc.it.map((i) => {
     if (i.k !== 't' || !i.bullet || !i.l || i.l.length < 2) return i; const c = Object.assign({}, i, { l: [i.l.join(' ')] }); delete c.bullet; return c; }) })); return d; };
   const loadData = () => data || (data = fetch(B + '/demo/slides-' + lang + '.json').then((r) => r.json()).then(paraDecks));
@@ -125,7 +125,7 @@
     f.innerHTML = list.map(([t, v]) => '<button type="button" data-follow="' + v + '">' + esc(t) + '</button>').join('');
     chat.appendChild(f); chat.scrollTop = chat.scrollHeight;
   }
-  const cardHtml = (k) => '<button class="gd-card" type="button" data-open="' + k + '"><span class="ic" aria-hidden="true">' + ICON[k] + '</span><span><small>' + esc(U.kinds[k]) + '</small><b>' + esc(T.jobs[k].title) +
+  const cardHtml = (k) => '<button class="gd-card" type="button" data-open="' + k + '"' + (k === 'slides' ? ' data-deck="' + deckName + '|' + theme + '|' + style + '"' : '') + '><span class="ic" aria-hidden="true">' + ICON[k] + '</span><span><small>' + esc(U.kinds[k]) + '</small><b>' + esc(T.jobs[k].title) +
     '</b><em>' + esc(U.metas[k]) + '</em></span><span class="open">' + esc(U.open) + '</span></button><div class="gd-note">' + esc(U.ai_note) + '</div>';
 
   async function run(k) {
@@ -140,7 +140,7 @@
     const r = document.createElement('div'); r.className = 'gd-r on'; r.textContent = J.recent; r.dataset.done = k;
     recents.querySelectorAll('.gd-r').forEach((x) => x.classList.remove('on')); recents.prepend(r);
     showView('chat'); if (!AGENT.includes(k)) addArt(k); else panel.classList.remove('on');
-    if (k === 'slides') { deckName = 'full'; theme = 'wisteria'; style = 'comic'; delete root.dataset.used; await loadData(); }
+    if (k === 'slides') { deckName = 'full'; theme = 'wisteria'; style = 'notebook'; delete root.dataset.used; await loadData(); }
     if (k === 'tidy') {
       // the agent tidies a folder: a plan first, nothing moves until the click, Undo puts it all back (like the app)
       await reply('<div>' + esc(J.say) + '</div>' + planHtml(J), 1300);
@@ -327,7 +327,7 @@
     const s = P.tool ? JSON.parse(JSON.stringify(s0).split('{tool}').join(P.tool.name).split('{cmd}').join(P.tool.cmd)) : s0;
     const b = s.block || {};
     // the deck: paragraphs first, bullet points when asked for less text; flashcards and quiz with this story's content
-    if (b.type === 'deck') { deckName = b.deck || 'para'; if (b.fresh) { theme = 'wisteria'; style = 'comic'; delete root.dataset.used; } await loadData(); addArt('slides'); }
+    if (b.type === 'deck') { deckName = b.deck || 'para'; if (b.fresh) { theme = 'wisteria'; style = 'notebook'; delete root.dataset.used; } await loadData(); addArt('slides'); }
     if (b.type === 'cards') { T.cards = b.cards; T.jobs.cards = Object.assign({}, T.jobs.cards, { title: b.title }); addArt('cards'); }
     if (b.type === 'quiz') { T.quiz = b.quiz; T.jobs.quiz = Object.assign({}, T.jobs.quiz, { title: b.title }); addArt('quiz'); }
     const open = panel.classList.contains('on');
@@ -335,7 +335,7 @@
     chat.querySelectorAll('.gd-follow').forEach((f) => f.remove());
     bubble('u', '<span>' + esc(s.u) + '</span>');
     const d = await reply('<div>' + esc(s.say) + '</div>' + blockHtml(b) + (s.after ? '<div class="gd-after">' + esc(s.after) + '</div>' : ''), 1100);
-    if (b.type === 'deck' && open) await openCard('slides');
+    if (b.type === 'deck') { deckCard = [...chat.querySelectorAll('[data-deck]')].pop() || null; if (open) await openCard('slides'); }
     if (b.type === 'subs') stepChips([['subs-stop', T.jobs.subs.more]]);
     busy = false;
     if (!s.wait) personaNext();
@@ -449,7 +449,7 @@
     else if (v === 'night') { theme = 'night'; await reply('<div>' + esc(S.reply_night) + '</div>'); }
     else { style = v; await reply('<div>' + S.reply_chalk.split(/(<b>|<\/b>)/).map((x) => (x === '<b>' || x === '</b>') ? x : esc(x)).join('') + '</div>'); }
     // a deck already open on the side updates in place; otherwise the new version waits as a card to open
-    if (panel.classList.contains('on')) await open('slides'); else { const c = document.createElement('div'); c.innerHTML = cardHtml('slides'); chat.lastElementChild.append(...c.childNodes); chat.scrollTop = chat.scrollHeight; }
+    if (panel.classList.contains('on')) { if (deckCard) deckCard.dataset.deck = [deckName, theme, style].join('|'); await open('slides'); } else { const c = document.createElement('div'); c.innerHTML = cardHtml('slides'); chat.lastElementChild.append(...c.childNodes); chat.scrollTop = chat.scrollHeight; }
     root.dataset.used = (root.dataset.used || '') + ' ' + v;
     followChips();
     busy = false;
@@ -496,7 +496,7 @@
   const ARTS = [];
   function addArt(k) { if (ARTS.includes(k)) return; ARTS.unshift(k); root.querySelector('.gd-count').textContent = ARTS.length; }
   async function artThumb(k) {
-    if (k === 'slides') { const d = await loadData(); return scene(d.decks['full|wisteria|comic'][0]); }
+    if (k === 'slides') { const d = await loadData(); return scene(d.decks['full|wisteria|notebook'][0]); }
     if (k.startsWith('img')) return '<img src="' + B + '/demo/img-' + IMG_FILES[+k.slice(4)] + '.webp" alt="" loading="lazy"/>';
     if (k === 'diagram') return '<img src="' + B + '/demo/plant-cell.webp" alt="" loading="lazy"/>';
     return '<span class="gd-big">' + ICON[k] + '</span>';
@@ -669,9 +669,9 @@
     const ag = e.target.closest('[data-agent]'); if (ag) { agentAct(ag.dataset.agent, ag); return; }
     const fb = e.target.closest('[data-fc]'); if (fb) { fcAct(fb.dataset.fc); return; }
     if (e.target.closest('.fd-card')) { fcAct('flip'); return; }
-    const c = e.target.closest('[data-open]'); if (c) { open(c.dataset.open); return; }
+    const c = e.target.closest('[data-open]'); if (c) { if (c.dataset.deck) { [deckName, theme, style] = c.dataset.deck.split('|'); deckCard = c; } open(c.dataset.open); return; }
     const f = e.target.closest('[data-follow]'); if (f) { follow(f.dataset.follow, f); return; }
-    const s = e.target.closest('[data-style]'); if (s) { style = s.dataset.style; await open('slides'); await stylePicker(); styles.classList.add('on'); return; }
+    const s = e.target.closest('[data-style]'); if (s) { style = s.dataset.style; if (deckCard) deckCard.dataset.deck = [deckName, theme, style].join('|'); await open('slides'); await stylePicker(); styles.classList.add('on'); return; }
     if (e.target.closest('.gd-style')) { if (!styles.classList.contains('on')) await stylePicker(); styles.classList.toggle('on'); return; }
     if (e.target.closest('.gd-ph .x')) { panel.classList.remove('on'); return; }
     if (e.target.closest('.gd-save')) { const b = e.target.closest('.gd-save'), o = b.textContent; b.textContent = U.save_msg; setTimeout(() => (b.textContent = o), 2200); return; }
