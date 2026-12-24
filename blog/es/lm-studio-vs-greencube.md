@@ -90,7 +90,7 @@ Segundos y palabras escritas, el valor del medio de cinco rondas. En negrita, la
 
 Con Gemma 4, GreenCube escribió más rápido en las tres tareas. Con Qwen3.5 4B, LM Studio fue un poco más rápida. Son tokens por segundo en una NVIDIA T4, una tarjeta de servidor de 16 GB (un token es una palabra corta o un trozo de palabra). El primer número de cada pareja es de GreenCube y el segundo, de LM Studio:
 
-| Modelo de IA | Chat corto | Cambio de código | Reescribir un texto |
+| Modelo de IA | Chat | Código | Texto |
 | --- | --- | --- | --- |
 | Gemma 4 E4B | **65** / 45 | **115** / 42 | **128** / 42 |
 | Gemma 4 12B | **32** / 16 | **58** / 15 | **51** / 16 |

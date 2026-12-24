@@ -94,7 +94,7 @@ Seconds and words written, the middle of five rounds. The faster of the first tw
 
 With Gemma 4, GreenCube wrote faster at all three jobs. With Qwen3.5 4B, Ollama was a little faster. These are tokens a second on an NVIDIA T4, a 16 GB server card (a token is a short word or part of one). The first number in each pair is GreenCube, the second is Ollama:
 
-| AI model | Short chat | Code edit | Rewriting a text |
+| AI model | Chat | Code | Text |
 | --- | --- | --- | --- |
 | Gemma 4 E4B | **65** / 53 | **115** / 84 | **128** / 88 |
 | Gemma 4 12B | **32** / 23 | **58** / 33 | **51** / 32 |
