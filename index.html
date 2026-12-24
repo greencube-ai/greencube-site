@@ -1217,9 +1217,9 @@
     .hm-facts .water a:hover { background: #B9CFF2; }
     .hm-facts .water svg { width: 19px; height: 19px; flex: 0 0 auto; }
 
-    /* the computer: 1em = one unit of a 62 x 64 stage. Writing speed in tokens a second on an NVIDIA T4 (Google Colab), 21 Dec 2026: the median
-       of two chat questions, three rounds (6 runs); the others' runs include their thinking. Every app as installed, with its own download of the model; GreenCube = the 0.1.56 code
-       (greencube-bench/suite/raw/T4-1221-2331, jobs W1 and W2). Same figures as the Writing tab of #compare. Bars start at zero.
+    /* the computer: 1em = one unit of a 62 x 64 stage. Writing speed in tokens a second on an NVIDIA T4 (Google Colab), 24 Dec 2026: the median
+       of two chat questions, three rounds (6 runs), thinking off in every app. Each app with its own download of the model; GreenCube = the 0.1.56 code
+       (greencube-bench/fair-1224/raw/FAIR-T4-1224-1540, jobs W1 and W2). Same figures as the Writing tab of #compare. Bars start at zero.
        Shows Gemma 4 E4B, then 12B once, and rests on E4B. */
     .hm-scene { position: relative; overflow: hidden; container-type: size; background: #CFDFF6; margin: 0; }
     .hm-land { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -1538,14 +1538,14 @@
         <span class="hm-turtle gt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104"><g class="tt-bob" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse class="tt-leg a" cx="40" cy="91" rx="12" ry="8" fill="#AFCB7C"/><ellipse class="tt-leg b" cx="80" cy="92" rx="12" ry="8" fill="#AFCB7C"/><g transform="rotate(15 39 63) translate(15.4 11) scale(.55 .9)"><path d="M20,78 C10,54 24,30 47,30 C62,30 69,44 67,60 C65,78 44,88 20,78 Z" fill="#6F8B52" vector-effect="non-scaling-stroke"/><path d="M27,71 C21,55 31,38 46,38 C57,38 61,48 59,60 C57,71 42,77 27,71 Z" fill="#8EA674" stroke-width="1.8" vector-effect="non-scaling-stroke"/></g><ellipse cx="68" cy="69" rx="24" ry="22" fill="#AFCB7C"/><ellipse cx="74" cy="73" rx="13" ry="15" fill="#F4ECD6" stroke-width="1.8"/><g class="tt-arm"><ellipse cx="92" cy="66" rx="6.5" ry="11" fill="#AFCB7C" transform="rotate(-35 92 66)"/></g><circle cx="80" cy="37" r="25" fill="#AFCB7C"/><g stroke="none"><g class="tt-eyes"><circle cx="89" cy="34" r="3.4" fill="#1A1A1A"/><circle cx="101.5" cy="33.5" r="2.5" fill="#1A1A1A"/></g><circle cx="90.2" cy="32.8" r="1" fill="#fff"/><ellipse cx="95" cy="43" rx="4.5" ry="2.6" fill="#FA9F75" opacity=".6"/></g><path d="M92,47 q3,2.2 6,0" fill="none" stroke-width="2"/></g></svg></span>
         <div class="hm-app"><b aria-hidden="true">GreenCube</b>
           <div class="hm-speed"><p>Writing speed <small>tokens a second</small></p><ul>
-            <li class="us"><span>GreenCube</span><div class="hm-bar"><i style="--v:1.000"></i><em>71</em></div></li>
-            <li><span>Ollama</span><div class="hm-bar"><i style="--v:0.833"></i><em>59</em></div></li>
-            <li><span>LM Studio</span><div class="hm-bar"><i style="--v:0.702"></i><em>50</em></div></li>
+            <li class="us"><span>GreenCube</span><div class="hm-bar"><i style="--v:1.000"></i><em>65</em></div></li>
+            <li><span>Ollama</span><div class="hm-bar"><i style="--v:0.808"></i><em>53</em></div></li>
+            <li><span>LM Studio</span><div class="hm-bar"><i style="--v:0.688"></i><em>45</em></div></li>
           </ul></div>
         </div>
         <div class="hm-switch" role="group" aria-label="AI model"><button type="button" aria-pressed="true" data-on="e4b"><span>Gemma 4 E4B</span></button><button type="button" aria-pressed="false" data-on="12b"><span>Gemma 4 12B</span></button></div>
       </div>
-      <figcaption class="hm-note">On an NVIDIA T4 graphics card, Google Colab, every app as installed, 6 runs each, Dec&nbsp;2026. <a href="#compare">All the numbers</a></figcaption>
+      <figcaption class="hm-note">On an NVIDIA T4 graphics card, Google Colab, thinking off in every app, middle of 6 runs, Dec&nbsp;2026. <a href="#compare">All the numbers</a></figcaption>
     </figure>
   </div>
   <ul class="hm-facts">
@@ -1618,19 +1618,19 @@
   </div>
 </section>
 
-<!-- GreenCube vs competitors (Hector 17 Dec: big, clear, our look; every rival as it comes). Tokens a second, every app as installed with
+<!-- GreenCube vs competitors (Hector 17 Dec: big, clear, our look; every rival as it comes). Tokens a second, thinking off in every app, each with
      its own download of the model ("llama.cpp" = llama-server with its defaults); the numbers and their source sit next to DATA in the script. -->
 <section class="hp" id="compare">
   <div class="hp-say hp-row">
     <h2>GreenCube vs <em>competitors</em></h2>
-    <p class="hp-sub">Same model, same graphics card. Every app as it comes.</p>
+    <p class="hp-sub">Same model, same graphics card, same question.</p>
   </div>
   <figure class="cmp" data-vs aria-label="Speed of GreenCube, Ollama, LM Studio and llama.cpp">
     <div class="cmp-bar">
       <div class="cmp-tabs" role="tablist" aria-label="Job">
         <button type="button" role="tab" aria-selected="true" data-k="write" style="--t:#F9DD5E">Writing <b data-x="write">1.2&times;</b></button>
-        <button type="button" role="tab" aria-selected="false" data-k="code" hidden style="--t:#C3D3F2">Code edits <b data-x="code">2.5&times;</b></button>
-        <button type="button" role="tab" aria-selected="false" data-k="doc" hidden style="--t:#FBC3A6">Rewriting a document <b data-x="doc">1.9&times;</b></button>
+        <button type="button" role="tab" aria-selected="false" data-k="code" style="--t:#C3D3F2">Code edits <b data-x="code">1.4&times;</b></button>
+        <button type="button" role="tab" aria-selected="false" data-k="doc" style="--t:#FBC3A6">Rewriting a document <b data-x="doc">1.4&times;</b></button>
       </div>
       <div class="cmp-opts">
         <div class="cmp-seg" role="radiogroup" aria-label="Model"><button type="button" role="radio" aria-checked="true" data-model="e4b">Gemma 4 E4B</button><button type="button" role="radio" aria-checked="false" data-model="12b">Gemma 4 12B</button><button type="button" role="radio" aria-checked="false" data-model="qwen">Qwen3.5 4B</button></div>
@@ -1650,7 +1650,7 @@
         <p class="cmp-unit">Tokens a second. Higher is faster.</p>
       </div>
     </div>
-    <figcaption class="cmp-foot"><span data-vs-setup>Gemma 4 E4B on an NVIDIA T4</span><span>Each app with its own download of the model</span><span>Google Colab, 6 runs each, Dec 2026</span><span>The other apps think first by default, and that counts as writing</span></figcaption>
+    <figcaption class="cmp-foot"><span data-vs-setup>Gemma 4 E4B on an NVIDIA T4</span><span>Each app with its own download of the model</span><span>Thinking off in every app</span><span>Google Colab, middle of 3 to 6 runs, Dec 2026</span></figcaption>
   </figure>
 </section>
 
@@ -2149,7 +2149,7 @@
   // goes back; a click on either button stops that.
   (() => {
     const fig = document.querySelector('.hm-scene'); if (!fig) return;
-    const V = { e4b: [71.1, 59.2, 49.9], '12b': [33.6, 29.3, 19.4] };  // tokens a second: GreenCube, Ollama, LM Studio
+    const V = { e4b: [65.1, 52.6, 44.8], '12b': [31.5, 22.9, 15.7] };  // tokens a second: GreenCube, Ollama, LM Studio
     const rows = [...fig.querySelectorAll('.hm-speed li')], btns = [...fig.querySelectorAll('.hm-switch button')]; let timers = [];
     const show = (on) => {
       btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.on === on)));
@@ -2168,9 +2168,9 @@
     const fig = document.querySelector('[data-vs]');
     if (!fig) return;
     // tokens a second: [GreenCube, Ollama, LM Studio, llama.cpp]
-    // NVIDIA T4, Google Colab, 21 Dec 2026, GreenCube = the 0.1.56 code, medians of 3 rounds (greencube-bench/suite/raw/T4-1221-2331).
-    // "code" and "doc" come back when every app is measured on the answer itself (that run had the others thinking first); a job without numbers hides its tab.
-    const DATA = { e4b: { write: [71.1, 59.2, 49.9, 55.6] }, '12b': { write: [33.6, 29.3, 19.4, 27.1] }, qwen: { write: [56.3, 49.4, 49.2, 54.4] } };
+    // NVIDIA T4, Google Colab, 24 Dec 2026, one card for every app, thinking off in every app, GreenCube = the 0.1.56 code (c342550), medians of 3 rounds (greencube-bench/fair-1224/raw/FAIR-T4-1224-1540).
+    // "write" = two questions a round, "code" and "doc" one each. Every code edit was run and every document read: all right, in every app.
+    const DATA = { e4b: { write: [65.1, 52.6, 44.8, 53.1], code: [115.0, 83.8, 42.3, 50.3], doc: [128.0, 88.4, 42.4, 52.3] }, '12b': { write: [31.5, 22.9, 15.7, 22.6], code: [57.6, 33.2, 15.2, 21.0], doc: [50.9, 32.0, 15.9, 22.0] }, qwen: { write: [45.6, 49.8, 49.7, 44.2], code: [44.8, 49.6, 49.6, 43.9], doc: [43.7, 49.8, 49.9, 44.7] } };
     const APPS = ['GreenCube', 'Ollama', 'LM Studio', 'llama.cpp'];
     const JOB = { write: 'at writing', code: 'at code edits', doc: 'at rewriting a document' };
     const MODEL = { e4b: 'Gemma 4 E4B', '12b': 'Gemma 4 12B', qwen: 'Qwen3.5 4B' };
