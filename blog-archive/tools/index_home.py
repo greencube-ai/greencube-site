@@ -14,7 +14,7 @@ import base64, csv, hashlib, html, io, json, os, re, sys, tempfile
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edge_dom, index_parts as parts
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); SRC = os.path.join(ROOT, 'blog-archive', 'index-home'); OUT = os.path.join(ROOT, 'local-ai-index')
-EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-19', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
+EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-24', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
 EDGE = os.environ.get('EDGE', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
 # The side-by-side of GreenCube and other apps. Off until it is redone with the real app and several runs per job
 APP_TEST = '--with-app-test' in sys.argv
@@ -78,7 +78,7 @@ g = by['Gemma 4 26B A4B']; h24 = [m for m in top if m['g'] + 1 <= 24]; h8 = [m f
 def duel(a, b): w, l, d = H2H[a + '|' + b]; return w, w + l + d
 K = top[0]; second = next(m for m in top[1:] if K['n'] + '|' + m['n'] in H2H); glm = by['GLM 5.3']; w2, n2 = duel(K['n'], second['n']); wg, ng = duel(K['n'], glm['n']); assert wg == ng
 P['duel'] = f"Put side by side on tests run by outsiders, {K['n']} does better than {second['n']} in {w2} of {n2}, and better than {glm['n']} in all {ng}."
-P['wait'] = [['GLM 5.4', 'GLM 5.4 is not here yet: Z.ai has not released its files, so nobody can run it at home.'], ['MiniMax M4', 'MiniMax M4 is not here yet: MiniMax launched it on 3 December but has not put its files online.'],
+P['wait'] = [['GLM 5.4', 'GLM 5.4 came out on 23 December. It has no rank yet, because a rank needs at least two tests run by somebody other than its maker.'], ['MiniMax M4', 'MiniMax M4 is not here yet: MiniMax launched it on 3 December but has not put its files online.'],
              ['DeepSeek V4.1 Flash (1214)', 'DeepSeek V4.1 Flash (1214) came out on 14 December. It has no rank yet, because only DeepSeek has tested it.']]
 best = (f"{K['n']} comes first. It gets {pc(K)} of questions right over six public tests. {second['n']} follows with {pc(second)}, too close for the score alone to separate them. {P['duel']} Epoch AI’s own index of models puts it first too. "
         f"But it needs about {K['g'] / 1000:.1f} TB of memory, so no home PC runs it. {P['wait'][0][1]}")
