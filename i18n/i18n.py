@@ -7,6 +7,8 @@ up by their English text in i18n/<lang>.json, one shared dictionary per language
   python i18n/i18n.py build pt index.html buy.html  -> pt/index.html, pt/buy.html
   python i18n/i18n.py switcher                      -> language menus + hreflang on every main page, all languages
   python i18n/i18n.py redirects                     -> vercel.json: send each browser language to its pages
+  python i18n/i18n.py home                          -> <lang>/index.html for every language, straight from the English
+                                                       homepage and i18n/home/<lang>.txt (no Spanish page needed)
 """
 import difflib, glob, json, os, re, sys
 
@@ -264,6 +266,128 @@ def cmd_redirects():
     print(len(new), 'language redirects')
 
 
+HOME = os.path.join(ROOT, 'i18n', 'home')   # en.txt: number|English; <lang>.txt: the same numbers in that language
+COMMA = ('es', 'pt', 'fr', 'de', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'id', 'vi')   # 1,2 instead of 1.2
+PRICE = {'nl': '€ 19,99', 'pt': '€19,99', 'id': '€19,99', 'ar': '19.99 €'}
+STOP = {'ja': '。', 'zh': '。', 'zh-tw': '。', 'hi': '।', 'th': ''}
+# what stays as it is in every language: names, languages, what a terminal prints
+SAME = {'GreenCube', 'Local AI Index', 'English', 'Español', 'Português', 'Français', 'Deutsch', 'Italiano', 'Nederlands', 'Polski',
+        'Türkçe', 'Indonesia', 'Tiếng Việt', 'Ollama', 'LM Studio', 'Gemma 4 E4B', 'Gemma 4 12B', 'Qwen3.5 4B', 'llama.cpp', 'Cube 2B',
+        '&uarr;', '&rarr;', '&times;', 'Terminal', 'my-shop', 'C:\\code\\my-shop&gt;', 'opencode', 'OpenCode', 'Cube 4B &middot; GreenCube',
+        'Read  invoice.js', 'Edit  invoice.js', '-   for (let i = 1; i &lt; items.length; i++)', '+   for (let i = 0; i &lt; items.length; i++)',
+        'Run   node --test', 'pass 2', 'fail 0', '8 GB', '16 GB', 'Sprout', 'support@greencube.app', 'GitHub', 'Blog', '© 2026 GreenCube. Edunexis SL. Made in Spain.'}
+CHART = ('faster', 'slower', 'same', 'lead', 'tie', 'setup', 'write', 'code', 'doc')   # numbers 300-308
+CHECK = {320: 'seen', 321: 'kicker', 322: 'h', 323: 'pcNone', 324: 'ram', 325: 'guessRam', 326: 'faster', 327: 'same', 328: 'slower', 329: 'none',
+         330: 'live', 331: 'again', 332: 'demo', 333: 'ours', 334: 'oursLap', 335: 'pub', 338: 'est', 340: 'index'}   # the words of pc-report.js
+
+
+def home_words(lang):
+    rows = (l.rstrip('\n').split('|', 1) for l in open(os.path.join(HOME, lang + '.txt'), encoding='utf-8') if '|' in l)
+    return {int(n): t for n, t in rows}
+
+
+def cmd_home(langs):
+    page, en = read('index.html'), home_words('en')
+    fit = json.load(open(os.path.join(HOME, 'fit.json'), encoding='utf-8'))
+    for lang in langs or [l for l in LANGS if l != 'en']:
+        w, d = home_words(lang), dictionary(lang)
+        price = PRICE.get(lang, '19,99 €' if lang in COMMA else '€19.99')
+        by_text = {en[n]: t for n, t in w.items() if n in en}
+        # the app window shows the demo's own words, so nothing changes when the demo starts
+        demo = json.load(open(os.path.join(ROOT, 'demo', 'i18n', lang + '.json'), encoding='utf-8'))
+        ui = demo['ui']
+        by_text.update({'+ New chat': ui['new_chat'], 'Search chats': ui['search'], 'Artifacts': ui['artifacts'], 'Recents': ui['recents'],
+                        'Settings': ui['settings'], 'Good evening.': ui['greet'][3] + ('' if lang == 'th' else '.'), 'What do you want to make?': ui['hello_sub'],
+                        'Quiz': ui['chips']['quiz'], 'Flashcards': ui['chips']['cards'], 'Message GreenCube&hellip;': ui['placeholder'],
+                        'On your computer &middot; Cube 2B': ui['foot'], 'Causes of World War I': demo['jobs']['slides']['recent'], 'Style': ui['style'],
+                        'Save as PowerPoint': ui['save'], en[62]: ui['label'], 'Send': ui['send'], 'Answer': ui['fc_answer']})
+        by_text.update(zip((en[n] for n in range(44, 48)), ui['recent_seed']))
+        words = lambda k: by_text.get(k) or d.get(k)
+        buy = words('Buy now')
+        chart = {k: w[300 + i] for i, k in enumerate(CHART)}
+        by_text.update({en[84]: chart['faster'].replace('{a}', 'Ollama'), en[85]: chart['write'].replace('{m}', 'Gemma 4 E4B'),
+                        en[88]: chart['setup'].replace('{m}', 'Gemma 4 E4B'), en[231]: w[231].replace('{p}', price),
+                        en[206]: buy + {'ja': '、', 'zh': '，', 'zh-tw': '，', 'ar': '، '}.get(lang, ', ') + price,
+                        'GreenCube: Run AI models on your PC': w[265], en[237]: w[75] + ('' if lang in ('ja', 'zh', 'zh-tw') and w[75][-1] > '\x7f' and w[76][0] > '\x7f' else ' ') + w[76]})
+        by_text[en[231].replace('{p}', '&euro;19.99')] = by_text[en[231]]
+        missing = []
+
+        def tr(text):
+            k = text.strip()
+            if k in ('€19.99', '&euro;19.99'):
+                return text.replace(k, price)
+            if not re.search(r'[A-Za-z]', re.sub(r'&\w+;', '', k)):
+                k2 = re.sub(r'(\d)\.(\d)', r'\1,\2', k) if lang in COMMA else k
+                return text.replace(k, STOP.get(lang, '.') if k == '.' else k2)
+            new = LANGS[lang][0] if k == 'EN' else words(k)
+            if new is None:
+                if k not in SAME and k not in NAMES.values():
+                    missing.append(k)
+                return text
+            return text.replace(k, new)
+
+        def link(m):
+            path_ = m.group(2)
+            if lang == 'es' and path_ in ES_LINKS:
+                return m.group(1) + ES_LINKS[path_] + '"'
+            slug, hash_ = re.match(r'/([a-z-]*)(#.*)?$', path_).groups() if re.match(r'/([a-z-]*)(#.*)?$', path_) else (None, None)
+            if slug is None or (slug and not os.path.exists(os.path.join(ROOT, lang, slug + '.html'))):
+                translated = path_.replace('/blog/', f'/blog/{lang}/')
+                known = path_.startswith('https://blog.greencube.app/blog/') and os.path.exists(os.path.join(ROOT, 'blog', lang, path_.split('/blog/')[1] + '.html'))
+                return m.group(1) + (translated if known else path_) + '"'
+            return m.group(1) + f'/{lang}/{slug}{hash_ or ""}' + '"'
+
+        toks, out, lang_link = TOK.findall(page), [], False
+        for t in toks:
+            if t.startswith(('<!--', '<style')):
+                pass
+            elif t.startswith('<script'):
+                if 'application/ld+json' in t:
+                    t = t.replace(json.dumps(en[263], ensure_ascii=False), json.dumps(w[263], ensure_ascii=False))
+                    for n in range(400, 408):
+                        t = t.replace(json.dumps(en[n], ensure_ascii=False), json.dumps(w[n], ensure_ascii=False))
+                    t = re.sub(r'"inLanguage":\s*"[^"]*"', f'"inLanguage": "{LANGS[lang][1]}"', t)
+                    if '"WebSite"' in t:
+                        t = t.replace('"url": "https://greencube.app/"', f'"url": "{url(lang, "index.html")}"')
+                elif 'const SAY = {' in t:
+                    say = dict(chart, dot=',' if lang in COMMA else '.', stop={'ja': '。', 'zh': '。', 'zh-tw': '。', 'hi': '। ', 'th': ' '}.get(lang, '. '))
+                    t = re.sub(r'const SAY = \{.*?\};', lambda m: 'const SAY = ' + json.dumps(say, ensure_ascii=False) + ';', t, count=1, flags=re.S)
+                elif 'src="/pc-report.js' in t:
+                    if lang != 'es':   # Spanish and English live in pc-report.js itself
+                        check = {k: w[n] for n, k in CHECK.items()}
+                        check.update(nofit='', nofitRam='', unknown='', buy=f"{words('Get GreenCube')} · {price}", buyUrl=f'/{lang}/buy', restart=words('Start again'))
+                        t = '<script>window.PCW = ' + json.dumps(check, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n' + t
+                else:
+                    t = re.sub(r"'Address copied'", lambda m: json.dumps(words('Address copied'), ensure_ascii=False), t)
+            elif t.startswith('<'):
+                if t.startswith('<a ') and 'hreflang=' not in t:
+                    t = re.sub(r'(href=")([^"]*)"', link, t)
+                for a in ('content', 'aria-label', 'placeholder', 'alt', 'title', 'data-copied'):
+                    m = re.search(r'\s' + a + r'="([^"]*)"', t)
+                    if m and re.search(r'[A-Za-z]{3}', m.group(1)) and not (a == 'content' and not re.search(r'(name|property)="(og:|twitter:)?(title|description|image:alt)"', t)):
+                        t = put_attr(t, a, tr(m.group(1)))
+            elif t.strip():
+                t = tr(t)
+            out.append(t)
+        s = ''.join(out)
+        s = re.sub(r'<html lang="[^"]*"', f'<html lang="{LANGS[lang][1]}"' + (' dir="rtl"' if lang == 'ar' else ''), s, count=1)
+        s = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\g<1>' + url(lang, 'index.html'), s)
+        s = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + url(lang, 'index.html'), s)
+        # long words: how much smaller the first screen's one-line titles have to be (measured in a browser, home/fit.json)
+        css = ':root { ' + ' '.join(f'--fit-{k}: {v};' for k, v in fit.get(lang, {}).items()) + ' }'
+        if lang == 'ar':   # the PC drawing runs left to right, its title does not; 1.2x never turns round
+            css += ' .hm-why { direction: rtl; text-align: left; } [data-vs] [data-k] b { direction: ltr; unicode-bidi: isolate; } .cmp-x { direction: ltr; justify-content: flex-end; text-align: right; }'
+        s = s.replace('</head>', f'<style id="lang-fit">{css}</style>\n</head>', 1)
+        open(os.path.join(ROOT, lang, 'index.html'), 'w', encoding='utf-8', newline='\n').write(s)
+        print(lang, 'ok' if not missing else f'{len(missing)} still in English: {sorted(set(missing))}')
+
+
+ES_LINKS = {'https://legal.greencube.app/privacy': 'https://legal.greencube.app/es/privacy', 'https://legal.greencube.app/terms': 'https://legal.greencube.app/es/terms',
+            'https://blog.greencube.app/blog': 'https://blog.greencube.app/blog/es',
+            'https://blog.greencube.app/blog/private-ai-assistant': 'https://blog.greencube.app/blog/es/ia-privada',
+            'https://blog.greencube.app/blog/best-ai-for-students': 'https://blog.greencube.app/blog/es/mejor-ia-para-estudiantes'}
+
+
 PICK = "const L = (document.documentElement.lang || 'en').toLowerCase(); const S = TT[L] || TT[L.slice(0, 2)] || TT.en;"
 
 
@@ -328,6 +452,8 @@ if __name__ == '__main__':
         cmd_sitemap()
     elif c == 'scripts':
         cmd_scripts()
+    elif c == 'home':
+        cmd_home(args)
     if c == 'todo':
         cmd_todo(args[0], args[1:])
     elif c == 'build':

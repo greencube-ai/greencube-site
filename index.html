@@ -102,7 +102,7 @@
   <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
-  <link rel="stylesheet" href="/pc-report.css?v=af6f2595" />
+  <link rel="stylesheet" href="/pc-report.css?v=45b7f246" />
 
   <style>
     /* soft fade-in on load (no longer waits for the fonts) */
@@ -1194,7 +1194,7 @@
     .hm-top { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); height: calc(100svh - var(--head) - 184px); min-height: 440px; max-height: 800px; }
     .hm-say { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: start; padding: 0 clamp(32px, 4.4vw, 92px); border-inline-end: var(--line2);
       background: linear-gradient(rgba(26,26,26,.06) 1px, transparent 1px) 0 0 / 45px 45px, linear-gradient(90deg, rgba(26,26,26,.06) 1px, transparent 1px) 0 0 / 45px 45px, var(--paper); }
-    .hm h1 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, min(6.5vw, 15.5vh), 128px); line-height: .98; letter-spacing: -.045em; color: var(--ink); white-space: nowrap; }
+    .hm h1 { font-family: var(--display); font-weight: 700; font-size: calc(clamp(40px, min(6.5vw, 15.5vh), 128px) * var(--fit-h1, 1)); line-height: .98; letter-spacing: -.045em; color: var(--ink); white-space: nowrap; }
     .hm h1 span, .hm h1 em { display: block; font-style: normal; }
     .hm h1 em { color: #7E8A5A; }
     .hm-line { margin-top: clamp(18px, 3.2vh, 32px); max-width: 27em; font-size: clamp(18px, min(1.6vw, 2.9vh), 26px); line-height: 1.45; font-weight: 500; color: #2E2C27; text-wrap: balance; }
@@ -1225,7 +1225,7 @@
     .hm-land { position: absolute; inset: 0; width: 100%; height: 100%; }
     .hm-stage { position: absolute; left: 50%; bottom: 0; width: 62em; height: 64em; margin-left: -31em; font-size: min(calc(100cqw / 62), calc(100cqh / 64)); direction: ltr; text-align: left; }
     .hm-stage > * { position: absolute; box-sizing: border-box; }
-    .hm-why { left: 1.16em; top: .95em; font: 700 4.3em/1.12 var(--display); letter-spacing: -.04em; color: var(--ink); white-space: nowrap; } .hm-why span { display: block; }
+    .hm-why { left: 1.16em; top: .95em; font: 700 calc(4.3em * var(--fit-why, 1))/1.12 var(--display); letter-spacing: -.04em; color: var(--ink); white-space: nowrap; } .hm-why span { display: block; }
     .hm-turtle { left: 42.6em; top: 12.1em; width: 9em; transform: scaleX(-1); }
     .hm-lid { left: 9em; top: 19.4em; width: 44em; height: 25.4em; border: 2px solid var(--ink); border-radius: 2em 2em .6em .6em; background: #FFFDF7; box-shadow: .7em .7em 0 var(--ink); }
     .hm-base { left: 4em; top: 44.4em; width: 54em; height: 3.4em; border: 2px solid var(--ink); border-radius: .6em .6em 2.2em 2.2em; background: #E9E2D3; box-shadow: .7em .7em 0 var(--ink); transition: left .5s cubic-bezier(.3,1.2,.5,1), width .5s cubic-bezier(.3,1.2,.5,1), border-radius .3s; }
@@ -1249,7 +1249,7 @@
     @keyframes hm-show { 0%, 42% { opacity: 0; } 49%, 100% { opacity: 1; } }
     @keyframes hm-grow { 0%, 46% { transform: scaleX(0); animation-timing-function: cubic-bezier(.22,1,.36,1); } 84%, 100% { transform: none; } }
     .hm-speed { position: absolute; left: 2.2em; top: 1.9em; width: 36em; animation: hm-show 3.6s .3s both; }
-    .hm-speed p { display: flex; align-items: baseline; gap: .6em; font: 700 2.5em/1 var(--display); letter-spacing: -.035em; color: var(--ink); white-space: nowrap; } .hm-speed p small { font: 500 .68em/1 var(--sans); letter-spacing: 0; }
+    .hm-speed p { display: flex; align-items: baseline; gap: .6em; font: 700 calc(2.5em * var(--fit-speed, 1))/1 var(--display); letter-spacing: -.035em; color: var(--ink); white-space: nowrap; } .hm-speed p small { font: 500 .68em/1 var(--sans); letter-spacing: 0; }
     .hm-speed ul { list-style: none; margin: 2em 0 0; padding: 0; display: grid; gap: 1.25em; }
     .hm-speed li { display: grid; grid-template-columns: 12.7em 1fr; align-items: center; height: 3.5em; color: var(--ink); }
     .hm-speed li > span { font: 600 2.05em/1 var(--display); letter-spacing: -.03em; white-space: nowrap; } .hm-speed li.us > span { font-weight: 700; }
@@ -1266,7 +1266,7 @@
     @media (max-width: 900px) {
       .hm-top { grid-template-columns: 1fr; height: auto; max-height: none; min-height: 0; }
       .hm-say { padding: 44px 22px 48px; border-inline-end: 0; border-bottom: var(--line2); }
-      .hm h1 { font-size: clamp(36px, 12.4vw, 96px); }
+      .hm h1 { font-size: calc(clamp(36px, 12.4vw, 96px) * var(--fit-h1m, 1)); }
       .hm-line { margin-top: 20px; font-size: clamp(18px, 2.6vw, 23px); }
       .hm-acts { gap: 14px; margin-top: 30px; }
       .hm-btn { min-height: 56px; }
@@ -1277,7 +1277,7 @@
       .hm-facts li:nth-child(n+3) { border-top: var(--line2); }
       .hm-facts li:last-child { grid-column: 1 / -1; }
     }
-    @media (max-width: 480px) { .hm-acts { flex-wrap: nowrap; width: 100%; gap: 12px; } .hm-btn { flex: 1 1 auto; padding: 0 14px; font-size: 16.5px; white-space: nowrap; } }
+    @media (max-width: 480px) { .hm-acts { width: 100%; gap: 12px; } .hm-btn { flex: 1 1 auto; padding: 0 14px; font-size: 16.5px; white-space: nowrap; } }
     @media (prefers-reduced-motion: reduce) { .hm-btn { transition: none; } .hm-app, .hm-app > b, .hm-speed, .hm-bar i { animation: none !important; } .hm-scene * { transition: none !important; } }
   </style>
   <style id="hp-css">
@@ -2172,17 +2172,20 @@
     // "write" = two questions a round, "code" and "doc" one each. Every code edit was run and every document read: all right, in every app.
     const DATA = { e4b: { write: [65.1, 52.6, 44.8, 53.1], code: [115.0, 83.8, 42.3, 50.3], doc: [128.0, 88.4, 42.4, 52.3] }, '12b': { write: [31.5, 22.9, 15.7, 22.6], code: [57.6, 33.2, 15.2, 21.0], doc: [50.9, 32.0, 15.9, 22.0] }, qwen: { write: [47.0, 49.7, 49.7, 46.4], code: [44.8, 49.6, 49.6, 43.9], doc: [43.7, 49.8, 49.9, 43.6] } };
     const APPS = ['GreenCube', 'Ollama', 'LM Studio', 'llama.cpp'];
-    const JOB = { write: 'at writing', code: 'at code edits', doc: 'at rewriting a document' };
+    // whole sentences, so every language can put {a} (the app) and {m} (the model) where they belong
+    const SAY = { faster: 'faster than {a}', slower: 'the speed of {a}', same: 'about the same as {a}', lead: '{a} is faster here.', tie: 'About the same as {a}.', setup: '{m} on an NVIDIA T4',
+      write: 'at writing, on {m}', code: 'at code edits, on {m}', doc: 'at rewriting a document, on {m}', dot: '.', stop: '. ' };
+    const say = (k, w) => SAY[k].replace(/\{[am]\}/, w), num = (x) => x.toFixed(1).replace('.', SAY.dot);
     const MODEL = { e4b: 'Gemma 4 E4B', '12b': 'Gemma 4 12B', qwen: 'Qwen3.5 4B' };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const tabs = [...fig.querySelectorAll('[role="tab"]')].filter((t) => { t.hidden = !DATA.e4b[t.dataset.k]; return !t.hidden; }), rows = [...fig.querySelectorAll('.cmp-row')], big = fig.querySelector('[data-big]');
     let model = 'e4b', k = 'write', shown = 0, seen = still || !('IntersectionObserver' in window);
     const compare = (v) => ({ r: v[0] / v[1], who: APPS[1] });
-    const others = (v) => [2, 3].map((i) => { const x = v[0] / v[i]; return x < .95 ? APPS[i] + ' is faster here.' : x < 1.05 ? 'About the same as ' + APPS[i] + '.' : ''; }).filter(Boolean).join(' ');
+    const others = (v) => [2, 3].map((i) => { const x = v[0] / v[i]; return x < .95 ? say('lead', APPS[i]) : x < 1.05 ? say('tie', APPS[i]) : ''; }).filter(Boolean).join(' ');
     const count = (to) => {
-      if (still || !seen) { big.textContent = to.toFixed(1); shown = to; return; }
+      if (still || !seen) { big.textContent = num(to); shown = to; return; }
       const from = shown, t0 = performance.now();
-      const step = (t) => { const p = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - p, 3); big.textContent = (from + (to - from) * e).toFixed(1); if (p < 1) requestAnimationFrame(step); };
+      const step = (t) => { const p = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - p, 3); big.textContent = num(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
       shown = to; requestAnimationFrame(step);
     };
     const draw = () => {
@@ -2190,13 +2193,13 @@
       rows.forEach((row, i) => {
         row.querySelector('i').style.setProperty('--f', seen ? (v[i] / top).toFixed(3) : 0);
         row.querySelector('.cmp-val').innerHTML = Math.round(v[i]) + '<small>tok/s</small>';
-        row.title = APPS[i] + ': ' + v[i].toFixed(1) + ' tokens a second';
+        row.title = APPS[i] + ': ' + num(v[i]) + ' tok/s';
       });
       count(r > .95 && r < 1.05 ? 1 : r);
-      fig.querySelector('[data-what]').textContent = r > .95 && r < 1.05 ? 'about the same as ' + who : r < 1 ? 'the speed of ' + who : 'faster than ' + who;
-      fig.querySelector('[data-how]').textContent = JOB[k] + ', on ' + MODEL[model] + (others(v) ? '. ' + others(v) : '');
-      tabs.forEach((t) => { const c = compare(d[t.dataset.k]); t.querySelector('b').innerHTML = (c.r > .95 && c.r < 1.05 ? '1.0' : c.r.toFixed(1)) + '&times;'; });
-      fig.querySelector('[data-vs-setup]').textContent = MODEL[model] + ' on an NVIDIA T4';
+      fig.querySelector('[data-what]').textContent = say(r > .95 && r < 1.05 ? 'same' : r < 1 ? 'slower' : 'faster', who);
+      fig.querySelector('[data-how]').textContent = say(k, MODEL[model]) + (others(v) ? SAY.stop + others(v) : '');
+      tabs.forEach((t) => { const c = compare(d[t.dataset.k]); t.querySelector('b').innerHTML = (c.r > .95 && c.r < 1.05 ? num(1) : num(c.r)) + '&times;'; });
+      fig.querySelector('[data-vs-setup]').textContent = say('setup', MODEL[model]);
     };
     let auto = null;
     const stop = () => { clearInterval(auto); auto = null; };
@@ -2279,8 +2282,8 @@
   document.addEventListener('tier:reset', () => set(false));
 })();
 </script>
-<script src="/pc-report-data.js?v=6c0db897" defer></script>
-<script src="/pc-report.js?v=13eda082" defer></script>
+<script src="/pc-report-data.js?v=b26660d8" defer></script>
+<script src="/pc-report.js?v=3cc1a931" defer></script>
 <script>
 /* Black Friday countdown (ends Mon 30 Nov 23:59, Spain time) as a small white flip clock. Unit names come from the
    browser in the page's language. After the end the tag, clock and crossed-out price hide themselves, even if the

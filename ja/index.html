@@ -9,12 +9,12 @@
 
   <meta property="og:title" content="GreenCube - あなたのPCでAIモデルを動かそう" />
   <meta property="og:description" content="GreenCubeはどのAIモデルもあなたのPCに合わせて調整し、できるかぎり最高の状態で動かします。GreenCubeが選んだモデルも、手持ちのモデルも使えます。100%プライベート、オフラインで動作、€19.99。" />
-  <meta property="og:url" content="https://greencube.app" />
+  <meta property="og:url" content="https://greencube.app/ja/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://greencube.app/og.jpg?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="GreenCube: Run AI models on your PC" />
+  <meta property="og:image:alt" content="GreenCube - あなたのPCでAIモデルを動かそう" />
   <meta property="og:site_name" content="GreenCube" />
   <meta name="twitter:image" content="https://greencube.app/og.jpg?v=3" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -102,11 +102,11 @@
   <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/pc-report.css?v=45b7f246" />
 
   <style>
     /* soft fade-in on load (no longer waits for the fonts) */
     html { background: #F5F1E8; }
-    .hero .rv, .hero .rv-mask > * { opacity: 1; transform: none; }
     @keyframes gc-page-in { from { opacity: 0.01; } }  /* not 0: Chrome never records a first paint for a page that starts fully transparent */
     @media (prefers-reduced-motion: reduce) { body { animation: none; } }
   </style>
@@ -206,15 +206,13 @@
       color: var(--ink);
     }
     header.scrolled {
-      backdrop-filter: saturate(140%) blur(14px);
-      -webkit-backdrop-filter: saturate(140%) blur(14px);
-      background: rgba(245, 241, 232, 0.78);
+      background: #F5F1E8;  /* solid paper (Hector 17 Dec): a see-through bar smeared the card borders behind it */
       border-bottom-color: var(--line);
       padding: 14px 32px;
     }
     header.dark { color: var(--on-dark); }
     header.dark.scrolled {
-      background: rgba(15, 33, 24, 0.72);
+      background: #0F2118;
       border-bottom-color: var(--on-dark-line);
     }
     .brand {
@@ -272,10 +270,6 @@
       }
       .header-nav a { padding: 6px 8px; }
       header.dark .header-nav { border-top-color: var(--on-dark-line); }
-      /* the header is fixed and transparent, so once the nav takes a second row
-         it sat straight on top of the headline. 16vh didn't clear a two-row
-         header anywhere in this band. (<=760 already handles itself below.) */
-      .hero { padding-top: 170px; }
     }
     .nav-cta {
       font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: -0.005em;
@@ -338,22 +332,6 @@
     }
     .dark-section .eyebrow { color: var(--on-dark-mute); }
 
-    /* ============== hero ============== */
-    /* A centered, single-column moment. No diagrams, no cube, no scroll cue —
-       just headline, breath, and a soft pill row. The whitespace is the design. */
-    .hero {
-      position: relative;
-      min-height: 94vh;
-      padding: 16vh 24px 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      text-align: center;
-      overflow: hidden;
-      background: linear-gradient(180deg, #CFE4EF 0%, #E3EFEE 34%, #F6F3DF 62%, #FBEFC9 100%);
-    }
-
     /* ---------- ASCII wordmark footer ---------- */
     .f-ascii {
       margin: 44px 0 0; white-space: pre; overflow: hidden; user-select: none; direction: ltr;
@@ -364,11 +342,6 @@
     .f-prompt .cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: -0.2em; background: #7E8A5A; animation: fBlink 1.1s steps(1) infinite; }
     @keyframes fBlink { 50% { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .f-prompt .cur { animation: none; } }
-    .hero-landscape {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      z-index: 0; pointer-events: none; display: block;
-    }
     /* Weather, not UI: slow enough that you notice it only if you stop and look.
        All of it is decorative, so it all drops on prefers-reduced-motion. */
     .gc-clouds-a { animation: gcDriftA 132s ease-in-out infinite alternate; }
@@ -382,111 +355,7 @@
     @media (prefers-reduced-motion: reduce) {
       .gc-clouds-a, .gc-clouds-b, .gc-birds, .gc-glow { animation: none; }
     }
-    .hero .wrap {
-      position: relative;
-      z-index: 2;
-      max-width: none;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      /* nudge the whole text block off the top; the landscape behind is
-         absolutely positioned and stays put */
-      margin-top: 15px;
-    }
-    .hero h1 {
-      font-family: var(--display);
-      font-style: normal;
-      font-weight: 600;
-      font-size: clamp(40px, 6.0vw, 88px);
-      line-height: 0.97;
-      letter-spacing: -0.028em;
-      color: var(--forest);
-      margin-bottom: 26px;
-      white-space: nowrap;
-      text-shadow: none;
-      /* wider but not taller: General Sans has no width axis, so stretch the
-         glyphs horizontally and pull them down a touch vertically */
-      transform: scaleX(1.1) scaleY(0.94);
-      transform-origin: center top;
-    }
-    .hero h1 em { font-style: normal; color: var(--moss); }
-    /* the one-line claim. Carries as much weight as the chip row under it,
-       so it reads as a statement rather than a caption. */
-    .hero .lede {
-      font-family: var(--sans);
-      font-size: clamp(18px, 1.75vw, 25px);
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--ink);
-      /* the second sentence is nbsp-bound, so the line always breaks between
-         the two sentences rather than orphaning "No" */
-      max-width: 36ch;
-      margin: 0 auto 30px;
-      letter-spacing: -0.018em;
-    }
-    .hero .hero-chips li { font-size: 16.5px; padding: 0 21px; }
-
-    /* hero value chips — staccato proof, no fluff */
-    .hero-chips {
-      list-style: none; padding: 0;
-      display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center;
-      gap: 0; margin: 0 auto 32px;
-    }
-    .hero-chips li {
-      position: relative; padding: 0 18px;
-      font-family: var(--sans); font-size: 15px; font-weight: 700;
-      color: var(--ink); letter-spacing: 0.005em;
-    }
-    .hero-chips li + li::before {
-      content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-      width: 1px; height: 12px; background: rgba(84, 95, 57, 0.3);
-    }
-
-    /* Corner link into the environmental page. Deliberately high contrast:
-       the first version was a translucent pill at 13.5px and people scrolled
-       straight past it. Solid ground, moss outline, tinted droplet.
-       Absolute on desktop, but it falls back into normal flow below 900px so
-       it can never land on the CTAs. */
-    .hero-water {
-      /* No entrance animation, and deliberately no opacity:0 anywhere. This
-         badge first carried .rv (which the hero intro never animated, so it sat
-         invisible), then a CSS fade-in. Both are states where a reader can end
-         up seeing nothing, and this is the one element that has to be seen.
-         It is simply always visible. */
-      position: absolute; left: 32px; bottom: 38px; z-index: 4;
-      display: inline-flex; align-items: center; gap: 11px;
-      padding: 11px 20px 11px 11px; border-radius: 999px;
-      /* warm paper, not near-white: #FDFBF5 read as a stark white chip
-         against the landscape and fought the rest of the page */
-      background: rgba(245, 241, 232, 0.94);
-      border: 1px solid rgba(126, 138, 90, 0.55);
-      font-size: 15px; font-weight: 600; letter-spacing: -0.008em;
-      color: var(--forest);
-      box-shadow: 0 1px 3px rgba(72, 82, 47, .10), 0 16px 36px -20px rgba(72, 82, 47, .45);
-      transition: transform .4s var(--ease-out), box-shadow .5s var(--ease-out), background .3s var(--ease-out);
-    }
-    .hero-water:hover {
-      transform: translateY(-3px);
-      background: var(--paper-soft);
-      border-color: var(--moss);
-      box-shadow: 0 3px 6px rgba(72, 82, 47, .12), 0 28px 56px -22px rgba(72, 82, 47, .5);
-    }
-    .hero-water .drop-wrap {
-      width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto;
-      display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(142, 171, 225, 0.20); color: #3D5E93;
-    }
-    .hero-water .drop { width: 16px; height: 16px; }
-    .hero-water .arrow { transition: transform .3s var(--ease-out); color: var(--moss); }
-    .hero-water:hover .arrow { transform: translateX(3px); }
-    @media (max-width: 900px) {
-      .hero-water {
-        position: static; margin: 6px auto 0; bottom: auto; left: auto;
-        font-size: 14px; padding: 10px 17px 10px 10px;
-      }
-      .hero-water .drop-wrap { width: 27px; height: 27px; }
-    }
+    
 
     /* section labels, shared by the tiers strip */
     .caps-eyebrow {
@@ -494,60 +363,8 @@
       font-family: var(--sans); font-size: 12px; font-weight: 600;
       letter-spacing: 0.18em; text-transform: uppercase; color: var(--moss);
     }
-    .caps-head {
-      font-family: var(--display); font-weight: 600;
-      font-size: clamp(28px, 3.4vw, 46px); line-height: 1.06;
-      letter-spacing: -0.025em; color: var(--forest);
-      text-align: center; margin-bottom: 46px;
-    }
-
-    /* ---------- the four tiers ----------
-       A strip, not a comparison table: each card says what that machine feels
-       like rather than ticking rows, because the honest headline is that all
-       four run the same app for the same money. */
-    .tiers { padding: 96px 0 108px; background: var(--paper); }
-    .tiers-wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
-    .tiers-sub {
-      font-family: var(--sans); font-size: 16.5px; line-height: 1.6;
-      color: var(--ink-soft); max-width: 58ch; margin: 18px 0 0;
-    }
-    .tier-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 38px; }
-    .tier-card {
-      position: relative; overflow: hidden;
-      background: var(--paper-soft); border: 1px solid var(--line); border-radius: 18px;
-      padding: 24px 22px 26px;
-      transition: transform .45s var(--ease-out), border-color .3s var(--ease-out), box-shadow .5s var(--ease-out);
-    }
-    .tier-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--tint); }
-    .tier-card::after { content: ''; position: absolute; right: -50px; top: -50px; width: 150px; height: 150px; border-radius: 50%; background: var(--tint); opacity: .10; }
-    .tier-card:hover { transform: translateY(-4px); border-color: var(--tint); box-shadow: 0 2px 4px rgba(72, 82, 47, 0.06), 0 30px 54px -32px rgba(72, 82, 47, 0.34); }
-    .tier-card > * { position: relative; z-index: 2; }
-    .tier-n { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
-    .tier-card h3 { font-family: var(--display); font-weight: 600; font-size: 27px; letter-spacing: -0.03em; color: var(--forest); margin-top: 10px; }
-    .tier-spec { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--moss); margin-top: 8px; }
-    .tier-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
-    .tier-list li {
-      position: relative; padding-left: 18px;
-      font-family: var(--sans); font-size: 14px; line-height: 1.4; color: var(--ink-soft);
-    }
-    .tier-list li::before {
-      content: ''; position: absolute; left: 0; top: 6px;
-      width: 7px; height: 7px; border-radius: 2px; border: 1.8px solid var(--tint);
-      transition: background .3s var(--ease-out, cubic-bezier(0.16,1,0.3,1));
-    }
-    .tier-card:hover .tier-list li::before { background: var(--tint); }
-    .tier-card:hover .tier-list li:nth-child(2)::before { transition-delay: .06s; }
-    .tier-card:hover .tier-list li:nth-child(3)::before { transition-delay: .12s; }
-    .tiers-cta {
-      display: inline-flex; align-items: center; gap: 9px; margin-top: 30px;
-      font-family: var(--sans); font-size: 15.5px; font-weight: 600; color: var(--forest);
-      border: 1px solid var(--line); background: var(--paper-soft);
-      padding: 13px 24px; border-radius: 999px;
-      transition: transform .35s var(--ease-out), border-color .3s var(--ease-out);
-    }
-    .tiers-cta:hover { transform: translateY(-2px); border-color: var(--moss); }
-    @media (max-width: 900px) { .tier-row { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .tier-row { grid-template-columns: 1fr; } .tiers { padding-bottom: 76px; } }
+    
+    
     /* ---------- the tier table: the four cards, spelled out ---------- */
     .tt-wrap { max-width: 1040px; margin: 44px auto 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--paper-soft); }
     .tier-table { width: 100%; min-width: 760px; border-collapse: collapse; font-family: var(--sans); font-size: 15.5px; }
@@ -567,7 +384,6 @@
     .tier-table thead th:first-child { background: #FBF8F0; color: var(--ink-mute); font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
     .tier-table .yes { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: rgba(142, 166, 116, .18); color: #4E5F3A; }
     .tier-table .yes svg { width: 16px; height: 16px; }
-    .tt-note { max-width: 1040px; margin: 14px auto 0; font-size: 14px; line-height: 1.55; color: var(--ink-mute); }
 
 
     /* CTA row — soft pill email + filled pill + ghost pill, centered */
@@ -896,100 +712,9 @@
       .guide { margin: 0 16px; }
       .facts { padding: 84px 0 96px; }
     }
-
-    /* the lede: what is unlimited first, then why and what it costs */
-    .hero .lede { max-width: 40ch; }
-    .hero .lede strong { display: block; font-weight: 700; color: var(--forest); }
-    .hero .lede .why { display: block; margin-top: 6px; font-size: .8em; font-weight: 500; color: var(--ink-soft); letter-spacing: -.01em; }
     @media (max-width: 760px) { .tl { white-space: normal; } }
-
-    /* ============== the two-question check, inside "See what can run on your machine" ==============
-       Same check as /what-you-get (shared /tier-quiz.js). Big on purpose: it was
-       easy to scroll past as a link. The answer lights up the matching tier card. */
-    #game {
-      --mk: #8EA674; --graphite: #333333; --card: #FDFBF5; --on-color: #1F2418;
-      position: relative; margin: 34px auto 0; max-width: 880px; min-height: 380px;
-      display: grid; align-content: center; justify-items: center; text-align: center;
-      padding: 46px 24px 50px; border-radius: 28px; overflow: hidden;
-      background: #FFFDF6; border: 1px solid rgba(110, 128, 74, .18);
-    }
-    #game .glow {
-      position: absolute; left: 50%; top: 50%; width: 760px; height: 760px;
-      transform: translate(-50%, -50%); pointer-events: none; border-radius: 50%;
-      background: radial-gradient(circle, var(--mk) 0%, transparent 62%);
-      opacity: .16; transition: opacity .9s var(--ease-out), background .9s var(--ease-out);
-    }
-    #game.lit .glow { opacity: .36; }
-    #game .step { display: none; position: relative; z-index: 2; width: 100%; }
-    #game .step.on { display: block; animation: quiz-rise .55s var(--ease-out) both; }
-    @keyframes quiz-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-    #game .kicker { display: block; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--moss); }
-    #game h3 { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 4vw, 42px); line-height: 1.05; letter-spacing: -.035em; color: var(--graphite); max-width: 18ch; margin: 14px auto 0; }
-    #game .tiny { font-size: 13.5px; color: var(--ink-mute); margin-top: 18px; }
-    #game .picks { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
-    #game .opt {
-      padding: 15px 26px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--card); cursor: pointer; font-size: 16px; font-weight: 600; color: var(--graphite);
-      transition: border-color .25s var(--ease-out), background .25s var(--ease-out), color .25s var(--ease-out), transform .25s var(--ease-out);
-    }
-    #game .opt:hover { transform: translateY(-3px); border-color: var(--mk); background: var(--mk); color: var(--on-color); }
-    #game .opt:focus-visible { outline: 2px solid var(--graphite); outline-offset: 3px; }
-    #game .opt.quiet { font-weight: 500; font-size: 15px; padding: 12px 20px; color: var(--ink-soft); }
-    #game .pips { display: flex; gap: 7px; justify-content: center; margin-top: 30px; }
-    #game .pip { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
-    #game .pip.now { background: var(--graphite); }
-    #game .back, #game .again { display: block; margin: 16px auto 0; background: none; border: 0; font-size: 14px; color: var(--ink-mute); cursor: pointer; }
-    #game .back:hover, #game .again:hover { color: var(--ink); text-decoration: underline; }
-    #game .finder { position: relative; max-width: 430px; margin: 26px auto 0; text-align: left; }
-    #game .finder input {
-      width: 100%; padding: 16px 20px; border-radius: 16px; border: 1px solid var(--line);
-      background: var(--card); font-size: 16.5px; color: var(--ink);
-      transition: border-color .25s var(--ease-out), box-shadow .25s var(--ease-out);
-    }
-    #game .finder input::placeholder { color: var(--ink-mute); }
-    #game .finder input:focus { outline: none; border-color: var(--mk); box-shadow: 0 0 0 4px rgba(142, 166, 116, .18); }
-    #game .hits {
-      position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20;
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-      box-shadow: 0 20px 44px -22px rgba(31, 36, 24, .4); max-height: 286px; overflow-y: auto;
-    }
-    #game .hits:empty { display: none; }
-    #game .hit { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; padding: 13px 18px; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; }
-    #game .hit:last-child { border-bottom: 0; }
-    #game .hit:hover, #game .hit.cursor { background: rgba(142, 166, 116, .14); }
-    #game .h-n { font-size: 15.5px; font-weight: 600; color: var(--graphite); }
-    #game .h-v { font-size: 13px; color: var(--ink-mute); white-space: nowrap; }
-    #game .miss { padding: 15px 18px; font-size: 14.5px; color: var(--ink-soft); }
-    #game .miss b { display: block; margin-bottom: 10px; font-weight: 600; color: var(--graphite); }
-    #game .sizes { display: flex; gap: 6px; flex-wrap: wrap; }
-    #game .sizes button { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 13px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--graphite); }
-    #game .sizes button:hover { border-color: var(--mk); background: var(--mk); color: var(--on-color); }
-    #game .rev-top { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-mute); }
-    #game .rev-name { font-family: var(--display); font-weight: 600; font-size: clamp(58px, 10vw, 110px); line-height: .92; letter-spacing: -.05em; color: var(--mk); margin-top: 10px; animation: quiz-bloom .7s var(--ease-out) both; }
-    @keyframes quiz-bloom { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
-    #game .rev-feels { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.4vw, 28px); color: var(--graphite); margin-top: 10px; }
-    #game .rev-spec { font-size: 14.5px; color: var(--ink-soft); margin-top: 16px; }
-    #game .rev-spec b { color: var(--graphite); font-weight: 600; }
-    #game .rev-note { font-size: 14px; color: var(--ink-soft); margin: 14px auto 0; max-width: 40ch; padding: 12px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
-    #game .go {
-      display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
-      background: var(--forest); color: var(--paper); font-size: 16px; font-weight: 600;
-      padding: 15px 30px; border-radius: 999px;
-      box-shadow: 0 2px 4px rgba(26, 26, 26, .16), 0 14px 30px -14px rgba(26, 26, 26, .6);
-      transition: transform .35s var(--ease-out), background .3s var(--ease-out);
-    }
-    #game .go:hover { transform: translateY(-2px); background: #000; }
-
-    #game { max-width: 980px; min-height: 440px; margin: 40px auto 0; padding: 56px 28px 60px;
-      box-shadow: 0 30px 60px -40px rgba(72, 82, 47, .45); }
-    #game h3 { font-size: clamp(30px, 4.4vw, 50px); }
-    #game .opt { padding: 17px 30px; font-size: 17px; }
-    /* the card search drops down past the box, so the box must not clip; the glow is kept inside instead */
-    #game { overflow: visible; }
-    #game .glow { left: 0; top: 0; width: 100%; height: 100%; transform: none; border-radius: 28px;
-      background: radial-gradient(ellipse at 50% 50%, var(--mk) 0%, transparent 70%); }
-    .tier-card.yours { border-color: var(--tint); box-shadow: 0 0 0 3px var(--tint), 0 30px 54px -32px rgba(72, 82, 47, 0.34); transform: translateY(-4px); }
-    @media (max-width: 760px) { #game { padding: 40px 16px 44px; min-height: 0; } }
+    /* the card search drops down past the box, so the box must not clip;
+    
 
     /* ============== reveal-on-scroll utility ============== */
     .rv {
@@ -1091,19 +816,6 @@
       header { padding: 12px 16px; }
       header.scrolled { padding: 10px 16px; }
       .wrap, .narrow { padding: 0 22px; }
-      .hero { padding: 132px 0 96px; min-height: auto; }
-      .hero h1 {
-        font-size: clamp(40px, 12vw, 72px);
-        white-space: normal;
-        margin-bottom: 28px;
-        /* the headline wraps here — a horizontal stretch would push it off-screen */
-        transform: none;
-        line-height: 1.0;
-        text-shadow:
-          0 14px 26px rgba(31, 36, 24, 0.10),
-          0 5px 12px rgba(31, 36, 24, 0.05);
-      }
-      .hero .lede { font-size: 19px; margin-bottom: 26px; }
       .cta-row, .cta-form {
         flex-direction: column;
         width: 100%;
@@ -1134,23 +846,7 @@
       --shadow-card: 0 1px 2px rgba(72,82,47,.05), 0 20px 44px -30px rgba(72,82,47,.22), inset 0 1px 0 rgba(255,255,255,.6);
       --shadow-hi: 0 2px 4px rgba(72,82,47,.06), 0 34px 60px -32px rgba(72,82,47,.34), inset 0 1px 0 rgba(255,255,255,.7);
     }
-    /* ================= Why GreenCube, rebuilt 2026-10-07 =================
-       Short, clear, a bit playful: two small toys (send a message / switch the
-       Wi-Fi off) show the two big things instead of explaining them. */
-    .w { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
-    .w-sec { padding: 92px 0; }
-    .w-sec + .w-sec { border-top: 1px solid var(--line); }
     .w-eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--olive); }
-    .w-h2 { font-family: var(--display); font-weight: 600; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.035em; color: var(--ink); margin-top: 12px; }
-    .w-h2 em { font-style: normal; color: var(--olive); }
-    .w-sub { font-size: clamp(16.5px, 1.4vw, 19px); line-height: 1.55; color: var(--ink-soft); margin-top: 14px; max-width: 46ch; }
-    .w-center { text-align: center; } .w-center .w-sub { margin-left: auto; margin-right: auto; }
-
-    /* hero */
-    .w-hero { padding: 150px 0 70px; text-align: center; }
-    .w-hero h1 { font-family: var(--display); font-weight: 600; font-size: clamp(44px, 7vw, 92px); line-height: .98; letter-spacing: -.04em; color: var(--ink); margin-top: 16px; }
-    .w-hero h1 em { font-style: normal; color: var(--olive); }
-    .w-hero p { font-size: clamp(18px, 1.7vw, 23px); font-weight: 600; color: var(--ink); margin-top: 22px; }
     .w-pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; list-style: none; padding: 0; }
     .w-pills li { padding: 9px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
     .w-pills li { background: var(--card); border: 1px solid var(--line); display: inline-flex; align-items: center; gap: 8px; }
@@ -1194,11 +890,6 @@
 
     /* three steps */
     .w-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; counter-reset: s; }
-    .w-step { border-radius: 24px; padding: 26px 24px; background: var(--c); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
-    .w-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-hi); }
-    .w-step b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #fff; font: 600 20px var(--display); color: var(--ink); }
-    .w-step h3 { font: 600 23px/1.15 var(--display); letter-spacing: -.02em; color: var(--ink); margin-top: 16px; }
-    .w-step p { font-size: 15.5px; line-height: 1.5; color: var(--ink-soft); margin-top: 8px; }
 
     /* what you can do */
     .w-can { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; list-style: none; padding: 0; }
@@ -1232,7 +923,6 @@
     @media (prefers-reduced-motion: reduce) { .w-in { opacity: 1; transform: none; transition: none; } .w-lane.gc .w-bar i { animation: none; } }
     @media (max-width: 820px) {
       .w-race, .w-net, .w-steps, .w-can, .w-yours, .w-faq { grid-template-columns: 1fr; }
-      .w-hero { padding: 130px 0 50px; } .w-sec { padding: 70px 0; } .w { padding: 0 16px; }
     }
 
     /* what you can do: a mini chat. Tap a request, it "types" it, GreenCube answers. */
@@ -1278,29 +968,7 @@
     .w-msg.ai ul { margin: 8px 0 0 18px; } .w-msg.ai li { margin-top: 3px; }
     .w-try-fine { font-size: 13px; color: var(--ink-mute); margin-top: 14px; }
     @media (max-width: 820px) { .w-try { grid-template-columns: 1fr; } .w-asks { flex-direction: row; overflow-x: auto; padding-bottom: 6px; } .w-ask { flex: 0 0 auto; } .w-win { min-height: 340px; } }
-
-    /* money: slide the months, watch the subscription pile up next to €9.99 once */
-    .w-money { margin-top: 36px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-hi); padding: 34px 32px 30px; text-align: left; }
-    .w-months { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-weight: 600; color: var(--ink-soft); }
-    .w-months b { font: 600 clamp(30px, 3.6vw, 42px)/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
-    .w-range { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 99px; margin: 18px 0 30px; cursor: pointer;
-      background: linear-gradient(90deg, var(--clay) 0 var(--p, 33%), var(--paper-warm) var(--p, 33%) 100%); outline: none; }
-    .w-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 4px 10px rgba(0,0,0,.18); transition: transform .2s cubic-bezier(.34,1.56,.64,1); }
-    .w-range::-webkit-slider-thumb:hover, .w-range:active::-webkit-slider-thumb { transform: scale(1.18); }
-    .w-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
-    .w-range:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--sky) 50%, transparent); }
-    .w-row { display: grid; grid-template-columns: 190px 1fr auto; align-items: center; gap: 16px; margin-top: 16px; }
-    .w-row .lbl { font-weight: 700; color: var(--ink); line-height: 1.25; }
-    .w-row .lbl small { display: block; font-weight: 500; font-size: 13px; color: var(--ink-mute); }
-    .w-track { height: 34px; border-radius: 10px; background: var(--paper-warm); overflow: hidden; }
-    .w-track i { display: block; height: 100%; border-radius: 10px; transition: width .35s var(--ease); }
-    .w-row.sub .w-track i { background: var(--clay); }
-    .w-row.gc .w-track i { background: var(--olive); }
-    .w-row .amt { font: 600 clamp(22px, 2.4vw, 30px)/1 var(--display); letter-spacing: -.02em; color: var(--ink); min-width: 4.5em; text-align: right; }
-    .w-keep { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .w-keep span { font-weight: 600; color: var(--ink-soft); }
-    .w-keep b { font: 600 clamp(34px, 4.4vw, 54px)/1 var(--display); letter-spacing: -.035em; color: var(--olive-deep); }
-    @media (max-width: 820px) { .w-row { grid-template-columns: 1fr auto; } .w-row .w-track { grid-column: 1 / -1; grid-row: 2; } .w-money { padding: 26px 18px 22px; } }
+    
 
     /* mini chat, round 2: the answers are playable */
     .w-spin { display: inline-block; width: 16px; height: 16px; margin-right: 9px; vertical-align: -3px; border-radius: 50%;
@@ -1362,10 +1030,6 @@
   @keyframes gt-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
   @keyframes gt-wave { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-30deg); } 82% { transform: rotate(4deg); } 88% { transform: rotate(-26deg); } }
   @keyframes gt-hop { 0%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-22px) scale(1.02, .98); } 55% { transform: translateY(0) scale(1.04, .94); } 70% { transform: translateY(-6px); } }
-  /* three steps: peeks over the last card */
-  .w-step { position: relative; }
-  .step-turtle { position: absolute; top: -44px; right: 18px; width: 64px; transition: transform .45s cubic-bezier(.3,1.6,.45,1); }
-  .w-step:hover .step-turtle { transform: translateY(-8px) rotate(-5deg); }
   /* download: a happy hop over the title */
   .dl-turtle { width: 104px; margin: 0 auto 8px; }
   .dl-turtle .tt-body { animation: gt-hop 1.1s ease 0.3s 2, gt-bob 2.8s ease-in-out 2.6s infinite; }
@@ -1385,100 +1049,11 @@
     .lang-pick .lang-list a { padding: 7px 10px; border-radius: 9px; font-size: 13.5px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; }
     .lang-pick .lang-list a:hover, .lang-pick .lang-list a[aria-current="true"] { background: rgba(0,0,0,.06); }
   </style>
-  <style id="hero-flip">
-    .flip { display: inline-grid; justify-items: start; vertical-align: bottom; overflow: hidden; color: #2F6B45; padding-bottom: .14em; margin-bottom: -.14em; transition: width .28s cubic-bezier(.4,0,.2,1); text-align: left; }
-    .flip > span { grid-area: 1 / 1; white-space: nowrap; transform: translateY(130%); }
-    .flip > span.on { transform: none; transition: transform .28s cubic-bezier(.4,0,.2,1); }
-    .flip > span.out { transform: translateY(-130%); transition: transform .28s cubic-bezier(.4,0,.2,1); }
-    .hero .rv-mask > * { padding-bottom: .04em; }
-    @media (min-width: 761px) {
-      .hero { padding-top: 20vh; }
-      .hero h1 { font-size: clamp(44px, 6.4vw, 100px); }
-    }
-    @media (max-width: 760px) { .hero h1 { font-size: clamp(36px, 11vw, 64px); } }
-    .hero h1 em { color: #1A1A1A; font-weight: 700; text-transform: uppercase; }
-    .hero .lede .why { margin-top: 0; }
-  </style>
-  <style id="hero-what-css">
-    /* the line under the headline, with hand-drawn underlines in our colours under the key words, drawn in from the left */
-    .hero-what { max-width: 34ch; margin: 0 auto 28px; font-family: var(--sans); font-size: clamp(19px, 1.8vw, 26px); font-weight: 600; line-height: 1.5; color: var(--ink); letter-spacing: -.018em; }
-    .hero-what .mk { position: relative; white-space: nowrap; }
-    .hero-what .mk::after { content: ""; position: absolute; left: -.04em; right: -.04em; bottom: -.3em; height: .5em; background: no-repeat center / 100% 100%; animation: hero-hl-in .55s cubic-bezier(.6,0,.2,1) both; }
-    .hero-what .mk-sage::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%238FAE6E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' d='M3 6C22 4 40 8 62 5S104 3 128 6S170 8 197 4'/%3E%3Cpath fill='none' stroke='%238FAE6E' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M8 10C36 8 66 12 96 9S152 8 192 10'/%3E%3C/svg%3E"); animation-delay: .8s; }
-    .hero-what .mk-yellow::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23E2B53A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' d='M3 6C22 4 40 8 62 5S104 3 128 6S170 8 197 4'/%3E%3Cpath fill='none' stroke='%23E2B53A' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M8 10C36 8 66 12 96 9S152 8 192 10'/%3E%3C/svg%3E"); animation-delay: 1.4s; }
-    .hero-what .lead { font-family: var(--display); font-weight: 700; letter-spacing: -.015em; }
-    .hero-what .mk-peach::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23F29A6B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' d='M3 6C22 4 40 8 62 5S104 3 128 6S170 8 197 4'/%3E%3Cpath fill='none' stroke='%23F29A6B' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M8 10C36 8 66 12 96 9S152 8 192 10'/%3E%3C/svg%3E"); animation-delay: 1s; }
-    .hero-what .mk-blue::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%237FA2E0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' d='M3 6C22 4 40 8 62 5S104 3 128 6S170 8 197 4'/%3E%3Cpath fill='none' stroke='%237FA2E0' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M8 10C36 8 66 12 96 9S152 8 192 10'/%3E%3C/svg%3E"); animation-delay: 1.2s; }
-    @media (prefers-reduced-motion: reduce) { .hero-what .mk::after { animation: none; } }
-
-    /* the water link is the last hero chip (Hector 11 Nov): a blue drop, dashed underline, leads to the water page */
-    .hero-chips a.cw { display: inline-flex; align-items: center; gap: 6px; color: #3D5E93; text-decoration: none; border-bottom: 1px dashed rgba(61,94,147,.5); }
-    .hero-chips a.cw svg { width: 15px; height: 15px; flex: 0 0 auto; }
-    .hero-chips a.cw:hover { border-bottom-style: solid; }
-    /* "0.1.50 is here" pill, top left under the logo: links to this update's changelog page */
-    .hero-new { display: inline-flex; align-items: center; gap: 9px; padding: 9px 17px 9px 14px; border-radius: 999px; font-size: 15.5px; font-weight: 700;
-      color: var(--ink, #1A1A1A); text-decoration: none; background: #FDFBF5; border: 1.5px solid rgba(26, 26, 26, .22);
-      box-shadow: 0 6px 18px -10px rgba(26, 26, 26, .35); animation: hn-pulse 2.6s ease-in-out infinite; transition: border-color .3s, transform .3s var(--ease-out); }
-    .hero-new::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #7E9A5C; flex: 0 0 auto; animation: hn-dot 2.6s ease-in-out infinite; }
-    .hero-new:hover { border-color: rgba(26, 26, 26, .45); transform: translateY(-1px); }
-    .hero-new .arrow { transition: transform .3s var(--ease-out); }
-    .hero-new:hover .arrow { transform: translateX(3px); }
-    @keyframes hn-pulse { 0%, 100% { box-shadow: 0 6px 18px -10px rgba(26,26,26,.35), 0 0 0 0 rgba(126,154,92,.0); } 50% { box-shadow: 0 6px 18px -10px rgba(26,26,26,.35), 0 0 0 6px rgba(126,154,92,.16); } }
-    @keyframes hn-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .7; } }
-    @media (prefers-reduced-motion: reduce) { .hero-new, .hero-new::before { animation: none; } }
-    @media (min-width: 901px) { html body .hero { padding-top: max(122px, calc(11vh + 18px)); } }  /* room for the pill under the logo */
-    @media (min-width: 901px) { .hero > .hero-new { position: absolute; z-index: 6; top: 84px; left: 32px; } }
-    @media (max-width: 900px) { .hero > .hero-new { display: flex; width: max-content; margin: 0 auto 16px; position: relative; z-index: 6; } }
-    /* the clickable app under the hero (English home), in place of the screenshot */
-    .hero > .gd-home { order: 2; position: relative; z-index: 3; margin-top: 40px; width: 100%; }
-    .hero > .gd-home .gd-label { margin-top: 12px; }
-    /* the app window under the hero buttons: its top peeks up from the bottom of the first screen */
-    .hero-shot { position: relative; z-index: 3; width: min(1080px, calc(100% - 48px)); margin: 56px auto 0; border-radius: 18px; overflow: hidden;
-      background: #FDFBF5; border: 1px solid rgba(26,26,26,.12); box-shadow: 0 2px 6px rgba(72,82,47,.10), 0 40px 90px -30px rgba(72,82,47,.45); }
-    .hero-shot img { display: block; width: 100%; height: auto; image-rendering: auto; }
-    @media (max-width: 900px) { .hero-shot { margin-top: 36px; border-radius: 12px; } }
-    /* the water badge sits under the buttons, above the app window (flex order), never on top of the screenshot */
-    .hero .wrap { order: 0; } .hero > .hero-water { order: 1; position: static; margin: 22px auto 0; } .hero-shot { order: 2; margin-top: 40px; }
-    @media (min-width: 901px) { body .hero { padding-top: max(104px, 11vh); } }
-    .hero-sun { position: absolute; left: 0; top: 0; width: 100%; height: 94vh; z-index: 0; pointer-events: none; display: block; }
-    @media (min-width: 901px) { .hero > .hero-water { position: absolute; left: 32px; top: calc(94vh - 92px); bottom: auto; margin: 0; } }
-    /* where the landscape ends, it fades into the page instead of a hard line */
-    .hero { padding-bottom: 72px; }
-    /* the hills drawn smaller (Hector 17 Dec): the picture fills the lower 87% of the hero, anchored to the bottom */
-    .hero-landscape { top: auto; bottom: 0; height: 87%; }
-    .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 300px; z-index: 1; pointer-events: none;
-      background: linear-gradient(to bottom, rgba(245,241,232,0) 0%, rgba(245,241,232,.08) 12%, rgba(245,241,232,.2) 24%, rgba(245,241,232,.36) 36%,
-        rgba(245,241,232,.54) 48%, rgba(245,241,232,.72) 60%, rgba(245,241,232,.86) 72%, rgba(245,241,232,.95) 84%, #F5F1E8 100%); }
-    /* the one line under the headline, bigger (Hector 10 Nov) */
-    .hero-what { max-width: 34ch; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.45; }
-  </style>
-  <style id="hero-calm">
-    /* calmer hero picture: no pine trees, no birds, no pencil grain, and the hills faded toward the sky,
-       so the scene stays but the headline and buttons lead */
-    .hero-landscape use[href="#gcPine"], .hero-landscape .gc-birds { display: none; }
-    .hero-landscape > g[filter*="gcPencil"] { filter: none; opacity: .62; }
-    .hero-landscape .gc-clouds-a, .hero-landscape .gc-clouds-b { opacity: .5; }
-  </style>
-  <style id="hero-hl">
-    /* the same rough yellow marker as /get, behind "no limits." in the hero, swept in from the left */
-    .hero h1 em { position: relative; isolation: isolate; }
-    .hero h1 em::before {
-      content: ''; position: absolute; z-index: -1; left: -.07em; right: -.05em; top: .07em; bottom: .03em;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23F9DD5E' d='M30 16C110 8 190 15 290 9C380 4 450 13 560 8C660 3 740 12 840 7C900 4 940 10 972 9L990 15L968 21L997 29L974 36L999 44L971 51L996 59L975 66L998 74L970 81L992 88L978 93C900 99 820 91 720 97C620 102 540 92 440 98C340 103 240 93 150 99C100 101 60 96 24 95L6 88L28 81L2 73L24 66L0 58L26 51L3 43L25 36L1 28L22 21L8 15Z'/%3E%3Cpath fill='%23F9DD5E' opacity='.75' d='M960 24L1000 22L1000 26L962 28ZM955 62L998 61L997 65L957 66ZM0 34L40 33L38 37L0 38ZM2 78L36 77L34 81L1 82Z'/%3E%3Cpath fill='%23F4CF3A' opacity='.45' d='M30 60C260 54 560 62 980 56L984 70C600 76 300 72 26 78Z'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
-      transform: rotate(-.8deg);
-      animation: hero-hl-in .6s cubic-bezier(.6,0,.2,1) .5s both;
-    }
-    @keyframes hero-hl-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-    @media (prefers-reduced-motion: reduce) { .hero h1 em::before { animation: none; } }
-    /* the switching word: cream letters with an ink outline and an ink offset shadow (plain cream would vanish on the light sky) */
-    .hero .flip { color: #F5F1E8; }
-    .hero .flip > span { -webkit-text-stroke: .035em #1A1F1B; paint-order: stroke fill; text-shadow: .05em .055em 0 #1A1F1B; padding-right: .07em; }
-  </style>
   <link rel="stylesheet" href="/demo/app-demo.css" />
   <script src="/demo/app-demo.js" defer></script>
 <style>
   /* sell rework, 20 Nov: Leon's phone notes */
-  @media (max-width: 760px) { .hero > .try-it { display: none; } }
+  
   .fact-note { font-size: 15.5px; color: var(--ink-soft, #545454); }
   .fact-note b { color: var(--ink, #1A1A1A); }
   .w-launch { margin-top: 14px; font-size: 14.5px; color: var(--ink, #1A1A1A); background: #F9DD5E; display: inline-block; padding: 7px 12px; border-radius: 10px; }
@@ -1521,112 +1096,401 @@
   </style>
 
   <style id="w-end-gap">
-    /* the headline above the Black Friday clock: room for its descenders (Hector 21 Nov: they overlapped) */
-    .w-end .w-h2 { margin-bottom: 34px; }
     .w-end .w-launch { display: block; margin: 16px auto 0; }
-    @media (max-width: 760px) { .w-end .w-h2 { margin-bottom: 24px; } }
+    
   </style>
   <style id="bf-centre">
     .end-cta .bf-top, .w-end .bf-top { display: flex !important; flex-wrap: wrap; justify-content: center; align-items: center; }
     .end-cta .bf-left, .w-end .bf-left { flex-basis: 100%; display: flex; justify-content: center; }
     @media (max-width: 420px) { .bf-top { display: flex !important; flex-wrap: wrap; justify-content: center; align-items: center; } .bf-left { flex-basis: 100%; display: flex; justify-content: center; } }
   </style>
-  <style id="home-faq">
-    /* home questions: the same clean dropdowns as /buy (one column, + turns into × like the live /buy) */
-    .w-qs { display: grid; gap: 12px; margin-top: 36px; text-align: left; }
-    .w-qs details { background: var(--card, #FBF8F0); border: 1px solid var(--line); border-radius: 16px; }
-    .w-qs summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; }
-    .w-qs summary::-webkit-details-marker { display: none; }
-    .w-qs summary h3 { font: 600 17px/1.3 var(--display); letter-spacing: -.012em; color: var(--ink); margin: 0; }
-    .w-qs summary:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-    .w-qs summary::after { content: '+'; flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-      background: #E7EFD9; color: var(--ink); font: 600 19px/1 var(--display); transition: transform .3s cubic-bezier(.16,1,.3,1); }
-    .w-qs details[open] summary::after { transform: rotate(45deg); }
-    .w-qs details > p { padding: 0 24px 22px; margin: -4px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
-    .w-qs a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-    @media (max-width: 760px) { .w-qs summary { padding: 16px 18px; } .w-qs details > p { padding: 0 18px 18px; } }
-  </style>
-  <style id="faq-stan">
-    /* FAQ like stan.store: the answer slides down/up in 0.3 s, one open at a time, + becomes − (Hector 22 Nov) */
-    details.faq-item, .w-qs details { box-sizing: border-box; overflow: hidden; transition: height .3s cubic-bezier(.37,0,.63,1); }
-    details.faq-item summary::after, .w-qs summary::after { transition: none !important; transform: none !important; }
-    details.faq-item[open]:not(.shut) summary::after, .w-qs details[open]:not(.shut) summary::after { content: '−' !important; transform: none !important; }
-    @media (prefers-reduced-motion: reduce) { details.faq-item, .w-qs details { transition: none; } }
-  </style>
-  <style id="hero-agent">
-    /* hero (Hector 22 Nov): same sizes as before, new words; the points under it bigger and bolder */
-    .hero .hero-chips li { font-size: 21px !important; font-weight: 800 !important; padding: 0 26px !important; }
-    .hero .hero-what { max-width: 900px !important; font-size: clamp(23px, 2.6vw, 38px) !important; font-weight: 800 !important; letter-spacing: -.025em; }
-    /* the yellow marker sits on "you." (no capitals) */
-    .hero h1 em { text-transform: none !important; }
-    .hero .hero-what { text-wrap: balance; }
-    /* line 2 is the wide one: line 1 a bit smaller, line 2 a bit bigger, the yellow marker on "you." */
-    .hero h1 .hl-1 { font-size: .92em; }
-    .hero h1 .hl-2 { font-size: 1.16em; }
-    .hero h1 .hl-2 em::before { top: .2em !important; bottom: -.1em !important; }  /* the yellow mark sits lower under "you." */
-    @media (max-width: 760px) { .hero h1 .hl-1 { font-size: .74em; } .hero h1 .hl-2 { font-size: .74em; } }  /* each line fits a 360 px phone on one row */
-    @media (max-width: 760px) { .hero .hero-chips li { font-size: 16px !important; padding: 0 14px !important; } }
-      /* 29 Nov (Hector): more room under the headline, the line under it a bit bigger; Try it arrow turned 20deg towards the app */
-    .hero .hero-what { margin-top: 30px !important; font-size: clamp(21px, 2.15vw, 31px) !important; }
-    .hero > .try-it svg.long { rotate: -22deg; transform-origin: 50% 0; }
-    /* 29 Nov: on phones the long highlighted phrases in this language wrap (they ran off the screen); plain coloured underline that wraps with them */
-    @media (max-width: 760px) {
-      .hero-what .mk { white-space: normal; text-decoration-line: underline; text-decoration-thickness: .2em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
-      .hero-what .mk::after { display: none; }
-      .hero-what .mk-peach { text-decoration-color: #FA9F75; } .hero-what .mk-sage { text-decoration-color: #8EA674; }
-      .hero-what .mk-blue { text-decoration-color: #8EABE1; } .hero-what .mk-yellow { text-decoration-color: #F2CF4A; }
-    }
+  <style id="home-art">
+    /* the small app pictures in One app, every job */
+    .ua-term { width: 100%; max-width: 520px; background: #1C1B19; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; }
+    .ua-tbar { display: flex; justify-content: space-between; padding: 9px 14px; background: #2A2925; color: #B9B3A3; font: 600 12.5px/1 var(--sans); }
+    .ua-term pre { margin: 0; padding: 16px 18px 18px; font: 500 14px/1.6 ui-monospace, 'Cascadia Mono', Consolas, monospace; color: #EDE8DB; white-space: pre; overflow: hidden; }
+    .ua-term .dim { color: #8E887A; } .ua-term .hd { color: #fff; font-weight: 700; } .ua-term .you { color: #F9DD5E; }
+    .ua-term .ok { color: #9FD07A; } .ua-term .del { color: #F19C8C; background: rgba(241,156,140,.12); } .ua-term .add { color: #9FD07A; background: rgba(159,208,122,.12); }
+    .ua-flash { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; width: 100%; max-width: 420px; height: 220px; perspective: 1200px; text-align: center; }
+    .ua-fc-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
+    .ua-flash.flip .ua-fc-in { transform: rotateY(180deg); }
+    .ua-fc { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 22px 28px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); backface-visibility: hidden; }
+    .ua-fc-back { transform: rotateY(180deg); background: #FFFDF0; }
+    .ua-fc small { font: 650 12.5px/1 var(--sans); color: var(--ink-mute); }
+    .ua-fc b { font: 650 24px/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); white-space: normal; text-wrap: balance; max-width: 100%; }
+    .ua-fc { white-space: normal; box-shadow: none; }
+    .ua-flash { filter: drop-shadow(6px 6px 0 var(--ink)); }  /* one shadow for the whole card, whichever side faces up */
+    #up-study .ua-flash { max-width: 460px; height: 270px; }
+    #up-study .ua-fc b { font-size: 27px; }
+    .ua-fc em { font: 500 15px/1 var(--sans); color: var(--ink-soft); }
+    .ua-quiz { width: 100%; max-width: 420px; display: grid; gap: 8px; padding: 16px 18px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); }
+    .ua-quiz small { font: 650 12px/1 var(--sans); color: var(--ink-mute); }
+    .ua-quiz b { font: 650 17px/1.25 var(--display); color: var(--ink); margin-bottom: 2px; }
+    .ua-quiz span { display: flex; justify-content: space-between; padding: 8px 12px; border: 1.5px solid #DDD5C2; border-radius: 10px; font: 550 15px/1.2 var(--sans); color: var(--ink-soft); }
+    .ua-quiz .right { border-color: #4E8A32; background: #EAF3E0; color: #2F5A1E; font-weight: 650; }
+    .ua-quiz .right i { font-style: normal; }
+    .ua-doc { width: 100%; max-width: 330px; display: grid; gap: 9px; padding: 18px 20px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink); transform: rotate(-2deg); }
+    .ua-doc-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; font: 650 14.5px/1.2 var(--display); }
+    .ua-doc-h small { font: 550 12px/1 var(--sans); color: var(--ink-mute); }
+    .ua-doc i { display: block; height: 8px; border-radius: 4px; background: #E9E3D3; }
+    .ua-doc i.s { width: 70%; } .ua-doc i.hl { height: 12px; background: #F9DD5E; box-shadow: 0 0 0 3px rgba(249,221,94,.45); }
+    .ua-chat { width: 100%; max-width: 420px; display: grid; gap: 10px; }
+    .ua-chat p { margin: 0; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 16px; font: 550 15.5px/1.4 var(--sans); }
+    .ua-q { justify-self: end; max-width: 82%; background: var(--ink); color: #fff; border-bottom-right-radius: 5px !important; display: flex; align-items: center; gap: 8px; }
+    .ua-a { justify-self: start; max-width: 92%; background: #fff; color: var(--ink); border-bottom-left-radius: 5px !important; box-shadow: 4px 4px 0 var(--ink); }
+    .ua-a small { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 6px; background: #EFE8D8; font: 650 12px/1.3 var(--sans); color: var(--ink-soft); }
+    .ua-q svg, .ua-play svg, .ua-lock svg, .ua-dot svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .ua-lock { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font: 650 14px/1 var(--display); }
+    .ua-slide { width: 100%; max-width: 440px; aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 22px 28px; background: #1F3A2A; color: #F4ECD6; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 6px 6px 0 var(--ink); }
+    .ua-slide small { font: 600 11.5px/1 var(--sans); color: #AFCB7C; }
+    .ua-slide b { font: 600 27px/1.1 var(--display); letter-spacing: -.02em; margin-bottom: 6px; }
+    .ua-slide span { position: relative; padding-left: 16px; font: 500 14.5px/1.35 var(--sans); }
+    .ua-slide span::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 2px; background: #F9DD5E; }
+    .ua-thumbs { display: flex; gap: 8px; }
+    .ua-thumbs i { width: 60px; height: 34px; border-radius: 6px; border: 1.5px solid var(--ink); background: #2C4D39; opacity: .55; }
+    .ua-thumbs i.on { opacity: 1; box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--ink); }
+    .ua-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .ua-btns span, .ua-undo, .ua-send { padding: 9px 15px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font: 650 14px/1 var(--display); }
+    .ua-btns span:first-child, .ua-send { background: var(--ink); color: #fff; }
+    .ua-folder { width: 100%; max-width: 400px; padding: 16px 18px 10px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); }
+    .ua-fh { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1.5px solid #E6DFCE; font: 650 16px/1 var(--display); }
+    .ua-fh small { font: 550 13px/1 var(--sans); color: var(--ink-mute); margin-right: auto; }
+    .ua-undo { padding: 6px 12px; font-size: 13px; }
+    .ua-folder p { display: flex; align-items: center; gap: 12px; margin: 0; padding: 9px 2px; font: 600 15.5px/1 var(--sans); color: var(--ink); }
+    .ua-folder p + p { border-top: 1px dashed #E6DFCE; }
+    .ua-folder p i { width: 26px; height: 20px; border: 1.5px solid var(--ink); border-radius: 3px 6px 5px 5px; background: var(--c); }
+    .ua-folder p span { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+    .ua-mail { width: 100%; max-width: 400px; display: grid; gap: 8px; padding: 14px 16px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; }
+    .ua-mail small { font: 650 12px/1 var(--sans); color: var(--ink-mute); }
+    .ua-mail p { margin: 0; font: 500 15px/1.4 var(--sans); color: var(--ink); }
+    .ua-send { justify-self: end; padding: 7px 16px; font-size: 13.5px; }
+    .ua-play { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 10px; background: #FBEFC9; font: 650 13px/1 var(--display); }
+    .ua-play svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
+    .ua-fit { width: 100%; max-width: 430px; padding: 18px 20px 20px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); }
+    .ua-fit-h { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1.5px solid #E6DFCE; font: 650 15px/1.2 var(--display); }
+    .ua-fit-h b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ua-fit-h small { margin-left: auto; font: 550 13px/1 var(--sans); color: var(--ink-mute); white-space: nowrap; }
+    .ua-gguf { flex: none; padding: 5px 7px; border: 1.5px solid var(--ink); border-radius: 6px; background: #FBEFC9; font: 700 11px/1 var(--display); letter-spacing: .04em; }
+    .ua-fit-k { margin: 14px 0 4px; font: 650 12px/1 var(--sans); color: #2F5A1E; }
+    .ua-fit p:not(.ua-fit-k) { display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 0; font: 600 15px/1.2 var(--sans); color: var(--ink-soft); }
+    .ua-fit p + p:not(.ua-fit-k) { border-top: 1px dashed #E6DFCE; }
+    .ua-fit p i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink); background: #4E8A32 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/11px no-repeat; }
+    .ua-fit p span { margin-left: auto; text-align: right; font-weight: 650; color: var(--ink); }
+    .ua-ready { display: inline-block; margin-top: 14px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--ink); color: #fff; font: 650 14px/1 var(--display); }
 
-    /* 17 Dec (Hector): a bold headline and a thin line right under it, nothing else */
-    .hero h1, .hero h1 .hl-1 { font-weight: 700 !important; }
-    .hero .hero-what { margin-top: 10px !important; margin-bottom: 38px !important; max-width: 980px !important; text-wrap: balance; font-family: var(--sans) !important; font-weight: 400 !important;
-      font-size: clamp(19px, 1.75vw, 25px) !important; line-height: 1.45 !important; letter-spacing: 0 !important; color: #4A4A45 !important; }
-    @media (min-width: 761px) { .hero h1 { font-size: clamp(44px, 6vw, 100px) !important; line-height: 1 !important; margin-bottom: 0 !important; } .hero h1 .hl-1 { font-size: 1em !important; } }
-    /* calmer (Hector 17 Dec): more air between each part, quieter chips */
-    @media (min-width: 901px) {
-      .hero h1 { font-size: clamp(44px, 5.6vw, 92px) !important; }
-      .hero .hero-what { margin-top: 22px !important; margin-bottom: 0 !important; color: #57544C !important; }
-      .hero .hero-chips { margin: 46px auto 0 !important; }
-      .hero .hero-chips li { font-size: 17px !important; font-weight: 600 !important; padding: 0 22px !important; color: #3A3832; }
-      .hero .cta-row { margin-top: 44px !important; }
+    .ua-mic { display: flex; align-items: center; gap: 14px; padding: 10px 20px 10px 10px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; box-shadow: 4px 4px 0 var(--ink); font: 650 15px/1 var(--display); }
+    .ua-dot { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #4E8A32; color: #fff; border: 2px solid var(--ink); animation: ua-pulse 1.6s ease-in-out infinite; }
+    .ua-dot svg { width: 20px; height: 20px; }
+    .ua-wave { display: flex; align-items: center; gap: 4px; height: 30px; }
+    .ua-wave i { width: 5px; height: 30%; border-radius: 3px; background: var(--ink); animation: ua-wave 1s ease-in-out infinite; }
+    .ua-wave i:nth-child(2n) { animation-delay: -.3s; } .ua-wave i:nth-child(3n) { animation-delay: -.55s; } .ua-wave i:nth-child(4n+1) { animation-delay: -.8s; }
+    @keyframes ua-wave { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+    @keyframes ua-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(78,138,50,.45); } 50% { box-shadow: 0 0 0 10px rgba(78,138,50,0); } }
+    @media (prefers-reduced-motion: reduce) { .ua-fc-in { transition: none; } .ua-dot, .ua-wave i { animation: none; } }
+  </style>
+  <style id="hm-css">
+    /* First screen (rebuilt from zero, 20 Dec): two wide halves like the payment page. Left, what GreenCube is.
+       Right, GreenCube jumps into a computer, takes the size of its screen, and the writing speeds appear; two buttons change the computer. Under them, the five facts. */
+    .hm { --head: 84px; position: relative; z-index: 2; margin-top: var(--head); border-block: var(--line2); background: var(--paper); }
+    .hm-top { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); height: calc(100svh - var(--head) - 184px); min-height: 440px; max-height: 800px; }
+    .hm-say { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: start; padding: 0 clamp(32px, 4.4vw, 92px); border-inline-end: var(--line2);
+      background: linear-gradient(rgba(26,26,26,.06) 1px, transparent 1px) 0 0 / 45px 45px, linear-gradient(90deg, rgba(26,26,26,.06) 1px, transparent 1px) 0 0 / 45px 45px, var(--paper); }
+    .hm h1 { font-family: var(--display); font-weight: 700; font-size: calc(clamp(40px, min(6.5vw, 15.5vh), 128px) * var(--fit-h1, 1)); line-height: .98; letter-spacing: -.045em; color: var(--ink); white-space: nowrap; }
+    .hm h1 span, .hm h1 em { display: block; font-style: normal; }
+    .hm h1 em { color: #7E8A5A; }
+    .hm-line { margin-top: clamp(18px, 3.2vh, 32px); max-width: 27em; font-size: clamp(18px, min(1.6vw, 2.9vh), 26px); line-height: 1.45; font-weight: 500; color: #2E2C27; text-wrap: balance; }
+    .hm-line mark { position: relative; background: none; color: inherit; white-space: nowrap; }
+    .hm-line mark::after { content: ""; position: absolute; inset-inline: -.04em; bottom: -.3em; height: .5em; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23EFC73B' stroke-linecap='round'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='3' d='M3 6C22 4 40 8 62 5S104 3 128 6S170 8 197 4'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='2.4' d='M8 10C36 8 66 12 96 9S152 8 192 10'/%3E%3C/g%3E%3C/svg%3E"); }
+    .hm-acts { display: flex; flex-wrap: wrap; gap: 18px; margin-top: clamp(26px, 4.8vh, 46px); }
+    .hm-also { margin-top: clamp(22px, 3.6vh, 34px); font: 600 clamp(16px, 1.25vw, 20px)/1.4 var(--display); letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+    .hm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 58px; padding: 0 32px; border: var(--line2); border-radius: 14px; font: 600 18px/1 var(--display); letter-spacing: -.01em;
+      background: #FFFDF7; color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .16s ease, box-shadow .16s ease; }
+    .hm-btn.main { background: var(--ink); color: #FFFDF7; box-shadow: 4px 4px 0 #F9DD5E; }
+    .hm-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); } .hm-btn.main:hover { box-shadow: 6px 6px 0 #F9DD5E; }
+    .hm-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); } .hm-btn.main:active { box-shadow: 1px 1px 0 #F9DD5E; }
+    .hm-btn:focus-visible, .hm-note a:focus-visible, .hm-facts a:focus-visible { outline: 3px solid #5F86CF; outline-offset: 3px; }
+
+    .hm-facts { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0; padding: 0; border-block: var(--line2); background: #FFFDF7; }
+    .hm-facts li { display: grid; place-items: center; min-height: 70px; padding: 0 12px; font: 600 clamp(16px, 1.35vw, 21px)/1.2 var(--display); letter-spacing: -.015em; color: var(--ink); text-align: center; }
+    .hm-facts li + li { border-inline-start: var(--line2); }
+    .hm-facts .water { padding: 0; }
+    .hm-facts .water a { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; min-height: inherit; background: #CFDFF6; transition: background .2s; }
+    .hm-facts .water a:hover { background: #B9CFF2; }
+    .hm-facts .water svg { width: 19px; height: 19px; flex: 0 0 auto; }
+
+    /* the computer: 1em = one unit of a 62 x 64 stage. Writing speed in tokens a second on an NVIDIA T4 (Google Colab), 24 Dec 2026: the median
+       of two chat questions, three rounds (6 runs), thinking off in every app. Each app with its own download of the model; GreenCube = the 0.1.56 code
+       (greencube-bench/fair-1224/raw/FAIR-T4-1224-1540, jobs W1 and W2). Same figures as the Writing tab of #compare. Bars start at zero.
+       Shows Gemma 4 E4B, then 12B once, and rests on E4B. */
+    .hm-scene { position: relative; overflow: hidden; container-type: size; background: #CFDFF6; margin: 0; }
+    .hm-land { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hm-stage { position: absolute; left: 50%; bottom: 0; width: 62em; height: 64em; margin-left: -31em; font-size: min(calc(100cqw / 62), calc(100cqh / 64)); direction: ltr; text-align: left; }
+    .hm-stage > * { position: absolute; box-sizing: border-box; }
+    .hm-why { left: 1.16em; top: .95em; font: 700 calc(4.3em * var(--fit-why, 1))/1.12 var(--display); letter-spacing: -.04em; color: var(--ink); white-space: nowrap; } .hm-why span { display: block; }
+    .hm-turtle { left: 42.6em; top: 12.1em; width: 9em; transform: scaleX(-1); }
+    .hm-lid { left: 9em; top: 19.4em; width: 44em; height: 25.4em; border: 2px solid var(--ink); border-radius: 2em 2em .6em .6em; background: #FFFDF7; box-shadow: .7em .7em 0 var(--ink); }
+    .hm-base { left: 4em; top: 44.4em; width: 54em; height: 3.4em; border: 2px solid var(--ink); border-radius: .6em .6em 2.2em 2.2em; background: #E9E2D3; box-shadow: .7em .7em 0 var(--ink); transition: left .5s cubic-bezier(.3,1.2,.5,1), width .5s cubic-bezier(.3,1.2,.5,1), border-radius .3s; }
+    .hm-base::after { content: ""; position: absolute; left: 50%; top: -2px; width: 10em; height: 1.2em; margin-left: -5em; border: 2px solid var(--ink); border-radius: 0 0 1em 1em; background: #FFFDF7; transition: opacity .2s; }
+    /* with a graphics card: the keyboard half turns into a stand and the tower comes up beside it */
+    .hm-foot { left: 18em; top: 47.2em; width: 26em; height: 1.5em; border: 2px solid var(--ink); border-radius: .6em; background: #E9E2D3; box-shadow: .7em .7em 0 var(--ink); transform: scaleX(0); opacity: 0; transition: transform .4s ease, opacity .2s; }
+    .hm-tower { left: 55em; top: 25.4em; width: 6.4em; height: 23.3em; border: 2px solid var(--ink); border-radius: .9em; background: #FFFDF7; box-shadow: .6em .6em 0 var(--ink); transform: scaleY(0); transform-origin: 50% 100%; opacity: 0; transition: transform .5s cubic-bezier(.3,1.3,.5,1), opacity .15s; }
+    .hm-tower::before { content: ""; position: absolute; left: 50%; top: 2em; width: 2.2em; height: 2.2em; margin-left: -1.1em; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 50%; background: #4E9A34; }
+    .hm-tower::after { content: ""; position: absolute; inset: 7em 1.2em 1.6em; background: repeating-linear-gradient(var(--ink) 0 2px, transparent 2px 1.3em); }
+    .hm-lid { z-index: 1; } .hm-base { z-index: 2; } .hm-screen, .hm-app { z-index: 3; }
+    .hm-scene.pc .hm-base { z-index: 0; left: 26em; width: 10em; border-radius: 0; box-shadow: none; } .hm-scene.pc .hm-base::after { opacity: 0; }
+    .hm-scene.pc .hm-foot { transform: none; opacity: 1; } .hm-scene.pc .hm-tower { transform: none; opacity: 1; }
+    .hm-switch { left: 50%; top: 51.4em; transform: translateX(-50%); display: flex; border: 2px solid var(--ink); border-radius: 1em; overflow: hidden; background: #FFFDF7; }
+    .hm-switch button { font: inherit; min-height: 4.4em; padding: 0; border: 0; background: none; cursor: pointer; white-space: nowrap; color: var(--ink); } .hm-switch button span { display: block; padding: 0 .95em; font: 600 max(1.75em, 13.5px)/1 var(--display); letter-spacing: -.02em; }
+    .hm-switch button + button { border-inline-start: 2px solid var(--ink); } .hm-switch button[aria-pressed="true"] { background: var(--ink); color: #FFFDF7; }
+    .hm-screen { left: 10.8em; top: 21.2em; width: 40.4em; height: 21.6em; border: 2px solid var(--ink); border-radius: 1em; background: #ECE6DA; }
+    .hm-app { left: 10.8em; top: 21.2em; width: 40.4em; height: 21.6em; border: 2px solid var(--ink); border-radius: 1em; background: #F9DD5E; animation: hm-fit 3.6s .3s both; }
+    .hm-app > b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 700 2.3em/1 var(--display); letter-spacing: -.035em; color: var(--ink); opacity: 0; animation: hm-name 3.6s .3s both; }
+    @keyframes hm-fit { 0%, 20% { left: 2.6em; top: 41em; width: 14em; height: 13em; box-shadow: .6em .6em 0 var(--ink); animation-timing-function: cubic-bezier(.34,1.3,.5,1); } 42%, 100% { left: 10.8em; top: 21.2em; width: 40.4em; height: 21.6em; box-shadow: 0 0 0 var(--ink); } }
+    @keyframes hm-name { 0%, 34% { opacity: 1; } 42%, 100% { opacity: 0; } }
+    @keyframes hm-show { 0%, 42% { opacity: 0; } 49%, 100% { opacity: 1; } }
+    @keyframes hm-grow { 0%, 46% { transform: scaleX(0); animation-timing-function: cubic-bezier(.22,1,.36,1); } 84%, 100% { transform: none; } }
+    .hm-speed { position: absolute; left: 2.2em; top: 1.9em; width: 36em; animation: hm-show 3.6s .3s both; }
+    .hm-speed p { display: flex; align-items: baseline; gap: .6em; font: 700 calc(2.5em * var(--fit-speed, 1))/1 var(--display); letter-spacing: -.035em; color: var(--ink); white-space: nowrap; } .hm-speed p small { font: 500 .68em/1 var(--sans); letter-spacing: 0; }
+    .hm-speed ul { list-style: none; margin: 2em 0 0; padding: 0; display: grid; gap: 1.25em; }
+    .hm-speed li { display: grid; grid-template-columns: 12.7em 1fr; align-items: center; height: 3.5em; color: var(--ink); }
+    .hm-speed li > span { font: 600 2.05em/1 var(--display); letter-spacing: -.03em; white-space: nowrap; } .hm-speed li.us > span { font-weight: 700; }
+    .hm-bar { display: flex; align-items: center; gap: .9em; height: 100%; } .hm-bar i { display: block; width: calc(var(--v) * 18.2em); height: 3.1em; border: 2px solid var(--ink); border-radius: .6em; box-sizing: border-box; background: #FFFDF7; transform-origin: 0 50%; transition: width .6s cubic-bezier(.22,1,.36,1); animation: hm-grow 3.6s .3s both; }
+    .hm-speed li.us i { background: #4E9A34; } .hm-bar em { font: normal 600 2.1em/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .hm-speed li.us em { font-weight: 700; font-size: 2.7em; }
+    .hm-note { position: absolute; inset-inline: 0; bottom: 0; padding: 0 16px clamp(6px, 1.2cqh, 12px); text-align: center; font-size: clamp(12px, 2.1cqw, 14px); line-height: 1.35; font-weight: 500; color: #26331A; text-wrap: balance; }
+    .hm-note a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+    .hm > .gd-home { position: relative; z-index: 3; width: 100%; padding: clamp(40px, 4.6vw, 72px) 0 clamp(26px, 2.6vw, 40px); background: #B9CF98; text-align: center; scroll-margin-top: calc(var(--head) - clamp(26px, 3.6vw, 58px)); }
+    .hm > .gd-home .gd-label { margin-top: 12px; }
+
+    @media (max-width: 1040px) { .hm { --head: 134px; } }  /* the menu drops to a second row */
+    @media (max-width: 760px) { .hm { --head: 115px; } }
+    @media (max-width: 900px) {
+      .hm-top { grid-template-columns: 1fr; height: auto; max-height: none; min-height: 0; }
+      .hm-say { padding: 44px 22px 48px; border-inline-end: 0; border-bottom: var(--line2); }
+      .hm h1 { font-size: calc(clamp(36px, 12.4vw, 96px) * var(--fit-h1m, 1)); }
+      .hm-line { margin-top: 20px; font-size: clamp(18px, 2.6vw, 23px); }
+      .hm-acts { gap: 14px; margin-top: 30px; }
+      .hm-btn { min-height: 56px; }
+      .hm-scene { height: min(104vw, 600px); }
+      .hm-facts { grid-template-columns: 1fr 1fr; }
+      .hm-facts li { min-height: 58px; font-size: 17px; }
+      .hm-facts li:nth-child(odd) { border-inline-start: 0; }
+      .hm-facts li:nth-child(n+3) { border-top: var(--line2); }
+      .hm-facts li:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) { .hm-acts { width: 100%; gap: 12px; } .hm-btn { flex: 1 1 auto; padding: 0 14px; font-size: 16.5px; white-space: nowrap; } }
+    @media (prefers-reduced-motion: reduce) { .hm-btn { transition: none; } .hm-app, .hm-app > b, .hm-speed, .hm-bar i { animation: none !important; } .hm-scene * { transition: none !important; } }
+  </style>
+  <style id="hp-css">
+    /* The whole homepage in the first screen's look (20 Dec): wide rows ruled in black, graph paper for the words, flat colour
+       for the pictures, square buttons with a hard shadow. Yellow is GreenCube's colour. */
+    .hp, .hm, .hp-end, footer, header { --line2: 2px solid var(--ink); --pad: clamp(32px, 4.4vw, 92px); --white: #FFFDF7; --grey: #EAE4D7; --green: #4E9A34;
+      --graph: linear-gradient(rgba(26,26,26,.06) 1px, transparent 1px) 0 0 / 45px 45px, linear-gradient(90deg, rgba(26,26,26,.06) 1px, transparent 1px) 0 0 / 45px 45px;
+      --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E"); }
+    .hp { position: relative; z-index: 2; background: var(--paper); border-bottom: var(--line2); text-align: start; color: var(--ink); scroll-margin-top: 66px; }
+    .hp-say { position: relative; padding: clamp(52px, 6.4vw, 104px) var(--pad); background: var(--graph), var(--paper); }
+    .hp h2, .hp-end h2 { font: 700 clamp(38px, 5vw, 92px)/1 var(--display); letter-spacing: -.045em; color: var(--ink); margin: 0; }
+    .hp h2 em, .hp-end h2 em { display: block; font-style: normal; color: #7E8A5A; }
+    .hp-sub { margin-top: clamp(16px, 1.6vw, 26px); max-width: 27em; font: 500 clamp(17px, 1.45vw, 23px)/1.45 var(--sans); color: #2E2C27; text-wrap: pretty; }
+    .hp-small { font: 500 14.5px/1.5 var(--sans); color: #5F5A4C; }
+    .hp-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 48px; padding-block: clamp(48px, 5vw, 84px); border-bottom: var(--line2); }
+    .hp-row .hp-sub, .hp-row .hm-acts { margin: 0; } .hp-row .hp-sub { max-width: 19em; padding-bottom: .3em; text-wrap: balance; }
+    .hp-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+    .hp-ticks li { position: relative; padding-inline-start: 42px; font: 600 clamp(18px, 1.5vw, 23px)/28px var(--display); letter-spacing: -.015em; }
+    .hp-ticks li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; width: 28px; height: 28px; box-sizing: border-box; border: var(--line2); border-radius: 8px; background: var(--green) var(--tick) center/18px no-repeat; }
+
+    /* header: square button, black line once you scroll */
+    #header .nav-cta { display: inline-flex; align-items: center; min-height: 42px; box-sizing: border-box; padding: 0 18px; border: var(--line2); border-radius: 11px; background: var(--ink); color: var(--white); font-family: var(--display); box-shadow: 3px 3px 0 #F9DD5E; transition: transform .16s ease, box-shadow .16s ease; }
+    #header .nav-cta:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #F9DD5E; }
+    #header .lang { display: inline-flex; align-items: center; min-height: 42px; box-sizing: border-box; padding: 0 11px; border: var(--line2); border-radius: 11px; background: var(--white); color: var(--ink); }
+    #header.scrolled { border-bottom: var(--line2); }
+
+    /* the demo stands on the grass */
+    .hm > #try { scroll-margin-top: calc(var(--head) - clamp(26px, 3.6vw, 58px)); }
+    @media (min-width: 901px) { .hm > .gd-home .gd-wrap { width: min(1120px, calc(100% - var(--pad) * 2)); } }
+    .hm > .gd-home .gd-win { border: 2px solid #1A1A1A; border-radius: 18px; box-shadow: 10px 10px 0 #1A1A1A; }
+    .hm > .gd-home .gd-label { margin-top: 30px; color: #26331A; font-size: 13.5px; }
+
+    /* zero setup: the claim, what other apps leave to you, what GreenCube does */
+    .hp-zero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1fr); }
+    .zs { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(48px, 5vw, 84px) clamp(26px, 3vw, 60px) clamp(64px, 6vw, 110px); border-inline-start: var(--line2); }
+    .zs h3 { font: 700 clamp(26px, 2.4vw, 40px)/1 var(--display); letter-spacing: -.035em; margin: 0 0 30px; }
+    .zs-no { background: var(--grey); color: #6A6353; }
+    .zs-no li::before { border: 2px dashed #9D947E; background: none; }
+    .zs-foot { margin-top: 26px; font: 600 clamp(18px, 1.5vw, 23px)/1.2 var(--display); letter-spacing: -.015em; }
+    .zs-yes { background: #F9DD5E; }
+    .zs-turtle { position: absolute; inset-inline-end: clamp(20px, 2.4vw, 46px); bottom: -2px; width: clamp(84px, 8vw, 138px); transform: scaleX(-1); }
+    .zs-turtle img { display: block; width: 100%; height: auto; }
+    /* the ticks land one after another when the row comes into view */
+    #zero:not(.zs-wait) .zs-yes li { transition: opacity .35s ease, transform .35s ease; transition-delay: calc(var(--i, 4) * 280ms + 150ms); }
+    #zero.zs-wait .zs-yes li { opacity: 0; transform: translateY(8px); }
+
+    /* GreenCube vs competitors */
+    .cmp { margin: 0; }
+    .cube { display: inline-block; flex: none; width: 15px; height: 15px; border: 2.8px solid var(--green); border-radius: 4px; transform: rotate(-8deg); }
+    .cmp-bar { display: flex; flex-wrap: wrap; background: var(--white); border-bottom: var(--line2); }
+    .cmp-tabs { flex: 1 1 auto; display: flex; }
+    .cmp-tabs button { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 76px; padding: 0 clamp(14px, 1.8vw, 34px); border: 0; border-inline-end: var(--line2); background: none; cursor: pointer;
+      font: 600 clamp(16px, 1.35vw, 21px)/1.15 var(--display); letter-spacing: -.02em; color: var(--ink); transition: background .2s; }
+    .cmp-tabs button b { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cmp-tabs button:hover { background: #F3EDDF; } .cmp-tabs button[aria-selected="true"] { background: var(--t); }
+    .cmp-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px var(--pad) 12px clamp(16px, 1.8vw, 34px); }
+    .cmp-seg { display: inline-flex; border: var(--line2); border-radius: 11px; overflow: hidden; background: var(--white); }
+    .cmp-seg button { border: 0; cursor: pointer; min-height: 40px; padding: 0 14px; background: none; font: 600 14.5px/1 var(--display); color: var(--ink); transition: background .2s, color .2s; }
+    .cmp-seg button + button { border-inline-start: var(--line2); }
+    .cmp-seg button[aria-checked="true"] { background: var(--ink); color: var(--white); }
+    .cmp-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+    .cmp-big { display: flex; flex-direction: column; justify-content: center; padding: 56px 24px 56px var(--pad); border-inline-end: var(--line2); background: var(--t, #F9DD5E); transition: background .3s; }
+    .cmp:has([data-k="code"][aria-selected="true"]) { --t: #C3D3F2; } .cmp:has([data-k="doc"][aria-selected="true"]) { --t: #FBC3A6; }
+    .cmp-x { display: flex; align-items: baseline; font: 700 clamp(96px, 13vw, 240px)/.86 var(--display); letter-spacing: -.065em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .cmp-times { font-size: .6em; letter-spacing: 0; margin-inline-start: .03em; }
+    .cmp-what { margin-top: 20px; font: 700 clamp(23px, 2.3vw, 38px)/1.1 var(--display); letter-spacing: -.035em; }
+    .cmp-how { margin-top: 10px; font: 500 clamp(16px, 1.25vw, 20px)/1.4 var(--sans); color: #2E2C27; }
+    .cmp-rows { display: grid; align-content: center; gap: 18px; padding: 56px var(--pad) 44px clamp(24px, 3.4vw, 66px); background: var(--graph), var(--paper); }
+    .cmp-row { display: grid; grid-template-columns: clamp(112px, 10vw, 170px) 1fr; align-items: center; gap: 16px; }
+    .cmp-name { display: flex; align-items: center; gap: 9px; font: 600 clamp(17px, 1.4vw, 22px)/1.2 var(--display); letter-spacing: -.02em; white-space: nowrap; } .cmp-row.gc .cmp-name { font-weight: 700; } .cmp-row .cube { display: none; }
+    .cmp-track { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .cmp-track i { flex: none; display: block; box-sizing: border-box; height: clamp(46px, 4vw, 66px); width: calc(var(--f, 0) * (100% - 124px)); min-width: 8px; background: var(--white); border: var(--line2); border-radius: 10px; transition: width .7s cubic-bezier(.2, .8, .2, 1); }
+    .cmp-row.gc .cmp-track i { background: var(--green); box-shadow: 4px 4px 0 var(--ink); }
+    .cmp-val { flex: none; font: 600 clamp(22px, 1.9vw, 32px)/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; } .cmp-row.gc .cmp-val { font-weight: 700; font-size: clamp(28px, 2.6vw, 44px); }
+    .cmp-val small { font: 500 14px/1 var(--sans); letter-spacing: 0; margin-inline-start: 5px; color: #5F5A4C; }
+    .cmp-unit { margin: 4px 0 0; padding-inline-start: calc(clamp(112px, 10vw, 170px) + 16px); font: 500 14.5px/1.4 var(--sans); color: #5F5A4C; }
+    .cmp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; padding: 18px var(--pad); border-top: var(--line2); background: var(--white); font: 500 14.5px/1.35 var(--sans); color: #4A463B; }
+    .cmp-tabs button[hidden] { display: none; }
+    .cmp-foot a { margin-inline-start: auto; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .hp button:focus-visible, .hp a:focus-visible, .hp input:focus-visible, .hp summary:focus-visible, .hp-end a:focus-visible, .hm-switch button:focus-visible { outline: 3px solid #5F86CF; outline-offset: 2px; position: relative; z-index: 2; }
+
+    /* one app, every job: the list picks, the picture and its words answer */
+    .hp-uses { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr); }
+    .use-side { display: flex; flex-direction: column; padding-bottom: 0; border-inline-end: var(--line2); }
+    .use-tabs { display: grid; grid-auto-rows: minmax(62px, 1fr); flex: 1; margin: clamp(36px, 4vw, 64px) calc(var(--pad) * -1) 0; background: var(--white); }
+    .use-tabs button { display: flex; align-items: center; gap: 16px; padding: 0 var(--pad); border: 0; border-top: var(--line2); background: none; cursor: pointer; text-align: start; font: 600 clamp(19px, 1.6vw, 25px)/1 var(--display); letter-spacing: -.025em; color: var(--ink); transition: background .2s; }
+    .use-tabs button:hover { background: #F3EDDF; } .use-tabs button[aria-selected="true"] { background: var(--t); }
+    .use-tabs svg { width: 25px; height: 25px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .use-card { display: grid; min-width: 0; background: var(--white); }
+    .use-panel { display: grid; grid-template-rows: minmax(400px, 1fr) auto; min-width: 0; } .use-panel[hidden] { display: none; }
+    .use-panel.on { animation: use-in .3s ease both; }
+    @keyframes use-in { from { opacity: 0; } to { opacity: 1; } }
+    .use-art { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; min-width: 0; padding: 44px 36px; background: var(--t); border-bottom: var(--line2); }
+    .use-txt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto 1fr; gap: 26px clamp(24px, 3vw, 56px); min-height: 250px; box-sizing: border-box; padding: clamp(32px, 3.2vw, 56px) var(--pad) clamp(34px, 3.4vw, 60px) clamp(28px, 3.2vw, 60px); }
+    .use-txt h3 { font: 700 clamp(25px, 2.3vw, 38px)/1.06 var(--display); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+    .use-txt ul { grid-column: 2; grid-row: 1 / 3; align-self: start; list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .use-txt li { position: relative; padding-inline-start: 36px; font: 500 clamp(16.5px, 1.2vw, 19px)/1.35 var(--sans); }
+    .use-txt li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; width: 24px; height: 24px; box-sizing: border-box; border: var(--line2); border-radius: 7px; background: var(--green) var(--tick) center/15px no-repeat; }
+    .use-link { align-self: start; justify-self: start; font: 600 17px/1.3 var(--display); letter-spacing: -.01em; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    .use-link:hover { text-decoration-color: var(--green); }
+
+    /* check your PC */
+    .hp-pc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr); min-height: 660px; }
+    .hp-pc .tiers-side { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; border-inline-end: var(--line2); background: #CFDFF6; }
+    .hp-pc h2 em { color: var(--ink); }
+    .hp-pc .pc-art { display: block; max-width: none; width: calc(100% + var(--pad) * 2); height: clamp(270px, 24vw, 460px); flex: none; margin: auto calc(var(--pad) * -1) 0; }
+    .pc-art .pc-ok, .hp-pc:has(.pcr:not([hidden])) .pc-art text { display: none; } .hp-pc:has(.pcr:not([hidden])) .pc-art .pc-ok { display: block; }  /* ? until the report is there, then a tick */
+    .tiers-main { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(48px, 5vw, 84px) var(--pad); background: var(--graph), var(--paper); }
+    #game { --mk: #8EA674; position: relative; scroll-margin-top: 150px; }
+    #game .step { display: none; } #game .step.on { display: block; animation: quiz-rise .45s var(--ease-out) both; }
+    @keyframes quiz-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    #game .kicker, #game .rev-top { display: block; font: 600 17px/1.2 var(--display); letter-spacing: -.01em; color: #5F5A4C; }
+    #game h3 { margin: 12px 0 0; font: 700 clamp(30px, 3.2vw, 56px)/1.04 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+    #game .tiny { margin-top: 24px; font: 500 15px/1.5 var(--sans); color: #5F5A4C; }
+    #game .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px; }
+    #game .opt { min-height: 84px; padding: 10px 18px; border: var(--line2); border-radius: 14px; background: var(--white); box-shadow: 4px 4px 0 var(--ink); cursor: pointer; font: 600 clamp(19px, 1.6vw, 25px)/1.15 var(--display); letter-spacing: -.025em; color: var(--ink); transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
+    #game .opt:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: #F9DD5E; } #game .opt:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    #game .opt.quiet { min-height: 62px; font-size: 18px; }
+    #game .pips { display: flex; gap: 8px; margin-top: 30px; } #game .pip { width: 34px; height: 8px; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 3px; } #game .pip.now { background: var(--ink); }
+    #game .back, #game .again { margin-top: 20px; padding: 4px 0; background: none; border: 0; cursor: pointer; font: 600 15.5px/1.3 var(--display); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+    #game .finder { position: relative; margin-top: 30px; }
+    #game .finder input { width: 100%; box-sizing: border-box; min-height: 66px; padding: 0 22px; border: var(--line2); border-radius: 14px; background: var(--white); box-shadow: 4px 4px 0 var(--ink); font: 500 18px/1.2 var(--sans); color: var(--ink); }
+    #game .finder input::placeholder { color: #7A7363; }
+    #game .hits { position: absolute; inset-inline: 0; top: calc(100% + 12px); z-index: 20; max-height: 290px; overflow-y: auto; background: var(--white); border: var(--line2); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink); } #game .hits:empty { display: none; }
+    #game .hit { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; padding: 14px 20px; background: none; border: 0; border-bottom: 1.5px solid #DDD5C2; cursor: pointer; text-align: start; } #game .hit:last-child { border-bottom: 0; }
+    #game .hit:hover, #game .hit.cursor { background: #F9DD5E; }
+    #game .h-n { font: 600 16.5px/1.3 var(--display); color: var(--ink); } #game .h-v { font-size: 14px; color: #5F5A4C; white-space: nowrap; }
+    #game .miss { padding: 16px 20px; font-size: 15.5px; color: var(--ink); } #game .miss b { display: block; margin-bottom: 10px; font-weight: 600; }
+    #game .sizes { display: flex; gap: 8px; flex-wrap: wrap; } #game .sizes button { padding: 9px 13px; border: var(--line2); border-radius: 9px; background: var(--white); cursor: pointer; font: 600 14.5px/1 var(--display); color: var(--ink); } #game .sizes button:hover { background: #F9DD5E; }
+    #game .rev-name { margin-top: 10px; font: 700 clamp(58px, 8vw, 130px)/.92 var(--display); letter-spacing: -.055em; }
+    #game .rev-feels { margin-top: 16px; font: 600 clamp(20px, 1.9vw, 30px)/1.25 var(--display); letter-spacing: -.025em; }
+    #game .rev-spec { margin-top: 16px; font: 500 16.5px/1.5 var(--sans); } #game .rev-note { margin-top: 16px; padding: 14px 18px; border: var(--line2); border-radius: 12px; background: var(--white); font-size: 15.5px; }
+    .hp-pc .tt-note { margin: 30px 0 0; max-width: none; font-size: 14.5px; color: #5F5A4C; }
+    /* the report takes the quiz's place */
+    .hp-pc .pcr { padding: 0; } .hp-pc .pcr-in { max-width: 640px; margin: 0; padding: 0; }
+    .hp-pc .pcr h2 { font-size: clamp(32px, 3.2vw, 54px); line-height: 1.03; } .hp-pc .pcr h2 em { display: inline; font-family: inherit; font-weight: 700; letter-spacing: inherit; color: var(--ink); background: linear-gradient(transparent 0 84%, #F9DD5E 84% 96%, transparent 96%); }
+    .hp-pc .pcr-bub { border-width: 2px; border-radius: 14px; } .hp-pc .pcr-bub::after { border-width: 0 2px 2px 0; }
+    .hp-pc .pcr-btn { border-width: 2px; border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); font-family: var(--display); text-align: center; }
+
+    /* pay once */
+    .hp-money { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); }
+    .hp-money .hp-say { order: 2; display: flex; flex-direction: column; justify-content: center; border-inline-start: var(--line2); } .hp-money .hp-small { margin-top: 28px; max-width: 30em; }
+    .w-money { padding: clamp(52px, 5.4vw, 92px) clamp(28px, 4vw, 76px) clamp(52px, 5.4vw, 92px) var(--pad); background: #FBC3A6; }
+    .w-months { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font: 600 clamp(18px, 1.4vw, 22px)/1 var(--display); letter-spacing: -.02em; }
+    .w-months b { font: 700 clamp(34px, 3.6vw, 60px)/1 var(--display); letter-spacing: -.045em; }
+    .w-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 18px; box-sizing: border-box; margin: 24px 0 42px; border: var(--line2); border-radius: 6px; cursor: pointer; background: linear-gradient(90deg, var(--ink) var(--p, 31%), var(--white) var(--p, 31%)); }
+    .w-range::-webkit-slider-thumb { -webkit-appearance: none; width: 38px; height: 38px; box-sizing: border-box; border: 2px solid #1A1A1A; border-radius: 11px; background: #F9DD5E; box-shadow: 3px 3px 0 #1A1A1A; }
+    .w-range::-moz-range-thumb { width: 38px; height: 38px; box-sizing: border-box; border: 2px solid #1A1A1A; border-radius: 11px; background: #F9DD5E; box-shadow: 3px 3px 0 #1A1A1A; }
+    .w-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px 20px; margin-top: 24px; }
+    .w-row .lbl { font: 600 clamp(18px, 1.4vw, 22px)/1.2 var(--display); letter-spacing: -.02em; } .w-row .lbl small { display: inline; margin-inline-start: 10px; font: 500 15px/1.2 var(--sans); letter-spacing: 0; color: #5B4234; }
+    .w-track { grid-column: 1 / -1; grid-row: 2; height: 48px; box-sizing: border-box; border: var(--line2); border-radius: 10px; background: var(--white); overflow: hidden; }
+    .w-track i { display: block; height: 100%; box-sizing: border-box; border-inline-end: var(--line2); transition: width .35s var(--ease-out); } .w-row.sub .w-track i { background: #F0794B; } .w-row.gc .w-track i { background: var(--green); }
+    .w-row .amt { font: 700 clamp(24px, 2.1vw, 36px)/1 var(--display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+    .w-keep { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 16px; margin-top: 42px; padding-top: 30px; border-top: var(--line2); font: 600 clamp(20px, 1.7vw, 27px)/1 var(--display); letter-spacing: -.025em; }
+    .w-keep b { font: 700 clamp(46px, 5.4vw, 92px)/.9 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+
+    /* three steps */
+    .ac-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ac-step { position: relative; min-height: 340px; box-sizing: border-box; display: flex; flex-direction: column; padding: clamp(28px, 3vw, 54px) clamp(26px, 3vw, 54px) clamp(34px, 3.4vw, 60px); background: var(--t); }
+    .ac-step:first-child { padding-inline-start: var(--pad); } .ac-step + .ac-step { border-inline-start: var(--line2); }
+    .ac-step > b { font: 700 clamp(96px, 11vw, 200px)/.84 var(--display); letter-spacing: -.06em; }
+    .ac-step h3 { margin: auto 0 0; padding-top: 40px; font: 700 clamp(25px, 2.3vw, 38px)/1.06 var(--display); letter-spacing: -.035em; } .ac-step p { margin-top: 10px; max-width: 24em; font: 500 clamp(16.5px, 1.25vw, 20px)/1.45 var(--sans); color: #2E2C27; }
+    .ac-step .step-turtle { position: absolute; inset-inline-end: clamp(20px, 2.6vw, 50px); top: clamp(26px, 2.8vw, 50px); width: clamp(88px, 9vw, 150px); }
+
+    /* quick answers: one open at a time, the answer slides down, + turns into − */
+    .hp-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } .hp-faq .hp-say { border-inline-end: var(--line2); }
+    .w-qs { background: var(--white); display: flex; flex-direction: column; }
+    .w-qs details { flex: 1 0 auto; box-sizing: border-box; overflow: hidden; transition: height .3s cubic-bezier(.37,0,.63,1); } .w-qs details + details { border-top: var(--line2); }
+    .w-qs summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 92px; padding: 10px var(--pad) 10px clamp(24px, 3vw, 60px); transition: background .2s; } .w-qs summary::-webkit-details-marker { display: none; }
+    .w-qs summary:hover { background: #F3EDDF; }
+    .w-qs summary h3 { margin: 0; font: 600 clamp(19px, 1.6vw, 26px)/1.2 var(--display); letter-spacing: -.025em; color: var(--ink); }
+    .w-qs summary::after { content: '+'; flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; box-sizing: border-box; border: var(--line2); border-radius: 11px; background: #F9DD5E; color: var(--ink); font: 600 22px/1 var(--display); }
+    .w-qs details[open]:not(.shut) summary::after { content: '−'; background: var(--ink); color: var(--white); }
+    .w-qs details > p { margin: 0; padding: 0 var(--pad) 30px clamp(24px, 3vw, 60px); max-width: 44em; font: 500 clamp(16.5px, 1.25vw, 19px)/1.55 var(--sans); color: #2E2C27; }
+    .w-qs a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* last word */
+    .hp-end { position: relative; z-index: 2; overflow: hidden; background: #CFDFF6; border-bottom: var(--line2); }
+    .hp-end-in { position: relative; z-index: 2; padding: clamp(64px, 7vw, 120px) var(--pad) clamp(220px, 20.5vw, 400px); }
+    .hp-end h2 em { color: var(--ink); } .hp-end p { margin-top: 24px; font: 500 clamp(18px, 1.5vw, 24px)/1.45 var(--sans); color: #2E2C27; }
+    .hp-end .hm-land { top: auto; bottom: 0; height: clamp(190px, 17vw, 330px); }
+    .hp-end-t { position: absolute; z-index: 2; inset-inline-end: clamp(30px, 9vw, 190px); bottom: clamp(76px, 7vw, 136px); width: clamp(120px, 12.5vw, 230px); transform: scaleX(-1); } .hp-end-t img { display: block; width: 100%; height: auto; }
+
+    footer { border-top: 0; } footer .f-mail { border: var(--line2); border-radius: 12px; background: var(--white); } footer .f-note, footer .f-note em { font-family: var(--display); font-style: normal; font-weight: 600; letter-spacing: -.015em; color: var(--ink); } footer .f-note { font-size: 16px; }
+
+    @media (max-width: 1100px) {
+      .hp-zero { grid-template-columns: 1fr 1fr; } .hp-zero .hp-say { grid-column: 1 / -1; border-bottom: var(--line2); } .zs-no { border-inline-start: 0; }
+      .cmp-tabs { flex-basis: 100%; border-bottom: var(--line2); } .cmp-tabs button:last-child { border-inline-end: 0; } .cmp-opts { padding-inline: var(--pad); }
+      .use-txt { display: block; } .use-txt ul { margin-top: 22px; } .use-link { display: inline-block; margin-top: 24px; }
     }
     @media (max-width: 900px) {
-      .hero .hero-what { margin-bottom: 0 !important; }
-      .hero .hero-chips { margin: 30px auto 0 !important; }
-      .hero .hero-chips li { font-weight: 600 !important; }
-      .hero .cta-row { margin-top: 30px !important; }
-      .hero > .gd-home { margin-top: 64px !important; }
+      .hp, .hm, .hp-end, footer, header { --pad: 22px; }
+      .hp h2, .hp-end h2 { font-size: clamp(38px, 10.6vw, 76px); }
+      .hp-row { display: block; } .hp-row .hp-sub { margin-top: 16px; } .hp-row .hm-acts { margin-top: 28px; }
+      .hp-uses, .hp-pc, .hp-money, .hp-faq, .cmp-body, .ac-steps { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .use-side, .hp-pc .tiers-side, .hp-faq .hp-say, .cmp-big { border-inline-end: 0; border-bottom: var(--line2); }
+      .use-tabs { grid-template-columns: 1fr 1fr; grid-auto-rows: 58px; margin-top: 32px; } .use-tabs button { gap: 10px; font-size: 17px; } .use-tabs button:nth-child(even) { border-inline-start: var(--line2); padding-inline: 16px; } .use-tabs svg { width: 21px; height: 21px; }
+      .use-panel { grid-template-rows: auto auto; } .use-art { min-height: 300px; box-sizing: border-box; padding: 34px 22px; }
+      .cmp-tabs button { flex: 1 1 0; flex-direction: column; gap: 5px; min-height: 84px; padding: 8px 6px; font-size: 15.5px; } .cmp-tabs button b { font-size: 19px; }
+      .cmp-big { padding: 40px 22px; } .cmp-x { font-size: clamp(110px, 32vw, 200px); } .cmp-rows { gap: 14px; padding: 36px 22px 30px; }
+      .cmp-row { grid-template-columns: 92px 1fr; gap: 8px; } .cmp-name { font-size: 16px; } .cmp-track { gap: 10px; } .cmp-track i { height: 42px; width: calc(var(--f, 0) * (100% - 92px)); } .cmp-val small { display: none; } .cmp-unit { padding-inline-start: 0; } .cmp-foot a { margin-inline-start: 0; }
+      .hp-pc.tt-asked .tiers-side { display: none; }  /* once someone answers, the question is all there is */
+      .hp-pc .pc-art { height: 250px; margin-top: 8px; }
+      .hp-money .hp-say { order: 0; border-inline-start: 0; border-bottom: var(--line2); } .w-money { padding: 44px 22px 48px; }
+      .ac-step { min-height: 0; } .ac-step + .ac-step { border-inline-start: 0; border-top: var(--line2); } .ac-step h3 { padding-top: 26px; }
+      .w-qs summary { min-height: 76px; } .w-qs details > p { padding-bottom: 24px; }
+      .hp-end-in { padding-bottom: 230px; } .hp-end-t { bottom: 88px; width: 150px; inset-inline-end: 34px; } .hp-end .hm-land { height: 210px; }
+      .hm > .gd-home .gd-win { box-shadow: 5px 5px 0 #1A1A1A; }
     }
-    /* bolder but still calm (Hector 17 Dec, later) */
-    @media (min-width: 901px) {
-      .hero h1 { font-size: clamp(48px, 6.3vw, 104px) !important; letter-spacing: -.035em; }
-      .hero .hero-what { font-weight: 500 !important; color: #2E2C27 !important; font-size: clamp(20px, 1.85vw, 27px) !important; }
-      .hero .hero-chips li { font-size: 18px !important; font-weight: 700 !important; color: #1A1A1A !important; }
-      .hero .cta-row .cta-pill { font-size: 17px; padding: 17px 32px; }
-    }
-    @media (max-width: 760px) { .hero h1 .hl-1 { font-size: .86em !important; } .hero .hero-what { margin-top: 12px !important; font-size: 18px !important; } }
+    @media (max-width: 640px) { .hp-zero { grid-template-columns: 1fr; } .zs { padding: 40px 22px 44px; } .zs-yes { border-inline-start: 0; border-top: var(--line2); padding-bottom: 112px; } .zs h3 { font-size: 30px; margin-bottom: 24px; } #header .nav-cta { min-height: 40px; padding: 0 13px; } #header .lang { min-height: 40px; padding: 0 9px; } #game .opt { min-height: 70px; } #game .picks { gap: 14px; } .ua-term pre { font-size: 11.5px; padding: 12px; } .w-row .lbl small { display: block; margin: 4px 0 0; } }
+    @media (prefers-reduced-motion: reduce) { .cmp-track i, .w-track i, .w-qs details, #zero .zs-yes li { transition: none !important; } .use-panel.on, #game .step.on { animation: none; } }
   </style>
-  <style id="hero-center">
-    /* centred first screen (Hector 19 Dec): the headline block sits in the middle of the first screen,
-       under the fixed header; only the app window's title bar peeks up from the bottom as the cue to scroll */
-    @media (min-width: 901px) {
-      html body .hero { padding-top: 0 !important; }
-      .hero .wrap { box-sizing: border-box; min-height: calc(100svh - 64px); padding-top: 76px; margin-top: 0; justify-content: center; }
-      .hero > .gd-home { margin-top: 0 !important; }
-    }
-    /* translated headlines run longer than the English one: they may wrap, evenly, and never run off the screen */
-    .hero h1, .hero .hero-what { white-space: normal !important; text-wrap: balance; }
-    @media (min-width: 761px) { .hero h1 { max-width: 90%; } }  /* the headline is stretched 10% wide after layout (scaleX 1.1): leave room so it never touches the screen edge */
-    .hero h1 .nw, .hero .hero-what .nw { white-space: nowrap; }  /* a hyphenated word stays on one line */
-    .hero h1, .hero .hero-what { word-break: keep-all; }  /* break only at spaces or the marked points, never inside a word */
-  </style>
-  <style id="faq-big">
-    /* 5 key questions, bigger text (Hector 22 Nov) */
-    details.faq-item summary h3, .w-qs summary h3 { font-size: 19.5px !important; }
-    details.faq-item > p, .w-qs details > p { font-size: 16.5px !important; line-height: 1.6 !important; }
-    details.faq-item summary, .w-qs summary { padding-top: 22px !important; padding-bottom: 22px !important; }
-    @media (max-width: 760px) { details.faq-item summary h3, .w-qs summary h3 { font-size: 17px !important; } details.faq-item > p, .w-qs details > p { font-size: 15.5px !important; } }
-  </style>
+<style id="lang-fit">:root { --fit-h1: 0.72; --fit-h1m: 0.71; --fit-why: 0.82; }</style>
 </head>
 <body>
 
@@ -1634,160 +1498,64 @@
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header id="header">
-  <a href="#top" class="brand" aria-label="GreenCube home">
+  <a href="#top" class="brand" aria-label="GreenCubeホーム">
     <span class="mark" aria-hidden="true"></span>
     <span>GreenCube</span>
   </a>
-  <nav class="header-nav" aria-label="Primary">
+  <nav class="header-nav" aria-label="メイン">
+    <a href="/local-ai-index">Local AI Index</a>
     <a href="/ja/ai-environmental-impact">AIと地球</a>
     <a href="/ja/your-data">あなたのデータ</a>
     <a href="/ja/mission">私たちのミッション</a>
-    <a href="/ja/buy">価格</a>
   </nav>
   <div class="head-right">
-    <details class="lang-pick"><summary class="lang" aria-label="Language">JA</summary><div class="lang-list"><a href="/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt-BR">Português</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/uk/" hreflang="uk" lang="uk">Українська</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="/id/" hreflang="id" lang="id">Indonesia</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/th/" hreflang="th" lang="th">ไทย</a><a href="/ja/" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/zh/" hreflang="zh" lang="zh-CN">简体中文</a><a href="/zh-tw/" hreflang="zh-tw" lang="zh-TW">繁體中文</a></div></details>
+    <details class="lang-pick"><summary class="lang" aria-label="言語">JA</summary><div class="lang-list"><a href="/" hreflang="en" lang="en" aria-current="true">English</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt-BR">Português</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/uk/" hreflang="uk" lang="uk">Українська</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="/id/" hreflang="id" lang="id">Indonesia</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/th/" hreflang="th" lang="th">ไทย</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/zh/" hreflang="zh" lang="zh-CN">简体中文</a><a href="/zh-tw/" hreflang="zh-tw" lang="zh-TW">繁體中文</a></div></details>
     <a href="/ja/buy" class="nav-cta">今すぐ購入</a>
   </div>
 </header>
 
-<!-- =========== HERO =========== -->
-<section class="hero" id="top">
-  <svg class="hero-sun" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs><radialGradient id="gcSunGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDF3CE" /><stop offset="22%" stop-color="#FCEAA8" stop-opacity="0.66" /><stop offset="46%" stop-color="#FAE289" stop-opacity="0.42" /><stop offset="100%" stop-color="#FAE289" stop-opacity="0" /></radialGradient></defs>
-  </svg>
-  <svg class="hero-landscape" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <radialGradient id="gcSun" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#FDF3CE" />
-        <stop offset="22%" stop-color="#FCEAA8" stop-opacity="0.66" />
-        <stop offset="46%" stop-color="#FAE289" stop-opacity="0.42" />
-        <stop offset="100%" stop-color="#FAE289" stop-opacity="0" />
-      </radialGradient>
-      <filter id="gcSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10" /></filter>
-      <!-- coloured-pencil pass: a long-wavelength warp so the edges wobble like a
-           hand drew them, then fine tooth multiplied into the fill so the colour
-           sits unevenly the way pencil does on paper -->
-      <filter id="gcPencil" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="4" result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G" result="wobbled" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="4" seed="11" result="tooth" />
-        <feColorMatrix in="tooth" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="toothGrey" />
-        <feComposite in="wobbled" in2="toothGrey" operator="arithmetic" k1="0.28" k2="0.72" k3="0" k4="0" />
-      </filter>
-      <linearGradient id="gcMist" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#F7F2E6" stop-opacity="0.9" />
-        <stop offset="100%" stop-color="#F7F2E6" stop-opacity="0" />
-      </linearGradient>
-      <symbol id="gcPine" viewBox="0 0 24 34" overflow="visible">
-        <path d="M12,1 L4.5,12 L8.5,12 L2,20 L8,20 L4,27 L20,27 L16,20 L22,20 L15.5,12 L19.5,12 Z" />
-        <rect x="11" y="26" width="2" height="7" />
-      </symbol>
-    </defs>
-
-    <!-- sun: in its own layer (.hero-sun) so it stays where it was on the first screen -->
-
-    <!-- soft clouds — two banks drifting at different speeds -->
-    <g class="gc-clouds-a" fill="#FDFBF5" filter="url(#gcSoft)" opacity="0.78">
-      <ellipse cx="300" cy="205" rx="140" ry="25" />
-      <ellipse cx="380" cy="228" rx="95" ry="18" />
-      <ellipse cx="196" cy="226" rx="76" ry="14" />
-    </g>
-    <g class="gc-clouds-b" fill="#FDFBF5" filter="url(#gcSoft)" opacity="0.7">
-      <ellipse cx="845" cy="138" rx="120" ry="22" />
-      <ellipse cx="905" cy="158" rx="78" ry="15" />
-      <ellipse cx="1245" cy="196" rx="104" ry="18" />
-    </g>
-
-    <!-- birds — kept clear of the centred headline column (~x430-1010); they used
-         to fly straight through it but were too faint for anyone to notice -->
-    <g class="gc-birds" stroke="#4C6A4E" stroke-width="3.4" fill="none" stroke-linecap="round" opacity="0.9">
-      <path d="M84,392 q15,-13 30,0 q15,-13 30,0" />
-      <path d="M150,432 q11,-10 22,0 q11,-10 22,0" />
-      <path d="M196,376 q10,-9 20,0 q10,-9 20,0" opacity="0.8" />
-      <path d="M104,466 q9,-8 18,0 q9,-8 18,0" opacity="0.7" />
-      <path d="M236,424 q8,-7 16,0 q8,-7 16,0" opacity="0.55" />
-      <path d="M1296,330 q13,-11 26,0 q13,-11 26,0" opacity="0.85" />
-      <path d="M1356,368 q10,-9 20,0 q10,-9 20,0" opacity="0.7" />
-    </g>
-
-    <!-- everything below is drawn, so it all takes the pencil pass together -->
-    <g filter="url(#gcPencil)">
-    <!-- distant ridge — depth behind the hills, and a cool note against the warm
-         green. Kept low and hazy so it reads as distance, not scenery. -->
-    <path d="M-40,598 L60,568 L118,590 L186,556 L248,586 L322,562 L392,594 L470,558 L548,588 L628,568 L700,596 L784,564 L866,592 L944,556 L1026,588 L1108,566 L1190,594 L1272,560 L1354,588 L1440,568 L1480,566 L1480,740 L-40,740 Z" fill="#B6C7DF" opacity="0.46" />
-    <rect x="-40" y="540" width="1520" height="104" fill="url(#gcMist)" opacity="0.32" filter="url(#gcSoft)" />
-
-    <!-- hill 1 (far) + haze -->
-    <path d="M-40,606 C 260,562 520,618 780,590 C 1010,566 1240,610 1440,586 L1480,584 L1480,940 L-40,940 Z" fill="#CDE3AE" />
-    <rect x="-40" y="598" width="1520" height="96" fill="url(#gcMist)" opacity="0.22" filter="url(#gcSoft)" />
-
-    <!-- hill 2 + distant pines -->
-    <path d="M-40,678 C 300,640 560,696 840,668 C 1090,642 1290,690 1440,666 L1480,664 L1480,940 L-40,940 Z" fill="#AFD088" />
-    <g fill="#8DB56E">
-      <use href="#gcPine" x="120" y="650" width="15" height="22" />
-      <use href="#gcPine" x="150" y="655" width="13" height="19" />
-      <use href="#gcPine" x="184" y="652" width="14" height="20" />
-      <use href="#gcPine" x="980" y="648" width="14" height="20" />
-      <use href="#gcPine" x="1008" y="653" width="12" height="18" />
-      <use href="#gcPine" x="1300" y="655" width="15" height="21" />
-      <use href="#gcPine" x="1330" y="660" width="13" height="18" />
-      <use href="#gcPine" x="512" y="670" width="13" height="19" />
-      <use href="#gcPine" x="700" y="664" width="14" height="20" />
-      <use href="#gcPine" x="732" y="668" width="12" height="17" />
-      <use href="#gcPine" x="256" y="658" width="12" height="18" />
-      <use href="#gcPine" x="864" y="662" width="13" height="19" />
-      <use href="#gcPine" x="1128" y="656" width="12" height="18" />
-    </g>
-    <rect x="-40" y="670" width="1520" height="76" fill="url(#gcMist)" opacity="0.16" filter="url(#gcSoft)" />
-
-    <!-- hill 3 + mid pines -->
-    <path d="M-40,748 C 280,718 560,766 820,746 C 1080,726 1300,762 1440,742 L1480,740 L1480,940 L-40,940 Z" fill="#86B868" />
-    <g fill="#659A50">
-      <use href="#gcPine" x="356" y="716" width="24" height="34" />
-      <use href="#gcPine" x="408" y="726" width="20" height="28" />
-      <use href="#gcPine" x="452" y="720" width="22" height="31" />
-      <use href="#gcPine" x="1120" y="722" width="22" height="31" />
-      <use href="#gcPine" x="1166" y="730" width="19" height="26" />
-      <use href="#gcPine" x="620" y="730" width="20" height="28" />
-      <use href="#gcPine" x="1290" y="726" width="21" height="30" />
-    </g>
-    <rect x="-40" y="742" width="1520" height="64" fill="url(#gcMist)" opacity="0.1" filter="url(#gcSoft)" />
-
-    <!-- hill 4 (front) + foreground pines -->
-    <path d="M-40,812 C 340,790 620,830 900,812 C 1140,796 1320,824 1440,814 L1480,812 L1480,940 L-40,940 Z" fill="#5C9650" />
-    <ellipse cx="1180" cy="742" rx="640" ry="240" fill="#FFE99A" opacity="0.16" filter="url(#gcSoft)" />
-    <g fill="#2F6B45">
-      <use href="#gcPine" x="66" y="756" width="34" height="52" />
-      <use href="#gcPine" x="116" y="744" width="44" height="66" />
-      <use href="#gcPine" x="184" y="762" width="30" height="46" />
-      <use href="#gcPine" x="1248" y="754" width="40" height="60" />
-      <use href="#gcPine" x="1314" y="768" width="30" height="46" />
-      <use href="#gcPine" x="240" y="774" width="24" height="36" />
-      <use href="#gcPine" x="1196" y="772" width="26" height="40" />
-    </g>
-    </g>
-  </svg>
-  <div class="wrap">
-    <h1>
-      <span class="rv-mask hl-1"><span>あなたのPCで<wbr>AIモデルを<wbr>動かそう。</span></span>
-    </h1>
-    <p class="hero-what rv">GreenCubeは<wbr>どのAIモデルも<wbr>あなたのPCに<wbr>合わせて調整し、<wbr><span class="mk mk-yellow">できるかぎり<wbr>最高の状態で</span><wbr>動かします。</p>
-    <ul class="hero-chips rv">
-      <li>100%プライベート</li>
-      <li>オフラインで動作</li>
-      <li>支払いは一度だけ · €19.99</li>
-      <li>15日以内なら返金</li>
-      <li><a class="cw" href="/ja/how-much-water-does-ai-use"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.4 6 10.6a6 6 0 0 1-12 0c0-4.2 6-10.6 6-10.6z"/></svg>水を節約</a></li>
-    </ul>
-    <div class="cta-row rv">
-      <a href="/ja/buy" class="cta-pill cta-primary"><span>今すぐ購入</span></a>
-      <a href="#try" class="cta-pill cta-ghost">ここで試してみる <span class="arrow">↓</span></a>
+<!-- =========== FIRST SCREEN =========== -->
+<section class="hm" id="top">
+  <div class="hm-top">
+    <div class="hm-say">
+      <h1><span>あなたのPCで</span> <em>AIモデルを動かそう。</em></h1>
+      <p class="hm-line">GreenCubeはどのAIモデルもあなたのPCに合わせて調整し、 <mark>最高の状態で動かします</mark>。</p>
+      <div class="hm-acts">
+        <a href="/ja/buy" class="hm-btn main">今すぐ購入</a>
+        <a href="#try" class="hm-btn">ここで試してみる <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hm-also">どのモデルも。どのPCでも。設定いらず。すべて思いのまま。</p>
     </div>
+    <figure class="hm-scene pc">
+      <svg class="hm-land" viewBox="0 0 640 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path fill="#DDE7C4" d="M-400 372C-240 300-90 300 60 346S330 400 470 340 780 270 1040 352V700H-400z"/>
+          <path fill="#AFC98A" d="M-400 420C-220 372-40 372 130 396S440 420 600 392 860 372 1040 404V700H-400z"/>
+        </g>
+      </svg>
+      <div class="hm-stage">
+        <p class="hm-why"><span>あなたのパソコンに合わせて調整。</span><span>だから、書くのが速い。</span></p>
+        <span class="hm-tower"></span><span class="hm-foot"></span><span class="hm-base"></span><span class="hm-lid"></span><span class="hm-screen"></span>
+        <span class="hm-turtle gt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104"><g class="tt-bob" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse class="tt-leg a" cx="40" cy="91" rx="12" ry="8" fill="#AFCB7C"/><ellipse class="tt-leg b" cx="80" cy="92" rx="12" ry="8" fill="#AFCB7C"/><g transform="rotate(15 39 63) translate(15.4 11) scale(.55 .9)"><path d="M20,78 C10,54 24,30 47,30 C62,30 69,44 67,60 C65,78 44,88 20,78 Z" fill="#6F8B52" vector-effect="non-scaling-stroke"/><path d="M27,71 C21,55 31,38 46,38 C57,38 61,48 59,60 C57,71 42,77 27,71 Z" fill="#8EA674" stroke-width="1.8" vector-effect="non-scaling-stroke"/></g><ellipse cx="68" cy="69" rx="24" ry="22" fill="#AFCB7C"/><ellipse cx="74" cy="73" rx="13" ry="15" fill="#F4ECD6" stroke-width="1.8"/><g class="tt-arm"><ellipse cx="92" cy="66" rx="6.5" ry="11" fill="#AFCB7C" transform="rotate(-35 92 66)"/></g><circle cx="80" cy="37" r="25" fill="#AFCB7C"/><g stroke="none"><g class="tt-eyes"><circle cx="89" cy="34" r="3.4" fill="#1A1A1A"/><circle cx="101.5" cy="33.5" r="2.5" fill="#1A1A1A"/></g><circle cx="90.2" cy="32.8" r="1" fill="#fff"/><ellipse cx="95" cy="43" rx="4.5" ry="2.6" fill="#FA9F75" opacity=".6"/></g><path d="M92,47 q3,2.2 6,0" fill="none" stroke-width="2"/></g></svg></span>
+        <div class="hm-app"><b aria-hidden="true">GreenCube</b>
+          <div class="hm-speed"><p>書く速さ <small>トークン/秒</small></p><ul>
+            <li class="us"><span>GreenCube</span><div class="hm-bar"><i style="--v:1.000"></i><em>65</em></div></li>
+            <li><span>Ollama</span><div class="hm-bar"><i style="--v:0.808"></i><em>53</em></div></li>
+            <li><span>LM Studio</span><div class="hm-bar"><i style="--v:0.688"></i><em>45</em></div></li>
+          </ul></div>
+        </div>
+        <div class="hm-switch" role="group" aria-label="AIモデル"><button type="button" aria-pressed="true" data-on="e4b"><span>Gemma 4 E4B</span></button><button type="button" aria-pressed="false" data-on="12b"><span>Gemma 4 12B</span></button></div>
+      </div>
+      <figcaption class="hm-note">NVIDIA T4グラフィックカード、Google Colab、全アプリで思考モードはオフ、6回の中央値、2026年12月。 <a href="#compare">すべての数値</a></figcaption>
+    </figure>
   </div>
-  <!-- direct child of .hero on purpose: .hero .wrap is position:relative, so
-       anchoring here keeps the badge in the section corner rather than at the
-       bottom of the centred text block -->
-  <!-- the app itself, peeking up from the bottom of the first screen (Hector 11 Nov). Real screenshot of the app home (recent chat titles blurred) -->
+  <ul class="hm-facts">
+    <li>完全にプライベート</li>
+    <li>100%オフライン</li>
+    <li>€19.99</li>
+    <li>15日以内なら返金</li>
+    <li class="water"><a href="/ja/how-much-water-does-ai-use"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.4 6 10.6a6 6 0 0 1-12 0c0-4.2 6-10.6 6-10.6z"/></svg>水を節約</a></li>
+  </ul>
 
   <div class="gd-home" id="try">
   <div class="gd-wrap">
@@ -1795,323 +1563,245 @@
     <aside class="gd-side">
       <div class="gd-logo"><i></i>GreenCube</div>
       
-      <button type="button" class="gd-new" data-tab="chat">+ New chat</button>
-      <div class="gd-nav">Search chats</div><button type="button" class="gd-nav" data-tab="images">Images</button><button type="button" class="gd-nav" data-tab="artifacts">Artifacts <span class="gd-count">0</span></button>
-      <div class="gd-rec">Recents</div>
-      <div class="gd-recents"><div class="gd-r">Photosynthesis explained</div><div class="gd-r">Email to my landlord</div><div class="gd-r">Spanish verbs quiz</div><div class="gd-r">Trip plan for Lisbon</div></div>
-      <div class="gd-nav" style="margin-top:auto">Settings</div>
+      <button type="button" class="gd-new" data-tab="chat">+ 新しいチャット</button>
+      <div class="gd-nav">チャットを検索</div><button type="button" class="gd-nav" data-tab="images">画像</button><button type="button" class="gd-nav" data-tab="artifacts">作成物 <span class="gd-count">0</span></button>
+      <div class="gd-rec">最近</div>
+      <div class="gd-recents"><div class="gd-r">光合成をわかりやすく</div><div class="gd-r">大家さんへのメール</div><div class="gd-r">スペイン語の動詞クイズ</div><div class="gd-r">リスボン旅行の計画</div></div>
+      <div class="gd-nav" style="margin-top:auto">設定</div>
     </aside>
     <div class="gd-main">
       <div class="gd-chat" aria-live="polite">
-        <div class="gd-hello"><h3>Good evening.</h3><p>What do you want to make?</p></div>
+        <div class="gd-hello"><h3>こんばんは.</h3><p>何を作りますか？</p></div>
       </div>
-      <div class="gd-chips" role="group" aria-label="Example prompts">
-        <button type="button" data-job="slides">Slides</button><button type="button" data-job="quiz">Quiz</button><button type="button" data-job="cards">Flashcards</button>
+      <div class="gd-chips" role="group" aria-label="メッセージの例">
+        <button type="button" data-job="slides">スライド</button><button type="button" data-job="quiz">クイズ</button><button type="button" data-job="cards">単語カード</button>
       </div>
       <div class="gd-compose">
-        <div class="gd-input ph" role="button" tabindex="0" aria-label="Send this example prompt">Message GreenCube&hellip;</div>
-        <div class="gd-bar"><span class="gd-plus" aria-hidden="true">+</span><span class="gd-eng">Cube 2B</span><button class="gd-send" type="button" aria-label="Send">&uarr;</button></div>
+        <div class="gd-input ph" role="button" tabindex="0" aria-label="このメッセージを送る">GreenCube にメッセージ…</div>
+        <div class="gd-bar"><span class="gd-plus" aria-hidden="true">+</span><span class="gd-eng">Cube 2B</span><button class="gd-send" type="button" aria-label="送信">&uarr;</button></div>
       </div>
-      <div class="gd-foot">On your computer &middot; Cube 2B</div>
+      <div class="gd-foot">あなたのパソコンで · Cube 2B</div>
       <div class="gd-view gd-arts" hidden></div>
       <div class="gd-view gd-imgs" hidden></div>
-      <div class="gd-panel" aria-label="Open card">
-        <div class="gd-ph"><div><small>Slides</small><b>Causes of World War I</b></div>
-          <div class="acts"><button type="button" class="gd-style">Style</button><button type="button" class="gd-save">Save as PowerPoint</button><button type="button" class="x" aria-label="Close">&times;</button></div></div>
-        <div class="gd-styles" role="group" aria-label="Slide styles"></div>
+      <div class="gd-panel" aria-label="開いているカード">
+        <div class="gd-ph"><div><small>スライド</small><b>第一次世界大戦の原因</b></div>
+          <div class="acts"><button type="button" class="gd-style">スタイル</button><button type="button" class="gd-save">PowerPoint で保存</button><button type="button" class="x" aria-label="閉じる">&times;</button></div></div>
+        <div class="gd-styles" role="group" aria-label="スライドのスタイル"></div>
         <div class="gd-pb"></div>
       </div>
     </div>
   </div>
   </div>
-  <p class="gd-label">Example answers to give you a feel; nothing here runs AI. In the app, Cube 2B writes its own on your PC, offline.</p>
+  <p class="gd-label">雰囲気をつかむための回答例です。ここでは AI は動いていません。アプリでは Cube 2B があなたの PC 上で、オフラインで自分で書きます。</p>
   </div>
 </section>
 
-<script>
-// The "0.1.50 is here" pill sits right under the GreenCube logo, lined up with its left edge.
-(() => {
-  const n = document.querySelector(".hero > .hero-new"), b = document.querySelector("header .brand"), hero = document.querySelector(".hero");
-  if (!n || !b || !hero) return;
-  const place = () => {
-    if (innerWidth < 901) { n.style.top = n.style.left = ""; return; }
-    const r = b.getBoundingClientRect(), h = hero.getBoundingClientRect();
-    n.style.left = Math.round(r.left - h.left) + "px";
-    n.style.top = Math.round(r.bottom - h.top + 14) + "px";
-  };
-  place(); addEventListener("load", place); addEventListener("resize", place);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-})();
-</script>
 
 <!-- =========== 1 · NO LIMITS — the turtle walks across while everything it does goes by =========== -->
-<section class="sec feat" id="what" aria-label="GreenCubeでできること">
-  <div class="feat-stick">
-    <div class="sec-wrap sec-top">
-      <div>
-        <span class="sec-eyebrow">できること</span>
-        <h2 class="sec-head">アプリひとつで、これ全部。</h2>
-      </div>
-      <p class="sec-sub">あなたのPCで動くので、好きなだけ使えます。</p>
-    </div>
-    <div class="track-wrap">
-      <div class="track">
-      <article class="make t-jasmine">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="24" width="62" height="46" rx="7" fill="#FAE289"/><path d="M14 28l29 21 29-21" fill="#FFFDF8"/><circle cx="72" cy="68" r="15" fill="#FA9F75"/><path d="M79 64H67l5-5M67 64l5 5"/></svg>
-        </div>
-        <span class="make-kind">メール</span>
-        <p class="make-say">メールを見つけて、返信を書きます。</p>
-        <span class="make-out">送信を押すまで送られません</span>
-      </article>
-      <article class="make t-sage">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 30a6 6 0 0 1 6-6h18l7 7h35a6 6 0 0 1 6 6v33a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z" fill="#8EA674"/><path d="M24 44h26M24 54h36M24 64h18" stroke="#FFFDF8" stroke-width="3"/><circle cx="74" cy="66" r="13" fill="#FFFDF8"/><path d="M69 62a7 7 0 1 1-1 7M68 57v6h6"/></svg>
-        </div>
-        <span class="make-kind">フォルダー</span>
-        <p class="make-say">「ダウンロードを片づけて」</p>
-        <span class="make-out">先に計画を見せ、元に戻すで全部戻せます</span>
-      </article>
-      <article class="make t-wisteria">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 50l11-24h46l11 24v20a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="#8EABE1"/><path d="M14 50h20l4 8h20l4-8h20" fill="#FFFDF8"/><path d="M36 38l8 7 16-14" stroke-width="3"/></svg>
-        </div>
-        <span class="make-kind">受信トレイ</span>
-        <p class="make-say">アーカイブも配信停止もまとめて。</p>
-        <span class="make-out">あなたがOKしてから</span>
-      </article>
-      <article class="make t-tangerine">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 20h40a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H32l-12 10V54h-6a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8z" fill="#FA9F75"/><path d="M18 31h30M18 40h20" stroke="#FFFDF8" stroke-width="3"/><path d="M62 78V54l18-4v22" /><circle cx="56" cy="78" r="7" fill="#FAE289"/><circle cx="74" cy="72" r="7" fill="#FAE289"/></svg>
-        </div>
-        <span class="make-kind">メッセージ</span>
-        <p class="make-say">WhatsApp、音楽、予約。</p>
-        <span class="make-out">書くのはAI、送るのはあなた</span>
-      </article>
-      <article class="make t-sage">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M14 22h46a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H32l-12 10v-10h-6a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="#FFFDF8"/>
-            <path d="M18 34h34M18 43h24" stroke="#4E5F3A" stroke-width="3" opacity=".6"/>
-            <path d="M44 50h36a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-4v9l-11-9H44a8 8 0 0 1-8-8V58a8 8 0 0 1 8-8z" fill="#8EA674"/>
-            <path d="M47 61h28" stroke-width="3"/>
-          </svg>
-        </div>
-        <span class="make-kind">Chat</span>
-        <p class="make-say">一日中、質問し放題。</p>
-        <span class="make-out">制限なし、「また後で」もなし</span>
-      </article>
-      <article class="make t-wisteria">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="10" y="16" width="76" height="60" rx="8" fill="#2B2B2B"/>
-            <path d="M10 28h76" stroke="#FFFDF8" stroke-width="1.6" opacity=".3"/>
-            <path d="M22 40h14" stroke="#8EABE1" stroke-width="3.2"/><path d="M40 40h22" stroke="#FA9F75" stroke-width="3.2"/>
-            <path d="M28 50h26" stroke="#C6D9A8" stroke-width="3.2"/><path d="M28 60h16" stroke="#FAE289" stroke-width="3.2"/>
-            <path d="M22 70h10" stroke="#8EABE1" stroke-width="3.2"/>
-            <path d="M68 50l-6 6 6 6M76 50l6 6-6 6" stroke="#FFFDF8" stroke-width="2.6"/>
-          </svg>
-        </div>
-        <span class="make-kind">コーディング</span>
-        <p class="make-say">アプリを説明すれば、作ってくれる。</p>
-        <span class="make-out">何時間でもコーディング、メッセージ数の上限なし</span>
-      </article>
-      <article class="make t-tangerine">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="12" y="16" width="72" height="60" rx="8" fill="#FDF3E2"/>
-            <circle cx="62" cy="34" r="8" fill="#FAE289"/>
-            <path d="M12 62c14-10 26-12 38-4s22 6 34-2v12a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="#8EA674"/>
-            <path d="M12 52c10-6 20-7 30-2" stroke="#6A8050" stroke-width="2" opacity=".5"/>
-            <path d="M26 84l6-8M70 84l-6-8" />
-          </svg>
-        </div>
-        <span class="make-kind">画像</span>
-        <p class="make-say">画像を好きなだけ。</p>
-        <span class="make-out">作れる数に上限なし。12 GBのメモリが必要。</span>
-      </article>
-      <article class="make t-sage">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="12" y="20" width="72" height="54" rx="7" fill="#FFFDF8"/>
-            <path d="M12 32h72"/><circle cx="20" cy="26" r="1.6" fill="#1A1A1A"/><circle cx="26" cy="26" r="1.6" fill="#1A1A1A"/>
-            <rect x="21" y="40" width="26" height="24" rx="4" fill="#FA9F75"/>
-            <path d="M54 43h20" stroke-width="4"/><path d="M54 52h16M54 59h12" stroke="#A8492A" stroke-width="3" opacity=".55"/>
-          </svg>
-        </div>
-        <span class="make-kind">Webページ</span>
-        <p class="make-say">開いて共有できるWebページ。</p>
-        <span class="make-out">サークル、プロジェクト、Discord用に</span>
-      </article>
-      <article class="make t-tangerine">
-        <div class="make-art" aria-hidden="">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="24" y="16" width="56" height="38" rx="6" fill="#F3D461"/>
-            <rect x="16" y="26" width="56" height="38" rx="6" fill="#FFFDF8"/>
-            <path d="M26 38h22" stroke-width="4"/><path d="M26 47h34" stroke="#8A6B1C" stroke-width="3" opacity=".55"/>
-            <path d="M26 55h26" stroke="#8A6B1C" stroke-width="3" opacity=".55"/>
-            <path d="M44 64v12M34 80h20"/>
-          </svg>
-        </div>
-        <span class="make-kind">スライド</span>
-        <p class="make-say">本物のPowerPointファイル。</p>
-        <span class="make-out">15のスタイルと6つのカラーテーマ</span>
-      </article>
-      <article class="make t-jasmine">
-        <div class="make-art" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="34" y="10" width="28" height="18" rx="4" fill="#FAE289"/>
-            <path d="M48 28v6M26 34h44M26 34v8M70 34v8"/>
-            <rect x="12" y="42" width="28" height="18" rx="4" fill="#8EA674"/>
-            <rect x="56" y="42" width="28" height="18" rx="4" fill="#FA9F75"/>
-            <path d="M26 60v6l12 6M70 60v6l-12 6"/>
-            <circle cx="48" cy="78" r="10" fill="#8EABE1"/>
-            <circle cx="48" cy="78" r="3.5" fill="#1A1A1A" stroke="none"/>
-          </svg>
-        </div>
-        <span class="make-kind">図解</span>
-        <p class="make-say">グラフ、フローチャート、回路、細胞。</p>
-        <span class="make-out">きれいに描かれ、ノートにそのまま使える</span>
-      </article>
-      <article class="make t-sage">
-        <div class="make-art" aria-hidden="">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="30" y="18" width="46" height="58" rx="6" fill="#8EA674" transform="rotate(9 53 47)"/>
-            <rect x="20" y="20" width="46" height="58" rx="6" fill="#FFFDF8" transform="rotate(-6 43 49)"/>
-            <path d="M31 42c4-7 17-7 20 0" transform="rotate(-6 43 49)"/>
-            <path d="M34 56h16M37 63h10" stroke="#4E5F3A" stroke-width="3" opacity=".6" transform="rotate(-6 43 49)"/>
-            <path d="M41 30v4" stroke-width="3" transform="rotate(-6 43 49)"/>
-          </svg>
-        </div>
-        <span class="make-kind">学習</span>
-        <p class="make-say">ノートから単語カードとクイズ。</p>
-        <span class="make-out">表、チェックリスト、年表も</span>
-      </article>
-      <article class="make t-wisteria">
-        <div class="make-art" aria-hidden="">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M24 12h34l14 14v52a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#FFFDF8"/>
-            <path d="M58 12v14h14"/>
-            <path d="M28 38h26" stroke-width="4"/>
-            <path d="M28 48h36M28 56h36M28 64h24" stroke="#3D5E93" stroke-width="3" opacity=".55"/>
-          </svg>
-        </div>
-        <span class="make-kind">ドキュメント</span>
-        <p class="make-say">本物のWord文書。</p>
-        <span class="make-out">レポートやノートを.docxで保存</span>
-      </article>
-      <article class="make t-jasmine">
-        <div class="make-art" aria-hidden="">
-          <svg viewBox="0 0 96 96" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <rect x="30" y="12" width="44" height="58" rx="6" fill="#FA9F75" transform="rotate(8 52 41)"/>
-            <path d="M22 18h30l12 12v48a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" fill="#FFFDF8"/>
-            <path d="M52 18v12h12" />
-            <path d="M24 44h30M24 52h30M24 60h20" stroke="#8A6B1C" stroke-width="3" opacity=".55"/>
-            <path d="M30 12v18a6 6 0 0 0 12 0V14" stroke-width="2.6"/>
-          </svg>
-        </div>
-        <span class="make-kind">ファイル</span>
-        <p class="make-say">PDFや写真をそのまま追加。</p>
-        <span class="make-out">好きなだけ</span>
-      </article>
-      </div>
-    </div>
-    <div class="guide">
-      <div class="gbody">
-  <svg class="turtle" viewBox="0 0 120 104" aria-hidden="true">
-    <g class="tt-bob" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-      <ellipse class="tt-leg a" cx="40" cy="91" rx="12" ry="8" fill="#AFCB7C"/>
-      <ellipse class="tt-leg b" cx="80" cy="92" rx="12" ry="8" fill="#AFCB7C"/>
-      <g transform="rotate(15 39 63) translate(15.4 11) scale(.55 .9)">
-        <path d="M20,78 C10,54 24,30 47,30 C62,30 69,44 67,60 C65,78 44,88 20,78 Z" fill="#6F8B52" vector-effect="non-scaling-stroke"/>
-        <path d="M27,71 C21,55 31,38 46,38 C57,38 61,48 59,60 C57,71 42,77 27,71 Z" fill="#8EA674" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
-      </g>
-      <ellipse cx="68" cy="69" rx="24" ry="22" fill="#AFCB7C"/>
-      <ellipse cx="74" cy="73" rx="13" ry="15" fill="#F4ECD6" stroke-width="1.8"/>
-      <g class="tt-arm"><ellipse cx="92" cy="66" rx="6.5" ry="11" fill="#AFCB7C" transform="rotate(-35 92 66)"/></g>
-      <circle cx="80" cy="37" r="25" fill="#AFCB7C"/>
-      <g stroke="none">
-        <g class="tt-eyes"><circle cx="89" cy="34" r="3.4" fill="#1A1A1A"/><circle cx="101.5" cy="33.5" r="2.5" fill="#1A1A1A"/></g>
-        <circle cx="90.2" cy="32.8" r="1" fill="#fff"/>
-        <ellipse cx="95" cy="43" rx="4.5" ry="2.6" fill="#FA9F75" opacity=".6"/>
-      </g>
-      <path d="M92,47 q3,2.2 6,0" fill="none" stroke-width="2"/>
-    </g>
-  </svg>
-      </div>
-    </div>
-  </div>
-</section>
-
 <div class="gcwhy">
 
-<section class="w-sec w-center" id="money">
-  <div class="w">
-    <span class="w-eyebrow">お金</span>
-    <h2 class="w-h2">支払いは一度。 <em>あなたのもの。</em></h2>
-    <p class="w-sub">スライドしてAIのサブスク代を確認。</p>
-    <div class="w-money" data-lang="ja">
-      <div class="w-months"><span>月数</span><b id="m-n">12か月</b></div>
-      <input class="w-range" id="m-range" type="range" min="1" max="36" value="12" aria-label="月数">
-      <div class="w-row sub"><span class="lbl">AIのサブスク<small>しかも制限あり</small></span><div class="w-track"><i id="m-sub"></i></div><span class="amt" id="m-sub-n"></span></div>
-      <div class="w-row gc"><span class="lbl">GreenCube<small>一度払えばあなたのもの</small></span><div class="w-track"><i id="m-gc"></i></div><span class="amt" id="m-gc-n"></span></div>
-      <div class="w-keep"><span>節約できる額</span><b id="m-keep"></b></div>
+<!-- Zero setup (Hector 17 Dec: right under the demo, our look, plain words): what you work out yourself in other apps,
+     and what GreenCube does for you when you open it. -->
+<section class="hp hp-zero" id="zero">
+  <div class="hp-say">
+    <h2>設定いらず。 <em>開くだけ。</em></h2>
+    <p class="hp-sub">覚える設定も、選ぶものもありません。GreenCubeがPCを調べ、AIを自動で準備します。</p>
+  </div>
+  <div class="zs zs-no">
+    <h3>ほかのアプリ</h3>
+    <ul class="hp-ticks"><li>どのAIモデル？</li><li>自分のPCに合うのはどのバージョン？</li><li>速く動かす設定は？</li></ul>
+    <p class="zs-foot">ご自分でどうぞ。</p>
+  </div>
+  <div class="zs zs-yes">
+    <h3>GreenCube</h3>
+    <ul class="hp-ticks"><li style="--i:0">PCを調べる</li><li style="--i:1">PCに合うAIを選ぶ</li><li style="--i:2">速く動くように設定</li><li style="--i:3">すぐに使える</li></ul>
+    <span class="zs-turtle" aria-hidden="true"><img src="/img/turtle.svg" alt="" width="120" height="104"/></span>
+  </div>
+</section>
+
+<!-- GreenCube vs competitors (Hector 17 Dec: big, clear, our look; every rival as it comes). Tokens a second, thinking off in every app, each with
+     its own download of the model ("llama.cpp" = llama-server with its defaults); the numbers and their source sit next to DATA in the script. -->
+<section class="hp" id="compare">
+  <div class="hp-say hp-row">
+    <h2>GreenCubeと <em>他社アプリを比較</em></h2>
+    <p class="hp-sub">同じモデル、同じグラフィックカード、同じ質問。</p>
+  </div>
+  <figure class="cmp" data-vs aria-label="GreenCube、Ollama、LM Studio、llama.cppの速さ">
+    <div class="cmp-bar">
+      <div class="cmp-tabs" role="tablist" aria-label="作業">
+        <button type="button" role="tab" aria-selected="true" data-k="write" style="--t:#F9DD5E">文章を書く <b data-x="write">1.2&times;</b></button>
+        <button type="button" role="tab" aria-selected="false" data-k="code" style="--t:#C3D3F2">コードの編集 <b data-x="code">1.4&times;</b></button>
+        <button type="button" role="tab" aria-selected="false" data-k="doc" style="--t:#FBC3A6">文書の書き直し <b data-x="doc">1.4&times;</b></button>
+      </div>
+      <div class="cmp-opts">
+        <div class="cmp-seg" role="radiogroup" aria-label="モデル"><button type="button" role="radio" aria-checked="true" data-model="e4b">Gemma 4 E4B</button><button type="button" role="radio" aria-checked="false" data-model="12b">Gemma 4 12B</button><button type="button" role="radio" aria-checked="false" data-model="qwen">Qwen3.5 4B</button></div>
+      </div>
     </div>
-    <p class="w-fine">有料のAIプランの多くは月約&euro;20。しかも有料プランにも利用制限があります。</p>
-  </div>
-</section>
-
-<section class="w-sec" id="agent">
-  <div class="w">
-    <span class="w-eyebrow">新機能：あなたの代わりに作業します</span>
-    <h2 class="w-h2">やることを伝えるだけ。 <em>あとはお任せ。</em></h2>
-    <div class="w-faq"><div><h3>フォルダを整理</h3><p>「ダウンロードを片付けて」。まず計画を見せて、全部をフォルダに仕分け。「元に戻す」ですべて元通り。何も削除しません。</p></div><div><h3>メールを処理</h3><p>Gmail、iCloud、Yahooを接続。「ラウラから何が届いてる？」。見つけて要約し、返信を書きます。送信は「送信」を押したときだけ。</p></div><div><h3>受信トレイを整理</h3><p>あなたがOKしたら、ニュースレターのアーカイブ・移動・配信停止をまとめて行います。</p></div><div><h3>メッセージと音楽</h3><p>書き上がって送るだけのWhatsAppメッセージ。「落ち着いた曲をかけて」と言えばSpotifyで開きます。Cal.comとCalendlyの予約もひと目で。</p></div></div>
-    <p class="w-fine">あなたのクリックなしに送信や移動は行われず、削除されることも一切ありません。</p>
-  </div>
-</section>
-
-<section class="w-sec w-center" id="offline">
-  <div class="w">
-    <span class="w-eyebrow">オフライン</span>
-    <h2 class="w-h2">図書館にWi-Fiがない？ <em>それでも動きます。</em></h2>
-    <p class="w-sub">同じ質問、ネットなし。答えるのは片方だけ。</p>
-    <div class="w-net">
-      <div class="w-chat"><span class="who">クラウドAI &middot; Wi-Fiなし</span><p class="w-bubble me">フランス革命のクイズを出して。</p><p class="w-bubble ai err">接続できません。インターネットを確認して再試行してください。</p></div>
-      <div class="w-chat gc"><span class="who">GreenCube &middot; Wi-Fiなし</span><p class="w-bubble me">フランス革命のクイズを出して。</p><p class="w-bubble ai">いいですよ！問1：何年に始まった？</p></div>
+    <div class="cmp-body">
+      <div class="cmp-big" aria-live="polite">
+        <p class="cmp-x"><span data-big>1.2</span><span class="cmp-times">&times;</span></p>
+        <p class="cmp-what" data-what>Ollamaの速さとの比較</p>
+        <p class="cmp-how" data-how>文章を書くとき、Gemma 4 E4B</p>
+      </div>
+      <div class="cmp-rows">
+        <div class="cmp-row gc"><span class="cmp-name"><span class="cube" aria-hidden="true"></span>GreenCube</span><span class="cmp-track"><i></i><span class="cmp-val"></span></span></div>
+        <div class="cmp-row"><span class="cmp-name">Ollama</span><span class="cmp-track"><i></i><span class="cmp-val"></span></span></div>
+        <div class="cmp-row"><span class="cmp-name">LM Studio</span><span class="cmp-track"><i></i><span class="cmp-val"></span></span></div>
+        <div class="cmp-row"><span class="cmp-name">llama.cpp</span><span class="cmp-track"><i></i><span class="cmp-val"></span></span></div>
+        <p class="cmp-unit">1秒あたりのトークン数。多いほど速い。</p>
+      </div>
     </div>
-  </div>
+    <figcaption class="cmp-foot"><span data-vs-setup>NVIDIA T4でのGemma 4 E4B</span><span>各アプリが自分でダウンロードしたモデルを使用</span><span>全アプリで思考モードはオフ</span><span>Google Colab、3回以上の中央値、2026年12月</span></figcaption>
+  </figure>
 </section>
 
+<!-- One app, every job (Hector 17 Dec: tabs like Ollama's use cases, our own). -->
+<section class="hp hp-uses" id="uses">
+    <div class="hp-say use-side">
+    <h2>ひとつのアプリで、 <em>どんな仕事も。</em></h2>
+    <p class="hp-sub">すべてあなたのPCで、GreenCubeが合わせたモデルを使って動きます。</p>
+    <div class="use-tabs" role="tablist" aria-orientation="vertical" aria-label="できること">
+      <button type="button" role="tab" id="ut-jobs" aria-controls="up-jobs" aria-selected="true" style="--t:#BFE6DA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg>毎日の用事</button>
+      <button type="button" role="tab" data-from="0.1.55" id="ut-code" aria-controls="up-code" aria-selected="false" tabindex="-1" style="--t:#C3D3F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>コーディング</button>
+      <button type="button" role="tab" id="ut-study" aria-controls="up-study" aria-selected="false" tabindex="-1" style="--t:#F9DD5E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/></svg>学習</button>
+      <button type="button" role="tab" id="ut-files" aria-controls="up-files" aria-selected="false" tabindex="-1" style="--t:#C9D8B4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>個人のファイル</button>
+      <button type="button" role="tab" id="ut-office" aria-controls="up-office" aria-selected="false" tabindex="-1" style="--t:#FBC3A6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5V20M8 20h8M7 12.5l3-3 2.5 2 4-4"/></svg>Officeファイル</button>
+      <button type="button" role="tab" data-from="0.1.55" id="ut-voice" aria-controls="up-voice" aria-selected="false" tabindex="-1" style="--t:#F6C9D8"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>音声</button>
+    </div>
+    </div>
+    <div class="use-card">
 
+      <div class="use-panel on" role="tabpanel" id="up-jobs" aria-labelledby="ut-jobs" style="--t:#BFE6DA">
+        <div class="use-art">
+          <div class="ua-folder" aria-hidden="true">
+            <div class="ua-fh"><b>ダウンロード</b><small>214個のファイルを整理しました</small><span class="ua-undo">元に戻す</span></div>
+            <p><i style="--c:#F9DD5E"></i>写真<span>86</span></p>
+            <p><i style="--c:#C3D3F2"></i>ドキュメント<span>41</span></p>
+            <p><i style="--c:#FBC3A6"></i>インストーラー<span>23</span></p>
+            <p><i style="--c:#C9D8B4"></i>音楽<span>12</span></p>
+          </div>
+          <div class="ua-mail" aria-hidden="true"><small>マルタへの返信</small><p>マルタさん、木曜の10時で大丈夫です。では、そのときに！</p><span class="ua-send">送信</span></div>
+        </div>
+        <div class="use-txt">
+          <h3>小さな用事は任せましょう。</h3>
+          <ul><li>メールに返信。送信を押すのはあなた</li><li>ダウンロードを整理。元に戻すこともできます</li><li>WhatsApp、Spotify、予約の管理</li></ul>
+          <a class="use-link" href="/connections">つながるサービスをすべて見る <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+
+      <div class="use-panel" role="tabpanel" data-from="0.1.55" id="up-code" aria-labelledby="ut-code" style="--t:#C3D3F2" hidden>
+        <div class="use-art">
+          <div class="ua-term" aria-hidden="true">
+            <div class="ua-tbar"><span>Terminal</span><span>my-shop</span></div>
+<pre><span class="dim">C:\code\my-shop&gt;</span> opencode
+<span class="hd">OpenCode</span>  <span class="dim">Cube 4B &middot; GreenCube</span>
+
+<span class="you">テストが失敗する。バグを見つけて直して</span>
+
+<span class="ok">&#10003;</span> Read  invoice.js
+<span class="ok">&#10003;</span> Edit  invoice.js
+<span class="del">-   for (let i = 1; i &lt; items.length; i++)</span>
+<span class="add">+   for (let i = 0; i &lt; items.length; i++)</span>
+<span class="ok">&#10003;</span> Run   node --test   <span class="ok">pass 2</span>  <span class="dim">fail 0</span></pre>
+          </div>
+        </div>
+        <div class="use-txt">
+          <h3>あなたのPCで動くモデルを使う、コーディングエージェント。</h3>
+          <ul><li>OpenCodeやPiを選ぶか、自分のものを追加</li><li>GreenCubeがターミナルに設定します</li><li>API料金なし、利用制限なし</li><li>コードがPCの外に出ることはありません</li></ul>
+          <a class="use-link" href="#try" data-persona-go="coder">デモで試す <span aria-hidden="true">&uarr;</span></a>
+        </div>
+      </div>
+
+      <div class="use-panel" role="tabpanel" id="up-study" aria-labelledby="ut-study" style="--t:#F9DD5E" hidden>
+        <div class="use-art">
+          <button type="button" class="ua-flash" aria-label="単語カード。押すと裏返ります。">
+            <span class="ua-fc-in">
+              <span class="ua-fc ua-fc-front"><small>生物 &middot; カード 3/20</small><b>ミトコンドリアの働きは？</b><em>タップして裏返す</em></span>
+              <span class="ua-fc ua-fc-back"><small>答え</small><b>食べ物を、細胞が使えるエネルギーに変えます。</b><em>タップして戻す</em></span>
+            </span>
+          </button>
+        </div>
+        <div class="use-txt">
+          <h3>ノートを単語カード、クイズ、スライドに。</h3>
+          <ul><li>どんなPDFや写真からも単語カードを作成</li><li>試験の前に腕試し</li><li>もっとやさしく説明し直してもらう</li></ul>
+          <a class="use-link" href="#try" data-persona-go="student">デモで試す <span aria-hidden="true">&uarr;</span></a>
+        </div>
+      </div>
+
+      <div class="use-panel" role="tabpanel" id="up-files" aria-labelledby="ut-files" style="--t:#C9D8B4" hidden>
+        <div class="use-art">
+          <div class="ua-doc" aria-hidden="true">
+            <div class="ua-doc-h"><b>賃貸契約書.pdf</b><small>12ページ</small></div>
+            <i></i><i></i><i class="s"></i><i class="hl"></i><i></i><i class="s"></i><i></i><i class="s"></i>
+          </div>
+          <div class="ua-chat" aria-hidden="true">
+            <p class="ua-q">家賃はいつ上がりますか？</p>
+            <p class="ua-a">3月1日に3%上がります。30日前に知らせれば退去できます。 <small>4ページ</small></p>
+          </div>
+          <span class="ua-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>PCの外に出ません</span>
+        </div>
+        <div class="use-txt">
+          <h3>個人のファイルを、アップロードせずに読む。</h3>
+          <ul><li>長いレポートやPDFを要約</li><li>契約書、請求書、給与明細について質問</li><li>写真やスキャンしたページを読む</li></ul>
+        </div>
+      </div>
+
+      <div class="use-panel" role="tabpanel" id="up-office" aria-labelledby="ut-office" style="--t:#FBC3A6" hidden>
+        <div class="use-art">
+          <div class="ua-slide" aria-hidden="true">
+            <small>スライド 1/8</small>
+            <b>第一次世界大戦の原因</b>
+            <span>すべての国を巻き込んだ同盟</span><span>列強の軍拡競争</span><span>バルカン半島の民族主義</span>
+          </div>
+          <div class="ua-thumbs" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          <div class="ua-btns" aria-hidden="true"><span>PowerPoint で保存</span><span>Wordとして保存</span></div>
+        </div>
+        <div class="use-txt">
+          <h3>PowerPoint、Word、表を代わりに作成。</h3>
+          <ul><li>ノートから、好きなスタイルのスライドを作成</li><li>PowerPointやWordとして保存</li><li>ばらばらの文章から表を作成</li></ul>
+        </div>
+      </div>
+
+      <div class="use-panel" role="tabpanel" data-from="0.1.55" id="up-voice" aria-labelledby="ut-voice" style="--t:#F6C9D8" hidden>
+        <div class="use-art">
+          <div class="ua-chat ua-voice" aria-hidden="true">
+            <p class="ua-q"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>このグラフをやさしい言葉で説明して</p>
+            <p class="ua-a">売上は毎月伸び、6月の伸びがいちばん大きくなりました。 <span class="ua-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>読み上げ</span></p>
+          </div>
+          <div class="ua-mic" aria-hidden="true"><span class="ua-dot"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span class="ua-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>聞いています</b></div>
+        </div>
+        <div class="use-txt">
+          <h3>話しかければ、答えてくれます。</h3>
+          <ul><li>入力の代わりに話す</li><li>どの回答も読み上げで聞ける</li><li>声はあなたのPCに残ります</li></ul>
+        </div>
+      </div>
+
+    </div>
+</section>
 
 
 </div>
 
-
-<!-- =========== 2 · PRIVATE, NO FILTER — plain facts =========== -->
-<section class="sec facts" id="private" aria-label="プライベートで、フィルター追加なし">
-  <div class="sec-wrap">
-    <span class="sec-eyebrow rv">プライベートで、率直</span>
-    <h2 class="sec-head rv">誰にも覗かれない。<br>上乗せのフィルターなし。</h2>
-    <ul class="fact-list">
-      <li class="fact t-sage rv"><h3>チャットはあなたのパソコンに残ります。</h3><p>チャット、ファイル、画像はあなたのパソコンで作られ、そこに保存されます。誰も読まず、学習に使わず、売りもしません。 私たちには何も届きません。オンラインになるのは、作業に必要なとき（メールを読むなど）か、Onlineをオンにしたときだけです。</p></li>
-      <li class="fact t-tangerine rv"><h3>上乗せのフィルターなし。</h3><p>クラウドAIは、あなたの質問を企業のコンテンツポリシーに照らします。GreenCubeは回答をチェックする独自のフィルターを追加しません。モデル自体が断るのは、本当に害のあることだけです。</p></li>
-      <li class="fact t-jasmine rv"><h3>断るためではなく、答えるために。</h3><p>モデルには率直に答えるよう指示しています。汚い言葉、ダークなフィクション、遠慮のない意見、重い歴史、セキュリティ研究もOKです。</p></li>
-    </ul>
-    <p class="fact-note rv"><b>しくみ：</b> GreenCubeはモデルに率直に答えるよう指示しています。再学習はしていないので、ときどき断ることもあります。設定でオフにできます。</p>
-  </div>
-</section>
-
 <!-- =========== THE FOUR TIERS — what your own machine does with it =========== -->
-<section class="tiers" id="tiers" aria-label="GreenCubeがパソコンごとにどう動くか">
-  <div class="tiers-wrap">
-    <span class="caps-eyebrow rv">あなたのパソコン</span>
-    <h2 class="caps-head rv">あなたのパソコンで何が動くか見てみましょう。</h2>
-    <p class="tiers-sub rv">決め手は2つ：RAMの量と、グラフィックカードの有無。どちらでもアプリも価格も同じです。</p>
-
-    <div id="game" class="rv">
-      <div class="glow" aria-hidden="true"></div>
-
+<section class="hp hp-pc" id="tiers" aria-label="GreenCubeがパソコンごとにどう動くか">
+    <div class="hp-say tiers-side">
+    <h2>あなたのPCを <em>チェック。</em></h2>
+    <p class="hp-sub">2つの質問に答えると、あなたのPCでGreenCubeがどう動くかわかります。</p>
+    <svg class="pc-art" viewBox="0 0 640 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#DDE7C4" d="M-400 150C-240 78-90 78 60 124S330 178 470 118 780 48 1040 130V420H-400z"/>
+        <path fill="#AFC98A" d="M-400 228C-220 180-40 180 130 204S440 228 600 200 860 180 1040 212V420H-400z"/>
+        <path fill="#1A1A1A" d="M196 72h232v154h34v20a12 12 0 0 1-12 12H176a12 12 0 0 1-12-12z"/>
+        <rect x="188" y="64" width="232" height="156" rx="14" fill="#FFFDF7"/><rect x="201" y="77" width="206" height="130" rx="7" fill="#F9DD5E"/>
+        <path fill="#E9E2D3" d="M156 218h296v12a14 14 0 0 1-14 14H170a14 14 0 0 1-14-14z"/><path fill="#FFFDF7" d="M276 218h56v2a6 6 0 0 1-6 6h-44a6 6 0 0 1-6-6z"/>
+      </g>
+      <text x="304" y="180" text-anchor="middle" font-family="General Sans, sans-serif" font-weight="700" font-size="104" fill="#1A1A1A">?</text>
+      <path class="pc-ok" d="m262 146 28 28 58-64" fill="none" stroke="#1A1A1A" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <image href="/img/turtle.svg" x="474" y="136" width="112" height="97"/>
+    </svg>
+    </div>
+    <div class="tiers-main">
+    <div id="game">
       <div class="step on" id="s-ram">
         <span class="kicker">質問 1/2</span>
         <h3>RAMはどれくらい？</h3>
@@ -2149,44 +1839,41 @@
         <p class="rev-feels" id="r-feels"></p>
         <p class="rev-spec" id="r-spec"></p>
         <p class="rev-note" id="r-note" hidden></p>
-        <a href="#tier-cards" class="go"><span>できることを見る</span><span aria-hidden="true">&darr;</span></a>
         <button class="again" type="button" id="again">最初から</button>
       </div>
     </div>
 
-    <div class="tt-wrap rv" id="tier-cards">
-      <table class="tier-table">
-        <caption>PCの種類ごとにGreenCubeができること</caption>
-        <thead>
-          <tr><th scope="col">できること</th><th scope="col" style="--tint:#FAE289"><i></i><b>Seed</b><small>RAM 8 GB、グラフィックカードなし</small></th><th scope="col" style="--tint:#8EA674"><i></i><b>Sprout</b><small>RAM 16 GB、または8 GB＋4 GBのカード</small></th><th scope="col" style="--tint:#FA9F75"><i></i><b>Bloom</b><small>8 GBのカード、または4 GBのカード＋RAM 16 GB</small></th><th scope="col" style="--tint:#8EABE1"><i></i><b>Thrive</b><small>8 GBのカード＋RAM 24 GB</small></th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">速さ</th><td>遅いけれど動く</td><td>安定</td><td>速い</td><td>最速</td></tr>
-          <tr><th scope="row">AIモデル</th><td>Cube 2B</td><td>Cube 4B</td><td>Cube 4B</td><td>カードに収まる最大のもの</td></tr>
-          <tr><th scope="row">チャット、PDF、写真</th><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">単語カード、クイズ、表</th><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">PowerPointとWordファイル</th><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">AIが書くスライド</th><td>ドキュメントから作成</td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">Webページ</th><td>最初はオフ、オンにできます</td><td>はい、待ち時間を伝えてから</td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">画像</th><td>RAM 12&nbsp;GBが必要</td><td>はい*、1枚約2分</td><td>はい*</td><td><span class="yes" aria-label="はい"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></td></tr>
-          <tr><th scope="row">作れるアプリ</th><td>最大8ファイル</td><td>最大12ファイル</td><td>最大24ファイル</td><td>最大48ファイル</td></tr>
-        </tbody>
-      </table>
+    <!-- the personal report (pc-report.js, as on /what-you-get) shows here in place of the check -->
+    <section class="pcr" id="pcr" hidden aria-live="polite"></section>
+    <p class="tt-note">CubeエンジンはGoogleのGemmaをベースにしています。</p>
     </div>
-    <p class="tt-note rv">CubeエンジンはGoogleのGemmaをベースにしています。</p>
-    <p class="tt-note rv">* 画像にはRAM 12&nbsp;GB以上が必要です。1枚あたりの時間は、Intelグラフィックスの16&nbsp;GBノートPCで測定。一度に読める量（チャットとファイル）は空きメモリに応じて増えます。各ティアは出発点であり、制限ではありません。設定 &rarr; パソコンでできること で個別にオン・オフできます。</p>
-
-
-  </div>
 </section>
 
-<!-- =========== MANIFESTO — dark band, stamped statements =========== -->
 <div class="gcwhy">
-<section class="w-sec" id="how">
-  <div class="w">
-    <span class="w-eyebrow">使い方</span>
-    <h2 class="w-h2">3ステップ。 <em>それだけ。</em></h2>
-    <div class="w-steps"><div class="w-step" style="--c:color-mix(in srgb, var(--sun) 45%, #fff)"><b>1</b><h3>ダウンロード</h3><p>ゲームと同じ、インストーラーひとつ。</p></div><div class="w-step" style="--c:color-mix(in srgb, var(--sky) 45%, #fff)"><b>2</b><h3>自動でセットアップ</h3><p>初めて開いたとき、AIを自動でダウンロードします。一度だけです。</p></div><div class="w-step" style="--c:color-mix(in srgb, var(--clay) 45%, #fff)"><div class="gt step-turtle" aria-hidden="true"><svg viewBox="0 0 120 104" aria-hidden="true" focusable="false">
+<section class="hp hp-money" id="money">
+    <div class="hp-say">
+      <h2>支払いは一度。 <em>あなたのもの。</em></h2>
+      <p class="hp-sub">スライドしてAIのサブスク代を確認。</p>
+      <p class="hp-small">有料のAIプランの多くは月約&euro;20。しかも有料プランにも利用制限があります。</p>
+    </div>
+    <div class="w-money" data-lang="en">
+      <div class="w-months"><span>月数</span><b id="m-n">12か月</b></div>
+      <input class="w-range" id="m-range" type="range" min="1" max="36" value="12" aria-label="月数">
+      <div class="w-row sub"><span class="lbl">AIのサブスク<small>しかも制限あり</small></span><div class="w-track"><i id="m-sub"></i></div><span class="amt" id="m-sub-n"></span></div>
+      <div class="w-row gc"><span class="lbl">GreenCube<small>一度払えばあなたのもの</small></span><div class="w-track"><i id="m-gc"></i></div><span class="amt" id="m-gc-n"></span></div>
+      <div class="w-keep"><span>節約できる額</span><b id="m-keep"></b></div>
+    </div>
+</section>
+
+<section class="hp" id="how">
+    <div class="hp-say hp-row">
+      <h2>3ステップ。 <em>それだけ。</em></h2>
+      <div class="hm-acts"><a href="/ja/buy" class="hm-btn main">今すぐ購入、€19.99</a><a href="/ja/#game" class="hm-btn">まずPCをチェック</a></div>
+    </div>
+    <div class="ac-steps">
+      <div class="ac-step" style="--t:#F9DD5E"><b>1</b><h3>ダウンロード</h3><p>ゲームと同じ、インストーラーひとつ。</p></div>
+      <div class="ac-step" style="--t:#C3D3F2"><b>2</b><h3>自動でセットアップ</h3><p>初めて開いたとき、AIを自動でダウンロードします。一度だけです。</p></div>
+      <div class="ac-step" style="--t:#FBC3A6"><div class="gt step-turtle" aria-hidden="true"><svg viewBox="0 0 120 104" aria-hidden="true" focusable="false">
     <g class="tt-body"><g class="tt-bob" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
       <ellipse class="tt-leg a" cx="40" cy="91" rx="12" ry="8" fill="#AFCB7C"/>
       <ellipse class="tt-leg b" cx="80" cy="92" rx="12" ry="8" fill="#AFCB7C"/>
@@ -2205,40 +1892,31 @@
       </g>
       <path d="M92,47 q3,2.2 6,0" fill="none" stroke-width="2"/>
     </g>
-  </g></svg></div><b>3</b><h3>使う</h3><p>チャット、コーディング、画像作成。オンラインでもオフラインでも好きなだけ。</p></div></div>
-  </div>
+  </g></svg></div><b>3</b><h3>使う</h3><p>チャット、コーディング、画像作成。オンラインでもオフラインでも好きなだけ。</p></div>
+    </div>
 </section>
 
-<section class="w-sec" id="questions">
-  <div class="w">
-    <span class="w-eyebrow">よくある質問</span>
-    <h2 class="w-h2">すぐわかる <em>回答。</em></h2>
-    <div class="w-qs"><details><summary><h3>本当に一度の支払いだけ？</h3></summary><p>はい。一度払えばあなたのものです。サブスクなし、更新なし、二度目の請求なし。</p></details><details><summary><h3>自分のPCで動きますか？</h3></summary><p>Windowsで、メモリが8GB以上あれば大丈夫です。 <a href="/#game">2つの質問でPCをチェック</a>.</p></details><details><summary><h3>インターネットは必要？</h3></summary><p>一度だけ、サインインとAIのダウンロードのために。その後はインターネットなしで動きます。飛行機でも、停電中でも、どこでも。オンラインになるのは、作業に必要なとき（メールを読むなど）、アップデートのとき、またはOnlineをオンにしたときだけです。</p></details><details><summary><h3>勝手に何かしますか？</h3></summary><p>いいえ。送信や移動はすべてあなたのクリックを待ちます。特定の送信者のメールを常に任せると指定した場合を除きます。ファイルを削除することはなく、「元に戻す」で整理したフォルダを元どおりにできます。</p></details><details><summary><h3>合わなかったら？</h3></summary><p>15日以内なら気が変わっても大丈夫。メール先： <a href="mailto:support@greencube.app">support@greencube.app</a> 全額返金します。</p></details></div>
-  </div>
-</section>
-
-<section class="w-end">
-  <div class="w">
-    <h2 class="w-h2">あなたのものになる <em>AI。</em></h2>
-    <a href="/ja/buy" class="w-cta">今すぐ購入、€19.99 <span aria-hidden="true">&rarr;</span></a>
-    <a href="/ja/#game" class="alt">まずPCをチェック</a>
-  </div>
+<section class="hp hp-faq" id="questions">
+    <div class="hp-say"><h2>すぐわかる <em>回答。</em></h2></div>
+    <div class="w-qs"><details><summary><h3>本当に一度の支払いだけ？</h3></summary><p>はい。一度払えばあなたのものです。サブスクなし、更新なし、二度目の請求なし。</p></details><details><summary><h3>自分のPCで動きますか？</h3></summary><p>Windowsで、メモリが8GB以上あれば大丈夫です。 <a href="/ja/#game">2つの質問でPCをチェック</a>。</p></details><details><summary><h3>インターネットは必要？</h3></summary><p>一度だけ、サインインとAIのダウンロードのために。その後はインターネットなしで動きます。飛行機でも、停電中でも、どこでも。オンラインになるのは、作業に必要なとき（メールを読むなど）、アップデートのとき、またはOnlineをオンにしたときだけです。</p></details><details><summary><h3>勝手に何かしますか？</h3></summary><p>いいえ。送信や移動はすべてあなたのクリックを待ちます。特定の送信者のメールを常に任せると指定した場合を除きます。ファイルを削除することはなく、「元に戻す」で整理したフォルダを元どおりにできます。</p></details><details><summary><h3>合わなかったら？</h3></summary><p>15日以内なら気が変わっても大丈夫。メール先： <a href="mailto:support@greencube.app">support@greencube.app</a> 全額返金します。</p></details></div>
 </section>
 </div>
 
-<section class="manifesto" id="manifesto" data-theme="dark">
-  <div class="head">
-    <span class="eyebrow rv">違い</span>
+<section class="hp-end">
+  <div class="hp-end-in">
+    <h2>ほかのAIはすべてレンタル。 <em>これは、あなたのもの。</em></h2>
+    <p>お支払いは€19.99の一度だけ。15日間は返金できます。</p>
+    <div class="hm-acts"><a href="/ja/buy" class="hm-btn main">今すぐ購入</a><a href="/ja/#game" class="hm-btn">まずPCをチェック</a></div>
   </div>
-  <ul class="manifesto-lines">
-    <li class="manifesto-line">考えている途中で制限に止められることはありません。</li>
-    <li class="manifesto-line">サブスクなし。更新なし。クレジットなし。</li>
-    <li class="manifesto-line">チャットはあなたのパソコンに残ります。</li>
-    <li class="manifesto-line">飛行機でも。停電でも。サーバーが落ちても動く。</li>
-    <li class="manifesto-line">ほかのAIはすべてレンタル。</li>
-    <li class="manifesto-line is-final">これは <em>AI。</em></li>
-  </ul>
+  <svg class="hm-land" viewBox="0 340 640 200" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path vector-effect="non-scaling-stroke" fill="#DDE7C4" d="M-20 372C60 352 130 352 210 392S380 430 470 384 590 350 660 366V700H-20z"/>
+      <path vector-effect="non-scaling-stroke" fill="#AFC98A" d="M-20 440C100 412 220 414 330 434S520 448 660 420V700H-20z"/>
+    </g>
+  </svg>
+  <span class="hp-end-t" aria-hidden="true"><img src="/img/turtle.svg" alt="" width="120" height="104"/></span>
 </section>
+
 
 <footer>
   <div class="f-wrap">
@@ -2260,7 +1938,8 @@
         <h3>製品</h3>
         <ul>
           <li><a href="/ja/buy">GreenCubeを入手</a></li>
-          <li><a href="/ja/#what">できること</a></li>
+          <li><a href="/ja/#compare">GreenCubeと他社アプリを比較</a></li>
+          <li><a href="/connections">つながるサービス</a></li>
           <li><a href="/ja/what-you-get">自分のパソコンで動く？</a></li>
         </ul>
       </nav>
@@ -2269,7 +1948,7 @@
         <h3>読みもの</h3>
         <ul>
           <li><a href="https://blog.greencube.app/blog">Blog</a></li>
-          <li><a href="https://blog.greencube.app/blog/changelog">Changelog</a></li>
+          <li><a href="https://blog.greencube.app/blog/changelog">更新情報</a></li>
           <li><a href="/ja/your-data">あなたのデータ</a></li>
           <li><a href="/does-chatgpt-train-on-your-data">ChatGPTとあなたのデータ (EN)</a></li>
           <li><a href="/ja/ai-environmental-impact">AIと地球</a></li>
@@ -2292,7 +1971,7 @@
         <h3>会社</h3>
         <ul>
           <li><a href="/ja/mission">私たちのミッション</a></li>
-          <li><a href="https://github.com/greencube-ai" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/greencube-ai/greencube" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="mailto:support@greencube.app">お問い合わせ</a></li>
         </ul>
       </nav>
@@ -2320,7 +1999,7 @@
 ██║   ██║██╔══██╗██╔══╝  ██╔══╝  ██║╚██╗██║██║     ██║   ██║██╔══██╗██╔══╝
 ╚██████╔╝██║  ██║███████╗███████╗██║ ╚████║╚██████╗╚██████╔╝██████╔╝███████╗
  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝</pre>
-    <p class="f-prompt" aria-hidden="true">C:\&gt; you are infinite <span class="cur"></span></p>
+    <p class="f-prompt" aria-hidden="true">C:\&gt; あなたは無限 <span class="cur"></span></p>
   </div>
 </footer>
 
@@ -2376,7 +2055,6 @@
   // ---------- generic .rv reveal-on-scroll ----------
   if (window.gsap && window.ScrollTrigger && !reduced) {
     document.querySelectorAll('.rv').forEach(el => {
-      if (el.closest('.hero')) return; // hero handled in intro
       gsap.to(el, {
         opacity: 1, y: 0, duration: 0.95, ease: 'expo.out',
         scrollTrigger: { trigger: el, start: 'top 88%', once: true },
@@ -2444,7 +2122,7 @@
       if (!label) return;
       const original = label.textContent;
       mail.classList.add('copied');
-      label.textContent = mail.dataset.copied || 'Address copied';
+      label.textContent = mail.dataset.copied || "アドレスをコピーしました";
       clearTimeout(mail._t);
       mail._t = setTimeout(() => {
         label.textContent = original;
@@ -2468,74 +2146,145 @@
   })();
 </script>
 <script>
-  // "No limits to hit". The section's inside sticks while you scroll through it:
-  // first the turtle appears on its own at the left; then it walks the full
-  // width to the right while the cards come in from the right edge and travel
-  // left past it, leaning like a slow wheel. Under reduced motion none of this
-  // runs and the row simply scrolls sideways.
+  // First screen: the same PC with a small and a bigger model. It shows the second one once by itself and
+  // goes back; a click on either button stops that.
   (() => {
-    const sec = document.querySelector('.feat');
-    if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const wrap = sec.querySelector('.track-wrap');
-    const track = sec.querySelector('.track');
-    const cards = [...track.children];
-    const guide = sec.querySelector('.guide');
-    const body = guide.querySelector('.gbody');
-    const turtle = body.querySelector('.turtle');
-    sec.classList.add('pin-on');
-
-    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-    let W = 0, tw = 0, intro = 0, outro = 0, lastY = scrollY, idle = 0, queued = false;
-
-    const measure = () => {
-      W = wrap.clientWidth;
-      tw = track.scrollWidth;
-      intro = innerHeight * 0.4;
-      outro = innerHeight * 0.3;
-      sec.style.height = (innerHeight + intro + tw + outro) + 'px';
-      paint();
+    const fig = document.querySelector('.hm-scene'); if (!fig) return;
+    const V = { e4b: [65.1, 52.6, 44.8], '12b': [31.5, 22.9, 15.7] };  // tokens a second: GreenCube, Ollama, LM Studio
+    const rows = [...fig.querySelectorAll('.hm-speed li')], btns = [...fig.querySelectorAll('.hm-switch button')]; let timers = [];
+    const show = (on) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.on === on)));
+      rows.forEach((r, i) => { r.querySelector('i').style.setProperty('--v', (V[on][i] / V[on][0]).toFixed(3)); r.querySelector('em').textContent = Math.round(V[on][i]); });
     };
-
-    const paint = () => {
-      queued = false;
-      const s = clamp(-sec.getBoundingClientRect().top, 0, intro + tw + outro);
-
-      // the turtle appears first, before anything moves
-      const shown = clamp((s + innerHeight * 0.25) / (intro * 0.8), 0, 1);
-      body.style.opacity = shown;
-
-      // then the walk and the row share one clock
-      const along = clamp(s - intro, 0, tw);
-      const peek = Math.min(W * 0.22, tw);   // the first cards already show at the right edge on arrival (Hector 11 Nov)
-      track.style.transform = `translateX(${W - peek - along * (tw - peek) / tw}px)`;
-      const room = guide.clientWidth - body.clientWidth;
-      body.style.translate = `${room * (along / tw)}px ${(1 - shown) * 12}px`;
-
-      const mid = innerWidth / 2;
-      cards.forEach((c) => {
-        const b = c.getBoundingClientRect();
-        const off = clamp((b.left + b.width / 2 - mid) / innerWidth, -1, 1);
-        c.style.transform = `translateY(${off * off * 46}px) rotate(${off * 7}deg)`;
+    btns.forEach((b) => b.addEventListener('click', () => { timers.forEach(clearTimeout); show(b.dataset.on); }));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timers = [setTimeout(show, 7000, '12b'), setTimeout(show, 13500, 'e4b')];
+  })();
+</script>
+<script>
+  // GreenCube vs competitors: pick a job (tab) and a model; the bars redraw (the fastest app is the full bar)
+  // and the big number says how GreenCube compares with Ollama, the one most people know; under 5 percent apart it says "about the same".
+  // Another app that is as fast or faster is named in the line below, so the number never hides it.
+  // While the chart is on screen and nobody has touched it, it moves to the next job every few seconds.
+  (() => {
+    const fig = document.querySelector('[data-vs]');
+    if (!fig) return;
+    // tokens a second: [GreenCube, Ollama, LM Studio, llama.cpp]
+    // NVIDIA T4, Google Colab, 24 Dec 2026, the same card for every app, thinking off in every app, GreenCube = the 0.1.56 code (c342550), medians of 3 rounds (Qwen: 11 rounds on 3 cards; greencube-bench/fair-1224/raw).
+    // "write" = two questions a round, "code" and "doc" one each. Every code edit was run and every document read: all right, in every app.
+    const DATA = { e4b: { write: [65.1, 52.6, 44.8, 53.1], code: [115.0, 83.8, 42.3, 50.3], doc: [128.0, 88.4, 42.4, 52.3] }, '12b': { write: [31.5, 22.9, 15.7, 22.6], code: [57.6, 33.2, 15.2, 21.0], doc: [50.9, 32.0, 15.9, 22.0] }, qwen: { write: [47.0, 49.7, 49.7, 46.4], code: [44.8, 49.6, 49.6, 43.9], doc: [43.7, 49.8, 49.9, 43.6] } };
+    const APPS = ['GreenCube', 'Ollama', 'LM Studio', 'llama.cpp'];
+    // whole sentences, so every language can put {a} (the app) and {m} (the model) where they belong
+    const SAY = {"faster": "{a}の速さとの比較", "slower": "{a}の速さとの比較", "same": "{a}とほぼ同じ", "lead": "ここでは{a}のほうが速いです。", "tie": "{a}とほぼ同じです。", "setup": "NVIDIA T4での{m}", "write": "文章を書くとき、{m}", "code": "コードを編集するとき、{m}", "doc": "文書を書き直すとき、{m}", "dot": ".", "stop": "。"};
+    const say = (k, w) => SAY[k].replace(/\{[am]\}/, w), num = (x) => x.toFixed(1).replace('.', SAY.dot);
+    const MODEL = { e4b: 'Gemma 4 E4B', '12b': 'Gemma 4 12B', qwen: 'Qwen3.5 4B' };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tabs = [...fig.querySelectorAll('[role="tab"]')].filter((t) => { t.hidden = !DATA.e4b[t.dataset.k]; return !t.hidden; }), rows = [...fig.querySelectorAll('.cmp-row')], big = fig.querySelector('[data-big]');
+    let model = 'e4b', k = 'write', shown = 0, seen = still || !('IntersectionObserver' in window);
+    const compare = (v) => ({ r: v[0] / v[1], who: APPS[1] });
+    const others = (v) => [2, 3].map((i) => { const x = v[0] / v[i]; return x < .95 ? say('lead', APPS[i]) : x < 1.05 ? say('tie', APPS[i]) : ''; }).filter(Boolean).join(' ');
+    const count = (to) => {
+      if (still || !seen) { big.textContent = num(to); shown = to; return; }
+      const from = shown, t0 = performance.now();
+      const step = (t) => { const p = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - p, 3); big.textContent = num(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
+      shown = to; requestAnimationFrame(step);
+    };
+    const draw = () => {
+      const d = DATA[model], v = d[k], top = Math.max(...v), { r, who } = compare(v);
+      rows.forEach((row, i) => {
+        row.querySelector('i').style.setProperty('--f', seen ? (v[i] / top).toFixed(3) : 0);
+        row.querySelector('.cmp-val').innerHTML = Math.round(v[i]) + '<small>tok/s</small>';
+        row.title = APPS[i] + ': ' + num(v[i]) + ' tok/s';
       });
+      count(r > .95 && r < 1.05 ? 1 : r);
+      fig.querySelector('[data-what]').textContent = say(r > .95 && r < 1.05 ? 'same' : r < 1 ? 'slower' : 'faster', who);
+      fig.querySelector('[data-how]').textContent = say(k, MODEL[model]) + (others(v) ? SAY.stop + others(v) : '');
+      tabs.forEach((t) => { const c = compare(d[t.dataset.k]); t.querySelector('b').innerHTML = (c.r > .95 && c.r < 1.05 ? num(1) : num(c.r)) + '&times;'; });
+      fig.querySelector('[data-vs-setup]').textContent = say('setup', MODEL[model]);
     };
+    let auto = null;
+    const stop = () => { clearInterval(auto); auto = null; };
+    const select = (t) => { k = t.dataset.k; tabs.forEach((x) => { x.setAttribute('aria-selected', String(x === t)); x.tabIndex = x === t ? 0 : -1; }); draw(); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { stop(); select(t); });
+      t.addEventListener('keydown', (e) => {
+        const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!n) return;
+        e.preventDefault(); stop(); const to = tabs[(i + n + tabs.length) % tabs.length]; to.focus(); select(to);
+      });
+    });
+    const pick = (attr, set) => fig.querySelectorAll('[data-' + attr + ']').forEach((b) => b.addEventListener('click', () => {
+      stop(); set(b.dataset[attr]);
+      fig.querySelectorAll('[data-' + attr + ']').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      draw();
+    }));
+    pick('model', (m) => { model = m; });
+    fig.addEventListener('pointerenter', stop);
+    draw();
+    if (!seen) {
+      const io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect(); seen = true; shown = 0; draw();
+        if (tabs.length > 1) auto = setInterval(() => { const i = tabs.findIndex((t) => t.dataset.k === k); select(tabs[(i + 1) % tabs.length]); }, 4500);
+      }, { threshold: .35 });
+      io.observe(fig);
+    }
+  })();
 
-    addEventListener('scroll', () => {
-      const y = scrollY;
-      if (y !== lastY) {
-        turtle.classList.toggle('back', y < lastY);
-        turtle.classList.add('walking');
-        clearTimeout(idle);
-        idle = setTimeout(() => turtle.classList.remove('walking'), 160);
-        lastY = y;
-      }
-      if (!queued) { queued = true; requestAnimationFrame(paint); }
-    }, { passive: true });
-    addEventListener('resize', measure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    measure();
+  // Zero setup: GreenCube's ticks land one by one when the cards scroll into view
+  (() => {
+    const z = document.getElementById('zero'); if (!z || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    z.classList.add('zs-wait');
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { z.classList.remove('zs-wait'); io.disconnect(); } }, { threshold: .35 });
+    io.observe(z);
+  })();
+
+  // One app, every job: tabs (arrow keys move between them), the flashcard turns over, and "Try it in the demo" opens that
+  // person's day in the demo window at the top.
+  (() => {
+    const tabs = [...document.querySelectorAll('.use-tabs [role="tab"]')].filter((t) => getComputedStyle(t).display !== 'none');
+    const show = (t) => tabs.forEach((x) => {
+      const on = x === t, p = document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      p.hidden = !on; p.classList.toggle('on', on);
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        const n = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0; if (!n) return;
+        e.preventDefault(); const to = tabs[(i + n + tabs.length) % tabs.length]; to.focus(); show(to);
+      });
+    });
+    document.querySelectorAll('.ua-flash').forEach((f) => f.addEventListener('click', () => f.classList.toggle('flip')));
+    document.querySelectorAll('[data-persona-go]').forEach((a) => a.addEventListener('click', (e) => {
+      const win = document.getElementById('gd'); if (!win) return;
+      e.preventDefault();
+      win.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(() => {
+        const x = win.querySelector('.gt-x'), go = () => { const b = win.querySelector('[data-persona="' + a.dataset.personaGo + '"]'); if (b) b.click(); };
+        if (!win.querySelector('[data-persona]') && x) { x.click(); setTimeout(go, 400); } else go();
+      }, 650);
+    }));
   })();
 </script>
 <script src="/tier-quiz.js" defer></script>
+<script>
+// Check your PC: the first answer takes away the title and its line; the box stays where the visitor is looking.
+(() => {
+  const t = document.getElementById('tiers'), g = document.getElementById('game'); if (!t || !g) return;
+  const set = (on) => {
+    if (t.classList.contains('tt-asked') === on) return;
+    const y = g.getBoundingClientRect().top;
+    t.classList.toggle('tt-asked', on);
+    if (on && g.offsetParent) window.scrollBy({ top: g.getBoundingClientRect().top - y, behavior: 'instant' });
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  };
+  g.addEventListener('click', (e) => { if (e.target.closest('.opt')) set(true); });
+  document.addEventListener('tier:reveal', () => set(true));
+  document.addEventListener('tier:reset', () => set(false));
+})();
+</script>
+<script src="/pc-report-data.js?v=b26660d8" defer></script>
+<script>window.PCW = {"seen": "ブラウザから読み取りました：<b>{n}<\/b>。正しければ、下でタップしてください。", "kicker": "あなたのレポート", "h": "<em>あなたの{pc}<\/em>でのGreenCube", "pcNone": "PC", "ram": "RAM {ram}", "guessRam": "RAMは推定値", "faster": "<b>{m}<\/b>は<b>毎秒{t}トークン<\/b>で書きます。毎秒およそ{w}語、読む速さの{x}倍です。", "same": "<b>{m}<\/b>は<b>毎秒{t}トークン<\/b>で書きます。毎秒およそ{w}語、読む速さとほぼ同じです。", "slower": "<b>{m}<\/b>は<b>毎秒{t}トークン<\/b>で書きます。毎秒およそ{w}語、読む速さより少しゆっくりです。", "none": "このカードの速度テストはまだありません。わかっていることはすべてLocal AI Indexにあります。", "live": "あなたのPCの速さで動く{m}", "again": "もう一度見る", "demo": "もちろんです。1週間の計画はこちらです。月曜日は第3章を読んで、単語カードを10枚作りましょう。火曜日はカードで自分をテストして、間違えた3枚を書き留めます。水曜日は章を5行にまとめ、そのあと私に問題を出すよう頼んでください。回答はすべてあなたのPCに残ります。", "ours": "このカードを積んだ<a href=\"{u}\">テスターのPCで測定<\/a>。", "oursLap": "これと同じような<a href=\"{u}\">テスターのノートPCで測定<\/a>。", "pub": "ほかの人による測定（テスト数：{n}）。", "est": "ほかのテストからあなたのPC向けに計算した値です。", "index": "あなたのPCで動くすべてのモデルをLocal AI Indexで見る", "nofit": "", "nofitRam": "", "unknown": "", "buy": "GreenCubeを入手 · €19.99", "buyUrl": "/ja/buy", "restart": "最初から"};</script>
+<script src="/pc-report.js?v=3cc1a931" defer></script>
 <script>
 /* Black Friday countdown (ends Mon 30 Nov 23:59, Spain time) as a small white flip clock. Unit names come from the
    browser in the page's language. After the end the tag, clock and crossed-out price hide themselves, even if the

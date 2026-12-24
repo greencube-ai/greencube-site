@@ -9,7 +9,8 @@
   if (!P || !box || !game) return;
   var es = (document.documentElement.lang || 'en').toLowerCase().indexOf('es') === 0, L = es ? 'es' : 'en';
   var READ_WPS = 5;  // words a second people read, as on the hardware pages
-  var W = {
+  // other languages bring their own words: the page sets window.PCW (i18n/i18n.py home)
+  var W = window.PCW || {
     en: {
       seen: 'We read this from your browser: <b>{n}</b>. Tap it below if that is right.',
       kicker: 'Your report', h: 'GreenCube on <em>your {pc}</em>', pcNone: 'PC', ram: 'with {ram} of RAM', guessRam: 'RAM we had to guess',

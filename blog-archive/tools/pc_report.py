@@ -30,7 +30,7 @@ BUILT_IN = {'Intel HD Graphics (built in)': 'Old PC, Core i5-6500T', 'Intel UHD 
             'AMD Radeon 660M / 680M (built in)': 'Radeon 660M (built in)', 'AMD Radeon 760M / 780M (built in)': 'Radeon 760M (built in)',
             'AMD Radeon 860M / 890M (built in)': 'Radeon 860M (built in)'}  # the slower of each pair: never promise the faster chip
 NO_CARD = {8: 'Intel laptop, Iris Xe', 16: 'Intel Core Ultra laptop'}  # no card at all: the laptop we measured with that much RAM
-PAGES = ('what-you-get.html', 'es/what-you-get.html')  # English and Spanish first (Hector, 16 Dec 2026); other languages keep the plain check
+PAGES = ['what-you-get.html', 'es/what-you-get.html', 'index.html'] + [f'{l}/index.html' for l in 'es pt fr de it nl pl tr ru uk ar hi id vi th ja ko zh zh-tw'.split()]
 OUR_DEV = {'intel-iris-xe-laptop': 'Intel laptop, Iris Xe', 'intel-core-ultra-5-laptop': 'Intel Core Ultra laptop'}
 
 
