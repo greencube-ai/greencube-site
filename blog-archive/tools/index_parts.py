@@ -23,12 +23,11 @@ NAV = (('/local-ai-index', 'Local AI Index'), ('/local-ai-index/models', 'Models
 
 
 def head(here=''):
-    """the Index's header: the logo and the button go to GreenCube (Hector 24 Dec 2026); here = the page's address"""
+    """the Index's header: the logo goes to GreenCube (Hector 24 Dec 2026); here = the page's address"""
     links = ''.join(f'<a href="{u}"{" aria-current=\"page\"" if u == here else ""}>{t}</a>' for u, t in NAV)
     return f'''<header id="header">
   <a href="/" class="brand" aria-label="GreenCube home"><span class="mark" aria-hidden="true"></span><span>GreenCube</span></a>
   <nav class="header-nav" aria-label="Local AI Index">{links}</nav>
-  <div class="head-right"><a href="/" class="nav-cta">Get GreenCube</a></div>
 </header>'''
 FOOT = '''<footer class="ix"><div class="f-wrap">
   <p>The Local AI Index is made by <a href="/">GreenCube</a>, the app that runs AI models on your PC.</p>

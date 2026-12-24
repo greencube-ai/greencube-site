@@ -13,7 +13,7 @@ const pcT=x=>Math.round(x)+'%',MK={Alibaba:'#E8743B',Google:'#3F78E0',Mistral:'#
 const FEEL=[[5,'#D94F3D','Slower than you read'],[10,'#DFA016','Keeps up'],[50,'#2E93C9','Runs well'],[1e9,'#7A4FD0','Very fast']],feel=t=>FEEL.find(f=>t<f[0])[1];
 const PAIR=['RTX 4060','RTX 3060','RTX 5070 Ti','RTX 4090','RTX 5090','RTX 4060 Laptop','Intel Core Ultra laptop','Apple M4','Apple M5 Max','AMD Ryzen AI Max+ (Radeon 8060S)','NVIDIA DGX Spark','2x NVIDIA DGX Spark','Apple M5 Ultra'],COMMON=['RTX 4060','RTX 3060','RTX 5060 Ti','RTX 5070','RTX 5070 Ti','RTX 4090','RTX 5090','RTX 4060 Laptop','Apple M4','Apple M4 Pro','Apple M5','Apple M5 Max','AMD Ryzen AI Max+ (Radeon 8060S)','Intel Core Ultra laptop','2x RTX 3090','RTX PRO 6000','NVIDIA DGX Spark','2x NVIDIA DGX Spark','Apple M5 Ultra'];
 const MULTI=d=>d.k==='several cards'||d.k==='linked computers',kOf=d=>MULTI(d)?3:d.k==='PC card'||d.k==='workstation card'?0:d.k==='Mac'?1:2,own=d=>d.k==='Mac'||d.k==='mini PC'||d.k==='linked computers',memW=d=>own(d)||d.k==='phone'?'memory':'RAM',nm=d=>(d.a?d.a+' ':'')+d.s;
-const S={dev:'RTX 3060',ram:32,test:'all',tab:'b',sort:'rank',q:'',open:'',all:false,mod:'',off:new Set(),allBars:false,card:0,sk:'all',allTop:false,w:35,allPairs:false,pick:'',g:(D.big.find(b=>b.r.length>8)||D.big[0]).k,gAll:false,opc:D.ours.length?D.ours[0].pc:'',om:'Gemma 4 12B'};
+const S={dev:'RTX 3060',ram:32,test:'all',tab:'b',sort:'rank',q:'',open:'',all:false,mod:'',off:new Set(),allBars:false,card:0,sk:'all',allTop:false,w:0,lg:'en',hm:0,allPairs:false,pick:'',g:(D.big.find(b=>b.r.length>8)||D.big[0]).k,gAll:false,om:D.ours[0].m};
 D.dev.forEach((d,i)=>d.i=i);
 const dev=n=>D.dev.find(d=>d.n===n),mod=k=>D.mod.find(m=>m.k===k);
 const f1=t=>t<10?String(Math.round(t*10)/10):String(Math.round(t)),th=n=>Math.round(n).toLocaleString('en-US');
@@ -51,9 +51,6 @@ function list(tab){const d=dev(S.dev),q=S.q.trim().toLowerCase();
  const un=m=>spd(m,d)?0:1;
  const top=S.pick||(S.sort==='rank'&&!q&&best?best.m.k:''),pin=m=>m.k===top?0:1;
  return a.sort((x,y)=>pin(x)-pin(y)||({rank:(x,y)=>rank(x)-rank(y)||un(x)-un(y)||y.pop-x.pop,fast:(x,y)=>sp(y)-sp(x)||rank(x)-rank(y),small:(x,y)=>x.g-y.g,new:(x,y)=>y.d.localeCompare(x.d)})[S.sort](x,y))}
-const fast=t=>Math.max(0,Math.min(1,Math.log(t/5)/Math.log(20)));
-/* smart against fast. Speed counts from 5 (as fast as you read) to 100 tokens a second, then stops counting */
-const value=(p,w)=>(1-w)*p.u+w*fast(p.t);
 /* runs well: tested at 10 tokens a second or more, or worked out with even the low end above 10 */
 const well=p=>p.t>=10&&(!p.x||p.t/p.b>=10);
 /* how good a model is, 0 to 1, read carefully: a score with few tests behind it counts a little less. Votes only have a rank */
@@ -61,9 +58,16 @@ const BEST=Math.max(...D.mod.filter(m=>m.q.own).map(m=>m.s.own));
 const good=(m,u)=>u==='all'?(m.s.all-m.se)/100:u in SK?(m.t[SK[u]]-(m.tr[SK[u]]?1:m.se*1.3))/100:u==='own'?m.s.own/BEST:u==='fact'?Math.max(0,1-m.h/25):u==='eu'?Math.max(0,(4.6-m.s.eu)/3):1-(m.q[u]-1)/D.meta.nq[u];
 /* first the models that run well. If all of those are weak, the ones that at least keep up with your reading */
 const keeps=p=>p.t>=5&&(!p.x||p.t/p.b>=5);
-function choose(d,ram,u,w){const a=D.mod.filter(m=>m.q[u]&&fit(m,d,ram).s>0).map(m=>{const x=spd(m,d);return x&&!(x.x&&m.nt)?{m,s:m.s.all,u:good(m,u),t:x.t,x:x.x,b:band(m,d),use:u}:null}).filter(Boolean),ok=r=>r.some(p=>(p.s||0)>=45),l=[a.filter(well),a.filter(keeps),a.filter(p=>(p.s||0)>=45).sort((x,y)=>y.t-x.t).slice(0,1)].find(ok)||[a.filter(well),a.filter(keeps),a].find(r=>r.length)||a,top=Math.max(...l.map(p=>p.u));
- /* speed never buys a model more than 20 points behind the top one */
- return l.filter(p=>p.u>=top-.2).sort((x,y)=>value(y,w)-value(x,w)||x.m.q[u]-y.m.q[u]||y.t-x.t)[0]}
+/* the models worth choosing between on one computer, smartest first, each next one clearly faster. For one skill, that skill counts double and the overall score the rest, and a model far behind the best one here never gets in. Nor does one over a year old, unless nothing newer comes close */
+const GAP=20,YEAR=(d=>`${d.slice(0,4)-1}${d.slice(4)}`)(D.mod.reduce((a,m)=>m.d>a?m.d:a,''));
+function line(d,ram,u){const a=D.mod.filter(m=>m.q[u]&&m.s.all!=null&&fit(m,d,ram).s>0).map(m=>{const x=spd(m,d);return x&&!(x.x&&m.nt)?{m,s:m.s.all,u:u==='all'?good(m,u):(2*good(m,u)+m.s.all/100)/3,t:x.t,x:x.x,b:band(m,d),use:u}:null}).filter(Boolean),r=[a.filter(well),a.filter(keeps),a],l=r.find(r=>r.some(p=>p.s>=45))||r.find(r=>r.length)||[];
+ const best=a=>Math.max(...a.map(p=>p.s)),now=l.filter(p=>p.m.d>=YEAR),all=u==='all'?null:line(d,ram,'all');
+ /* made-up facts and languages have shorter lists: when those only hold old or weak models for this computer, the best all-round ones are the better advice */
+ if(all&&all.length&&(!now.length||best(now)<best(all)-GAP))return all;
+ const top=Math.max(best(l),all&&all.length?best(all):0),L=now.length&&(all||best(now)>=top-10)?now:l,low=Math.min(best(L),Math.max(Math.min(45,top),top-GAP)),out=[];
+ for(const p of L.filter(p=>p.s>=low).sort((x,y)=>y.u-x.u||y.t-x.t))if(!out.length||p.t>=out[out.length-1].t*1.08)out.push(p);return out}
+/* w: 0 is the smartest of them, 1 the fastest */
+const choose=(d,ram,u,w)=>{const l=line(d,ram,u);return l[Math.round(w*(l.length-1))]};
 const auto=()=>{const d=dev(S.dev);return choose(d,S.ram,S.test,0)||choose(d,S.ram,'all',0)};
 const rated=(m,u,b=1)=>{const o=b?['<b>','</b>']:['',''];return u==='all'?`gets ${o[0]}${pcT(m.s.all)}${o[1]} of test questions right`:u in SK?`gets ${m.tr[SK[u]]?'':'about '}${o[0]}${m.t[SK[u]]}%${o[1]} right in ${tname(u)}`:`is ${o[0]}#${m.q[u]} of ${D.meta.nq[u]}${o[1]} for ${tname(u)}`};
 
@@ -76,7 +80,7 @@ function hero(){const d=dev(S.dev),say=t=>{cancelAnimationFrame(tm);$('ghost').t
   if(!x){$('ans').innerHTML=`<b>${esc(p.n)}</b> fits this computer. ${rate} No speed test here yet.<small>${tail}</small>`;say(`${p.n} fits here. Timed it yourself? Send us your speed and I will type it.`);return}
   $('ans').innerHTML=`<b>${esc(p.n)}</b> writes ${x.x?'about ':''}<b>${f1(x.t)} tokens a second</b> on it. ${rate}<small>${tail}</small>`;play(p,x,d);return}
  if(!b){$('ans').textContent='No model with a score and a speed fits in that much memory.';say('Pick a little more memory and I will show you.');return}
- const q=choose(d,S.ram,b.use,.7),more=q&&q.m!==b.m&&q.t>b.t*1.25?` For more speed, ${esc(q.m.n)} writes ${ab(q)} a second and gets ${pcT(q.s)}.`:'';
+ const q=choose(d,S.ram,b.use,.5),more=q&&q.m!==b.m&&q.t>b.t*1.25?` For more speed, ${esc(q.m.n)} writes ${ab(q)} a second and gets ${pcT(q.s)}.`:'';
  $('ans').innerHTML=`<b>${esc(b.m.n)}</b> ${rated(b.m,b.use)} and writes ${b.x?'about ':''}<b>${f1(b.t)} tokens a second</b> on it.<small>${b.t<5?'Slower than you read.':b.t<10?'It keeps up with your reading.':b.use==='all'?'It is the best model that runs well here.':`Nothing that runs well here does better in ${tname(b.use)}.`}${more}</small>`;
  play(b.m,b,d)}
 
@@ -94,8 +98,9 @@ function play(m,v,d){cancelAnimationFrame(tm);$('bub').classList.remove('mute');
 
 function track(t,lo,hi,c){return`<div class="trk" style="--c:${c==='est'?'#A79F8A':feel(t)}"><span class="rd" style="left:${pos(5)}%"></span>${hi>lo?`<span class="rg ${c}" style="left:${pos(lo)}%;width:${Math.max(0,pos(hi)-pos(lo))}%"></span>`:''}<span class="dt ${c}" style="left:${pos(t)}%"></span></div>`}
 const why=()=>'early';
-function rate(m){if(S.test==='all'){const s=m.s.all;return s==null?'<div class="c5 rk no" data-of="">no score</div>':`<div class="c5 rk ${m.early?'early':''}" data-of="${m.early?'':'right'}">${pcT(s)}${m.early?`<small>${why(m)}</small>`:''}</div>`}
- if(S.test in SK)return m.t?`<div class="c5 rk ${m.early?'early':''}" data-of="">${m.tr[SK[S.test]]?'':'~'}${m.t[SK[S.test]]}%${m.early?`<small>${why(m)}</small>`:''}</div>`:'<div class="c5 rk no" data-of="">no score</div>';
+const none=m=>`<div class="c5 rk no" data-of="">${m.own1?'only its maker’s tests':'no score'}</div>`;
+function rate(m){if(S.test==='all'){const s=m.s.all;return s==null?none(m):`<div class="c5 rk ${m.early?'early':''}" data-of="${m.early?'':'right'}">${pcT(s)}${m.early?`<small>${why(m)}</small>`:''}</div>`}
+ if(S.test in SK)return m.t?`<div class="c5 rk ${m.early?'early':''}" data-of="">${m.tr[SK[S.test]]?'':'~'}${m.t[SK[S.test]]}%${m.early?`<small>${why(m)}</small>`:''}</div>`:none(m);
  const r=m.q[S.test];return`<div class="c5 rk ${r?'':'no'}" data-of="${r?'of '+D.meta.nq[S.test]:''}">${r?'#'+r:'not in it'}</div>`}
 let best=null;
 function row(m){const d=dev(S.dev),v=m.v[S.dev],x=spd(m,d),f=fit(m,d),o=S.open===m.k;
@@ -111,7 +116,7 @@ function detail(m,v,d){const CT=['not stated','short','long'],x=spd(m,d);
  const rk=Object.keys(TEST).filter(t=>t!=='all'&&!(t in SK)&&m.q[t]).map(t=>`<span>${TEST[t][0]} <b>#${m.q[t]}</b> of ${D.meta.nq[t]}</span>`).join('');
  return`<div class="det">${m.t?skills(m):''}<div><h3>${v?`Speed tests on ${esc(nm(d))}`:`Speed on ${esc(nm(d))}`}</h3>${x?`<button class="txtbtn" type="button" data-play="${esc(m.k)}">Watch ${esc(m.n)} type at this speed</button>`:''}${v?`<table><thead><tr><th>Who</th><th>App</th><th class="opt">Chat length</th><th class="opt">Newest</th><th class="r">Tests</th><th class="r">Writes</th></tr></thead><tbody>${v.r.map(r=>`<tr><td><a href="${esc(r[7])}" target="_blank" rel="noopener">${esc(r[0])}</a></td><td>${esc(r[1])}</td><td class="opt">${CT[r[2]]}</td><td class="opt">${r[6]?mon(r[6]):'not stated'}</td><td class="r num">${r[3]}</td><td class="r num"><b>${f1(r[4])}</b></td></tr>`).join('')}</tbody></table>`:`<p class="note">${x?`Estimate: ${f1(x.t)} tokens a second, most likely between ${f1(x.t/band(m,d))} and ${f1(x.t*band(m,d))}.`:'No speed test yet.'}</p>`}${v&&v.l?`<p class="note">In long chats of 32,000 tokens or more it writes about ${f1(v.l)} tokens a second.</p>`:''}${m.note?`<p class="note">${esc(m.note)}</p>`:''}${m.ext?`<p class="note">${esc(m.ext[0])} <a href="${esc(m.ext[1])}" target="_blank" rel="noopener">${esc(m.ext[2])}</a></p>`:''}</div>
  <div>${others.length?`<h3>On other computers</h3><table><tbody>${others.map(y=>`<tr><td>${esc(y.s)}</td><td class="r num"><b>${f1(m.v[y.n].t)}</b></td></tr>`).join('')}</tbody></table><button class="txtbtn" type="button" data-go="${esc(m.k)}">${tot>others.length+(v?1:0)?`See all ${tot} computers`:'See it in the chart'}</button>`:''}</div>
- <div class="facts">${m.tn?`<span class="wide">Score from <b>${m.tn.length===1?'one test':m.tn.length+' tests'}</b>: ${esc(m.tn.join(', '))}.${m.tn.some(t=>t.endsWith('*'))?' A star marks the maker’s own number.':''}</span>`:''}${rk}${m.h!=null?`<span>Makes up facts in <b>${m.h}%</b> of summaries</span>`:''}<span>Looks at pictures <b>${m.see?'yes':'no'}</b></span><span>Licence <b>${esc(m.lic||'see model page')}</b></span><span><a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">Model page</a></span></div></div>`}
+ <div class="facts">${m.own1?`<span class="wide">Only its maker has tested it so far, so it has no score yet.</span>`:m.tn?`<span class="wide">Score from <b>${m.tn.length===1?'one test':m.tn.length+' tests'}</b>: ${esc(m.tn.join(', '))}.${m.tn.some(t=>t.endsWith('*'))?' A star marks the maker’s own number.':''}</span>`:''}${rk}${m.h!=null?`<span>Makes up facts in <b>${m.h}%</b> of summaries</span>`:''}<span>Looks at pictures <b>${m.see?'yes':'no'}</b></span><span>Licence <b>${esc(m.lic||'see model page')}</b></span><span><a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">Model page</a></span></div></div>`}
 
 /* searched for a model that is too big for this computer, or not out yet: say so, also when a smaller one by the same maker does fit */
 function absent(L){const bare=t=>t.toLowerCase().replace(/[^a-z0-9.]/g,''),q=bare(S.q),W=D.wait.filter(x=>q.length>2&&x[0].toLowerCase().replace(/[^a-z0-9.]/g,'').includes(q)),w=W.map(x=>esc(x[1])).join(' ');if(W.some(x=>bare(x[0])===q)&&!D.mod.some(m=>bare(m.n)===q))return w;
@@ -132,7 +137,16 @@ function board(){best=auto();const d=dev(S.dev),A=list('a'),B=list('b'),L=S.tab=
 const CARD=[[0,'Any size'],[8,'8 GB card'],[12,'12 GB'],[16,'16 GB'],[24,'24 GB'],[32,'32 GB'],[128,'128 GB machine'],[512,'512 GB machine']],SIZES=[4,6,8,12,16,24,32,48,64,96,128,256,512,1024,2048,4096];
 /* smallest card it runs well on in a PC with 32 GB of RAM, by the same rule as our picks, or else the smallest machine that can hold it */
 const NEED=new Map(D.mod.map(m=>[m,Math.min(SIZES.find(s=>m.g+1<=s*(s>=96?.93:1)),...D.dev.filter(d=>{if(d.k!=='PC card'||m.g+1>d.v+26)return 0;const x=spd(m,d);return x&&well({t:x.t,x:x.x,b:band(m,d)})}).map(d=>d.v))])),needs=m=>NEED.get(m),needT=m=>(n=>n<=32?n+' GB card':n>=1024?n/1024+' TB of memory':n+' GB of memory')(needs(m));
-function tops(){const u=S.sk,i=SK[u],val=m=>u==='all'?m.s.all:m.t[i];
+const LG=[['en','English'],['es','Spanish'],['fr','French'],['de','German'],['it','Italian'],['pt','Portuguese'],['nl','Dutch'],['pl','Polish'],['ca','Catalan'],['eu','All '+D.meta.nlang+' European']];
+function tops(){const en=S.lg==='en';$('langs').innerHTML='<span>Tests in</span>'+LG.map(l=>`<button type="button" class="one" data-l="${l[0]}" aria-pressed="${S.lg===l[0]}">${l[1]}</button>`).join('');$('rankK').hidden=!en;$('rankH').parentNode.classList.toggle('lgm',!en);$('skills').hidden=!en;(en?topsEn:topsIn)()}
+/* EuroEval: every model does the same set tests in that language. 1 is the best it gives, about 5 the worst */
+function topsIn(){const n=LG.find(l=>l[0]===S.lg)[1],ok=m=>!S.card||needs(m)<=S.card,v=m=>m.lg[S.lg],L=D.mod.filter(m=>m.lg&&v(m)!=null&&ok(m)).sort((a,b)=>v(a)-v(b)),V=S.allTop?L:L.slice(0,20);
+ $('cards').innerHTML=CARD.map(c=>`<button type="button" class="one" data-c="${c[0]}" aria-pressed="${S.card===c[0]}">${c[1]}</button>`).join('');
+ $('rankH').innerHTML='<span></span><span>Model</span><span>EuroEval score, 1 is best</span>';
+ $('rankL').innerHTML=V.map((m,i)=>`<button type="button" class="rr" data-m="${esc(m.k)}"><span class="ri num">${i+1}</span><span class="rn"><b>${esc(m.n)}</b><small>${esc(m.m)}, ${needT(m)}</small></span><span class="lb2"><i style="width:calc((100% - 60px)*${Math.max(.02,(5-v(m))/4).toFixed(3)})"></i><b class="num">${v(m).toFixed(2)}</b></span></button>`).join('');
+ $('topAns').innerHTML=L.length?`${S.card?`On ${S.card===8?'an':'a'} ${S.card} GB ${S.card>32?'machine':'card'}, `:''}<b>${esc(L[0].n)}</b> does best ${S.lg==='eu'?'across '+D.meta.nlang+' European languages':'in '+n}.${L[2]?` ${esc(L[1].n)} and ${esc(L[2].n)} follow.`:''}`:'No model of this size has taken these tests yet.';
+ $('allTop').hidden=L.length<=20;$('allTop').textContent=S.allTop?'Show fewer':`Show all ${L.length} models`}
+function topsEn(){const u=S.sk,i=SK[u],val=m=>u==='all'?m.s.all:m.t[i];
  $('cards').innerHTML=CARD.map(c=>`<button type="button" class="one" data-c="${c[0]}" aria-pressed="${S.card===c[0]}">${c[1]}</button>`).join('');
  $('skills').innerHTML=['all',...Object.keys(SK)].map(k=>`<button type="button" data-s="${k}" aria-pressed="${u===k}">${TEST[k][0]}</button>`).join('');
  const ok=m=>!S.card||needs(m)<=S.card,L=D.mod.filter(m=>m.s.all!=null&&m.t&&ok(m)).sort((a,b)=>val(b)-val(a)||b.s.all-a.s.all),V=S.allTop?L:L.slice(0,20),Q=L.filter(m=>m.q.all),no=new Map(Q.map((m,i)=>[m,i+1]));
@@ -167,21 +181,21 @@ function bars(){const m=mod(S.mod);$('modName').textContent=m.n;
 
 /* smart against fast, every model on one computer */
 function pairs(d,ram){return D.mod.filter(m=>(m.q.all||m.k===S.pick&&m.early)&&fit(m,d,ram).s>0).map(m=>{const x=spd(m,d);return x&&!(x.x&&m.nt)?{m,s:m.s.all,t:x.t,x:x.x,b:band(m,d)}:null}).filter(Boolean)}
-const pick=(d,ram)=>choose(d,ram,'all',S.w/100*.7);
+const pick=(d,ram)=>choose(d,ram,'all',S.w);
 let hits=[];
-function combo(){const d=dev(S.dev),P=pairs(d,S.ram),b=pick(d,S.ram),sv=$('plot'),W=sv.clientWidth||900,sm=W<620,H=sm?400:480,L=sm?38:50,R=14,T=16,B=44;
- $('cDev').textContent=nm(d);
+function combo(){const d=dev(S.dev),P=pairs(d,S.ram),St=line(d,S.ram,'all'),b=pick(d,S.ram),sv=$('plot'),W=sv.clientWidth||900,sm=W<620,H=sm?400:480,L=sm?38:50,R=14,T=16,B=44;
+ $('cDev').textContent=nm(d);const mw=$('mixw');mw.max=Math.max(1,St.length-1);mw.value=Math.round(S.w*(St.length-1));mw.disabled=St.length<2;
  if(!b){$('cAns').textContent='No scored model has a speed on this computer yet.';$('kPick').textContent='';sv.innerHTML='';hits=[];return}
- $('kPick').textContent=`${b.m.n}, the pick for your slider`;
- $('cAns').innerHTML=`<b>${esc(b.m.n)}</b> gets ${pcT(b.s)} of test questions right and writes ${b.x?'about ':''}${f1(b.t)} tokens a second`+'.';
+ $('kPick').textContent=b.m.n;
+ $('cAns').innerHTML=`<b>${esc(b.m.n)}</b> gets ${pcT(b.s)} of test questions right and writes ${b.x?'about ':''}${f1(b.t)} tokens a second${St.length>1?'':'. Nothing faster here comes close'}`+'.';
  const xs=[2.5,5,10,20,50,100,200,400],mxT=Math.max(60,...P.map(p=>p.t))*1.15,mnT=Math.min(5,...P.map(p=>p.t))*.85,X=t=>L+(W-L-R)*Math.log(t/mnT)/Math.log(mxT/mnT),lo=Math.max(0,Math.floor((Math.min(...P.map(p=>p.s))-4)/20)*20),Y=s=>T+(H-T-B)*(1-(s-lo)/(102-lo));
  let h=`<rect x="${L}" y="${T}" width="${Math.max(0,X(10)-L).toFixed(1)}" height="${H-T-B}" fill="#1A1A1A" opacity=".045"/>`;
  for(const s of[0,20,40,60,80,100])if(s>=lo)h+=`<line x1="${L}" x2="${W-R}" y1="${Y(s)}" y2="${Y(s)}" stroke="${s>lo?'#ECE7DD':'#BDB6A6'}"/><text x="${L-8}" y="${Y(s)+4.5}" text-anchor="end">${s}%</text>`;
  for(const t of xs)if(t>=mnT&&t<=mxT)h+=`<text x="${X(t)}" y="${H-B+20}" text-anchor="middle">${t}</text>`;
  h+=`<text x="${W-R}" y="${H-5}" text-anchor="end">tokens a second</text>`;
  if(X(10)-L>80)h+=`<text x="${X(10)-8}" y="${H-B-10}" text-anchor="end">too slow</text>`;
- /* the best trade-offs: nothing else here is both smarter and faster */
- const F=P.filter(p=>p.m.q.all&&!P.some(o=>o!==p&&o.s>=p.s&&o.t>=p.t&&(o.s>p.s||o.t>p.t))).sort((x,y)=>x.t-y.t);
+ /* the slider's stops */
+ const F=St.map(q=>P.find(p=>p.m===q.m)).filter(Boolean);
  h+=`<path d="${F.map((p,i)=>`${i?'L':'M'}${X(p.t).toFixed(1)} ${Y(p.s).toFixed(1)}`).join('')}" fill="none" stroke="#1A1A1A" stroke-width="1.5" opacity=".35"/>`;
  hits=P.map(p=>({p,x:X(p.t),y:Y(p.s)}));
  for(const q of hits){const f=F.includes(q.p);h+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${f?6:4.5}" ${q.p.x?`fill="#fff" stroke="${f?'#E8743B':'#C9C1AF'}" stroke-width="${f?2.5:2}"`:`fill="${f?'#E8743B':'#C9C1AF'}" stroke="#fff" stroke-width="1.5"`}/>`}
@@ -209,16 +223,16 @@ function tip(e){const r=$('plot').getBoundingClientRect(),x=e.clientX-r.left,y=e
 /* apps and harnesses */
 const H=D.harn,hbar=(n,v,mx,s,tail,c)=>`<div class="ab"><span>${esc(n)}</span><span class="b"><i style="width:calc((100% - ${tail||58}px)*${(v/mx).toFixed(3)});background:${c||MK.Alibaba}"></i><b class="num">${s}</b></span></div>`;
 /* one colour per app */
-const AC={GreenCube:'#4F7A2C',Ollama:'#3F78E0','LM Studio':'#7A4FD0','llama.cpp':'#E8743B',oMLX:'#1F9E84',MLX:'#1F9E84'},JOB=['Chat in English','Chat in Spanish','Editing code','Rewriting a text'];
-/* our own runs: the same computer and model file, every app as it comes. The order is the average over the four jobs */
-function ours(){if(!D.ours.length)return;const pcs=[...new Set(D.ours.map(o=>o.pc))],L=D.ours.filter(o=>o.pc===S.opc),o=L.find(o=>o.m===S.om)||L[0],av=r=>r[1]+r[2]+r[3]+r[4],R=[...o.r].sort((a,b)=>av(b)-av(a)),mx=Math.max(...R.flatMap(r=>r.slice(1))),lap=/Laptop/.test(o.pc);
- const chip=(a,on,k)=>a.map(x=>`<button type="button" class="one" data-${k}="${esc(x)}" aria-pressed="${x===on}">${esc(x)}</button>`).join('');
- $('oPc').innerHTML=chip(pcs,o.pc,'pc');$('oMod').innerHTML=chip(L.map(x=>x.m),o.m,'om');
- $('oBars').innerHTML=JOB.map((j,i)=>`<div><h4>${j}</h4>${R.map(r=>hbar(r[0],r[i+1],mx,f1(r[i+1]),48,AC[r[0]])).join('')}</div>`).join('');
- $('oNote').textContent=(lap?'Intel Core Ultra 5 125U with 16 GB of RAM, running the real GreenCube 0.1.54 for Windows.':'We rented this card on Google Colab. There we ran GreenCube’s engine settings, not its Windows app.')+' One run per job, 11 December 2026.'+(R.some(r=>r[0]==='LM Studio')?' LM Studio’s time includes reading the question, the others’ doesn’t.':'')+(o.m==='Inkling 2 Mini'?' It has no helper for guessing ahead, so GreenCube gains little. LM Studio put most of it on the processor by itself, and llama.cpp wasn’t timed.':o.m==='Llama 3.2 3B'?' GreenCube is slower at chat with this one.':'')}
+const AC={GreenCube:'#4F7A2C',Ollama:'#3F78E0','LM Studio':'#7A4FD0','llama.cpp':'#E8743B',oMLX:'#1F9E84',MLX:'#1F9E84'},JOB=['Writing an answer','Editing code','Rewriting a document'];
+/* our own runs: the same card and question, every app as it comes. The numbers are the homepage's */
+function ours(){const o=D.ours.find(o=>o.m===S.om),mx=Math.max(...o.r.flatMap(r=>r.slice(1)));
+ $('oMod').innerHTML=D.ours.map(x=>`<button type="button" class="one" data-om="${esc(x.m)}" aria-pressed="${x===o}">${esc(x.m)}</button>`).join('');
+ $('oBars').innerHTML=JOB.map((j,i)=>`<div><h4>${j}</h4>${[...o.r].sort((a,b)=>b[i+1]-a[i+1]).map(r=>hbar(r[0],r[i+1],mx,f1(r[i+1]),48,AC[r[0]])).join('')}</div>`).join('')}
+const HM=['Qwen3.8 27B','Gemma 4 31B'];
+function office(){const i=S.hm?1:2;$('hMod').innerHTML=HM.map((n,k)=>`<button type="button" class="one" data-h="${k}" aria-pressed="${S.hm===k}">${n}</button>`).join('');
+ $('hOffice').innerHTML=[...H.office].sort((a,b)=>b[i]-a[i]).map(r=>hbar(r[0],r[i],100,Math.round(r[i]),44,S.hm?MK.Google:MK.Alibaba)).join('')}
 function apps(){const g=w=>[{a:'llama.cpp',r:100},...D.apps.filter(a=>a.w===w&&a.n>=10)].sort((x,y)=>y.r-x.r);
- $('appBars').innerHTML=['Macs','PCs'].map(w=>`<h4>On ${w}</h4>`+g(w).map(a=>hbar(a.a,a.r,130,a.r,58,AC[a.a]||'#A79F8A')).join('')).join('');
- $('hOffice').innerHTML=H.office.map(([n,a,b])=>`<div class="dr" title="${esc(n)}: Gemma 4 31B ${a}, Qwen3.8 27B ${b}"><span>${esc(n)}</span><span class="dl"><s style="left:${Math.min(a,b)}%;width:${Math.abs(a-b).toFixed(1)}%"></s><i style="left:${a}%;background:${MK.Google}"></i><i style="left:${b}%;background:${MK.Alibaba}"></i></span><span class="num dv">${Math.round(a)}</span><span class="num dv">${Math.round(b)}</span></div>`).join('');
+ $('appBars').innerHTML=['Macs','PCs'].map(w=>`<h4>On ${w}</h4>`+g(w).map(a=>hbar(a.a,a.r,130,a.r,58,AC[a.a]||'#A79F8A')).join('')).join('');office();
  const mk=(id,a,mx,f,t)=>{$(id).innerHTML=a.map(([n,v])=>hbar(n,v,mx,f(v),t)).join('')};
  mk('hSmall',H.small,100,v=>v);mk('hCode',H.code,100,v=>Math.round(v)+'%');mk('hTime',H.time,14,v=>v+' min',84)}
 
@@ -231,20 +245,20 @@ const IC={find:'<rect x="5" y="9" width="50" height="36" rx="5" fill="#fff"/><pa
  apps:'<rect x="17" y="7" width="50" height="38" rx="5" fill="#A9CF86"/><rect x="5" y="19" width="50" height="40" rx="5" fill="#fff"/><path d="M5 30h50"/><circle cx="12.500" cy="24.500" r="1.200" fill="#1A1A1A"/><circle cx="19" cy="24.500" r="1.200" fill="#1A1A1A"/><path d="M14 38l6 5.500-6 5.500M26 49h12" stroke-width="3.200"/>'};
 const icon=k=>`<svg class="ic" viewBox="0 0 72 68" aria-hidden="true"><g fill="none" stroke="#1A1A1A" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</g></svg>`;
 function jump(){const card=(k,c,t,s)=>`${k==='find'?'<button type="button" id="findC"':`<a href="#${k}"`} class="jc" style="--c:var(--${c})">${icon(k)}<span class="jt"><b>${t}</b><span>${s}</span></span></${k==='find'?'button':'a'}>`;
- $('jump').innerHTML=card('find','peach','Find your model','Four questions, one model for your PC')+card('combo','sky','Smarter or faster?','Choose your balance, see the best match')+card('best','butter','Best models','Every open model, ranked on six skills')
- +card('big','lilac','Big machines','The largest models on Macs and servers')+card('every','sky2','Fastest computers','Graphics cards, Macs and laptops by speed')+card('apps','sage','Apps and harnesses','What runs your model, and what it changes')}
+ $('jump').innerHTML=card('find','peach','Find your model','Four questions, one model for your PC')+card('best','butter','Best models','Every open model, by skill and language')+card('apps','sage','Apps and harnesses','Which one is fastest, which one does most')
+ +card('combo','sky','Smarter or faster?','Move the slider, see the best match')+card('big','lilac','Big machines','The largest models on Macs and servers')+card('every','sky2','Fastest computers','Graphics cards, Macs and laptops by speed')}
 
 /* find your model: four answers in, one model out, by the same rule as the rest of the page */
-const F={dev:'RTX 3060',ram:32,use:'all',w:0},USES=['all','cod','math','sci','inst','tool','know','eu','fact'],UN={all:'A bit of everything',cod:'Coding',math:'Maths',sci:'Science',inst:'Following instructions',tool:'Using tools',know:'General knowledge',eu:'European languages',fact:'Summaries you can trust'},WS=[[0,'Best answers'],[35,'A bit of both'],[100,'Speed']];
+const F={dev:'RTX 3060',ram:32,use:'all',w:0},USES=['all','cod','math','sci','inst','tool','know','eu','fact'],UN={all:'A bit of everything',cod:'Coding',math:'Maths',sci:'Science',inst:'Following instructions',tool:'Using tools',know:'General knowledge',eu:'European languages',fact:'Summaries you can trust'},WS=[[0,'Best answers'],[.5,'A bit of both'],[1,'Speed']];
 function find(){const d=dev(F.dev),chip=(a,on)=>a.map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${String(v)===String(on)}">${n}</button>`).join('');
  $('fDev').value=F.dev;$('fRamL').textContent=`How much ${memW(d)} does it have?`;
  $('fRam').innerHTML=chip(d.r.map(g=>[g,g+' GB']),F.ram);$('fUse').innerHTML=chip(USES.map(u=>[u,UN[u]]),F.use);$('fW').innerHTML=chip(WS,F.w);
- const g=w=>choose(d,F.ram,F.use,w/100*.7),b=g(F.w)||choose(d,F.ram,'all',F.w/100*.7),A=$('fA');
+ const g=w=>choose(d,F.ram,F.use,w),b=g(F.w)||choose(d,F.ram,'all',F.w),A=$('fA');
  const head=`<p class="k">For ${esc(nm(d))} with ${F.ram} GB of ${memW(d)}</p>`;
  if(!b){F.k='';A.innerHTML=head+'<h3>Nothing yet</h3><p>No model with a score and a speed fits in that much memory. Pick a little more.</p>';return}
  const f=fit(b.m,d,F.ram),alt=[];F.k=b.m.k;F.u=b.use;
  const ptx=q=>b.use==='all'?pcT(q.s)+' right':b.use in SK?(q.m.tr[SK[b.use]]?'':'about ')+q.m.t[SK[b.use]]+'% right':'#'+q.m.q[b.use];
- for(const[w,l]of[[0,'Better answers'],[100,'Faster']]){const q=g(w);if(q&&q.m!==b.m&&b.use===F.use&&(w?q.t>b.t:b.use==='all'?q.s>b.s:q.m.q[F.use]<b.m.q[F.use])&&!alt.some(x=>x.includes(`data-w="${w}"`)))alt.push(`<button type="button" class="alt" data-w="${w}"><span>${l}</span><b>${esc(q.m.n)}</b><span class="num">${ptx(q)}, ${q.x?'about ':''}${f1(q.t)} tok/s</span></button>`)}
+ for(const[w,l]of[[0,'Better answers'],[1,'Faster']]){const q=g(w);if(q&&q.m!==b.m&&b.use===F.use&&(w?q.t>b.t:q.u>b.u)&&!alt.some(x=>x.includes(`data-w="${w}"`)))alt.push(`<button type="button" class="alt" data-w="${w}"><span>${l}</span><b>${esc(q.m.n)}</b><span class="num">${ptx(q)}, ${q.x?'about ':''}${f1(q.t)} tok/s</span></button>`)}
  A.innerHTML=head+`<h3>${esc(b.m.n)}</h3><dl><div><dt>${b.use==='all'?'Answers right':TEST[b.use][0]}</dt><dd>${b.use==='all'?pcT(b.s):b.use in SK?`${b.m.tr[SK[b.use]]?'':'<small>about </small>'}${b.m.t[SK[b.use]]}%`:'#'+b.m.q[b.use]+`<small> of ${D.meta.nq[b.use]}</small>`}</dd></div><div><dt>Writes</dt><dd>${b.x?'<small>about </small>':''}${f1(b.t)}<small> tokens/s</small></dd></div><div><dt>${f.s===2?'Fits':'Fits, card and RAM'}</dt><dd>${b.m.g.toFixed(1)}<small> GB</small></dd></div></dl>
  <p>${b.use!==F.use?'Picked by the overall score. ':''}${b.t<5?'Slower than you read. ':b.t<10?'It just keeps up with your reading. ':b.t/5>=1.95?`That is ${Math.round(b.t/5)} times as fast as you read. `:'That is faster than you read. '}</p>${alt.length?`<div class="alts">${alt.join('')}</div>`:''}
  <div class="acts"><button type="button" class="btn k" id="fGo">Watch it type</button><a class="btn w" href="https://huggingface.co/${esc(b.m.id)}" target="_blank" rel="noopener">Model page</a></div>`}
@@ -300,8 +314,10 @@ $('rankH').onclick=$('skills').onclick=e=>{const b=e.target.closest('button');if
 $('allTop').onclick=()=>{S.allTop=!S.allTop;tops()};
 $('allPairs').onclick=()=>{S.allPairs=!S.allPairs;picks()};
 $('cards').onclick=e=>{const b=e.target.closest('button');if(b){S.card=+b.dataset.c;S.allTop=false;tops()}};
-$('mixw').oninput=e=>{S.w=+e.target.value;mix();jump()};
-if(D.ours.length)$('oPc').onclick=$('oMod').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pc)S.opc=b.dataset.pc;else S.om=b.dataset.om;ours()};
+$('mixw').oninput=e=>{S.w=e.target.value/e.target.max;mix()};
+$('langs').onclick=e=>{const b=e.target.closest('button');if(b){S.lg=b.dataset.l;S.allTop=false;tops()}};
+$('hMod').onclick=e=>{const b=e.target.closest('button');if(b){S.hm=+b.dataset.h;office()}};
+$('oMod').onclick=e=>{const b=e.target.closest('button');if(b){S.om=b.dataset.om;ours()}};
 $('blindL').onclick=e=>{const b=e.target.closest('[data-m]');if(b){setPick(b.dataset.m);scrollTo({top:0})}};
 $('plot').onpointermove=$('plot').onpointerdown=tip;$('plot').onpointerleave=()=>{$('tip').hidden=true};
 $('kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;S.off.has(i)?S.off.delete(i):S.off.add(i);bars()};
@@ -323,7 +339,7 @@ $('findB').onclick=openFind;$('jump').onclick=e=>{if(e.target.closest('#findC'))
 $('fDev').onchange=e=>setF(e.target.value);$('fRead').onclick=readMe;
 for(const[i,k,n]of[['fRam','ram',1],['fUse','use',0],['fW','w',1]])$(i).onclick=e=>{const b=e.target.closest('button');if(b){F[k]=n?+b.dataset.v:b.dataset.v;find();$(i).querySelector('[aria-pressed=true]').focus()}};
 $('fA').onclick=e=>{const a=e.target.closest('.alt');if(a){F.w=+a.dataset.w;find();return}
- if(e.target.closest('#fGo')){S.w=F.w;$('mixw').value=F.w;S.test=F.u;$('test').value=F.u;S.my=F.dev;setDev(F.dev);S.ram=F.ram;$('ram').value=F.ram;mix();setPick(F.k);$('find').close();scrollTo({top:0,behavior:'instant'})}};
+ if(e.target.closest('#fGo')){S.w=F.w;S.test=F.u;$('test').value=F.u;S.my=F.dev;setDev(F.dev);S.ram=F.ram;$('ram').value=F.ram;mix();setPick(F.k);$('find').close();scrollTo({top:0,behavior:'instant'})}};
 $('find').onclick=e=>{if(e.target===$('find'))$('find').close()};
 if(READ.hit){S.dev=S.my=READ.hit.d.n;$('dev').value=$('dev2').value=S.dev}
 /* greencube.app/local-ai-index?pc=rtx-3060&ram=32&model=qwen4-35b-a3b opens on that computer and model */

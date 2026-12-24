@@ -16,8 +16,6 @@ import edge_dom, index_parts as parts
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); SRC = os.path.join(ROOT, 'blog-archive', 'index-home'); OUT = os.path.join(ROOT, 'local-ai-index')
 EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-24', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
 EDGE = os.environ.get('EDGE', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
-# The side-by-side of GreenCube and other apps. Off until it is redone with the real app and several runs per job
-APP_TEST = '--with-app-test' in sys.argv
 ONE = sys.argv[sys.argv.index('--one') + 1] if '--one' in sys.argv else None
 esc = html.escape
 def R(*p): return open(os.path.join(*p), encoding='utf-8').read()
@@ -78,10 +76,10 @@ g = by['Gemma 4 26B A4B']; h24 = [m for m in top if m['g'] + 1 <= 24]; h8 = [m f
 def duel(a, b): w, l, d = H2H[a + '|' + b]; return w, w + l + d
 K = top[0]; second = next(m for m in top[1:] if K['n'] + '|' + m['n'] in H2H); glm = by['GLM 5.3']; w2, n2 = duel(K['n'], second['n']); wg, ng = duel(K['n'], glm['n']); assert wg == ng
 P['duel'] = f"Put side by side on tests run by outsiders, {K['n']} does better than {second['n']} in {w2} of {n2}, and better than {glm['n']} in all {ng}."
-P['wait'] = [['GLM 5.4', 'GLM 5.4 came out on 23 December. It has no rank yet, because a rank needs at least two tests run by somebody other than its maker.'], ['MiniMax M4', 'MiniMax M4 is not here yet: MiniMax launched it on 3 December but has not put its files online.'],
-             ['DeepSeek V4.1 Flash (1214)', 'DeepSeek V4.1 Flash (1214) came out on 14 December. It has no rank yet, because only DeepSeek has tested it.']]
+P['wait'] = [['MiniMax M4', 'MiniMax M4 is not here yet: MiniMax launched it on 3 December but has not put its files online.'],
+             ['DeepSeek V4.1 Flash (1214)', 'DeepSeek V4.1 Flash (1214) came out on 14 December. It has no rank yet, because a rank needs two outside tests and it has one.']]
 best = (f"{K['n']} comes first. It gets {pc(K)} of questions right over six public tests. {second['n']} follows with {pc(second)}, too close for the score alone to separate them. {P['duel']} Epoch AI’s own index of models puts it first too. "
-        f"But it needs about {K['g'] / 1000:.1f} TB of memory, so no home PC runs it. {P['wait'][0][1]}")
+        f"But it needs about {K['g'] / 1000:.1f} TB of memory, so no home PC runs it.")
 follow = f"{h24[1]['n']} and {h24[2]['n']} follow with {pc(h24[1])}" if pc(h24[1]) == pc(h24[2]) else f"{h24[1]['n']} follows with {pc(h24[1])} and {h24[2]['n']} with {pc(h24[2])}"
 smart = (f"Of the models that fit on a 24 GB card, {h24[0]['n']} gets the most right, {pc(h24[0])} on average over six public tests. {follow}. Of those that fit on an 8 GB card, {h8[0]['n']} is first with {pc(h8[0])}. "
          f"{g['n']} gets {pc(g)} and still writes {g['v']['RTX 4060']['t']:.0f} tokens a second on an RTX 4060, because it only uses a small part of itself for each word.")
@@ -96,8 +94,16 @@ v = g['v']['Apple M4 Pro']; long = f"The more a chat holds, the more the model h
 chev = '<svg viewBox="0 0 14 14"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 # ---------- put it together ----------
-if not APP_TEST: P['ours'] = []
-body = R(SRC, 'body.html'); body = body if APP_TEST else re.sub(r'<!--ours-->.*?<!--/ours-->', '', body, flags=re.S)
+# the apps side by side: read from the homepage's own chart, so the two pages can never disagree
+vs = json.loads(re.sub(r"([{,]\s*)'?(\w+)'?:", r'\1"\2":', re.search(r'const DATA = (\{ e4b:.*?\} \});', R(ROOT, 'index.html'))[1]))
+P['ours'] = [{'m': n, 'r': [[a, vs[k]['write'][i], vs[k]['code'][i], vs[k]['doc'][i]] for i, a in enumerate(('GreenCube', 'Ollama', 'LM Studio', 'llama.cpp'))]} for k, n in (('e4b', 'Gemma 4 E4B'), ('12b', 'Gemma 4 12B'), ('qwen', 'Qwen3.5 4B'))]
+# other languages: EuroEval (blog-archive/data/euroeval.json, made by greencube-bench/index-data/2026-12-24/euro/mk.py)
+EU = json.loads(R(ROOT, 'blog-archive', 'data', 'euroeval.json')); M['nlang'] = EU['languages']; M['nq']['eu'] = len(EU['models'])
+for m in P['mod']:
+    m['q'].pop('eu', None); m['s'].pop('eu', None)
+    if m['k'] in EU['models']: m['lg'] = EU['models'][m['k']]; m['s']['eu'] = m['lg']['eu']
+for i, m in enumerate(sorted((m for m in P['mod'] if m.get('lg')), key=lambda m: m['s']['eu'])): m['q']['eu'] = i + 1
+body = R(SRC, 'body.html')
 fill = {'DAY': (lambda y, m, d: f"{int(d)} {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(m) - 1]} {y}")(*EDITION_DATE.split('-')), 'NMOD': str(len(P['mod'])), 'NDEV': str(len(P['dev'])), 'HILLS': parts.hills(), 'CH': chev, 'TURTLE': parts.turtle('turtle'), 'FOOT': parts.FOOT, 'CSV': CSV_NAME, 'HEAD': parts.head('/local-ai-index'),
         'BASKET': ', '.join(f'{b} ({a.lower()})' for a, b, _ in M['basket'][:-1]) + f" and {M['basket'][-1][1]} ({M['basket'][-1][0].lower()})", 'NTEST': str(len({t.rstrip('*') for m in P['mod'] for t in m.get('tn', [])})), 'NHID': str(M['nhid']), 'H50': f"{M['hid50']:.0f}", 'H80': f"{M['hid80']:.0f}",
         'ODD': str(M['odd']), 'BAD': str(M['bad']), 'LONG': long, 'ASIDE': str(M['aside']), 'SWAP': str(M['swap']), 'SERR': str(M['serr']), 'AGREE': str(M['agree']), 'NAG': str(M['nagree']), 'E50': str(M['e50']), 'E80': str(M['e80']), 'S50': str(M['s50']),
@@ -191,4 +197,4 @@ else:
     for q in (x for m in P['mod'] if m.get('ext') for x in m['ext']): quoted = quoted.replace(json.dumps(q, ensure_ascii=False)[1:-1], '')
     low = (pg + quoted + md + C_).lower(); bad = [w for w in ('llmcheck', 'siliconscore', 'silicon score', 'llm-bench.io', 'artificialanalysis', 'artificial analysis', '—') if w in low]; assert not bad, bad      # sources we may not republish
     W(pg, OUT, 'index.html'); W(data, OUT, 'index-data.js'); W(app, OUT, 'index-app.js'); W(C_, OUT, 'data', CSV_NAME); W(md, ROOT, 'local-ai-index.md')
-    print(f'index.html {len(pg.encode()) // 1024} KB, data {len(data.encode()) // 1024} KB, script {len(app) // 1024} KB, CSV {rows} rows, markdown {len(md) // 1024} KB | {M["solid"]} ranked of {len(P["mod"])} models, {len(P["dev"])} computers | GreenCube side-by-side shown: {APP_TEST}')
+    print(f'index.html {len(pg.encode()) // 1024} KB, data {len(data.encode()) // 1024} KB, script {len(app) // 1024} KB, CSV {rows} rows, markdown {len(md) // 1024} KB | {M["solid"]} ranked of {len(P["mod"])} models, {len(P["dev"])} computers')

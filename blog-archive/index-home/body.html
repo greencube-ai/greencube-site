@@ -32,27 +32,16 @@
 <nav class="jump" id="jump" aria-label="On this page"></nav>
 </div>
 
-<section class="s tint" id="combo" style="--c:#FBDDCB"><div class="wrap">
- <h2>The best combination on <span class="pick"><em id="cDev"></em><span class="chev" aria-hidden="true">@@CH@@</span><select id="dev2" aria-label="Choose a computer"></select></span></h2>
- <p class="sub">Move the slider to what matters to you and get the best model for it.</p>
- <div class="mixr"><label for="mixw">Smarter</label><input type="range" id="mixw" min="0" max="100" step="5" value="35" aria-label="Smarter or faster"><span>Faster</span><p id="cAns" aria-live="polite"></p></div>
- <div class="plotw"><div class="yl">Score, % right</div><svg id="plot" role="img" aria-label="Score against writing speed for every model on this computer"></svg><div id="tip" hidden></div></div>
- <div class="key flat"><span><i class="d pk"></i><span id="kPick"></span></span><span><i class="d" style="background:#E8743B"></i>Best trade-offs</span><span><i class="d g"></i>Other models</span><span><i class="d g o"></i>Estimate</span></div>
- <h3 class="h3">Every computer, and the model to run on it</h3>
- <div class="sheet pad"><div class="pr hdp"><span class="p1">Computer</span><span class="p2">Model</span><span class="p3">Score</span><span class="p4">Writes, tokens a second</span></div>
- <div id="pairs"></div><div class="key flat"><span><i class="d sq sp"></i>Tested</span><span><i class="d sq sp wo"></i>Estimate</span></div></div>
- <button class="txtbtn" id="allPairs" type="button"></button>
-</div></section>
-
 <section class="s tint" id="best" style="--c:#FBEDC0"><div class="wrap">
  <h2>The best open models</h2>
- <p class="sub">The share of questions each model gets right across six public tests: science, maths, knowledge, coding, using tools and following instructions. <a href="#how" id="toHow">How we score</a></p>
+ <p class="sub">The share of questions each model gets right across six public tests in English: science, maths, knowledge, coding, using tools and following instructions. Pick another language to see who does best in it. <a href="#how" id="toHow">How we score</a></p>
+ <div class="kinds lgs" id="langs" role="group" aria-label="Language of the tests"></div>
  <div class="kinds" id="cards" role="group" aria-label="What it has to fit in"></div>
  <div class="chips sk" id="skills" role="group" aria-label="Which skill"></div>
  <p class="say1" id="topAns" aria-live="polite"></p>
  <div class="sheet pad rank"><div class="rr rh" id="rankH" role="group" aria-label="Order by"></div>
  <div id="rankL"></div>
- <div class="key flat"><span><i class="wh"></i>Score and margin</span><span><i class="nb">87</i>Tested</span><span><i class="nb wo">87</i>Estimate</span><span>Darker is better</span><span><i class="ea">early</i>Few independent tests so far</span></div></div>
+ <div class="key flat" id="rankK"><span><i class="wh"></i>Score and margin</span><span><i class="nb">87</i>Tested</span><span><i class="nb wo">87</i>Estimate</span><span>Darker is better</span><span><i class="ea">early</i>Few independent tests so far</span></div></div>
  <button class="txtbtn" id="allTop" type="button"></button>
  <p class="note">Under each name: the smallest card it runs well on, in a PC with 32 GB of RAM.</p>
  <details class="own" id="blind"><summary>Our own blind test: 30 questions, names hidden</summary>
@@ -60,6 +49,44 @@
   <div class="sheet pad"><div class="key flat" id="blindK"></div><div id="blindL"></div></div>
   <p class="note">All at 4-bit, with thinking off and their makers’ settings. An AI judge gave 0, 1 or 2 points per answer. Inkling 2 Mini always thinks, so it got more room to answer. December 2026.</p>
  </details>
+</div></section>
+
+<section class="s tint" id="apps" style="--c:#DCE7C5"><div class="wrap">
+ <h2>Apps and harnesses</h2>
+ <p class="sub">An app runs the model on your PC. A harness lets the model open files, run commands and check its own work. Both change what you get from the same model.</p>
+ <h3 class="h3">Which app is fastest?</h3>
+ <div class="kinds" id="oMod" role="group" aria-label="Model"></div>
+ <div class="sheet pad"><div class="jobs" id="oBars"></div></div>
+ <p class="note">Tokens a second on an NVIDIA T4, each app as you download it, thinking off. Tested by GreenCube, December 2026.</p>
+ <div class="duo">
+  <div><h3>Which harness gets the most done?</h3>
+   <div class="kinds" id="hMod" role="group" aria-label="Model"></div>
+   <div class="sheet pad"><div id="hOffice"></div></div>
+   <p class="note">Score out of 100 on 274 office, research and engineering tasks. <a href="https://arxiv.org/abs/2605.27922" target="_blank" rel="noopener">Harness-Bench</a>, CC BY 4.0.</p></div>
+  <div><h3>More apps, on Macs and PCs</h3>
+   <p class="note">Writing speed with the same model on the same computer. llama.cpp is 100.</p>
+   <div class="sheet pad"><div id="appBars"></div></div>
+   <p class="note">The middle of @@APPN@@ matched pairs of public tests, one person at a time.</p></div>
+ </div>
+ <details class="own mt"><summary>Three more harness tests: small models, real bugs and time</summary>
+ <div class="trio">
+  <div><h3>Small model, 8 GB card</h3><p class="note">Qwen3.5 4B making files in 18 tasks. Score out of 100.</p><div id="hSmall"></div><p class="note"><a href="https://arxiv.org/abs/2611.21407" target="_blank" rel="noopener">Local Agent Harnesses</a>, by the makers of Mingbird.</p></div>
+  <div><h3>Fixing real code</h3><p class="note">Qwen3.8 27B on 445 bugs from real projects. Share fixed.</p><div id="hCode"></div><p class="note"><a href="https://arxiv.org/abs/2610.04433" target="_blank" rel="noopener">What Does a Harness Buy?</a></p></div>
+  <div><h3>Time to fix a bug at home</h3><p class="note">Qwen4 35B A3B on an RTX 5070 Ti. All three fixed 19 of 27, but not equally fast.</p><div id="hTime"></div><p class="note"><a href="https://cybersapien.xyz/writings/2026/12/10/135-coding-agent-runs-on-my-own-code" target="_blank" rel="noopener">135 coding-agent runs</a>, Aditya Aggarwal.</p></div>
+ </div>
+ </details>
+</div></section>
+
+<section class="s tint" id="combo" style="--c:#FBDDCB"><div class="wrap">
+ <h2>The best combination on <span class="pick"><em id="cDev"></em><span class="chev" aria-hidden="true">@@CH@@</span><select id="dev2" aria-label="Choose a computer"></select></span></h2>
+ <p class="sub">Move the slider to what matters to you and get the best model for it.</p>
+ <div class="mixr"><label for="mixw">Smarter</label><input type="range" id="mixw" min="0" max="3" step="1" value="0" aria-label="Smarter or faster"><span>Faster</span><p id="cAns" aria-live="polite"></p></div>
+ <div class="plotw"><div class="yl">Score, % right</div><svg id="plot" role="img" aria-label="Score against writing speed for every model on this computer"></svg><div id="tip" hidden></div></div>
+ <div class="key flat"><span><i class="d pk"></i><span id="kPick"></span></span><span><i class="d" style="background:#E8743B"></i>The slider’s other stops</span><span><i class="d g"></i>Other models</span><span><i class="d g o"></i>Estimate</span></div>
+ <h3 class="h3">Every computer, and the model to run on it</h3>
+ <div class="sheet pad"><div class="pr hdp"><span class="p1">Computer</span><span class="p2">Model</span><span class="p3">Score</span><span class="p4">Writes, tokens a second</span></div>
+ <div id="pairs"></div><div class="key flat"><span><i class="d sq sp"></i>Tested</span><span><i class="d sq sp wo"></i>Estimate</span></div></div>
+ <button class="txtbtn" id="allPairs" type="button"></button>
 </div></section>
 
 <section class="s tint" id="big" style="--c:#DDD6F3"><div class="wrap">
@@ -79,41 +106,12 @@
  <button class="txtbtn" id="allBars" type="button"></button>
 </div></section>
 
-<section class="s tint" id="apps" style="--c:#DCE7C5"><div class="wrap">
- <h2>Apps and harnesses</h2>
- <p class="sub">The app runs the model. A harness goes further: it lets the model open files, run commands and check its own work. Both change what you get from the same model.</p>
- <!--ours--><div class="ours"><h3>Same computer, same model file, different apps</h3>
-  <p class="note">We timed each app as it comes, with nothing tuned. Tokens a second, higher is faster. GreenCube guesses the next few words ahead and keeps the ones the model agrees with, so it gains most when the answer repeats your own text. LM Studio and llama.cpp can do that too if you set it up.</p>
-  <div class="two-k"><div class="kinds" id="oPc" role="group" aria-label="Computer"></div><div class="kinds" id="oMod" role="group" aria-label="Model"></div></div>
-  <div class="jobs" id="oBars"></div>
-  <p class="note"><span id="oNote"></span> The speeds in the rest of this page leave out guessing ahead.</p></div><!--/ours-->
- <div class="duo">
-  <div><h3>The same model can do twice as well in another harness</h3>
-   <p class="note">Score out of 100 on 274 office, research and engineering tasks. Qwen3.8 27B gets 65 in OpenCode and 26 in Goose.</p>
-   <div class="sheet pad"><div class="key flat"><span><i class="d" style="background:#3F78E0"></i>Gemma 4 31B</span><span><i class="d" style="background:#E8743B"></i>Qwen3.8 27B</span></div>
-   <div class="dr hdd"><span></span><span class="dl ax0"><b style="left:0">0</b><b style="left:50%">50</b><b style="left:100%">100</b></span><span class="dv">Gemma</span><span class="dv">Qwen</span></div>
-   <div id="hOffice"></div></div>
-   <p class="note"><a href="https://arxiv.org/abs/2605.27922" target="_blank" rel="noopener">Harness-Bench</a>, CC BY 4.0.</p></div>
-  <div><h3>oMLX is a quarter faster on Macs. On PCs, Ollama and llama.cpp tie</h3>
-   <p class="note">Writing speed for the same model on the same computer. llama.cpp is 100.</p>
-   <div class="sheet pad"><div id="appBars"></div></div>
-   <p class="note">The middle of @@APPN@@ matched pairs of public tests, one person at a time.</p></div>
- </div>
- <details class="own mt"><summary>Three more harness tests: small models, real bugs and time</summary>
- <div class="trio">
-  <div><h3>Small model, 8 GB card</h3><p class="note">Qwen3.5 4B making files in 18 tasks. Score out of 100.</p><div id="hSmall"></div><p class="note"><a href="https://arxiv.org/abs/2611.21407" target="_blank" rel="noopener">Local Agent Harnesses</a>, by the makers of Mingbird.</p></div>
-  <div><h3>Fixing real code</h3><p class="note">Qwen3.8 27B on 445 bugs from real projects. Share fixed.</p><div id="hCode"></div><p class="note"><a href="https://arxiv.org/abs/2610.04433" target="_blank" rel="noopener">What Does a Harness Buy?</a></p></div>
-  <div><h3>Time to fix a bug at home</h3><p class="note">Qwen4 35B A3B on an RTX 5070 Ti. All three fixed 19 of 27, but not equally fast.</p><div id="hTime"></div><p class="note"><a href="https://cybersapien.xyz/writings/2026/12/10/135-coding-agent-runs-on-my-own-code" target="_blank" rel="noopener">135 coding-agent runs</a>, Aditya Aggarwal.</p></div>
- </div>
- </details>
-</div></section>
-
 <section class="s" id="how"><div class="wrap two">
  <div><h2>Who ran the tests</h2><p class="sub">@@NT@@ speed tests by people and projects who publish their results. We cleaned and combined them. Open any row in the list at the top to see its sources.</p><ul class="src">@@SRC@@</ul></div>
  <div><h2>Questions</h2><div class="qas">
   <details open id="howS"><summary>What does the score mean, and who decided it?</summary><p>It is the share of questions a model gets right, averaged over six public tests, one per skill. We picked the six, because they have right and wrong answers and many open models have taken them: @@BASKET@@. Each one counts the same. Nobody votes.</p>
    <p>Where a model hasn’t taken one of the six, we estimate it from its other tests, out of @@NTEST@@ in all. We checked this on @@NHID@@ models: half of the estimates came within @@H50@@ points and 8 in 10 within @@H80@@. Open a model in the list at the top to see which results are tested.</p>
-   <p>A model gets a rank number once at least two tests were run by somebody other than its maker. Until then its score is marked “early”. Coding and following instructions are mostly the makers’ own numbers. A gap of @@SERR@@ points or less is a tie. People’s votes are not in the score.</p></details>
+   <p>A model gets a rank number once at least two tests were run by somebody other than its maker. With one, its score is marked “early”. With none, it gets no score. Coding and following instructions are mostly the makers’ own numbers. A gap of @@SERR@@ points or less is a tie. People’s votes are not in the score.</p></details>
   @@QA@@
   <details><summary>How do you estimate a speed?</summary><p>From that model on other computers and that computer with other models. We checked it against real tests: half came within @@E50@@% and 8 in 10 within @@E80@@%. When a model is bigger than the card, half came within @@S50@@%.</p></details>
   <details><summary>Which tests do you leave out?</summary><p>Every speed outside the big machines section is for the 4-bit version without guessing ahead, so they compare fairly. We also leave out @@BAD@@ results faster than the computer’s memory can deliver, @@ASIDE@@ from an app that clearly wasn’t using the graphics card properly, @@SWAP@@ where the model didn’t fit and ran from the disk, and @@ODD@@ about three times away from everything else we know about that model and computer.</p></details>
@@ -131,7 +129,7 @@
   <a style="background:var(--peach)" href="/local-ai-index/long-chats"><b>Long chats</b><span>What happens when a chat keeps growing</span></a>
   <a style="background:var(--butter)" href="/local-ai-index/methods"><b>Pictures, energy and methods</b><span>How long a picture takes, what it costs, how we test</span></a>
  </div>
- <div class="cite"><p>Free to quote with a link to this page: Local AI Index, greencube.app/local-ai-index. Scores use Epoch AI (CC BY 4.0), results on Hugging Face model pages, EuroEval, UGI and BFCL. Made-up facts: Vectara. Votes, kept apart: Arena, 22 November 2026, CC BY 4.0. Big machines: RigBase (CC BY 4.0), Local AI Registry (MIT), oMLX users, heretik.io, Jeff Geerling, exo and ailone.io.</p><a class="btn w" href="/local-ai-index/data/@@CSV@@" download>Download all the data</a></div>
+ <div class="cite"><p>Free to quote with a link to this page: Local AI Index, greencube.app/local-ai-index. Scores use Epoch AI (CC BY 4.0), results on Hugging Face model pages, OpenWeights Bench (CC BY 4.0), EuroEval, UGI and BFCL. Made-up facts: Vectara. Votes, kept apart: Arena, 22 November 2026, CC BY 4.0. Big machines: RigBase (CC BY 4.0), Local AI Registry (MIT), oMLX users, heretik.io, Jeff Geerling, exo and ailone.io.</p><a class="btn w" href="/local-ai-index/data/@@CSV@@" download>Download all the data</a></div>
 </div></section>
 
 <dialog id="find" aria-labelledby="fT">
