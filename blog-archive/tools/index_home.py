@@ -98,7 +98,7 @@ chev = '<svg viewBox="0 0 14 14"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" str
 # ---------- put it together ----------
 if not APP_TEST: P['ours'] = []
 body = R(SRC, 'body.html'); body = body if APP_TEST else re.sub(r'<!--ours-->.*?<!--/ours-->', '', body, flags=re.S)
-fill = {'HILLS': parts.hills(), 'CH': chev, 'TURTLE': parts.turtle('turtle'), 'END': parts.end(), 'FOOT': parts.FOOT, 'CSV': CSV_NAME, 'HEAD': parts.HEAD,
+fill = {'HILLS': parts.hills(), 'CH': chev, 'TURTLE': parts.turtle('turtle'), 'FOOT': parts.FOOT, 'CSV': CSV_NAME, 'HEAD': parts.head('/local-ai-index'),
         'BASKET': ', '.join(f'{b} ({a.lower()})' for a, b, _ in M['basket'][:-1]) + f" and {M['basket'][-1][1]} ({M['basket'][-1][0].lower()})", 'NTEST': str(len({t.rstrip('*') for m in P['mod'] for t in m.get('tn', [])})), 'NHID': str(M['nhid']), 'H50': f"{M['hid50']:.0f}", 'H80': f"{M['hid80']:.0f}",
         'ODD': str(M['odd']), 'BAD': str(M['bad']), 'LONG': long, 'ASIDE': str(M['aside']), 'SWAP': str(M['swap']), 'SERR': str(M['serr']), 'AGREE': str(M['agree']), 'NAG': str(M['nagree']), 'E50': str(M['e50']), 'E80': str(M['e80']), 'S50': str(M['s50']),
         'APPN': (lambda a: ', '.join(map(str, a[:-1])) + ' and ' + str(a[-1]))([a['n'] for a in P['apps'] if a['n'] >= 10]), 'NT': f"{M['tests']:,}", 'SRC': src, 'QA': qa}
@@ -106,8 +106,8 @@ body = re.sub(r'@@(\w+)@@', lambda m: fill[m[1]], body); assert '@@' not in body
 most = max(sum(m['tr']) for m in P['mod'] if m.get('tr')); assert most < len(M['basket']), 'the page says no model has taken all six'
 app = R(SRC, 'app.js'); data = 'window.INDEX=' + json.dumps(P, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'; css = parts.css()
 nmac = sum(d['k'] == 'Mac' for d in P['dev'])
-TITLE = 'Local AI Index'
-DESC = f'Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. {len(P["mod"])} models, {M["tests"]:,} speed tests.'
+TITLE = 'Local AI Index: the best local AI model for your PC'
+DESC = f'Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and {M["tests"]:,} speed tests for {len(P["mod"])} open models. Free data.'
 plain = lambda a: html.unescape(re.sub('<[^>]+>', '', a))
 LD = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'Local AI Index', 'description': f'How fast {M["tested"]} open-source AI models write on {len(P["dev"])} graphics cards, Macs, laptops and mini PCs, from {M["tests"]:,} published speed tests, and what share of public test questions {M["solid"]} ranked models get right. Each row says whether the speed was tested or worked out.',
        'url': URL, 'creator': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'}, 'publisher': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'}, 'datePublished': '2026-12-08', 'dateModified': EDITION_DATE, 'isAccessibleForFree': True,

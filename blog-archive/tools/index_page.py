@@ -268,7 +268,7 @@ def steam_table(S): return table(['Month'] + [n for n, _ in S], [[m] + [f'{v[i]:
 
 
 HARDWARE = dict(
-    title='Local AI speed on graphics cards and laptops | Local AI Index', desc=f'How fast {N_GPU} graphics cards and chips run AI on the same test, plus our own speeds on {N_PCS} real home PCs, from laptops with no graphics card to gaming PCs.',
+    title='Local LLM speed by graphics card and laptop | Local AI Index', desc=f'How fast {N_GPU} graphics cards and chips run AI on the same test, plus our own speeds on {N_PCS} real home PCs, from laptops with no graphics card to gaming PCs.',
     h1='How fast is AI on <em>your graphics card?</em>', lead=f'The same AI model and the same test on {N_GPU} graphics cards and chips. Below it, the speeds we measured ourselves on {N_PCS} PCs people use every day.',
     say=f"The {TOP['name']} is the fastest card for a home PC. It writes <b>{TOP['tg']:.0f} tokens a second</b>, and an RTX 3060 writes {chip['RTX 3060']['tg']:.0f}. You read about 5. A token is about three quarters of a word.",
     board=gpu_board, under=note(f"This is llama.cpp’s standard test with Llama 2 7B, an older and small model, so use it to compare cards. Real chats are slower. The RTX 3060 gets {chip['RTX 3060']['tg']:.0f} here, and it wrote {rng(r3060['lo'], r3060['hi'])} tokens a second in real chats with a 4B model on our own PC.")
@@ -325,7 +325,7 @@ o_fam = families([(m['model'], m['pulls']) for m in CHAT], OLLAMA_FAM); h_fam = 
 QWEN = dict(h_fam)['Qwen (Alibaba)'] / sum(m['downloads'] for m in OD['hf']) * 100
 
 MODELS = dict(
-    title='Open-source AI models ranked by score and memory | Local AI Index', desc=f'{len(RANKED)} open-source AI models ranked by the questions they get right, with the memory each one needs, its licence, its maker and how it does on real jobs.',
+    title='Best open LLMs, ranked by score and memory | Local AI Index', desc=f'{len(RANKED)} open-source AI models ranked by the questions they get right, with the memory each one needs, its licence, its maker and how it does on real jobs.',
     h1='Every open AI model, <em>ranked</em>', lead=f'{len(RANKED)} models you can download, by the share of test questions they get right, with who makes each one, the memory it needs and its licence.',
     say=f"The smartest one that fits a 24 GB card is <b>{esc(fit(24)[0]['n'])}</b>. It gets {pct(fit(24)[0])} of the questions right. On an 8 GB card it’s <b>{esc(fit(8)[0]['n'])}</b>, with {pct(fit(8)[0])}.",
     board=model_board, under=key((C_CARD, 'Fits a 24 GB graphics card'), (C_CPU, 'Needs more memory'))
@@ -451,7 +451,7 @@ def body(slug, p):
     jump = ''.join(f'<a href="#{i}">{t}</a>' for i, t, *_ in p['secs'])
     secs = ''.join(f'<section class="s tint" id="{i}" style="--c:{c}"><div class="wrap"><h2>{h}</h2>' + (f'<p class="sub">{sub}</p>' if sub else '') + f'{inner}</div></section>\n' for i, _, c, h, sub, inner in p['secs'])
     links = '<a style="background:#fff" href="/local-ai-index"><b>Back to the Index</b><span>Choose your computer and see what it can run</span></a>' + ''.join(f'<a style="background:var(--{c})" href="/local-ai-index/{s}"><b>{t}</b><span>{d}</span></a>' for s, (t, d, c, _) in PAGES.items() if s != slug)
-    return f'''{parts.HEAD}
+    return f'''{parts.head('/local-ai-index/' + slug)}
 <main id="top">
 <div class="hero">
 {parts.hills()}
@@ -469,7 +469,6 @@ def body(slug, p):
  <div class="links">{links}</div>
  <div class="cite"><p>Updated {UPDATED_HUMAN}. Free to quote with a link: Local AI Index, greencube.app/local-ai-index.</p><a class="btn w" href="/local-ai-index/data/{CSV_ALL}" download>Download all the data</a></div>
 </div></section>
-{parts.end()}
 </main>
 {parts.FOOT}
 '''

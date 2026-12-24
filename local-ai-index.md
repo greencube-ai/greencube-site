@@ -1,6 +1,6 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which AI models it can run, how fast they write and how smart they are. 290 models, 7,835 speed tests.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,835 speed tests for 290 open models. Free data.
 
 Published by GreenCube. Updated 2026-12-19. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
 
@@ -40,7 +40,7 @@ Very little. Writing a million tokens, about 750,000 words, costs 5 to 15 US cen
 
 ### What is the easiest way to run AI on my own PC?
 
-Model runners such as Ollama, LM Studio and Jan let you choose, download and tune models yourself. GreenCube runs AI models on your Windows PC with nothing to set up: it reads your PC and adapts each model to it, so it runs the best way it can, whether it is one GreenCube suggests or a model file you bring. €19.99 once. Why GreenCube.
+With an app that downloads and runs the model for you. Ollama, LM Studio and Jan are free and work on Windows, Mac and Linux. GreenCube, made by the team behind this Index, sets each model up for your PC by itself; it is for Windows and costs €19.99 once.
 
 ## The best open models
 
