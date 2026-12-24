@@ -39,6 +39,9 @@ const mid=a=>a.length?a.sort((x,y)=>x-y)[a.length>>1]:0,
  /* linked computers: if one of them can hold it, it runs on that one */
  alone=(m,d)=>{if(d.k!=='linked computers')return 0;const o=D.dev.find(x=>x.n===d.n.replace(/^\d+x /,''));return o&&m.g+1<=share(o,d.r0/d.c0)?(m.v[o.n]||{}).t||est(m,o):0};
 for(const m of D.mod)m.e=D.dev.map(d=>m.v[d.n]?0:est(m,d)||spill(m,d)||alone(m,d));
+/* same size and build: an estimate is never faster than what such a model was timed at on that computer */
+const twins=m=>D.mod.filter(o=>o!==m&&o.moe===m.moe&&Math.abs(o.par/m.par-1)<.01&&Math.abs(o.g/m.g-1)<.06);
+for(const m of D.mod){const T=twins(m);m.e=m.e.map((t,i)=>{const c=t&&Math.max(0,...T.map(o=>(o.v[D.dev[i].n]||{}).t||0));return c?Math.min(t,c):t})}
 const spills=(m,d)=>!!d.v&&m.g+1>d.v;
 const spd=(m,d)=>m.v[d.n]?{t:m.v[d.n].t,n:m.v[d.n].n,x:0}:m.e[d.i]?{t:m.e[d.i],n:0,x:1}:null;
 const band=(m,d)=>spills(m,d)&&m.sp?1.9:Math.max(m.nt?1.6:1,(SPREAD[d.k]||1.5)*(d.nt?1:1.15));
@@ -60,7 +63,7 @@ const good=(m,u)=>u==='all'?(m.s.all-m.se)/100:u in SK?(m.t[SK[u]]-(m.tr[SK[u]]?
 const keeps=p=>p.t>=5&&(!p.x||p.t/p.b>=5);
 /* the models worth choosing between on one computer, smartest first, each next one clearly faster. For one skill, that skill counts double and the overall score the rest, and a model far behind the best one here never gets in. Nor does one over a year old, unless nothing newer comes close */
 const GAP=20,YEAR=(d=>`${d.slice(0,4)-1}${d.slice(4)}`)(D.mod.reduce((a,m)=>m.d>a?m.d:a,''));
-function line(d,ram,u){const a=D.mod.filter(m=>m.q[u]&&m.s.all!=null&&fit(m,d,ram).s>0).map(m=>{const x=spd(m,d);return x&&!(x.x&&m.nt)?{m,s:m.s.all,u:u==='all'?good(m,u):(2*good(m,u)+m.s.all/100)/3,t:x.t,x:x.x,b:band(m,d),use:u}:null}).filter(Boolean),r=[a.filter(well),a.filter(keeps),a],l=r.find(r=>r.some(p=>p.s>=45))||r.find(r=>r.length)||[];
+function line(d,ram,u){const a=D.mod.filter(m=>m.q[u]&&m.s.all!=null&&fit(m,d,ram).s>0).map(m=>{const x=spd(m,d);return x&&!(x.x&&m.nt)?{m,s:m.s.all,u:u==='all'?good(m,u):(2*good(m,u)+m.s.all/100)/3,t:x.t,x:x.x,b:band(m,d),use:u}:null}).filter(Boolean),r=[a.filter(well),a.filter(keeps),a],l=r.find(r=>r.some(p=>p.s>=55))||r.find(r=>r.some(p=>p.s>=45))||r.find(r=>r.length)||[];
  const best=a=>Math.max(...a.map(p=>p.s)),now=l.filter(p=>p.m.d>=YEAR),all=u==='all'?null:line(d,ram,'all');
  /* made-up facts and languages have shorter lists: when those only hold old or weak models for this computer, the best all-round ones are the better advice */
  if(all&&all.length&&(!now.length||best(now)<best(all)-GAP))return all;
