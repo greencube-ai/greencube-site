@@ -3,7 +3,7 @@
 > We gave LM Studio and GreenCube the same jobs on the same laptop, with the same AI models. Speed, price, the new Bionic app and what each one does, so you can choose.
 
 Canonical: https://blog.greencube.app/blog/lm-studio-vs-greencube  
-Published: 2026-12-08 · Updated: 2026-12-14  
+Published: 2026-12-08 · Updated: 2026-12-24  
 Author: Hector Gras
 
 Tested side by side on the same laptop, December 2026
@@ -80,11 +80,23 @@ Seconds and words written, the middle of five rounds. The faster one is in bold.
 | Write a 300-word story | 46 s, 246 words | **28 s, 310 words** |
 | Memory used | 6.8 GB | 6.2 GB |
 
-**The laptop:** Intel Core Ultra 5 125U, 16 GB of memory, built-in Intel graphics, no separate card. Both apps used the built-in graphics. A PC with a graphics card will be much faster with either app, and we haven't compared the two on one yet.
+**The laptop:** Intel Core Ultra 5 125U, 16 GB of memory, built-in Intel graphics, no separate card. Both apps used the built-in graphics. A PC with a graphics card is much faster with either app: see the next part.
 
 **The apps:** GreenCube 0.1.54 and LM Studio's engine without its window (llmster 0.1.5), on the night of 13 to 14 December 2026, taking turns, with no other programs busy. Both loaded the same model files, with thinking off. LM Studio's context was set to 8,192 tokens. GreenCube was timed in its own window and LM Studio through its API, from sending the message to the last word. Bionic runs its local models on LM Studio's engine too, but we haven't timed Bionic itself.
 
 **The message to rewrite:** with the two Gemma models, LM Studio usually wrote two versions to choose from and GreenCube wrote one. That's why the word counts are so different there, and why we don't add the seven jobs up.
+
+## What about a PC with a graphics card?
+
+GreenCube wrote faster with all three models we tried. This is short chat questions on an NVIDIA T4, a 16 GB server card, in tokens a second (a token is a short word or part of one):
+
+| AI model | GreenCube | LM Studio |
+| --- | --- | --- |
+| Gemma 4 E4B | **71** | 50 |
+| Gemma 4 12B | **34** | 19 |
+| Qwen3.5 4B | **56** | 49 |
+
+**How we tested:** GreenCube 0.1.56’s engine on Linux and LM Studio’s engine (llmster 0.1.6), on Google Colab on 21 December 2026. Two questions of about 150 words, three times each, and the table shows the middle result. Each app used its own download of the model. LM Studio thinks before it answers unless you turn that off, and GreenCube doesn’t, so LM Studio’s speed includes its thinking. We haven’t compared code edits or long texts on a graphics card fairly yet.
 
 ## Which gives better answers?
 
@@ -136,7 +148,7 @@ It depends on what you want. GreenCube is the better fit if you use Windows, don
 
 ### Which is faster, LM Studio or GreenCube?
 
-In our test on a 16 GB laptop, GreenCube was faster at editing code with all three AI models, and at summarising a long report with two of the three. LM Studio was faster at writing a 300-word story with all three. Short questions went both ways.
+In our test on a 16 GB laptop, GreenCube was faster at editing code with all three AI models, and at summarising a long report with two of the three. LM Studio was faster at writing a 300-word story with all three. Short questions went both ways. On an NVIDIA T4 graphics card, GreenCube wrote faster in chat with all three models we tried.
 
 ### What is LM Studio Bionic?
 

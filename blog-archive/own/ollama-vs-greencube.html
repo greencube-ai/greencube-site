@@ -5,7 +5,7 @@
  "layout": "versus",
  "description": "We gave Ollama and GreenCube the same jobs on the same laptop, with the same AI models. Speed, right answers, price and what each one does, so you can choose.",
  "date": "2026-09-20",
- "modified": "2026-12-14",
+ "modified": "2026-12-24",
  "kind": "guide",
  "stat": "Free vs €19.99 once",
  "teaser": "A free model runner or an app that sets each model up for your PC? What each one does, how fast they are, and which one fits you.",
@@ -14,7 +14,7 @@
  "alt": "ollama-vs-greencube",
  "faq": [
   {"q": "Is GreenCube better than Ollama?", "a": "It depends on what you want. GreenCube is the better fit if you use Windows and want AI models set up and tuned for your PC with nothing to do, plus slides, documents and flashcards in the same app. Ollama is the better fit if you want something free and open source, use a Mac or Linux, or want to build your own apps. With the same AI model, both give equally good answers."},
-  {"q": "Which is faster, Ollama or GreenCube?", "a": "In our test on a 16 GB laptop, GreenCube was faster at summarising a long report and editing code, and Ollama was faster at short questions and a 300-word story. It was the same with all three AI models we tried."},
+  {"q": "Which is faster, Ollama or GreenCube?", "a": "In our test on a 16 GB laptop, GreenCube was faster at summarising a long report and editing code, and Ollama was faster at short questions and a 300-word story, with all three AI models we tried. Ollama ran the two Gemma models without the small helper its own download adds, so with Gemma it may be faster than our times show. On an NVIDIA T4 graphics card, with each app's own download, GreenCube wrote faster in chat with all three models we tried."},
   {"q": "Is Ollama free?", "a": "Yes. Running models on your own computer with Ollama is free, and it is open source under the MIT licence. Its cloud models run on Ollama's servers and cost extra: you pay for what you use, or from $20 a month."},
   {"q": "Is GreenCube free?", "a": "No. GreenCube costs €19.99 once, with no subscription and no message limits. You can get a refund within 15 days."},
   {"q": "Do Ollama and GreenCube work offline?", "a": "Yes, both work with no internet once the model is downloaded. In GreenCube, online lookup and email are optional and only go online when you use them."},
@@ -24,7 +24,7 @@
 -->
 <p class="kick">Tested side by side on the same laptop, December 2026</p>
 <p class="lead">Ollama is a free, open-source app that runs AI models on your computer, for people who like to choose models and build things. GreenCube runs AI models on your Windows PC and adapts each one to it. It costs &euro;19.99 once, sets itself up, and makes slides, documents and email replies on your own PC.</p>
-<p class="lead">We gave both the same jobs and the same AI models. GreenCube was faster with long reports and code, Ollama was faster with short questions and stories, and they tied on right answers.</p>
+<p class="lead">We gave both the same jobs and the same AI models. On our laptop, GreenCube was faster with long reports and code, Ollama was faster with short questions and stories, and they tied on right answers.</p>
 <div class="vs-picks">
 <div class="vs-pick gc"><h2>Pick GreenCube if</h2>
 <ul>
@@ -54,13 +54,19 @@
 <div><h3>Where Ollama was faster</h3>
 <p>Plain questions and the story. GreenCube 0.1.54 writes a second draft of a story before it's done, so you wait about twice as long. Ollama also used less memory: 3.5 GB against 6.4 GB with Gemma 4 E2B.</p></div>
 </div>
+<p><strong>What this test left out:</strong> Ollama&rsquo;s own Gemma 4 downloads come with a small helper model too, about 100 MB for E2B and E4B (it&rsquo;s the &ldquo;draft&rdquo; part of the download in <a href="https://registry.ollama.ai/v2/library/gemma4/manifests/e4b" rel="noopener">Ollama&rsquo;s registry</a>). We gave both apps the same model files, so Ollama ran Gemma 4 without it, while GreenCube used its own. With its own download, Ollama may write faster than here, above all when it edits code. Its Llama 3.2 3B download has no helper, and GreenCube runs that model without one too, so those times are the fairest to compare.</p>
 <details class="vs-fold"><summary>Every time, every word count, and how we tested</summary>
 <!--vs:numbers-->
-<p class="fine"><strong>The laptop:</strong> Intel Core Ultra 5 125U, 16 GB of memory, built-in Intel graphics, no separate card. A PC with a graphics card will be much faster with either app, and we haven't compared the two on one yet.</p>
-<p class="fine"><strong>The apps:</strong> GreenCube 0.1.54 and Ollama 0.40.22, on the night of 13 to 14 December 2026, taking turns, with no other programs busy. Both loaded the same model files, with thinking off. Ollama ran as it installs, with its context set to 8,192 tokens. GreenCube was timed in its own window and Ollama through its API, from sending the message to the last word.</p>
+<p class="fine"><strong>The laptop:</strong> Intel Core Ultra 5 125U, 16 GB of memory, built-in Intel graphics, no separate card. A PC with a graphics card is much faster with either app: see the next part.</p>
+<p class="fine"><strong>The apps:</strong> GreenCube 0.1.54 and Ollama 0.40.22, on the night of 13 to 14 December 2026, taking turns, with no other programs busy. Both loaded the same model files, with thinking off. Ollama ran as it installs, with its context set to 8,192 tokens and without the helper model its own Gemma 4 download adds. GreenCube was timed in its own window and Ollama through its API, from sending the message to the last word.</p>
 <p class="fine"><strong>The message to rewrite:</strong> with the two Gemma models, Ollama wrote several versions to choose from and GreenCube wrote one. That's why the word counts are so different there.</p>
 <p class="fine"><strong>The exam:</strong> 48 questions with Gemma 4 E2B and 20 with Gemma 4 E4B, the same ones for both apps. We marked the maths answers by hand.</p>
 </details>
+
+<h2 id="graphics-card">What about a PC with a graphics card?</h2>
+<p>GreenCube wrote faster with all three models we tried. This is short chat questions on an NVIDIA T4, a 16 GB server card, in tokens a second (a token is a short word or part of one):</p>
+<div class="tbl-wrap"><table><thead><tr><th scope="col">AI model</th><th scope="col">GreenCube</th><th scope="col">Ollama</th></tr></thead><tbody><tr><td>Gemma 4 E4B</td><td><b>71</b></td><td>59</td></tr><tr><td>Gemma 4 12B</td><td><b>34</b></td><td>29</td></tr><tr><td>Qwen3.5 4B</td><td><b>56</b></td><td>49</td></tr></tbody></table></div>
+<p class="fine"><strong>How we tested:</strong> GreenCube 0.1.56&rsquo;s engine on Linux and Ollama 0.40.25, on Google Colab on 21 December 2026. Two questions of about 150 words, three times each, and the table shows the middle result. Each app used its own download, so here Ollama had its helper for Gemma. Ollama thinks before it answers unless you turn that off, and GreenCube doesn&rsquo;t, so Ollama&rsquo;s speed includes its thinking. That didn&rsquo;t slow it down: in a separate test with Gemma 4 26B, it chatted 2 to 6% faster with thinking on. We haven&rsquo;t compared code edits or long texts on a graphics card fairly yet.</p>
 
 <div class="vs-score vs-sec">
 <div><h2 id="answers">Which gives better answers?</h2>
