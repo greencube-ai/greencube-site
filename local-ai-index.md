@@ -1,8 +1,8 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,835 speed tests for 290 open models. Free data.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,835 speed tests for 310 open models. Free data.
 
-Published by GreenCube. Updated 2026-12-19. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
+Published by GreenCube. Updated 2026-12-24. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
 
 ## Quick answers
 
@@ -16,7 +16,7 @@ Of the models that fit on a 24 GB card, Qwen4 35B A3B gets the most right, 86% o
 
 ### What is the best open-source model?
 
-Kimi K3.1 Pro comes first. It gets 91% of questions right over six public tests. DeepSeek V4.1 Flash (1017) follows with 90%, too close for the score alone to separate them. Put side by side on tests run by outsiders, Kimi K3.1 Pro does better than DeepSeek V4.1 Flash (1017) in 8 of 12, and better than GLM 5.3 in all 16. Epoch AI’s own index of models puts it first too. But it needs about 1.7 TB of memory, so no home PC runs it. GLM 5.4 is not here yet: Z.ai has not released its files, so nobody can run it at home.
+Kimi K3.1 Pro comes first. It gets 91% of questions right over six public tests. DeepSeek V4.1 Flash (1017) follows with 90%, too close for the score alone to separate them. Put side by side on tests run by outsiders, Kimi K3.1 Pro does better than DeepSeek V4.1 Flash (1017) in 8 of 12, and better than GLM 5.3 in all 16. Epoch AI’s own index of models puts it first too. But it needs about 1.7 TB of memory, so no home PC runs it. GLM 5.4 came out on 23 December. It has no rank yet, because a rank needs at least two tests run by somebody other than its maker.
 
 ### How fast does a local AI model run on a gaming PC?
 
