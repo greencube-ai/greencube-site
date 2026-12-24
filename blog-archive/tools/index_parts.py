@@ -18,19 +18,20 @@ def hills2(): return hills().replace('gcPencil', 'gcPencil2').replace('gcPine', 
 def turtle(c): return re.sub(r'<svg [^>]*>', f'<svg class="{c}" viewBox="0 0 120 104" aria-hidden="true">', _read('img', 'turtle.svg'), count=1)
 
 
-NAV = (('/local-ai-index', 'Find your model'), ('/local-ai-index/models', 'Models'), ('/local-ai-index/hardware', 'Graphics cards'),
+NAV = (('/local-ai-index', 'Local AI Index'), ('/local-ai-index/models', 'Models'), ('/local-ai-index/hardware', 'Graphics cards'),
        ('/local-ai-index/long-chats', 'Long chats'), ('/local-ai-index/methods', 'How we test'))
 
 
 def head(here=''):
-    """the Index's own header (Hector 23 Dec 2026: the Index stands on its own); here = the page's address"""
+    """the Index's header: the logo and the button go to GreenCube (Hector 24 Dec 2026); here = the page's address"""
     links = ''.join(f'<a href="{u}"{" aria-current=\"page\"" if u == here else ""}>{t}</a>' for u, t in NAV)
     return f'''<header id="header">
-  <a href="/local-ai-index" class="brand"><span class="mark" aria-hidden="true"></span><span>Local AI Index</span></a>
+  <a href="/" class="brand" aria-label="GreenCube home"><span class="mark" aria-hidden="true"></span><span>GreenCube</span></a>
   <nav class="header-nav" aria-label="Local AI Index">{links}</nav>
+  <div class="head-right"><a href="/" class="nav-cta">Get GreenCube</a></div>
 </header>'''
 FOOT = '''<footer class="ix"><div class="f-wrap">
-  <p>The Local AI Index is made by the team behind <a href="/">GreenCube</a>, an app that runs AI models on Windows. Speeds we measured ourselves are labelled.</p>
+  <p>The Local AI Index is made by <a href="/">GreenCube</a>, the app that runs AI models on your PC.</p>
   <p><a href="mailto:support@greencube.app?subject=Local%20AI%20Index">Report a mistake</a><a href="https://legal.greencube.app/privacy">Privacy</a><a href="https://legal.greencube.app/terms">Terms</a><span>© 2026 Edunexis SL</span></p>
 </div></footer>'''
 

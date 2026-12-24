@@ -148,7 +148,7 @@ def bake(body):
         i = m[2]
         if m[1] == 'select' or i in SKIP or not d.get(i, '').strip(): continue
         k = m.end() - len(m[1]) - 3; body = body[:k] + d[i] + body[k:]; n += 1
-    need = [x for x in ('rows', 'rankL', 'pairs', 'gBars', 'bars', 'ans', 'bTitle', 'topAns', 'jump', 'appBars', 'early') if x not in d]; assert not need, need
+    need = [x for x in ('rows', 'rankL', 'pairs', 'gBars', 'bars', 'ans', 'bTitle', 'topAns', 'jump', 'appBars') if x not in d]; assert not need, need
     assert 'undefined' not in body and 'NaN' not in body; print('drawn parts kept in the page:', n); return body
 
 # ---------- the table for spreadsheets: the same numbers app.js shows ----------
