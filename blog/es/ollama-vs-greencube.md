@@ -92,15 +92,15 @@ Segundos y palabras escritas, el valor del medio de cinco rondas. En negrita, la
 
 ## ¿Y en un PC con tarjeta gráfica?
 
-GreenCube escribió más rápido con los tres modelos que probamos. Son preguntas cortas de chat en una NVIDIA T4, una tarjeta de servidor de 16 GB, en tokens por segundo (un token es una palabra corta o un trozo de palabra):
+Con Gemma 4, GreenCube escribió más rápido en las tres tareas. Con Qwen3.5 4B, Ollama fue un poco más rápida. Son tokens por segundo en una NVIDIA T4, una tarjeta de servidor de 16 GB (un token es una palabra corta o un trozo de palabra). El primer número de cada pareja es de GreenCube y el segundo, de Ollama:
 
-| Modelo de IA | GreenCube | Ollama |
-| --- | --- | --- |
-| Gemma 4 E4B | **71** | 59 |
-| Gemma 4 12B | **34** | 29 |
-| Qwen3.5 4B | **56** | 49 |
+| Modelo de IA | Chat corto | Cambio de código | Reescribir un texto |
+| --- | --- | --- | --- |
+| Gemma 4 E4B | **65** / 53 | **115** / 84 | **128** / 88 |
+| Gemma 4 12B | **32** / 23 | **58** / 33 | **51** / 32 |
+| Qwen3.5 4B | **47** / 50 | **45** / 50 | **44** / 50 |
 
-**Cómo lo probamos:** el motor de GreenCube 0.1.56 en Linux y Ollama 0.40.25, en Google Colab, el 21 de diciembre de 2026. Dos preguntas de unas 150 palabras, tres veces cada una, y la tabla muestra el resultado del medio. Cada app usó su propia descarga, así que aquí Ollama tenía su ayudante para Gemma. Ollama piensa antes de responder si no lo desactivas, y GreenCube no, así que la velocidad de Ollama incluye lo que piensa. Eso no la frenó: en otra prueba con Gemma 4 26B, chateó entre un 2 y un 6 % más rápido pensando. Todavía no hemos comparado de forma justa los cambios de código ni los textos largos en una tarjeta gráfica.
+**Cómo lo probamos:** el motor de GreenCube 0.1.56 en Linux y Ollama 0.40.25, en Google Colab, el 24 de diciembre de 2026, sin que ninguna de las dos pensara antes de responder. El chat corto son dos preguntas de unas 150 palabras, el código es una función de Python y el texto es un párrafo que hay que pasar al pasado. Hicimos cada tarea tres veces con Gemma y 11 con Qwen, y la tabla muestra el resultado del medio. Cada app usó su propia descarga del modelo. Así que aquí Ollama tenía su ayudante para Gemma. Ejecutamos cada código y leímos cada texto, y todos estaban bien en las dos apps.
 
 ## ¿Cuál responde mejor?
 
@@ -145,7 +145,7 @@ Depende de lo que busques. GreenCube te encaja mejor si usas Windows y quieres m
 
 ### ¿Qué es más rápido, Ollama o GreenCube?
 
-En nuestra prueba con un portátil de 16 GB, GreenCube fue más rápida al resumir un informe largo y al cambiar código, y Ollama fue más rápida con preguntas cortas y con un cuento de 300 palabras, con los tres modelos de IA que probamos. Ollama usó los dos modelos Gemma sin el pequeño ayudante que añade su propia descarga, así que con Gemma puede que sea más rápida de lo que dicen nuestros tiempos. En una tarjeta gráfica NVIDIA T4, con la descarga propia de cada app, GreenCube escribió más rápido en el chat con los tres modelos que probamos.
+En nuestra prueba con un portátil de 16 GB, GreenCube fue más rápida al resumir un informe largo y al cambiar código, y Ollama fue más rápida con preguntas cortas y con un cuento de 300 palabras, con los tres modelos de IA que probamos. Ollama usó los dos modelos Gemma sin el pequeño ayudante que añade su propia descarga, así que con Gemma puede que sea más rápida de lo que dicen nuestros tiempos. En una tarjeta gráfica NVIDIA T4, con la descarga propia de cada app, GreenCube escribió más rápido con los dos modelos Gemma 4, y Ollama fue un poco más rápida con Qwen3.5 4B.
 
 ### ¿Ollama es gratis?
 

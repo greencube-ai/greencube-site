@@ -88,15 +88,15 @@ Segundos y palabras escritas, el valor del medio de cinco rondas. En negrita, la
 
 ## ¿Y en un PC con tarjeta gráfica?
 
-GreenCube escribió más rápido con los tres modelos que probamos. Son preguntas cortas de chat en una NVIDIA T4, una tarjeta de servidor de 16 GB, en tokens por segundo (un token es una palabra corta o un trozo de palabra):
+Con Gemma 4, GreenCube escribió más rápido en las tres tareas. Con Qwen3.5 4B, LM Studio fue un poco más rápida. Son tokens por segundo en una NVIDIA T4, una tarjeta de servidor de 16 GB (un token es una palabra corta o un trozo de palabra). El primer número de cada pareja es de GreenCube y el segundo, de LM Studio:
 
-| Modelo de IA | GreenCube | LM Studio |
-| --- | --- | --- |
-| Gemma 4 E4B | **71** | 50 |
-| Gemma 4 12B | **34** | 19 |
-| Qwen3.5 4B | **56** | 49 |
+| Modelo de IA | Chat corto | Cambio de código | Reescribir un texto |
+| --- | --- | --- | --- |
+| Gemma 4 E4B | **65** / 45 | **115** / 42 | **128** / 42 |
+| Gemma 4 12B | **32** / 16 | **58** / 15 | **51** / 16 |
+| Qwen3.5 4B | **47** / 50 | **45** / 50 | **44** / 50 |
 
-**Cómo lo probamos:** el motor de GreenCube 0.1.56 en Linux y el motor de LM Studio (llmster 0.1.6), en Google Colab, el 21 de diciembre de 2026. Dos preguntas de unas 150 palabras, tres veces cada una, y la tabla muestra el resultado del medio. Cada app usó su propia descarga del modelo. LM Studio piensa antes de responder si no lo desactivas, y GreenCube no, así que la velocidad de LM Studio incluye lo que piensa. Todavía no hemos comparado de forma justa los cambios de código ni los textos largos en una tarjeta gráfica.
+**Cómo lo probamos:** el motor de GreenCube 0.1.56 en Linux y el motor de LM Studio (llmster 0.1.6), en Google Colab, el 24 de diciembre de 2026, sin que ninguna de las dos pensara antes de responder. El chat corto son dos preguntas de unas 150 palabras, el código es una función de Python y el texto es un párrafo que hay que pasar al pasado. Hicimos cada tarea tres veces con Gemma y 11 con Qwen, y la tabla muestra el resultado del medio. Cada app usó su propia descarga del modelo. Ejecutamos cada código y leímos cada texto, y todos estaban bien en las dos apps.
 
 ## ¿Cuál responde mejor?
 
@@ -148,7 +148,7 @@ Depende de lo que busques. GreenCube te encaja más si usas Windows, no quieres 
 
 ### ¿Qué es más rápido, LM Studio o GreenCube?
 
-En nuestra prueba con un portátil de 16 GB, GreenCube fue más rápida al cambiar código con los tres modelos de IA, y al resumir un informe largo con dos de los tres. LM Studio fue más rápida al escribir un cuento de 300 palabras con los tres. En las preguntas cortas, unas veces ganó una y otras veces la otra. En una tarjeta gráfica NVIDIA T4, GreenCube escribió más rápido en el chat con los tres modelos que probamos.
+En nuestra prueba con un portátil de 16 GB, GreenCube fue más rápida al cambiar código con los tres modelos de IA, y al resumir un informe largo con dos de los tres. LM Studio fue más rápida al escribir un cuento de 300 palabras con los tres. En las preguntas cortas, unas veces ganó una y otras veces la otra. En una tarjeta gráfica NVIDIA T4, GreenCube escribió más rápido con los dos modelos Gemma 4, y LM Studio fue un poco más rápida con Qwen3.5 4B.
 
 ### ¿Qué es LM Studio Bionic?
 
