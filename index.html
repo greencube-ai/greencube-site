@@ -1212,7 +1212,6 @@
     .hm-facts { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0; padding: 0; border-block: var(--line2); background: #FFFDF7; }
     .hm-facts li { display: grid; place-items: center; min-height: 70px; padding: 0 12px; font: 600 clamp(16px, 1.35vw, 21px)/1.2 var(--display); letter-spacing: -.015em; color: var(--ink); text-align: center; }
     .hm-facts li + li { border-inline-start: var(--line2); }
-    .hm-facts .price { background: #F9DD5E; }
     .hm-facts .water { padding: 0; }
     .hm-facts .water a { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; min-height: inherit; background: #CFDFF6; transition: background .2s; }
     .hm-facts .water a:hover { background: #B9CFF2; }
@@ -1552,7 +1551,7 @@
   <ul class="hm-facts">
     <li>Fully private</li>
     <li>100% offline</li>
-    <li class="price">€19.99</li>
+    <li>€19.99</li>
     <li>15-day refund</li>
     <li class="water"><a href="/how-much-water-does-ai-use"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.4 6 10.6a6 6 0 0 1-12 0c0-4.2 6-10.6 6-10.6z"/></svg>Saves water</a></li>
   </ul>
@@ -2162,7 +2161,8 @@
 </script>
 <script>
   // GreenCube vs competitors: pick a job (tab) and a model; the bars redraw (the fastest app is the full bar)
-  // and the big number says how GreenCube compares with the fastest other app; under 5 percent apart it says "about the same".
+  // and the big number says how GreenCube compares with Ollama, the one most people know; under 5 percent apart it says "about the same".
+  // Another app that is as fast or faster is named in the line below, so the number never hides it.
   // While the chart is on screen and nobody has touched it, it moves to the next job every few seconds.
   (() => {
     const fig = document.querySelector('[data-vs]');
@@ -2177,7 +2177,8 @@
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const tabs = [...fig.querySelectorAll('[role="tab"]')].filter((t) => { t.hidden = !DATA.e4b[t.dataset.k]; return !t.hidden; }), rows = [...fig.querySelectorAll('.cmp-row')], big = fig.querySelector('[data-big]');
     let model = 'e4b', k = 'write', shown = 0, seen = still || !('IntersectionObserver' in window);
-    const compare = (v) => { const best = Math.max(...v.slice(1)); return { r: v[0] / best, who: APPS[1 + v.slice(1).indexOf(best)] }; };
+    const compare = (v) => ({ r: v[0] / v[1], who: APPS[1] });
+    const others = (v) => [2, 3].map((i) => { const x = v[0] / v[i]; return x < .95 ? APPS[i] + ' is faster here.' : x < 1.05 ? 'About the same as ' + APPS[i] + '.' : ''; }).filter(Boolean).join(' ');
     const count = (to) => {
       if (still || !seen) { big.textContent = to.toFixed(1); shown = to; return; }
       const from = shown, t0 = performance.now();
@@ -2191,10 +2192,10 @@
         row.querySelector('.cmp-val').innerHTML = Math.round(v[i]) + '<small>tok/s</small>';
         row.title = APPS[i] + ': ' + v[i].toFixed(1) + ' tokens a second';
       });
-      count(r < 1.05 ? 1 : r);
-      fig.querySelector('[data-what]').textContent = r < 1.05 ? 'about the same as ' + who : 'faster than ' + who;
-      fig.querySelector('[data-how]').textContent = JOB[k] + ', on ' + MODEL[model];
-      tabs.forEach((t) => { const c = compare(d[t.dataset.k]); t.querySelector('b').innerHTML = (c.r < 1.05 ? '1.0' : c.r.toFixed(1)) + '&times;'; });
+      count(r > .95 && r < 1.05 ? 1 : r);
+      fig.querySelector('[data-what]').textContent = r > .95 && r < 1.05 ? 'about the same as ' + who : r < 1 ? 'the speed of ' + who : 'faster than ' + who;
+      fig.querySelector('[data-how]').textContent = JOB[k] + ', on ' + MODEL[model] + (others(v) ? '. ' + others(v) : '');
+      tabs.forEach((t) => { const c = compare(d[t.dataset.k]); t.querySelector('b').innerHTML = (c.r > .95 && c.r < 1.05 ? '1.0' : c.r.toFixed(1)) + '&times;'; });
       fig.querySelector('[data-vs-setup]').textContent = MODEL[model] + ' on an NVIDIA T4';
     };
     let auto = null;
