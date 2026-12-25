@@ -1,6 +1,6 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,837 speed tests for 431 open models. Free data.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,837 speed tests for 446 open models. Free data.
 
 Published by GreenCube. Updated 2026-12-25. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
 
@@ -84,10 +84,10 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | 34 | Inkling Small | Thinking Machines | 82% | 2 | 164 GB |
 | 35 | MiMo V2.5 | Xiaomi | 82% | 3 | 192 GB |
 | 36 | Inkling | Thinking Machines | 81% | 2 | 588 GB |
-| 37 | DeepSeek V4 Flash | DeepSeek | 81% | 3 | 156 GB |
+| 37 | DeepSeek V4 Flash | DeepSeek | 80% | 3 | 156 GB |
 | 38 | Qwen3.6 27B | Alibaba | 80% | 2 | 18 GB |
-| 39 | Qwen3.5 397B A17B | Alibaba | 80% | 2 | 245 GB |
-| 40 | Ornith 1.5 35B A3B | Ornith AI | 80% | 3 | 23 GB |
+| 39 | Ornith 1.5 35B A3B | Ornith AI | 80% | 3 | 23 GB |
+| 40 | Qwen3.5 397B A17B | Alibaba | 80% | 2 | 245 GB |
 | 41 | Kimi K2.5 | Moonshot AI | 80% | 2 | 622 GB |
 | 42 | MiniMax M3 | MiniMax | 79% | 2 | 266 GB |
 | 43 | MiMo V2.5 Pro | Xiaomi | 79% | 3 | 631 GB |
@@ -106,8 +106,8 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | 56 | Qwen3 235B A22B Thinking 2507 | Alibaba | 76% | 3 | 143 GB |
 | 57 | MiMo V2 Flash | Xiaomi | 76% | 3 | 188 GB |
 | 58 | Step 3.5 Flash | StepFun | 76% | 3 | 121 GB |
-| 59 | Nemotron 3.5 Super VL 120B A12B | NVIDIA | 75% | 4 | 73 GB |
-| 60 | MiniMax M2.5 | MiniMax | 75% | 3 | 139 GB |
+| 59 | MiniMax M2.5 | MiniMax | 75% | 3 | 139 GB |
+| 60 | Nemotron 3.5 Super VL 120B A12B | NVIDIA | 75% | 3 | 73 GB |
 
 ## Every computer, and the model to run on it
 
