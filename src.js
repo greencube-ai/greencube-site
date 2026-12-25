@@ -43,9 +43,12 @@
    - t30 t120: 30 s / 2 min with the page on screen
    - demo, demo-run, demo-chip-*, demo-open-*, demo-tab-*, demo-flip, demo-quiz, demo-style, demo-image, demo-follow, demo-save
    - click-buy, click-download, click-get, click-checkout: links they clicked (best effort, the next page may load first)
+   - ix-*: on the Local AI Index, a part they used (pick, find, row, best, apps, slider, copy, shared) or a link they
+     followed (greencube, github, data, source)
    Read them with ~/greencube-bench/gsc/cf_events.py. */
 (function () {
   if (!window.history || !history.replaceState) return;
+  var ours = /(^|\.)greencube\.app$/;
   var done = {}, queue = [], busy = true;  // held until Cloudflare's counter has loaded (below)
   function page() { return location.pathname.replace(/\/~[a-z0-9-]+$/, '').replace(/\/+$/, ''); }
   function flush() {
@@ -120,6 +123,32 @@
       }
     } catch (e2) {}
   }, true);
+
+  // the Local AI Index: which parts people use. Only that a control was used, never which computer or model was chosen.
+  if (/^\/local-ai-index(\/|$)/.test(location.pathname)) {
+    if (/[?&]pc=/.test(location.search)) setTimeout(mark, 0, 'ix-shared');  // opened from a "Copy link to this" link
+    document.addEventListener('change', function (e) {
+      var id = e.target && e.target.id;
+      if (id === 'mixw') mark('ix-slider');
+      else if (/^(dev|ram|pick|dev2|mod|gMod)$/.test(id)) mark('ix-pick');
+    }, true);
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target : null, a = t && t.closest('a[href]');
+      if (!t || t.closest('dialog')) return;
+      if (a) {
+        var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e3) { return; }
+        if (a.hasAttribute('download')) mark('ix-data');
+        else if (/^\/greencube-ai(\/|$)/i.test(u.pathname) && u.hostname === 'github.com') mark('ix-github');
+        else if (u.hostname === location.hostname && u.pathname === '/') mark('ix-greencube');
+        else if (/^http/.test(u.protocol) && !ours.test(u.hostname)) mark('ix-source');
+      }
+      else if (t.closest('#findB')) mark('ix-find');
+      else if (t.closest('#copyL')) mark('ix-copy');
+      else if (t.closest('#rows')) mark('ix-row');
+      else if (t.closest('#best button')) mark('ix-best');
+      else if (t.closest('#apps button')) mark('ix-apps');
+    }, true);
+  }
 
   function start() { depth(); setTimeout(function () { busy = false; flush(); }, 3000); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
