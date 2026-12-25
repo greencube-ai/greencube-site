@@ -2,7 +2,7 @@
 
 > Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,837 speed tests for 446 open models. Free data.
 
-Published by GreenCube. Updated 2026-12-25. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
+Published by GreenCube. Updated 2026-12-25. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv and https://github.com/greencube-ai/Local-AI-Index. Free to quote with a link to the web page.
 
 ## Quick answers
 

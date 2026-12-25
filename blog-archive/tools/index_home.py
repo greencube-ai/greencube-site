@@ -104,7 +104,7 @@ for m in P['mod']:
     if m['k'] in EU['models']: m['lg'] = EU['models'][m['k']]; m['s']['eu'] = m['lg']['eu']
 for i, m in enumerate(sorted((m for m in P['mod'] if m.get('lg')), key=lambda m: m['s']['eu'])): m['q']['eu'] = i + 1
 body = R(SRC, 'body.html')
-fill = {'DAY': (lambda y, m, d: f"{int(d)} {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(m) - 1]} {y}")(*EDITION_DATE.split('-')), 'NMOD': str(len(P['mod'])), 'NDEV': str(len(P['dev'])), 'HILLS': parts.hills(), 'CH': chev, 'TURTLE': parts.turtle('turtle'), 'FOOT': parts.FOOT, 'CSV': CSV_NAME, 'HEAD': parts.head('/local-ai-index'),
+fill = {'DAY': (lambda y, m, d: f"{int(d)} {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(m) - 1]} {y}")(*EDITION_DATE.split('-')), 'NMOD': str(len(P['mod'])), 'NDEV': str(len(P['dev'])), 'HILLS': parts.hills(), 'CH': chev, 'TURTLE': parts.turtle('turtle'), 'FOOT': parts.FOOT, 'REPO': parts.REPO, 'CSV': CSV_NAME, 'HEAD': parts.head('/local-ai-index'),
         'BASKET': ', '.join(f'{b} ({a.lower()})' for a, b, _ in M['basket'][:-1]) + f" and {M['basket'][-1][1]} ({M['basket'][-1][0].lower()})", 'NTEST': str(len({t.rstrip('*') for m in P['mod'] for t in m.get('tn', [])})), 'NHID': str(M['nhid']), 'H50': f"{M['hid50']:.0f}", 'H80': f"{M['hid80']:.0f}",
         'ODD': str(M['odd']), 'BAD': str(M['bad']), 'LONG': long, 'ASIDE': str(M['aside']), 'SWAP': str(M['swap']), 'SERR': str(M['serr']), 'AGREE': str(M['agree']), 'NAG': str(M['nagree']), 'E50': str(M['e50']), 'E80': str(M['e80']), 'S50': str(M['s50']),
         'APPN': (lambda a: ', '.join(map(str, a[:-1])) + ' and ' + str(a[-1]))([a['n'] for a in P['apps'] if a['n'] >= 10]), 'NT': f"{M['tests']:,}", 'SRC': src, 'QA': qa}
@@ -168,7 +168,7 @@ def table():
 
 def markdown(d):
     """plain copy for readers and AI tools that don't run scripts"""
-    L = ['# Local AI Index', '', f'> Can I run AI locally? {DESC}', '', f'Published by GreenCube. Updated {EDITION_DATE}. Web page: {URL}. Data: {URL}/data/{CSV_NAME}. Free to quote with a link to the web page.', '', '## Quick answers', '']
+    L = ['# Local AI Index', '', f'> Can I run AI locally? {DESC}', '', f'Published by GreenCube. Updated {EDITION_DATE}. Web page: {URL}. Data: {URL}/data/{CSV_NAME} and {parts.REPO}. Free to quote with a link to the web page.', '', '## Quick answers', '']
     for q, a in QA: L += [f'### {plain(q)}', '', plain(a), '']
     L += ['## The best open models', '', 'Score: share of questions right, averaged over six public tests: ' + fill['BASKET'] + '. A model is ranked when at least two tests were run by somebody other than its maker.', '', '| # | Model | Maker | Score | Give or take | Memory at 4-bit |', '|---|---|---|---|---|---|']
     L += [f"| {m['q']['all']} | {m['n']} | {m['m']} | {pc(m)} | {max(1, round(m['se']))} | {m['g'] + 1:,.0f} GB |" for m in top[:60]]

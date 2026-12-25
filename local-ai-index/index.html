@@ -35,9 +35,12 @@ header{position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 14px 3
 .header-nav a:hover, .header-nav a[aria-current]{color: var(--moss); background: rgba(126,138,90,.12);}
 .nav-cta{font-size: 14px; font-weight: 600; color: var(--paper); background: var(--forest); padding: 9px 18px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 2px rgba(26,26,26,.12), 0 6px 16px -10px rgba(26,26,26,.5), inset 0 1px 0 rgba(255,255,255,.14); transition: transform .4s var(--ease-out), background .3s var(--ease-out);}
 .nav-cta:hover{transform: translateY(-1px); background: #000;}
+.gh{display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; padding: 8px 16px; border: 1.5px solid currentColor; border-radius: 999px; white-space: nowrap; transition: color .3s var(--ease-out), background .3s var(--ease-out);}
+.gh svg{width: 18px; height: 18px;}
+header .gh:hover{color: var(--paper); background: var(--forest);}
 @media (max-width: 1040px){header{flex-wrap: wrap; row-gap: 8px;}
 .brand{order: 1;}
-.head-right{order: 2;}
+.gh{order: 2;}
 .header-nav{order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 0; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 9px;}
 .header-nav a{padding: 6px 8px;}}
 @media (max-width: 760px){header{position: absolute;}}
@@ -253,7 +256,7 @@ details[open] summary::after{transform:rotate(225deg);top:28px}
 .links a{text-decoration:none;border:1.5px solid var(--ink);border-radius:16px;padding:20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:transform .15s,box-shadow .15s}
 .links a:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
 .links b{font:600 20px/1.15 var(--disp);letter-spacing:-.025em}.links span{font-size:15px;line-height:1.4}
-.cite{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.cite p{flex:1 1 380px;color:var(--ink2);font-size:15.5px;max-width:78ch}
+.cite .acts{display:flex;flex-wrap:wrap;gap:14px}.cite{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.cite p{flex:1 1 380px;color:var(--ink2);font-size:15.5px;max-width:78ch}
 .gc .turtle2{position:absolute;right:24px;bottom:-96px;width:150px}.gc{position:relative;overflow:hidden;background:linear-gradient(180deg,#CFE4EF 0%,#E3EFEE 34%,#F6F3DF 72%,#FBEFC9 100%);padding:70px 0 calc(max(330px,23vw) + 26px)}.gc .wrap{position:relative;z-index:2}
 .last{background:linear-gradient(180deg,transparent 0,color-mix(in oklab,var(--c) 14%,transparent) 14%,color-mix(in oklab,var(--c) 50%,transparent) 36%,color-mix(in oklab,var(--c) 86%,transparent) 62%,var(--c) 82%)!important;padding-bottom:40px!important}
 
@@ -400,6 +403,7 @@ footer p+p{display:flex;flex-wrap:wrap;gap:8px 22px}
 <header id="header">
   <a href="/" class="brand" aria-label="GreenCube home"><span class="mark" aria-hidden="true"></span><span>GreenCube</span></a>
   <nav class="header-nav" aria-label="Local AI Index"><a href="/local-ai-index" aria-current="page">Local AI Index</a><a href="/local-ai-index/models">Models</a><a href="/local-ai-index/hardware">Graphics cards</a><a href="/local-ai-index/long-chats">Long chats</a><a href="/local-ai-index/methods">How we test</a></nav>
+  <a class="gh" href="https://github.com/greencube-ai/Local-AI-Index" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
 </header>
 <main id="top">
 <div class="hero">
@@ -661,7 +665,7 @@ footer p+p{display:flex;flex-wrap:wrap;gap:8px 22px}
   <a style="background:var(--peach)" href="/local-ai-index/long-chats"><b>Long chats</b><span>What happens when a chat keeps growing</span></a>
   <a style="background:var(--butter)" href="/local-ai-index/methods"><b>Pictures, energy and methods</b><span>How long a picture takes, what it costs, how we test</span></a>
  </div>
- <div class="cite"><p>Free to quote with a link to this page: Local AI Index, greencube.app/local-ai-index. Scores use Epoch AI (CC BY 4.0), results on Hugging Face model pages, OpenWeights Bench (CC BY 4.0), EuroEval, UGI and BFCL. Made-up facts: Vectara. Votes, kept apart: Arena, 22 November 2026, CC BY 4.0. Big machines: RigBase (CC BY 4.0), Local AI Registry (MIT), oMLX users, heretik.io, Jeff Geerling, exo and ailone.io.</p><a class="btn w" href="/local-ai-index/data/local-ai-index-2026-12-all.csv" download>Download all the data</a></div>
+ <div class="cite"><p>Free to quote with a link to this page: Local AI Index, greencube.app/local-ai-index. Scores use Epoch AI (CC BY 4.0), results on Hugging Face model pages, OpenWeights Bench (CC BY 4.0), EuroEval, UGI and BFCL. Made-up facts: Vectara. Votes, kept apart: Arena, 22 November 2026, CC BY 4.0. Big machines: RigBase (CC BY 4.0), Local AI Registry (MIT), oMLX users, heretik.io, Jeff Geerling, exo and ailone.io.</p><div class="acts"><a class="btn w" href="/local-ai-index/data/local-ai-index-2026-12-all.csv" download>Download all the data</a><a class="btn w" href="https://github.com/greencube-ai/Local-AI-Index" target="_blank" rel="noopener">See it on GitHub</a></div></div>
 </div></section>
 
 <dialog id="find" aria-labelledby="fT">
@@ -677,7 +681,7 @@ footer p+p{display:flex;flex-wrap:wrap;gap:8px 22px}
 </main>
 <footer class="ix"><div class="f-wrap">
   <p>The Local AI Index is made by <a href="/">GreenCube</a>, the app that runs AI models on your PC.</p>
-  <p><a href="mailto:support@greencube.app?subject=Local%20AI%20Index">Report a mistake</a><a href="https://legal.greencube.app/privacy">Privacy</a><a href="https://legal.greencube.app/terms">Terms</a><span>© 2026 Edunexis SL</span></p>
+  <p><a href="mailto:support@greencube.app?subject=Local%20AI%20Index">Report a mistake</a><a href="https://github.com/greencube-ai/Local-AI-Index">Data on GitHub</a><a href="https://legal.greencube.app/privacy">Privacy</a><a href="https://legal.greencube.app/terms">Terms</a><span>© 2026 Edunexis SL</span></p>
 </div></footer>
 <script src="/local-ai-index/index-data.js?v=8d37e401" defer></script>
 <script src="/local-ai-index/index-app.js?v=5e0dea19" defer></script>
