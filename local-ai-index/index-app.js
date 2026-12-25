@@ -46,8 +46,10 @@ const mid=a=>a.length?a.sort((x,y)=>x-y)[a.length>>1]:0,
  /* linked computers: if one of them can hold it, it runs on that one */
  alone=(m,d)=>{if(d.k!=='linked computers')return 0;const o=D.dev.find(x=>x.n===d.n.replace(/^\d+x /,''));return o&&m.g+1<=share(o,d.r0/d.c0)?(m.v[o.n]||{}).t||est(m,o):0};
 for(const m of D.mod)m.e=D.dev.map(d=>m.v[d.n]?0:est(m,d)||spill(m,d)||alone(m,d));
-/* too big for the card: an estimate is never faster than the best test on a card with as much memory that is at least as fast */
-for(const m of D.mod)m.e=m.e.map((t,i)=>{const d=D.dev[i],c=t&&d.v&&!MULTI(d)&&m.g+1>d.v&&Math.max(0,...D.dev.filter(c=>c.k==='PC card'&&c.v===d.v&&c.b>=d.b).map(c=>(m.v[c.n]||{}).t||0));return c?Math.min(t,c):t});
+/* too big for the card: an estimate is never faster than the best test on a card with as much memory that is at least as fast, nor than any test on a card that is no smaller and no slower. Of those last ones, a test more than a quarter under what the model usually does doesn't count: something else held that PC back */
+for(const m of D.mod)m.e=m.e.map((t,i)=>{const d=D.dev[i];if(!t||!d.v||MULTI(d)||m.g+1<=d.v)return t;
+ const C=D.dev.filter(c=>c.k==='PC card'&&c.v>=d.v&&c.b>=d.b&&m.v[c.n]),same=C.filter(c=>c.v===d.v).map(c=>m.v[c.n].t);
+ return Math.min(t,same.length?Math.max(...same):t,...C.map(c=>m.v[c.n].t).filter(x=>m.sp&&x>=m.sp*.75))});
 /* same size and build: an estimate is never faster than what such a model was timed at on that computer */
 const twins=m=>D.mod.filter(o=>o!==m&&o.moe===m.moe&&Math.abs(o.par/m.par-1)<.01&&Math.abs(o.g/m.g-1)<.06);
 for(const m of D.mod){const T=twins(m);m.e=m.e.map((t,i)=>{const c=t&&Math.max(0,...T.map(o=>(o.v[D.dev[i].n]||{}).t||0));return c?Math.min(t,c):t})}

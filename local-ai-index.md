@@ -114,7 +114,7 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | Computer | Model | Score | Tokens a second |
 |---|---|---|---|
 | RTX 4060 (8 GB card) | Qwen4 35B A3B | 85% | ~30 |
-| RTX 3060 (12 GB card) | Qwen4 35B A3B | 85% | ~41 |
+| RTX 3060 (12 GB card) | Qwen4 35B A3B | 85% | ~37 |
 | RTX 5070 Ti (16 GB card) | Qwen4 35B A3B | 85% | ~48 |
 | RTX 4090 (24 GB card) | Muse Glimmer 1.5 30B | 88% | ~48 |
 | RTX 5090 (32 GB card) | Muse Glimmer 1.5 30B | 88% | ~70 |
