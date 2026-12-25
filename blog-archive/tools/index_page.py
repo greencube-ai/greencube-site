@@ -328,7 +328,7 @@ QWEN = dict(h_fam)['Qwen (Alibaba)'] / sum(m['downloads'] for m in OD['hf']) * 1
 
 MODELS = dict(
     title='Best open LLMs, ranked by score and memory | Local AI Index', desc=f'{len(SCORED)} open-source AI models ranked by the questions they get right, with the memory each one needs, its licence, its maker and how it does on real jobs.',
-    h1='Every open AI model, <em>ranked</em>', lead=f'{len(SCORED)} models you can download, by the share of test questions they get right, with who makes each one, the memory it needs and its licence.',
+    h1='Every open AI model, <em>ranked</em>', lead=f'The {len(SCORED)} models with a score, out of {len(IDX["mod"])} in the Index, by the share of test questions they get right, with who makes each one, the memory it needs and its licence.',
     say=f"The smartest one that fits a 24 GB card is <b>{esc(fit(24)[0]['n'])}</b>. It gets {pct(fit(24)[0])} of the questions right. On an 8 GB card it’s <b>{esc(fit(8)[0]['n'])}</b>, with {pct(fit(8)[0])}.",
     board=model_board, under=key((C_CARD, 'Fits a 24 GB graphics card'), (C_CPU, 'Needs more memory'))
     + note(f"The score is the average of six public tests, the same one as on <a href=\"/local-ai-index#best\">the Index’s main page</a>: {BASKET}. A gap of {IM['serr']} points or less is a tie. Early score: few independent tests so far. <a href=\"/local-ai-index/methods#score\">How the score works</a>. The memory is for the 4-bit version, and long chats need more.")
