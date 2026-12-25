@@ -1,6 +1,6 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,834 speed tests for 433 open models. Free data.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,837 speed tests for 431 open models. Free data.
 
 Published by GreenCube. Updated 2026-12-25. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
 
@@ -52,16 +52,16 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | 2 | Mistral 5 Flash (Preview) | Mistral | 90% | 2 | 241 GB |
 | 3 | DeepSeek V4.1 Flash (1017) | DeepSeek | 90% | 2 | 502 GB |
 | 4 | Hy4 | Tencent | 90% | 2 | 466 GB |
-| 5 | MiMo V2.6 Pro | Xiaomi | 89% | 2 | 555 GB |
+| 5 | MiMo V2.6 Pro | Xiaomi | 90% | 2 | 555 GB |
 | 6 | Kimi K3 | Moonshot AI | 89% | 2 | 1,510 GB |
 | 7 | Inkling 2 Small | Thinking Machines | 89% | 2 | 370 GB |
 | 8 | Mistral 5 Nano (Preview) | Mistral | 89% | 2 | 54 GB |
 | 9 | Ergo | Amazon | 88% | 2 | 623 GB |
-| 10 | Step 5 Preview | StepFun | 88% | 2 | 364 GB |
-| 11 | Muse Glimmer 1.5 30B | Meta | 88% | 2 | 17 GB |
-| 12 | MiniMax M3.1 Flash | MiniMax | 88% | 2 | 250 GB |
-| 13 | DeepSeek V4 Pro (0813) | DeepSeek | 88% | 2 | 851 GB |
-| 14 | MiMo V2.6 Flash | Xiaomi | 88% | 2 | 168 GB |
+| 10 | MiniMax M3.1 Flash | MiniMax | 88% | 2 | 250 GB |
+| 11 | MiMo V2.6 Flash | Xiaomi | 88% | 2 | 168 GB |
+| 12 | Step 5 Preview | StepFun | 88% | 2 | 364 GB |
+| 13 | Muse Glimmer 1.5 30B | Meta | 88% | 2 | 17 GB |
+| 14 | DeepSeek V4 Pro (0813) | DeepSeek | 88% | 2 | 851 GB |
 | 15 | DeepSeek V4.1 Flash | DeepSeek | 88% | 2 | 502 GB |
 | 16 | Qwen3.8 2.4T A95B | Alibaba | 88% | 2 | 1,469 GB |
 | 17 | GLM 5.4 | Z.ai | 88% | 2 | 429 GB |
@@ -84,14 +84,14 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | 34 | Inkling Small | Thinking Machines | 82% | 2 | 164 GB |
 | 35 | MiMo V2.5 | Xiaomi | 82% | 3 | 192 GB |
 | 36 | Inkling | Thinking Machines | 81% | 2 | 588 GB |
-| 37 | DeepSeek V4 Flash | DeepSeek | 80% | 3 | 156 GB |
+| 37 | DeepSeek V4 Flash | DeepSeek | 81% | 3 | 156 GB |
 | 38 | Qwen3.6 27B | Alibaba | 80% | 2 | 18 GB |
 | 39 | Qwen3.5 397B A17B | Alibaba | 80% | 2 | 245 GB |
 | 40 | Ornith 1.5 35B A3B | Ornith AI | 80% | 3 | 23 GB |
 | 41 | Kimi K2.5 | Moonshot AI | 80% | 2 | 622 GB |
 | 42 | MiniMax M3 | MiniMax | 79% | 2 | 266 GB |
 | 43 | MiMo V2.5 Pro | Xiaomi | 79% | 3 | 631 GB |
-| 44 | Gemma 4 31B | Google | 78% | 2 | 19 GB |
+| 44 | Gemma 4 31B | Google | 79% | 2 | 19 GB |
 | 45 | DeepSeek V3.2 Speciale | DeepSeek | 78% | 4 | 406 GB |
 | 46 | MiniMax M2.7 | MiniMax | 78% | 3 | 141 GB |
 | 47 | GLM 5 | Z.ai | 78% | 2 | 457 GB |
@@ -101,12 +101,12 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | 51 | GLM 4.7 | Z.ai | 77% | 2 | 218 GB |
 | 52 | Qwen3.5 122B A10B | Alibaba | 77% | 3 | 78 GB |
 | 53 | Qwen3.6 35B A3B | Alibaba | 77% | 2 | 24 GB |
-| 54 | Mistral Medium 3.5 128B | Mistral | 76% | 4 | 76 GB |
-| 55 | Qwen3 235B A22B Thinking 2507 | Alibaba | 76% | 2 | 143 GB |
-| 56 | Kimi K2 Thinking | Moonshot AI | 76% | 2 | 622 GB |
+| 54 | Mistral Medium 3.5 128B | Mistral | 77% | 4 | 76 GB |
+| 55 | Kimi K2 Thinking | Moonshot AI | 76% | 2 | 622 GB |
+| 56 | Qwen3 235B A22B Thinking 2507 | Alibaba | 76% | 3 | 143 GB |
 | 57 | MiMo V2 Flash | Xiaomi | 76% | 3 | 188 GB |
 | 58 | Step 3.5 Flash | StepFun | 76% | 3 | 121 GB |
-| 59 | MiniMax M2.1 | MiniMax | 75% | 3 | 139 GB |
+| 59 | Nemotron 3.5 Super VL 120B A12B | NVIDIA | 75% | 4 | 73 GB |
 | 60 | MiniMax M2.5 | MiniMax | 75% | 3 | 139 GB |
 
 ## Every computer, and the model to run on it
