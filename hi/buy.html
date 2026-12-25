@@ -1468,7 +1468,18 @@
       .scroll-cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); white-space: nowrap; }
     }
     @media (min-width: 901px) and (max-width: 1100px) { main { padding-top: 156px !important; } .main4 { grid-template-columns: 1fr; gap: 18px !important; } }
-    @media (max-width: 900px) { main { padding-bottom: 205px !important; } .buy-hills { height: 210px; } .order { box-shadow: 5px 5px 0 #1A1A1A !important; } }
+    @media (max-width: 900px) { main { padding-top: 194px !important; padding-bottom: 205px !important; } .buy-hills { height: 210px; } .order { box-shadow: 5px 5px 0 #1A1A1A !important; } }
+    @media (max-width: 480px) {
+      /* long translations: the refund line may take two lines, the button text stays on one, the tour columns never push the page wider */
+      html .refund-line > span, html .refund-line strong { white-space: normal !important; }
+      main { grid-template-columns: minmax(0, 1fr) !important; }
+      .order .buy-btn { font-size: min(17px, 4.7vw); padding-left: 12px; padding-right: 12px; }
+      .order .buy-btn > span:first-child { white-space: nowrap; }
+      .tour-grid { grid-template-columns: minmax(0, 1fr); }
+      .tour-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tour .tr b { hyphens: auto; overflow-wrap: anywhere; min-width: 0; }
+    }
+    @media (max-width: 340px) { .order .buy-btn .arrow { display: none; } .order .buy-btn { font-size: 14.5px; } header .nav-cta { font-size: 12px !important; padding: 7px 10px !important; } }
   </style>
 </head>
 <body>
