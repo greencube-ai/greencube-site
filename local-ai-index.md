@@ -1,6 +1,6 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,837 speed tests for 446 open models. Free data.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,864 speed tests for 446 open models. Free data.
 
 Published by GreenCube. Updated 2026-12-25. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv and https://github.com/greencube-ai/Local-AI-Index. Free to quote with a link to the web page.
 
@@ -113,9 +113,9 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 
 | Computer | Model | Score | Tokens a second |
 |---|---|---|---|
-| RTX 4060 (8 GB card) | Qwen4 35B A3B | 85% | ~37 |
-| RTX 3060 (12 GB card) | Qwen4 35B A3B | 85% | ~37 |
-| RTX 5070 Ti (16 GB card) | Qwen4 35B A3B | 85% | ~37 |
+| RTX 4060 (8 GB card) | Qwen4 35B A3B | 85% | ~30 |
+| RTX 3060 (12 GB card) | Qwen4 35B A3B | 85% | ~41 |
+| RTX 5070 Ti (16 GB card) | Qwen4 35B A3B | 85% | ~48 |
 | RTX 4090 (24 GB card) | Muse Glimmer 1.5 30B | 88% | ~48 |
 | RTX 5090 (32 GB card) | Muse Glimmer 1.5 30B | 88% | ~70 |
 | RTX 4060 laptop (8 GB card) | Gemma 4 26B A4B | 72% | ~30 |
@@ -167,9 +167,9 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 - john-rocky: 353 tests, https://github.com/john-rocky/apple-silicon-llm-bench
 - Hardware Corner: 301 tests, https://www.hardware-corner.net/gpu-llm-benchmarks/
 - Nitish Goud: 139 tests, https://huggingface.co/datasets/Nitish-Goud/local-llm-8gb-vram-benchmark
+- Hugging Face posts: 91 tests, https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF
 - Khadim Hussain: 76 tests, https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus
 - GitHub: weklund/mlx-coding-bench: 65 tests, https://github.com/weklund/mlx-coding-bench
-- Hugging Face posts: 64 tests, https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF
 - llm-speed: 54 tests, https://llm-speed.com
 
 ## About GreenCube

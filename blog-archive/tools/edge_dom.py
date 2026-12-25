@@ -63,7 +63,10 @@ def dom(edge, url, profile, size='1280,900', timeout=60):
     proc = subprocess.Popen([edge, '--headless=new', '--disable-gpu', '--disable-extensions', '--no-first-run',
                              f'--user-data-dir={profile}', f'--window-size={size}', '--remote-debugging-port=0', 'about:blank'])
     port_file, start = os.path.join(profile, 'DevToolsActivePort'), time.time()
-    while not (os.path.exists(port_file) and open(port_file).read().strip()):
+    def port():  # the browser may still be writing it: then it is not there yet
+        try: return open(port_file).read().strip()
+        except OSError: return ''
+    while not port():
         assert time.time() - start < timeout, 'Edge did not open its debugging port'; time.sleep(0.1)
     port = open(port_file).read().split()[0]
     tab = next(t for t in json.load(urllib.request.urlopen(f'http://127.0.0.1:{port}/json/list')) if t['type'] == 'page')
