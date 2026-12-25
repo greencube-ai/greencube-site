@@ -33,9 +33,12 @@ function meter(m,d){const box=(x,cap,c)=>{const w=Math.max(0,Math.min(100,100*x/
 /* measured speed, or a worked-out one (x:1) where nobody has timed this pair: two numbers per model, one per computer, and how fast its memory is */
 const EST=['PC card','workstation card','several cards','laptop','Mac','mini PC','built-in graphics','no graphics card'],SPREAD={'PC card':1.3,'workstation card':1.3,'several cards':1.45,laptop:1.45,Mac:1.35,'mini PC':1.4,'built-in graphics':1.45,'no graphics card':1.5};
 const est=(m,d)=>EST.includes(d.k)&&m.g>=.5&&m.g+1<=(d.v||(own(d)?share(d,Math.max(...d.r)):60))?Math.exp(d.x0+m.m0+m.m1*Math.log(d.b/300)+(MULTI(d)?m.m2:0)):0;
-/* too big for the card, so part of it sits in RAM. Models that use a small part of themselves at a time: the middle of what people get on other cards. The rest: only when it nearly fits, from cards with as much memory */
+/* too big for the card, so part of it sits in RAM. Models that use a small part of themselves at a time: the middle of what people get on other cards. It's the same from the slowest card timed that way up to an RTX 5080, so only a card slower than that one gets less, by as much as it is slower, and a laptop less again, by what the laptops timed that way lose. The rest: only when it nearly fits, from cards with as much memory */
 const mid=a=>a.length?a.sort((x,y)=>x-y)[a.length>>1]:0,
- spill=(m,d)=>d.k!=='PC card'||m.g+1<=d.v||d.b<250?0:m.sp?(d.v>=8?m.sp:0):m.g+1<=d.v*1.15?mid(D.dev.filter(c=>c.k==='PC card'&&c.v===d.v&&m.v[c.n]).map(c=>m.v[c.n].t)):0,
+ SHARED=D.dev.flatMap(d=>d.v&&/^(PC card|laptop)$/.test(d.k)?D.mod.filter(m=>m.sp&&m.v[d.n]&&m.g+1>d.v).map(m=>({d,r:m.v[d.n].t/m.sp})):[]),
+ SLOW=Math.min(...SHARED.filter(o=>o.d.k==='PC card').map(o=>o.d.x0)),slower=d=>Math.min(1,Math.exp(d.x0-SLOW)),
+ LAP=Math.min(1,mid(SHARED.filter(o=>o.d.k==='laptop').map(o=>o.r/slower(o.d)))||1),
+ spill=(m,d)=>!d.v||MULTI(d)||m.g+1<=d.v?0:m.sp?(d.v>=6?m.sp*slower(d)*(d.k==='laptop'?LAP:1):0):d.k!=='PC card'||d.b<250?0:m.g+1<=d.v*1.15?mid(D.dev.filter(c=>c.k==='PC card'&&c.v===d.v&&m.v[c.n]).map(c=>m.v[c.n].t)):0,
  /* linked computers: if one of them can hold it, it runs on that one */
  alone=(m,d)=>{if(d.k!=='linked computers')return 0;const o=D.dev.find(x=>x.n===d.n.replace(/^\d+x /,''));return o&&m.g+1<=share(o,d.r0/d.c0)?(m.v[o.n]||{}).t||est(m,o):0};
 for(const m of D.mod)m.e=D.dev.map(d=>m.v[d.n]?0:est(m,d)||spill(m,d)||alone(m,d));
@@ -59,11 +62,11 @@ const well=p=>p.t>=10&&(!p.x||p.t/p.b>=10);
 /* how good a model is, 0 to 1, read carefully: a score with few tests behind it counts a little less. Votes only have a rank */
 const BEST=Math.max(...D.mod.filter(m=>m.q.own).map(m=>m.s.own));
 const good=(m,u)=>u==='all'?(m.s.all-m.se)/100:u in SK?(m.t[SK[u]]-(m.tr[SK[u]]?1:m.se*1.3))/100:u==='own'?m.s.own/BEST:u==='fact'?Math.max(0,1-m.h/25):u==='eu'?Math.max(0,(4.6-m.s.eu)/3):1-(m.q[u]-1)/D.meta.nq[u];
-/* first the models that run well. If all of those are weak, the ones that at least keep up with your reading */
+/* first the models that run well. If all of those are weak, the ones that at least keep up with your reading. A slower one only when nothing keeps up */
 const keeps=p=>p.t>=5&&(!p.x||p.t/p.b>=5);
 /* the models worth choosing between on one computer, smartest first, each next one clearly faster. For one skill, that skill counts double and the overall score the rest, and a model far behind the best one here never gets in. Nor does one over a year old, unless nothing newer comes close */
 const GAP=20,YEAR=(d=>`${d.slice(0,4)-1}${d.slice(4)}`)(D.mod.reduce((a,m)=>m.d>a?m.d:a,''));
-function line(d,ram,u){const a=D.mod.filter(m=>m.q[u]&&m.s.all!=null&&fit(m,d,ram).s>0).map(m=>{const x=spd(m,d);return x&&!(x.x&&m.nt)?{m,s:m.s.all,u:u==='all'?good(m,u):(2*good(m,u)+m.s.all/100)/3,t:x.t,x:x.x,b:band(m,d),use:u}:null}).filter(Boolean),r=[a.filter(well),a.filter(keeps),a],l=r.find(r=>r.some(p=>p.s>=55))||r.find(r=>r.some(p=>p.s>=45))||r.find(r=>r.length)||[];
+function line(d,ram,u){const a=D.mod.filter(m=>m.q[u]&&m.s.all!=null&&fit(m,d,ram).s>0).map(m=>{const x=spd(m,d);return x&&!(x.x&&m.nt)?{m,s:m.s.all,u:u==='all'?good(m,u):(2*good(m,u)+m.s.all/100)/3,t:x.t,x:x.x,b:band(m,d),use:u}:null}).filter(Boolean),r=[a.filter(well),a.filter(keeps),a.filter(p=>p.t>=5)],l=r.find(r=>r.some(p=>p.s>=55))||r.find(r=>r.some(p=>p.s>=45))||(r[2].length?r[2]:a);
  const best=a=>Math.max(...a.map(p=>p.s)),now=l.filter(p=>p.m.d>=YEAR),all=u==='all'?null:line(d,ram,'all');
  /* made-up facts and languages have shorter lists: when those only hold old or weak models for this computer, the best all-round ones are the better advice */
  if(all&&all.length&&(!now.length||best(now)<best(all)-GAP))return all;

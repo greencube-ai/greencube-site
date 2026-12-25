@@ -101,6 +101,7 @@ def pct(m): return f"{int(m['s']['all'] + .5)}%"
 # every model with a score, by score; the ones with fewer than two outside tests are marked early and have no rank number
 SCORED = sorted((m for m in IDX['mod'] if m['s'].get('all') is not None), key=lambda m: (-m['s']['all'], m['q'].get('all', 999)))
 def fit(gb): return [m for m in RANKED if need(m) <= gb]
+SH8 = next(m for m in RANKED if m.get('sp', 0) >= 19 and need(m) <= 8 + 32 - 6)  # the best one that shares an 8 GB card with 32 GB of RAM and still runs well, the main page's rule
 BASKET = ', '.join(f'{b} ({a.lower()})' for a, b, _ in IM['basket'][:-1]) + f" and {IM['basket'][-1][1]} ({IM['basket'][-1][0].lower()})"
 LIC = {'apache-2.0': 'Apache 2.0', 'mit': 'MIT', 'gemma': 'Gemma licence', 'llama3': 'Llama 3 licence', 'llama3.1': 'Llama 3.1 licence', 'llama3.2': 'Llama 3.2 licence', 'llama3.3': 'Llama 3.3 licence', 'cc-by-nc-4.0': 'CC BY-NC 4.0'}
 def licence(m): return LIC.get(m['lic'], 'own licence')
@@ -329,7 +330,7 @@ QWEN = dict(h_fam)['Qwen (Alibaba)'] / sum(m['downloads'] for m in OD['hf']) * 1
 MODELS = dict(
     title='Best open LLMs, ranked by score and memory | Local AI Index', desc=f'{len(SCORED)} open-source AI models ranked by the questions they get right, with the memory each one needs, its licence, its maker and how it does on real jobs.',
     h1='Every open AI model, <em>ranked</em>', lead=f'The {len(SCORED)} models with a score, out of {len(IDX["mod"])} in the Index, by the share of test questions they get right, with who makes each one, the memory it needs and its licence.',
-    say=f"The smartest one that fits a 24 GB card is <b>{esc(fit(24)[0]['n'])}</b>. It gets {pct(fit(24)[0])} of the questions right. On an 8 GB card it’s <b>{esc(fit(8)[0]['n'])}</b>, with {pct(fit(8)[0])}.",
+    say=f"The smartest one that fits a 24 GB card is <b>{esc(fit(24)[0]['n'])}</b>. It gets {pct(fit(24)[0])} of the questions right. An 8 GB card runs <b>{esc(SH8['n'])}</b> together with 32 GB of RAM, with {pct(SH8)}.",
     board=model_board, under=key((C_CARD, 'Fits a 24 GB graphics card'), (C_CPU, 'Needs more memory'))
     + note(f"The score is the average of six public tests, the same one as on <a href=\"/local-ai-index#best\">the Index’s main page</a>: {BASKET}. A gap of {IM['serr']} points or less is a tie. Early score: few independent tests so far. <a href=\"/local-ai-index/methods#score\">How the score works</a>. The memory is for the 4-bit version, and long chats need more.")
     + note(f"The Index has {len(IDX['mod']) - len(SCORED)} more models. They’re all in <a href=\"/local-ai-index/data/{CSV_ALL}\" download>the full data</a>."),
@@ -396,7 +397,7 @@ HOW = [
     ('speeds', 'The speeds', f"""<ul>
 <li><strong>Who ran them:</strong> {len(hosts)} people and projects who publish their results. The largest are {hosts[0][0]} ({hosts[0][1]:,} tests) and the {hosts[1][0]} ({hosts[1][1]:,}). {us} results are ours. <a href="/local-ai-index#how">See the list</a>, or open any model on the main page to see its sources.</li>
 <li><strong>What we compare:</strong> the 4-bit version of each model, without guessing ahead. The section on big machines is the exception.</li>
-<li><strong>What we leave out:</strong> {IM['bad']} results faster than the computer’s memory can deliver, {IM['aside']} from an app that clearly wasn’t using the graphics card properly, {IM['swap']} where the model ran from the disk, and {IM['odd']} about three times away from everything else we know about that model and computer.</li>
+<li><strong>What we leave out:</strong> {IM['bad']} results faster than the computer’s memory can deliver, {IM['aside'] - 1} from an app that clearly wasn’t using the graphics card properly, 1 with a 30,000-token chat already open, {IM['swap']} where the model ran from the disk, and {IM['odd']} about three times away from everything else we know about that model and computer.</li>
 <li><strong>Estimates:</strong> a speed with ~ in front comes from that model on other computers and that computer with other models. We checked it against real tests: half came within {IM['e50']}% and 8 in 10 within {IM['e80']}%. It’s rougher when a model is too big for the card: half came within {IM['s50']}%.</li></ul>"""),
     ('pcs', 'Our own PCs', f"""<p>{N_PCS} computers people own and use every day, from an 8 GB laptop with no graphics card to desktops with an RTX 2080 Ti. The drivers, the programs in the background and the settings are whatever their owners have.</p><ul>
 <li><strong>Real chats:</strong> speeds from GreenCube’s log in normal use, for answers of 100 tokens or more. We leave out the slowest and the fastest tenth, so one odd answer doesn’t move the range.</li>

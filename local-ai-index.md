@@ -118,7 +118,7 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | RTX 5070 Ti (16 GB card) | Qwen4 35B A3B | 85% | ~37 |
 | RTX 4090 (24 GB card) | Muse Glimmer 1.5 30B | 88% | ~48 |
 | RTX 5090 (32 GB card) | Muse Glimmer 1.5 30B | 88% | ~70 |
-| RTX 4060 laptop (8 GB card) | Qwen3.5 9B | 66% | ~44 |
+| RTX 4060 laptop (8 GB card) | Gemma 4 26B A4B | 72% | ~30 |
 | Intel Core Ultra laptop (16 GB) | Qwen3.5 4B | 59% | ~16 |
 | M4 Mac (24 GB) | Inkling 2 Mini | 83% | ~14 |
 | M5 Max Mac (48 GB) | Muse Glimmer 1.5 30B | 88% | ~27 |
