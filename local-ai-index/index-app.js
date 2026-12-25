@@ -36,7 +36,11 @@ const est=(m,d)=>EST.includes(d.k)&&m.g>=.5&&m.g+1<=(d.v||(own(d)?share(d,Math.m
 /* too big for the card, so part of it sits in RAM. Models that use a small part of themselves at a time: the middle of what people get on other cards. It's the same from the slowest card timed that way up to an RTX 5080, so only a card slower than that one gets less, by as much as it is slower, and a laptop less again, by what the laptops timed that way lose. The rest: only when it nearly fits, from cards with as much memory */
 const mid=a=>a.length?a.sort((x,y)=>x-y)[a.length>>1]:0,
  SHARED=D.dev.flatMap(d=>d.v&&/^(PC card|laptop)$/.test(d.k)?D.mod.filter(m=>m.sp&&m.v[d.n]&&m.g+1>d.v).map(m=>({d,r:m.v[d.n].t/m.sp})):[]),
- SLOW=Math.min(...SHARED.filter(o=>o.d.k==='PC card').map(o=>o.d.x0)),slower=d=>Math.min(1,Math.exp(d.x0-SLOW)),
+ SLOW=Math.min(...SHARED.filter(o=>o.d.k==='PC card').map(o=>o.d.x0)),
+ /* one or two slow tests don't make a card slow: with fewer than three it counts as at least the middle of its maker's cards with memory about as fast */
+ maker=d=>/^(RX|Radeon|Instinct)/.test(d.s)?'AMD':/^Arc/.test(d.s)?'Intel':'NVIDIA',
+ pace=d=>d.nt>=3?d.x0:Math.max(d.x0,mid(D.dev.filter(c=>c.v&&!MULTI(c)&&c.k===d.k&&maker(c)===maker(d)&&Math.abs(c.b/d.b-1)<=.15).map(c=>c.x0))),
+ slower=d=>Math.min(1,Math.exp(pace(d)-SLOW)),
  LAP=Math.min(1,mid(SHARED.filter(o=>o.d.k==='laptop').map(o=>o.r/slower(o.d)))||1),
  spill=(m,d)=>!d.v||MULTI(d)||m.g+1<=d.v?0:m.sp?(d.v>=6?m.sp*slower(d)*(d.k==='laptop'?LAP:1):0):d.k!=='PC card'||d.b<250?0:m.g+1<=d.v*1.15?mid(D.dev.filter(c=>c.k==='PC card'&&c.v===d.v&&m.v[c.n]).map(c=>m.v[c.n].t)):0,
  /* linked computers: if one of them can hold it, it runs on that one */
