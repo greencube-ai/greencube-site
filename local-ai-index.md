@@ -1,8 +1,8 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,835 speed tests for 310 open models. Free data.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,835 speed tests for 385 open models. Free data.
 
-Published by GreenCube. Updated 2026-12-24. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
+Published by GreenCube. Updated 2026-12-25. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv. Free to quote with a link to the web page.
 
 ## Quick answers
 
@@ -57,16 +57,16 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | 7 | Inkling 2 Small | Thinking Machines | 89% | 2 | 370 GB |
 | 8 | Mistral 5 Nano (Preview) | Mistral | 89% | 2 | 54 GB |
 | 9 | Ergo | Amazon | 88% | 2 | 623 GB |
-| 10 | MiniMax M3.1 Flash | MiniMax | 88% | 2 | 250 GB |
-| 11 | MiMo V2.6 Flash | Xiaomi | 88% | 2 | 168 GB |
-| 12 | Step 5 Preview | StepFun | 88% | 2 | 364 GB |
-| 13 | Muse Glimmer 1.5 30B | Meta | 88% | 2 | 17 GB |
+| 10 | Step 5 Preview | StepFun | 88% | 2 | 364 GB |
+| 11 | Muse Glimmer 1.5 30B | Meta | 88% | 2 | 17 GB |
+| 12 | MiniMax M3.1 Flash | MiniMax | 88% | 2 | 250 GB |
+| 13 | MiMo V2.6 Flash | Xiaomi | 88% | 2 | 168 GB |
 | 14 | DeepSeek V4 Pro (0813) | DeepSeek | 88% | 2 | 851 GB |
 | 15 | DeepSeek V4.1 Flash | DeepSeek | 88% | 2 | 502 GB |
 | 16 | Qwen3.8 2.4T A95B | Alibaba | 88% | 2 | 1,469 GB |
 | 17 | GLM 5.4 | Z.ai | 88% | 2 | 429 GB |
-| 18 | Muse Spark Open 816B | Meta | 87% | 2 | 506 GB |
-| 19 | GLM 5.3 | Z.ai | 87% | 2 | 468 GB |
+| 18 | GLM 5.3 | Z.ai | 87% | 2 | 468 GB |
+| 19 | Muse Spark Open 816B | Meta | 87% | 2 | 506 GB |
 | 20 | Mistral Large 4 | Mistral | 87% | 2 | 606 GB |
 | 21 | Qwen3.8 Flash Next | Alibaba | 86% | 2 | 112 GB |
 | 22 | GLM 5.3 Flash | Z.ai | 86% | 2 | 201 GB |
@@ -84,14 +84,14 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | 34 | Inkling Small | Thinking Machines | 82% | 2 | 164 GB |
 | 35 | MiMo V2.5 | Xiaomi | 82% | 3 | 192 GB |
 | 36 | Inkling | Thinking Machines | 81% | 2 | 588 GB |
-| 37 | DeepSeek V4 Flash | DeepSeek | 81% | 3 | 156 GB |
+| 37 | DeepSeek V4 Flash | DeepSeek | 80% | 3 | 156 GB |
 | 38 | Qwen3.6 27B | Alibaba | 80% | 2 | 18 GB |
 | 39 | Qwen3.5 397B A17B | Alibaba | 80% | 2 | 245 GB |
 | 40 | Ornith 1.5 35B A3B | Ornith AI | 80% | 3 | 23 GB |
 | 41 | Kimi K2.5 | Moonshot AI | 80% | 2 | 622 GB |
 | 42 | MiniMax M3 | MiniMax | 79% | 2 | 266 GB |
 | 43 | MiMo V2.5 Pro | Xiaomi | 79% | 3 | 631 GB |
-| 44 | Gemma 4 31B | Google | 79% | 2 | 19 GB |
+| 44 | Gemma 4 31B | Google | 78% | 2 | 19 GB |
 | 45 | MiniMax M2.7 | MiniMax | 78% | 3 | 141 GB |
 | 46 | GLM 5 | Z.ai | 78% | 2 | 457 GB |
 | 47 | Nemotron 3 Ultra 550B A55B | NVIDIA | 78% | 2 | 360 GB |
@@ -100,14 +100,14 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | 50 | GLM 4.7 | Z.ai | 77% | 2 | 218 GB |
 | 51 | Qwen3.5 122B A10B | Alibaba | 77% | 3 | 78 GB |
 | 52 | Qwen3.6 35B A3B | Alibaba | 77% | 2 | 24 GB |
-| 53 | Mistral Medium 3.5 128B | Mistral | 77% | 4 | 76 GB |
-| 54 | Kimi K2 Thinking | Moonshot AI | 76% | 2 | 622 GB |
-| 55 | MiMo V2 Flash | Xiaomi | 76% | 4 | 188 GB |
-| 56 | Step 3.5 Flash | StepFun | 76% | 3 | 121 GB |
-| 57 | MiniMax M2.5 | MiniMax | 75% | 3 | 139 GB |
-| 58 | Nemotron 3.5 Super VL 120B A12B | NVIDIA | 75% | 3 | 73 GB |
+| 53 | Mistral Medium 3.5 128B | Mistral | 76% | 3 | 76 GB |
+| 54 | Qwen3 235B A22B Thinking 2507 | Alibaba | 76% | 3 | 143 GB |
+| 55 | Kimi K2 Thinking | Moonshot AI | 76% | 2 | 622 GB |
+| 56 | MiMo V2 Flash | Xiaomi | 76% | 3 | 188 GB |
+| 57 | Step 3.5 Flash | StepFun | 76% | 3 | 121 GB |
+| 58 | MiniMax M2.5 | MiniMax | 75% | 3 | 139 GB |
 | 59 | MiniMax M2.1 | MiniMax | 75% | 3 | 139 GB |
-| 60 | Qwen3.5 27B | Alibaba | 75% | 3 | 18 GB |
+| 60 | Nemotron 3.5 Super VL 120B A12B | NVIDIA | 75% | 4 | 73 GB |
 
 ## Every computer, and the model to run on it
 
