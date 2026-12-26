@@ -59,7 +59,7 @@ Las apps basadas en el banco encuentran cargos que nunca mandan email, y eso es 
 | Conecta tu banco | No | Sí | No |
 | Cancelar | Lo haces tú | Su equipo (Premium) | Abre la página de cancelación, pulsas tú |
 | A dónde van tus datos | A ningún sitio | A sus servidores | Se quedan contigo; nada nos llega |
-| Coste | Media hora | Gratis para ver, 7 a 14 $ al mes para cancelar | Nada para uso personal |
+| Coste | Media hora | Gratis para ver, 7 a 14 $ al mes para cancelar | 0 € para uso personal |
 
 ## Lo que GreenCube no hace
 

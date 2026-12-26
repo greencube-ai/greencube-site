@@ -36,7 +36,7 @@ Claude te da uno de los modelos más grandes, con búsqueda web, voz y archivos 
 
 |  | GreenCube | Claude |
 | --- | --- | --- |
-| Precio | Nada para uso personal | Gratis con límites. Pro 20 $ al mes (17 $ pagando el año), Max 100 $, Ultra 200 $ |
+| Precio | 0 € para uso personal | Gratis con límites. Pro 20 $ al mes (17 $ pagando el año), Max 100 $, Ultra 200 $ |
 | Dónde funciona la IA | En tu PC con Windows | En los servidores de Anthropic |
 | Sin internet | Sí, una vez instalado | No |
 | Escritura difícil, razonamiento y código | Bien para estudiar, escribir y el trabajo del día a día. Más flojo en las preguntas más difíciles | Mucho más potente: sus modelos son mucho más grandes que cualquiera que quepa en un PC |

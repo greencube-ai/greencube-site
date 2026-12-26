@@ -80,7 +80,7 @@ Grok Bot, de xAI, te da una lista de Bots con nombre, cada uno con su propio ord
 | Reserva y compra por ti | Sí, pregunta antes de pagar | No, nunca |
 | Funciona con la app cerrada | Sí | No |
 | Sin internet | No | Chat, archivos, presentaciones e imágenes funcionan |
-| Precio | Gratis, planes de pago para más uso | Nada para uso personal |
+| Precio | Gratis, planes de pago para más uso | 0 € para uso personal |
 | Dónde puedes tenerlo | EE. UU., Singapur, Australia (app móvil, web, WhatsApp) | En cualquier sitio, en Windows y Linux |
 
 ## ¿Cuál deberías elegir?

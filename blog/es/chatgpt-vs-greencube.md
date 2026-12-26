@@ -36,7 +36,7 @@ ChatGPT te da los modelos más grandes y todo lo que trae la nube. GreenCube te 
 
 |  | GreenCube | ChatGPT |
 | --- | --- | --- |
-| Precio | Nada para uso personal | Gratis para el texto del día a día. Go 8 €, Plus 23 €, Pro desde 103 €, todos al mes |
+| Precio | 0 € para uso personal | Gratis para el texto del día a día. Go 8 €, Plus 23 €, Pro desde 103 €, todos al mes |
 | Dónde funciona la IA | En tu PC con Windows | En los servidores de OpenAI |
 | Sin internet | Sí, una vez instalado | No |
 | Matemáticas difíciles, código y datos poco conocidos | Bien para estudiar, escribir y el trabajo del día a día. Más flojo en las preguntas más difíciles | Mucho más potente: sus modelos son mucho más grandes que cualquiera que quepa en un PC |

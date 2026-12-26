@@ -49,7 +49,7 @@ La voz también ha cambiado: OpenAI retiró la voz avanzada y la estándar el 11
 | Voz | Limitada | Las páginas de OpenAI no coinciden | 3 horas al día | No disponible |
 | Anuncios | Pueden aparecer en algunos países | Pueden aparecer | No | No |
 | Funciona sin internet | No ([por qué](https://blog.greencube.app/blog/es/chatgpt-sin-internet)) | No | No | Sí, tras una descarga |
-| Precio | Gratis | Unos 8 $ al mes (EE. UU.) | 20 $ al mes (unos 23 € en España) | Nada para uso personal |
+| Precio | Gratis | Unos 8 $ al mes (EE. UU.) | 20 $ al mes (unos 23 € en España) | 0 € para uso personal |
 
 Las funciones de cada plan salen de la [página de precios](https://chatgpt.com/pricing) de OpenAI y de sus páginas de ayuda sobre [Go](https://help.openai.com/en/articles/11989085-what-is-chatgpt-go) y los [anuncios](https://help.openai.com/en/articles/20001047-ads-in-chatgpt), comprobadas el 11 de diciembre de 2026. OpenAI no publica números para los límites más altos de Go y Plus, solo dice "más". El precio de Go en EE. UU. es de [MacRumors](https://www.macrumors.com/2026/01/16/chatgpt-go-now-available-worldwide/), y en algunos países está adaptado a la moneda local. El precio de Plus en España es de [GEO Toolbox](https://geotoolbox.ai/es/blog/precio-chatgpt). Sobre la voz, la página de voz de OpenAI da a Go 3 horas al día, mientras que su página de Go dice que tiene los mismos límites de voz que el plan gratuito.
 

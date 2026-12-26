@@ -68,7 +68,7 @@ Si tus archivos siguen patrones sencillos (todos los PDF en un sitio, todas las 
 | Deshacer una ordenación | No lo indica | Un clic lo deja todo como estaba |
 | Proyectos largos con muchas herramientas | Sí | No |
 | Sin internet | No | Archivos, chat, presentaciones e imágenes funcionan |
-| Precio | Desde 20 $ al mes | Nada para uso personal |
+| Precio | Desde 20 $ al mes | 0 € para uso personal |
 
 ## ¿Cuál deberías elegir?
 

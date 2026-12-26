@@ -66,7 +66,7 @@ En el Explorador de archivos, ordena la carpeta por Tipo, selecciona un bloque d
 | Borra archivos | Solo con tu aprobación | Nunca | Si tú lo haces |
 | Deshacerlo todo | No lo indica | Un clic | Ctrl+Z, de movimiento en movimiento |
 | Los archivos salen de tu PC | Sí, a la nube | No | No |
-| Coste | Desde 20 $ al mes | Nada para uso personal | Una tarde |
+| Coste | Desde 20 $ al mes | 0 € para uso personal | Una tarde |
 
 ## Lo que GreenCube no hace
 

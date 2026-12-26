@@ -53,7 +53,7 @@ Esto sale de la web de cada app, comprobado el 21 de octubre de 2026. No hemos c
 
 | App | Windows | Precio | ¿Elige el modelo por ti? | Lee tus PDFs |
 | --- | --- | --- | --- | --- |
-| **[GreenCube](https://greencube.app/es/)** | Windows y Linux | Nada para uso personal | Sí, según tu tarjeta y tu RAM | Sí |
+| **[GreenCube](https://greencube.app/es/)** | Windows y Linux | 0 € para uso personal | Sí, según tu tarjeta y tu RAM | Sí |
 | **LM Studio** | Necesita un procesador con AVX2 | Gratis | No, eliges tú de una lista | Sí |
 | **Jan** | Windows 10 o posterior | Gratis, código abierto | No | Sí |
 | **Ollama** | Windows; ventana de chat desde julio de 2025 | Gratis en tu PC | No | Sí |

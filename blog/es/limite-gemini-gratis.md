@@ -48,7 +48,7 @@ Los chats largos gastan más porque Gemini vuelve a leer toda la conversación a
 | Crear imágenes | Sí ([Nano Banana 3](https://support.google.com/gemini/answer/14286560?hl=es)), hasta 4 por petición; gasta mucho cupo | Sí, hasta 4 por petición, descarga en 2K | Sí, hasta 10 por petición, descarga en 2K | Sin límite (necesita 12 GB de RAM; de 28 s a 2,5 min por imagen en nuestras pruebas) |
 | Crear vídeos | No | Sí | Sí | No |
 | Funciona sin internet | No | No | No | Sí, tras una descarga |
-| Precio | Gratis | 4,99 $ al mes en EE. UU. | 19,99 $ al mes en EE. UU. | Nada para uso personal |
+| Precio | Gratis | 4,99 $ al mes en EE. UU. | 19,99 $ al mes en EE. UU. | 0 € para uso personal |
 
 Los límites, la capacidad de lectura y las funciones salen de la página de Google sobre [límites y funciones disponibles](https://support.google.com/gemini/answer/16275805?hl=es); las reglas de archivos, de su página sobre [adjuntar y analizar archivos](https://support.google.com/gemini/answer/14903178?hl=es), las dos comprobadas el 13 de diciembre de 2026. Precios en EE. UU.: AI Pro según [9to5Google](https://9to5google.com/2026/04/11/google-ai-pro-ultra-features/) y AI Plus, tras su bajada de precio de junio de 2026, según [Engadget](https://engadget.com/2190039/google-cuts-the-price-of-its-ai-plus-plan-and-doubles-the-storage); en España y otros países el precio cambia. Google avisa de que los límites pueden cambiar sin previo aviso, y en Ajustes > Límites de uso de Gemini ves cómo vas.
 

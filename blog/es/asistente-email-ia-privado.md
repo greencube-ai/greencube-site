@@ -56,7 +56,7 @@ Todos estos funcionan en la nube, que es el precio de estar integrados en tu ban
 | Funciona dentro de tu bandeja de entrada | Sí | No, se lo pides en [GreenCube](https://greencube.app/es/) |
 | Gmail, iCloud, Yahoo | Depende de la herramienta | Sí |
 | Outlook, Hotmail | Copilot sí | Todavía no |
-| Precio | Normalmente mensual | Nada para uso personal |
+| Precio | Normalmente mensual | 0 € para uso personal |
 
 ## Qué mirar antes de conectar cualquier IA a tu email
 

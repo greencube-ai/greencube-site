@@ -22,7 +22,7 @@ Todo lo de esta página sale de las páginas de cada empresa, consultadas el 30 
 | **Copilot en PowerPoint** | No | Microsoft 365 Personal 10 €/mes o 99 €/año; Familia 13 €/mes (IA solo para el titular); Premium 22 €/mes | Sí, es PowerPoint | No | Sí, a la nube de Microsoft | No |
 | **ChatGPT** | Complemento ChatGPT for PowerPoint, con uso limitado | Las diapositivas dentro de ChatGPT son para Plus y planes superiores | Sí, a través de PowerPoint | No | Sí | No |
 | **Gemini en Presentaciones de Google** | No (las cuentas personales solo vía el programa de pruebas Google Workspace Experiments) | Plan de IA de Google o de Workspace que cumpla los requisitos | Exportas desde Presentaciones. Ojo: de momento, solo en inglés y en ordenador | No | Sí | No |
-| **[GreenCube](https://greencube.app/es/)** | Sí, para uso personal | Nada para uso personal | Sí, guarda un .pptx | No | No, se queda en tu PC | Sí |
+| **[GreenCube](https://greencube.app/es/)** | Sí, para uso personal | 0 € para uso personal | Sí, guarda un .pptx | No | No, se queda en tu PC | Sí |
 
 Fuentes: [créditos de Gamma](https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma) y [exportar en Gamma](https://help.gamma.app/en/articles/8022861-what-s-the-easiest-way-to-export-my-gamma); [presentaciones de Canva](https://www.canva.com/presentations/); [planes de Microsoft 365](https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products); [ChatGPT for PowerPoint](https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint) y [diapositivas en ChatGPT](https://help.openai.com/en/articles/20001605-creating-and-collaborating-on-slides-in-chatgpt); [Gemini en Presentaciones](https://support.google.com/docs/answer/17111393?hl=es).
 

@@ -31,7 +31,7 @@ La opción local de Perplexity es la única excepción que merece la pena conoce
 
 | App | Qué pide en Windows | Precio | ¿Elige el modelo? |
 | --- | --- | --- | --- |
-| [GreenCube](https://greencube.app/es/) | Windows o Linux; 8 GB de RAM como mínimo | Nada para uso personal | Sí, según tu tarjeta y tu RAM |
+| [GreenCube](https://greencube.app/es/) | Windows o Linux; 8 GB de RAM como mínimo | 0 € para uso personal | Sí, según tu tarjeta y tu RAM |
 | LM Studio | Un procesador con AVX2 | Gratis | No |
 | Jan | Windows 10 o posterior | Gratis, código abierto | No |
 | GPT4All | Windows (no PCs ARM); última versión en febrero de 2025 | Gratis, código abierto | No |

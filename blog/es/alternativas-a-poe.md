@@ -52,7 +52,7 @@ Una app local descarga un modelo una vez y lo ejecuta en tu propia tarjeta gráf
 | **Msty Studio** | Sí, online y locales | Sí (Ollama, llama.cpp, MLX) | Gratis; Aurum 149 $/año o 349 $ una vez | La empresa del modelo online, o a ningún sitio con modelos locales |
 | **Jan** | Sí, online y locales | Sí | Gratis, código abierto | La empresa del modelo online, o a ningún sitio con modelos locales |
 | **ChatGPT / Claude / Gemini** | Los modelos de una sola empresa | No | Planes gratis; planes de pago en sus webs | Esa empresa |
-| **[GreenCube](https://greencube.app/es/)** | No, elige un modelo que encaje con tu PC | Sí, solo eso | Nada para uso personal | A ningún sitio: tu PC |
+| **[GreenCube](https://greencube.app/es/)** | No, elige un modelo que encaje con tu PC | Sí, solo eso | 0 € para uso personal | A ningún sitio: tu PC |
 
 ## Lo rápida que es una IA local en un PC normal
 

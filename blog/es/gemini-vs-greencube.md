@@ -36,7 +36,7 @@ Gemini te da los modelos más grandes de Google, con imágenes, vídeo, voz y do
 
 |  | GreenCube | Gemini |
 | --- | --- | --- |
-| Precio | Nada para uso personal | Gratis con límites. En España: Google AI Plus 4,99 € al mes, Pro 21,99 €, Ultra desde 99,99 € |
+| Precio | 0 € para uso personal | Gratis con límites. En España: Google AI Plus 4,99 € al mes, Pro 21,99 €, Ultra desde 99,99 € |
 | Dónde funciona la IA | En tu PC con Windows | En los servidores de Google |
 | Sin internet | Sí, una vez instalado | No |
 | Preguntas difíciles | Bien para estudiar, escribir y el trabajo del día a día. Más flojo en las preguntas más difíciles | Mucho más potente: sus modelos son mucho más grandes que cualquiera que quepa en un PC |

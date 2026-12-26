@@ -63,7 +63,7 @@ No hay nada que pagar para uso personal. Sin cuenta, sin suscripción y sin lím
 | Ordena y encuentra tus archivos | Algunos (Claude trabaja en las carpetas que eliges) | Sí, con Deshacer, nunca borra |
 | Funciona con la app cerrada | Sí | No |
 | Sin internet | No | Chat, archivos, presentaciones e imágenes funcionan |
-| Precio | Planes mensuales con límites de uso (Muse tiene un plan gratis) | Nada para uso personal |
+| Precio | Planes mensuales con límites de uso (Muse tiene un plan gratis) | 0 € para uso personal |
 
 ## ¿Cuál deberías elegir?
 

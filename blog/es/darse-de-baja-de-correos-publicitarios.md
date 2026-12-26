@@ -42,7 +42,7 @@ Las apps que prometen quitarte todas las suscripciones de golpe necesitan permis
 | Suscripciones de Outlook | Gratis | Microsoft, que ya tiene tu correo | Sí, en una lista |
 | Botón de Apple Mail | Gratis | Tu dispositivo | No, de una en una |
 | Apps para darse de baja | Gratis o de pago | La empresa de la app | Sí |
-| [GreenCube](https://greencube.app/es/) | Nada para uso personal | Tu propio PC | Los remitentes que le digas |
+| [GreenCube](https://greencube.app/es/) | 0 € para uso personal | Tu propio PC | Los remitentes que le digas |
 
 ## Hacerlo desde tu PC con GreenCube
 

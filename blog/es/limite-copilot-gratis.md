@@ -38,7 +38,7 @@ En la práctica, eso significa tres cosas:
 | Voz | Limitada; más larga con sesión iniciada | Más uso que gratis | Más uso que gratis | No disponible |
 | Anuncios | Pueden aparecer | No | No | No |
 | Funciona sin internet | No | No | No | Sí, tras una descarga |
-| Precio (EE. UU.) | Gratis | 9,99 / 12,99 $ al mes | 19,99 $ al mes | Nada para uso personal |
+| Precio (EE. UU.) | Gratis | 9,99 / 12,99 $ al mes | 19,99 $ al mes | 0 € para uso personal |
 
 Los nombres de los planes, los precios y lo que dice cada uno sobre imágenes salen de la [página de precios para particulares](https://www.microsoft.com/en-us/copilot/pricing/individuals) de Microsoft y de su [comparativa de Microsoft 365](https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products), comprobadas el 11 de diciembre de 2026. Son precios de lista en Estados Unidos, sin impuestos; ese día había descuentos para el primer mes y el primer año, y en otros países los precios cambian. También existe Microsoft 365 Pro, a 99,99 dólares al mes, con los límites más altos. Copilot Pro, el antiguo complemento, ya no aparece en esas páginas.
 
