@@ -13,7 +13,8 @@ import i18n as I
 PAGES = ['download', 'mission', 'your-data', 'connections', 'what-you-get', 'ai-environmental-impact', 'how-much-water-does-ai-use']
 INLINE = {'em', 'b', 'strong', 'i', 'br', 'mark', 'small', 'a', 'span', 'code', 'q', 'sup', 'wbr'}
 VOID = {'br', 'wbr'}
-ATTRS = ('content', 'aria-label', 'placeholder', 'alt', 'title', 'data-ok', 'data-bad', 'data-fail', 'data-copied')
+ATTRS = ('content', 'aria-label', 'placeholder', 'alt', 'title', 'data-ok', 'data-bad', 'data-fail', 'data-copied',
+         'data-on', 'data-off', 'data-year', 'data-b', 'data-u1', 'data-u2', 'data-l')   # texts a script puts on the page later
 META = re.compile(r'(name|property)="(og:|twitter:)?(title|description|image:alt)"')
 SAME = I.SAME | {'GreenCube', 'Windows', 'Linux', 'Mac', 'Gmail', 'iCloud', 'Yahoo', 'WhatsApp', 'Spotify', 'Google', 'Pi', 'you@email.com',
                  'greencube.app/download', '© 2026 GreenCube. Edunexis SL.', 'EDUNEXIS, S.L.', 'ChatGPT', 'greencube', 'http://127.0.0.1:8484/v1', 'Hector Gras',
@@ -193,6 +194,8 @@ def fill(page, lang, missing):
                 v = said[x.group(1).replace('&#39;', "'")]
             if v and v != x.group(1):
                 t = I.put_attr(t, a, v)
+            elif v is None and x.group(1) not in SAME and x.group(1) not in I.SAME and x.group(1) not in BRANDS:
+                missing.append(x.group(1))
         return t
     s = re.sub(r'<(?!script|style|!--)[a-z][^>]*>', attrs, s)
 
