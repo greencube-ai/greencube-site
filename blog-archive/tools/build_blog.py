@@ -183,8 +183,7 @@ HW_CARD = re.compile(r'^ai-on-|^(gpu|laptop|hardware)-for-local-ai$|^how-much-vr
 # Every other English post's side card opens the GreenCube homepage (Hector, 26 Dec 2026)
 INDEX_CARD = re.compile(HW_CARD.pattern + r'|^(can-my-pc-run-ai|best-local-ai-models|best-small-llm|llm-models|ollama-models|llama-3-vs-gemma'
                         r'|gemma-4-e2b-vs-e4b|local-ai-chatbot-windows|how-we-measure-ai-speed|llm-quantization|gguf-vs-ggml|context-window-llm)$')
-INDEX_CARD_WORDS = ('Which AI runs on your PC?', 'Pick your computer on the Local AI Index: which models fit, how fast they write and how smart they are. Free.',
-                    'Check your PC')
+INDEX_CARD_WORDS = ('Local AI Index', 'Hundreds of AI models ranked: how smart each one is and how fast it runs on your computer. Free.', 'Check it out')
 
 def site_url(lang, p):
     if p == '#try': return 'https://greencube.app/#try' if lang == 'en' else f'https://greencube.app/{lang}/#try'  # the clickable demo
