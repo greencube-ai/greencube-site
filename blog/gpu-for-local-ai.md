@@ -123,7 +123,7 @@ The difference is outside chat. Many picture tools and AI apps you install with 
 
 ## Laptops and PCs with no graphics card
 
-Laptop cards are slower than their desktop names: an RTX 4060 Laptop writes 60 on the standard test and an RTX 3060 Laptop 49. With no graphics card at all, a 16 GB laptop still wrote 14 to 18 tokens a second with a 2B model, faster than you read ([the laptop test](https://blog.greencube.app/blog/ai-on-laptop-without-gpu)).
+Laptop cards are often slower than their desktop names: an RTX 3060 Laptop writes 49 on the standard test, against 76 for the desktop card. With no graphics card at all, a 16 GB laptop still wrote 14 to 18 tokens a second with a 2B model, faster than you read ([the laptop test](https://blog.greencube.app/blog/ai-on-laptop-without-gpu)).
 
 ## Check what you already have first
 
