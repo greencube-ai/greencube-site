@@ -1,9 +1,9 @@
-# Offline AI for Windows: what you need, measured on 10 PCs
+# How to run AI on your PC: a step-by-step guide for Windows
 
-> How to run a local AI chatbot on Windows with no internet: the RAM and graphics card you need, real speeds measured on 10 Windows PCs, the apps that work offline, and how to check nothing leaves your PC.
+> How to run AI on your PC in 5 steps: check your RAM and graphics card, find a model that fits, install an app and chat with no internet. With real speeds from 10 Windows PCs.
 
 Canonical: https://blog.greencube.app/blog/local-ai-chatbot-windows  
-Published: 2026-08-11 · Updated: 2026-12-01  
+Published: 2026-08-11 · Updated: 2026-12-26  
 Author: Hector Gras
 
 - Any Windows PC with 8 GB of RAM can run an AI chatbot with no internet; 16 GB or a gaming graphics card makes it comfortable.
@@ -12,6 +12,14 @@ Author: Hector Gras
 - Free apps let you pick the model yourself. Rather not guess what your PC can run? [GreenCube](https://greencube.app/) checks it and picks the model for you.
 
 All the speeds here are from [GreenCube](https://greencube.app/), because that's what we test with; the other apps are compared on what their own websites say.
+
+## How to run AI on your PC, step by step
+
+1. Press Ctrl + Shift + Esc, open Performance and write down your RAM (under Memory) and your graphics card (under GPU).
+2. Pick your computer on the [Local AI Index](https://greencube.app/local-ai-index). It shows which AI models fit and how fast they write.
+3. Install an app that runs AI on your PC. LM Studio, Jan and Ollama are free. [GreenCube](https://greencube.app/) costs €19.99 once and picks the model for you.
+4. Download the model inside the app. A small one is about 3 GB, a big one 20 GB or more.
+5. Turn off your Wi-Fi and ask it something. If it answers, the AI is running on your PC.
 
 ## What your Windows PC needs
 

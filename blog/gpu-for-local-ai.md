@@ -1,9 +1,9 @@
-# Best graphics card for local AI (December 2026): speeds of 185 cards
+# Best graphics card for local AI (December 2026): VRAM and speed
 
-> Which graphics card to get for running AI on your own PC: how much VRAM you need, the speeds we measured on 8 cards, and llama.cpp results for 185 cards and chips.
+> Which graphics card to get for running AI on your own PC: how much VRAM you need, the speeds we measured on 8 cards, and llama.cpp results for more than 100 cards and chips.
 
 Canonical: https://blog.greencube.app/blog/gpu-for-local-ai  
-Published: 2026-12-09  
+Published: 2026-12-09 · Updated: 2026-12-26  
 Author: Hector Gras
 
 - VRAM decides which AI model fits on the card; the card itself decides how fast it writes. 8 GB is enough for the small models that run comfortably at home, and 12 to 16 GB opens bigger ones.
@@ -11,7 +11,7 @@ Author: Hector Gras
 - The two cards most people own, the RTX 5070 (128) and the RTX 3060 (76), both write many times faster than anyone reads.
 - On a small budget, a used 8 to 12 GB card is enough: an RX 6600 wrote 42 to 44 tokens a second with a 4B model in our tests, and an RTX 3060 53 to 55.
 
-This guide uses two kinds of numbers. Our own: we measured 8 graphics cards and two laptops in real chats, in September and October 2026. And the llama.cpp community scoreboards on GitHub, where owners run the same standard test (Llama 2 7B at 4-bit) on 185 graphics cards and chips. All of it is in the [GreenCube Local AI Index](https://greencube.app/local-ai-index), with a free CSV.
+This guide uses two kinds of numbers. Our own: we measured 8 graphics cards and two laptops in real chats, in September and October 2026. And the llama.cpp community scoreboards on GitHub, where owners run the same standard test (Llama 2 7B at 4-bit) on more than 100 graphics cards and chips. All of it is in the [Local AI Index](https://greencube.app/local-ai-index), where you can pick a card and see every AI model that runs on it.
 
 ## How much VRAM you need
 
@@ -23,6 +23,8 @@ VRAM is the graphics card's own memory. For full speed, the whole model has to f
 | Gemma 4 E4B | 4.2 GB | **about 6 GB** |
 | Gemma 4 12B | 6.4 GB | **10 GB or more** in practice: on 8 GB it crashed in long chats |
 | Qwen4 35B-A3B | about 33 GB (4-bit) | **8 GB plus 32 GB of RAM**, because only 3B of its weights work on each word ([owners' speeds](https://blog.greencube.app/blog/qwen4-35b-a3b-requirements)) |
+
+For the best model on each card, see [the best local AI model for your PC](https://blog.greencube.app/blog/best-local-ai-models).
 
 ## Speed by graphics card
 
@@ -73,21 +75,21 @@ Answer speed on llama.cpp's standard test, in tokens per second (a token is abou
 | RX 6600 XT | 8 GB | **54** |
 | RX 6600 | 8 GB | **51** |
 
-The RTX 5060 Ti (94) and RX 9060 XT (71) also have results, but the posts don't say whether it was the 8 GB or the 16 GB version. Every card, including laptop chips, Apple chips and workstation cards, is on the [Local AI Index hardware page](https://greencube.app/local-ai-index/hardware).
+The RTX 5060 Ti (101) and RX 9060 XT (71) also have results, but the posts don't say whether it was the 8 GB or the 16 GB version. Every card, including laptop chips, Apple chips and workstation cards, is on the [Local AI Index hardware page](https://greencube.app/local-ai-index/hardware).
 
 ## The cards people actually own
 
-These are the most common graphics cards in Steam's hardware survey for November 2026, with their speed on the same test. Three of the most common ones have no public result yet; where we measured one ourselves, that's shown instead.
+These are the most common graphics cards in Steam's hardware survey for November 2026, with their speed on the same test. The GTX 1650 has no result on that test, so it shows our own chats instead.
 
 | Graphics card | Share of Steam PCs | Writes (tokens/s) |
 | --- | --- | --- |
 | RTX 5070 | 3.91% | **128** |
 | RTX 3060 | 3.74% | **76** |
 | RTX 4060 Laptop | 3.61% | **60** |
-| RTX 4060 | 3.44% | no public result yet |
-| RTX 3050 | 3.26% | no public result yet |
-| RTX 5060 | 3.20% | **56** in our own test with a 4B model |
-| RTX 5060 Ti | 2.74% | **94** |
+| RTX 4060 | 3.44% | **60** |
+| RTX 3050 | 3.26% | **38** |
+| RTX 5060 | 3.20% | **101** |
+| RTX 5060 Ti | 2.74% | **101** |
 | GTX 1650 | 2.41% | **about 20** in our own chats with a 4B model, split between card and processor |
 
 ## What we measured ourselves

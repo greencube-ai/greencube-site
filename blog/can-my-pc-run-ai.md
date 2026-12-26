@@ -1,21 +1,27 @@
-# Can my PC run AI? We measured 10 real gaming PCs and laptops
+# Can I run AI on my PC? Check your graphics card and RAM
 
-> Can your PC run AI locally? Real speeds from 10 PCs, from a GTX 1650 to an RTX 2080 Ti and laptops with no graphics card, and what your graphics card, VRAM and RAM mean.
+> Can your PC run AI? With 8 GB of RAM or more, yes. Check your graphics card, see which AI model fits and how fast it writes, with real speeds from 10 PCs.
 
 Canonical: https://blog.greencube.app/blog/can-my-pc-run-ai  
-Published: 2026-10-18 · Updated: 2026-11-30  
+Published: 2026-10-18 · Updated: 2026-12-26  
 Author: Hector Gras
 
-- If your PC runs games, it can run AI: all 10 PCs we measured ran it with no internet.
+- Yes, if your PC has 8 GB of RAM or more. All 10 PCs we measured ran an AI with no internet.
 - Even two laptops with no graphics card chatted with an AI running entirely on the PC.
 - What changes from PC to PC is speed, and VRAM isn't everything: four 8 GB cards ranged from 11 to 72 tokens a second.
-- [GreenCube](https://greencube.app/) checks your PC and picks an AI that fits. Type your graphics card below to see your speed.
+- To see which AI models your PC can run, pick your computer on the [Local AI Index](https://greencube.app/local-ai-index). It's free.
 
 We ran every test with [GreenCube](https://greencube.app/), because it's the app we can measure in detail. The speeds depend on the hardware far more than on the app. Type your graphics card below to see what we found for it.
 
 ## Will AI run on your PC?
 
 Type your graphics card and pick your RAM: you get what runs, how fast it ran on real PCs, and what we haven't measured yet. Interactive, on the page: https://blog.greencube.app/blog/can-my-pc-run-ai#checker
+
+## Which AI can your PC run?
+
+It depends on two numbers: the memory on your graphics card and your RAM. With 32 GB of RAM, even an 8 GB card runs Qwen4 35B A3B, one of the smartest open models: an RTX 5060 wrote 30 tokens a second with it. With no graphics card, a small model like Qwen3.5 4B is the one to start with.
+
+The [Local AI Index](https://greencube.app/local-ai-index) shows this for 200 computers: pick yours and it lists every model that fits, how fast it writes and how many test questions it gets right. The short version is in [the best AI model for each kind of PC](https://blog.greencube.app/blog/best-local-ai-models).
 
 ## The numbers
 
@@ -76,7 +82,7 @@ Making a picture takes far more than chatting. It took 8 to 9 seconds on an 11 G
 
 An AI on your own PC has no message limits and no monthly subscription, and it keeps working with no internet, on a train or in a library with terrible Wi-Fi. It won't beat the biggest cloud AIs at everything, and it's only as quick as your hardware. But for studying, writing, summarising and everyday questions, the AI on a normal PC does the job, and it never runs out.
 
-If you're setting one up on Windows, [what a Windows PC needs to run AI offline](https://blog.greencube.app/blog/local-ai-chatbot-windows) goes through the details.
+Ready to try it? [How to run AI on your PC](https://blog.greencube.app/blog/local-ai-chatbot-windows) goes through it step by step.
 
 ## FAQ
 

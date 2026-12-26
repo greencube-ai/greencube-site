@@ -101,7 +101,9 @@ CORE = {
     'inkling-2-mini-requirements',
     'chatgpt-vs-greencube', 'claude-vs-greencube', 'gemini-vs-greencube', 'ollama-vs-greencube', 'lm-studio-vs-greencube',
     'jan-vs-greencube', 'why-greencube', 'private-ai-assistant'}
-def hidden_from_google(key): return key not in CORE
+# English pages for the searches the Local AI Index answers; their translations stay hidden (26 Dec 2026)
+ENGLISH_ONLY = {'can-my-pc-run-ai', 'best-local-ai-models', 'gpu-for-local-ai', 'local-ai-chatbot-windows'}
+def hidden_from_google(key, lang='en'): return key not in CORE and not (lang == 'en' and key in ENGLISH_ONLY)
 # Old posts merged into a stronger page on the same search (2026-10-23): not built, out of the sitemap and lists;
 # vercel.json sends their address to the target with a permanent redirect, so their ranking signals carry over
 MERGED = {'offline-ai-setup-windows': 'local-ai-chatbot-windows', 'install-local-ai': 'local-ai-chatbot-windows',
@@ -392,7 +394,7 @@ def related_html(lang, key, entries, key_of):
     comparison, model-requirement, and hardware pages) instead of starving them."""
     topic = topic_of(key)[0]
     same = [e for e in entries if key_of(e[0]) != key and e[0] not in NOINDEX and in_search(lang, e[0]) and topic_of(key_of(e[0]))[0] == topic]
-    same.sort(key=lambda e: (e[3] and -int(e[3].replace('-', '')), e[0]))
+    same.sort(key=lambda e: (key_of(e[0]) in ENGLISH_ONLY, e[3] and -int(e[3].replace('-', '')), e[0]))  # the base first
     if len(same) < 3: return ''
     if len(same) <= 6:
         picked = same
@@ -666,7 +668,7 @@ listings = {lang: [] for lang in BLOG_LANGS}
 own_meta = {}
 def in_search(lang, slug):
     """False for a post outside CORE (see there): no sitemap, blog list, author page or related card."""
-    return not hidden_from_google(slug if lang == 'en' else own_meta.get((lang, slug), {}).get('alt', slug))
+    return not hidden_from_google(slug if lang == 'en' else own_meta.get((lang, slug), {}).get('alt', slug), lang)
 
 def localize_links(body, lang):
     """A translated post is written with the English links; point each one at this language's page when it exists."""
@@ -687,12 +689,13 @@ for lang, slug, meta, body in own:
     title, desc, published = meta['title'], meta['description'], meta['date']
     url = post_url(lang, slug)
     group = groups[group_key(lang, slug, meta)]
-    hide = hidden_from_google(group_key(lang, slug, meta))
+    key = group_key(lang, slug, meta)
+    hide = hidden_from_google(key, lang)
     def lang_links(langs):
         if len(langs) < 2: return ()
         return tuple((html_lang(l), group[l]) for l in langs) + ((('x-default', group['en']),) if 'en' in langs else ())
     menu = lang_links([l for l in BLOG_LANGS if l in group])  # readers can still switch to any language
-    alts = () if hide else lang_links([l for l in BLOG_LANGS if l in group])
+    alts = () if hide else lang_links([l for l in BLOG_LANGS if l in group and not hidden_from_google(key, l)])
     faq = [(f['q'], f['a']) for f in meta.get('faq', [])]
     ld = [{
         '@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title, 'description': desc,
