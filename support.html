@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Support GreenCube: Keep AI in everyone's hands</title>
-<meta name="description" content="GreenCube is free for personal use with no account and no limits. Support independent, private local AI with a one-time coffee or monthly backing.">
+<meta name="description" content="GreenCube is free for personal use with no account and no limits. Support private local AI with a one-time coffee or a monthly tier.">
 <meta name="theme-color" content="#F5F1E8">
 <link rel="canonical" href="https://greencube.app/support">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,12 @@
 <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/general-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/instrument-serif-italic-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="https://js.stripe.com/endive/stripe.js" as="script">
 <style>
 @font-face { font-family: 'Geist'; font-weight: 300 700; font-display: swap; src: url('/fonts/geist-normal-latin.woff2') format('woff2'); }
 @font-face { font-family: 'General Sans'; font-weight: 500; font-display: swap; src: url('/fonts/general-sans-500.woff2') format('woff2'); }
 @font-face { font-family: 'General Sans'; font-weight: 600; font-display: swap; src: url('/fonts/general-sans-600.woff2') format('woff2'); }
 @font-face { font-family: 'General Sans'; font-weight: 700; font-display: swap; src: url('/fonts/general-sans-700.woff2') format('woff2'); }
-@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-italic-latin-400.woff2') format('woff2'); }
 
 :root {
   --ink: #1A1A1A;
@@ -35,9 +33,12 @@
   --olive-deep: #5C663F;
   --blue: #C3D3F2;
   --peach: #FBC3A6;
+  --bronze: #F1C9A8;
+  --silver: #DDE4EC;
+  --gold: #F9DD5E;
+  --diamond: #C5DCF8;
   --display: 'General Sans', 'Geist', system-ui, sans-serif;
   --sans: 'Geist', system-ui, 'Segoe UI', sans-serif;
-  --serif: 'Instrument Serif', Georgia, serif;
   --grid:
     linear-gradient(rgba(26, 26, 26, .06) 1px, transparent 1px) 0 0 / 45px 45px,
     linear-gradient(90deg, rgba(26, 26, 26, .06) 1px, transparent 1px) 0 0 / 45px 45px;
@@ -76,13 +77,6 @@ a { color: inherit; }
   font: 600 20px/1 var(--display); letter-spacing: -.015em; text-decoration: none;
 }
 .logo i { width: 17px; height: 17px; border: 2.6px solid currentColor; border-radius: 4px; }
-.pill-indie {
-  margin-inline-start: auto;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 11px; border: 1.5px solid var(--ink); border-radius: 999px;
-  background: var(--sage); font: 600 12.5px/1 var(--display); letter-spacing: -.01em;
-}
-.pill-indie::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
 
 h1 {
   margin-top: clamp(24px, 4.8vh, 52px);
@@ -101,8 +95,8 @@ h1 em::after {
 /* Personal letter card */
 .letter {
   position: relative;
-  margin-top: clamp(42px, 5.4vh, 58px);
-  padding: 26px 28px 24px;
+  margin-top: clamp(44px, 5.6vh, 60px);
+  padding: 28px 28px 22px;
   background: var(--card);
   border: 1.5px solid var(--ink);
   border-radius: 18px;
@@ -119,10 +113,6 @@ h1 em::after {
   position: absolute; bottom: 100%; inset-inline-end: 24px;
   width: 56px; height: auto; pointer-events: none;
 }
-.letter-kicker {
-  font: 600 12.5px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em;
-  color: var(--olive-deep); margin-bottom: 10px;
-}
 .letter p {
   font-size: 16px; line-height: 1.62; color: var(--ink-body);
 }
@@ -131,8 +121,12 @@ h1 em::after {
   margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
   display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
 }
-.sig-name {
-  font: italic 400 34px/.9 var(--serif); color: var(--olive-deep);
+.sig-svg {
+  display: block;
+  width: 152px;
+  height: 48px;
+  color: var(--olive-deep);
+  overflow: visible;
 }
 .sig-meta {
   text-align: right; font-size: 13px; line-height: 1.4; color: var(--soft);
@@ -141,22 +135,26 @@ h1 em::after {
 
 /* Where every euro goes */
 .where-title {
-  margin-top: clamp(26px, 4vh, 38px);
+  margin-top: clamp(28px, 4.2vh, 40px);
   font: 600 13px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em;
   color: var(--soft);
 }
 .where {
-  list-style: none; display: grid; gap: 14px; margin-top: 14px;
+  list-style: none; display: grid; gap: 16px; margin-top: 14px;
 }
-.where li { display: flex; gap: 14px; align-items: flex-start; }
+.where li { display: flex; gap: 14px; align-items: center; }
 .ico {
   flex: 0 0 46px; width: 46px; height: 46px;
   border-radius: 13px; border: 1.5px solid var(--ink); background: var(--tile);
-  display: grid; place-items: center; box-shadow: 3px 3px 0 var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 3px 3px 0 var(--ink);
 }
-.ico svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.where b { display: block; font: 600 16.5px/1.25 var(--display); letter-spacing: -.01em; }
-.where span { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.45; color: var(--soft); }
+.ico svg {
+  display: block; width: 22px; height: 22px;
+  fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.where-copy b { display: block; font: 600 16.5px/1.25 var(--display); letter-spacing: -.01em; }
+.where-copy span { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.45; color: var(--soft); }
 
 /* ---------- RIGHT: INTERACTIVE SUPPORT FORM ---------- */
 .pay {
@@ -195,17 +193,18 @@ h1 em::after {
   margin-top: 8px; font-size: 13.5px; color: var(--soft); min-height: 20px;
 }
 
-/* Amount presets + custom */
 .sec-label {
-  margin-top: 24px; margin-bottom: 10px;
+  margin-top: 22px; margin-bottom: 10px;
   font: 600 18px/1.25 var(--display); letter-spacing: -.015em;
 }
+
+/* One-time amount grid */
 .amounts {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
 }
 .amt {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  min-height: 70px; padding: 10px 6px;
+  min-height: 68px; padding: 10px 6px;
   border: 1.5px solid var(--ink); border-radius: 14px;
   background: var(--card); color: var(--ink);
   cursor: pointer; transition: transform .13s, box-shadow .13s, background .13s;
@@ -219,6 +218,42 @@ h1 em::after {
   box-shadow: 3.5px 3.5px 0 var(--ink);
 }
 .amt.on small { color: var(--ink); }
+
+/* Monthly Supporter Tiers (Bronze / Silver / Gold / Diamond) */
+.tiers {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+.tier {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 14px 15px; text-align: left;
+  border: 1.5px solid var(--ink); border-radius: 14px;
+  background: var(--card); color: var(--ink);
+  cursor: pointer; transition: transform .13s, box-shadow .13s, background .13s;
+}
+.tier:hover { transform: translate(-1.5px, -1.5px); box-shadow: 3px 3px 0 var(--ink); }
+.tier.on {
+  background: var(--tier-bg);
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+}
+.tier-top {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.tier-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 9px; border: 1.5px solid var(--ink); border-radius: 999px;
+  background: var(--tier-bg); font: 700 12px/1 var(--display); letter-spacing: .01em;
+}
+.tier.on .tier-badge { background: #fff; }
+.tier-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.tier-price { font: 700 20px/1 var(--display); letter-spacing: -.03em; }
+.tier-price small { font: 500 12.5px/1 var(--sans); color: var(--soft); }
+.tier.on .tier-price small { color: var(--ink-body); }
+.tier-desc { font: 400 13px/1.35 var(--sans); color: var(--soft); }
+.tier.on .tier-desc { color: var(--ink-body); }
+
+[hidden] { display: none !important; }
 
 .custom-row {
   margin-top: 12px; display: flex; align-items: center; gap: 10px;
@@ -250,7 +285,7 @@ h1 em::after {
 }
 
 /* Email + Stripe Elements */
-.block { margin-top: 24px; }
+.block { margin-top: 22px; }
 .block label {
   display: block; font: 600 18px/1.25 var(--display); letter-spacing: -.015em; margin-bottom: 10px;
 }
@@ -283,7 +318,7 @@ h1 em::after {
 #cur:not(:empty) { margin-bottom: 12px; }
 
 .go {
-  margin-top: 24px; width: 100%; min-height: 60px; padding: 0 22px;
+  margin-top: 22px; width: 100%; min-height: 60px; padding: 0 22px;
   border: 1.5px solid var(--ink); border-radius: 14px;
   background: var(--ink); color: #fff;
   font: 600 18.5px/1 var(--display); letter-spacing: -.01em;
@@ -354,6 +389,7 @@ h1 em::after {
   .pay { padding: 24px 20px 48px; }
   .pay-top { justify-content: flex-start; }
   .amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiers { grid-template-columns: 1fr; }
   .letter { padding: 22px 20px 20px; }
   .tt { width: 46px; inset-inline-end: 16px; }
 }
@@ -368,7 +404,6 @@ h1 em::after {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
         </a>
         <a class="logo" href="/"><i aria-hidden="true"></i>GreenCube</a>
-        <span class="pill-indie">Independent</span>
       </div>
 
       <h1>Keep AI in<br><em>everyone's hands.</em></h1>
@@ -376,11 +411,15 @@ h1 em::after {
       <article class="letter" aria-label="A personal note from Hector">
         <span class="tape" aria-hidden="true"></span>
         <img class="tt" src="/img/turtle.svg" alt="" width="56" height="49" aria-hidden="true">
-        <div class="letter-kicker">A note from Hector</div>
         <p>Big tech wants to own AI, lock it behind monthly subscriptions, and control how everyone uses it. I built GreenCube because the future belongs to all of us: fast, private AI that runs right on your own PC, free for personal use, with no account and no limits.</p>
-        <p>We don't sell your data or take strings that would force us to lock GreenCube down later. If it helps you, a one-time coffee or a small monthly contribution directly funds hardware testing and keeps GreenCube free and independent.</p>
+        <p>If GreenCube helps you, a one-time coffee or a monthly tier directly funds hardware testing and keeps it free for everyone.</p>
         <div class="sig">
-          <span class="sig-name">Hector</span>
+          <svg class="sig-svg" viewBox="0 0 210 64" fill="none" role="img" aria-label="Hector">
+            <!-- Flowing handwritten pen signature: Hector -->
+            <path d="M14 48 C18 32, 23 16, 26 8 M17 29 C26 26, 36 25, 45 24 M46 9 C42 22, 38 37, 36 48 C35 51, 39 46, 46 39 C52 33, 60 28, 63 31 C65 33, 57 38, 53 39 C49 40, 50 45, 58 45 C65 45, 72 39, 77 33 C82 28, 88 27, 89 30 C84 28, 76 34, 75 41 C75 46, 83 46, 92 38 C98 32, 105 18, 109 10 C105 23, 100 37, 100 43 C100 47, 108 44, 116 37 C122 32, 129 29, 133 32 C137 35, 134 44, 126 45 C120 46, 117 41, 121 35 C125 30, 134 33, 141 39 C145 35, 149 30, 152 30 C150 35, 148 41, 149 44 C150 46, 157 42, 166 36" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M95 22 C104 20, 115 19, 125 19" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M22 54 C64 49, 126 48, 186 50" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+          </svg>
           <span class="sig-meta">
             <b>Founder of GreenCube</b>
             hector.gras@greencube.app
@@ -394,27 +433,27 @@ h1 em::after {
           <span class="ico" style="--tile:var(--sage)" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
           </span>
-          <div>
+          <div class="where-copy">
             <b>Testing real hardware</b>
-            <span>NVIDIA, AMD, Intel, and Mac machines so GreenCube automatically runs fast on every PC.</span>
+            <span>NVIDIA, AMD, Intel, and Mac machines so GreenCube runs fast on every PC.</span>
           </div>
         </li>
         <li>
           <span class="ico" style="--tile:var(--blue)" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
           </span>
-          <div>
+          <div class="where-copy">
             <b>The free Local AI Index</b>
-            <span>Honest, reproducible model speed tests on real computers, open for everyone to read.</span>
+            <span>Honest, reproducible model speed tests on real computers, open for everyone.</span>
           </div>
         </li>
         <li>
           <span class="ico" style="--tile:var(--yellow)" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
           </span>
-          <div>
+          <div class="where-copy">
             <b>Keeping GreenCube free</b>
-            <span>Windows, Linux, and Mac signing certificates, fast downloads, and full-time engine work.</span>
+            <span>App signing certificates, fast downloads, and full-time engine work.</span>
           </div>
         </li>
       </ul>
@@ -425,14 +464,14 @@ h1 em::after {
     <div class="pay-in">
       <div class="pay-top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        Secure checkout by Stripe · 0% middleman fee
+        Secure checkout by Stripe
       </div>
 
       <div class="thanks" id="thanks" aria-live="polite">
         <span class="thanks-badge">Thank you</span>
         <h2>You just helped keep local AI free.</h2>
         <p id="thanks-copy">Your support goes straight into hardware testing, signing, and making GreenCube faster on every computer.</p>
-        <p>A receipt has been sent to your email. If you picked monthly support, you can manage or cancel anytime in one click from your receipt.</p>
+        <p>A receipt has been sent to your email. If you picked a monthly tier, you can manage or cancel anytime in one click from your receipt.</p>
         <div class="thanks-actions">
           <a class="btn-primary" href="/download">Download GreenCube</a>
           <a class="btn-plain" href="/local-ai-index">Browse Local AI Index</a>
@@ -444,20 +483,54 @@ h1 em::after {
           <button type="button" class="freq-btn" id="mode-once" aria-pressed="true">One-time</button>
           <button type="button" class="freq-btn" id="mode-monthly" aria-pressed="false">Monthly</button>
         </div>
-        <p class="freq-note" id="freq-note">A one-time contribution. No recurring charge.</p>
+        <p class="freq-note" id="freq-note">A one-time coffee. No recurring charge.</p>
 
-        <div class="sec-label">Choose an amount</div>
-        <div class="amounts" role="group" aria-label="Preset amounts">
+        <div class="sec-label" id="picker-label">Choose an amount</div>
+
+        <!-- One-time coffee presets -->
+        <div class="amounts" id="once-grid" role="group" aria-label="One-time amounts">
           <button type="button" class="amt" data-cents="500"><b>€5</b><small>Coffee</small></button>
           <button type="button" class="amt on" data-cents="1000"><b>€10</b><small>2 coffees</small></button>
           <button type="button" class="amt" data-cents="2500"><b>€25</b><small>GPU test</small></button>
           <button type="button" class="amt" data-cents="5000"><b>€50</b><small>Lab boost</small></button>
         </div>
 
+        <!-- Monthly supporter tiers -->
+        <div class="tiers" id="monthly-grid" role="group" aria-label="Monthly supporter tiers" hidden>
+          <button type="button" class="tier" data-cents="500" data-tier="Bronze" style="--tier-bg:var(--bronze)">
+            <div class="tier-top">
+              <span class="tier-badge"><i class="tier-dot" aria-hidden="true"></i>Bronze</span>
+              <span class="tier-price">€5<small>/mo</small></span>
+            </div>
+            <span class="tier-desc">Steady monthly backing to keep GreenCube free.</span>
+          </button>
+          <button type="button" class="tier on" data-cents="1500" data-tier="Silver" style="--tier-bg:var(--silver)">
+            <div class="tier-top">
+              <span class="tier-badge"><i class="tier-dot" aria-hidden="true"></i>Silver</span>
+              <span class="tier-price">€15<small>/mo</small></span>
+            </div>
+            <span class="tier-desc">Covers monthly GPU tests for new open models.</span>
+          </button>
+          <button type="button" class="tier" data-cents="5000" data-tier="Gold" style="--tier-bg:var(--gold)">
+            <div class="tier-top">
+              <span class="tier-badge"><i class="tier-dot" aria-hidden="true"></i>Gold</span>
+              <span class="tier-price">€50<small>/mo</small></span>
+            </div>
+            <span class="tier-desc">Funds real test hardware + listed in Supporters.</span>
+          </button>
+          <button type="button" class="tier" data-cents="15000" data-tier="Diamond" style="--tier-bg:var(--diamond)">
+            <div class="tier-top">
+              <span class="tier-badge"><i class="tier-dot" aria-hidden="true"></i>Diamond</span>
+              <span class="tier-price">€150<small>/mo</small></span>
+            </div>
+            <span class="tier-desc">Featured sponsor on GitHub and release notes.</span>
+          </button>
+        </div>
+
         <div class="custom-row">
           <div class="custom-box" id="custom-box">
             <span aria-hidden="true">€</span>
-            <input id="custom-amount" type="number" inputmode="decimal" min="2" max="5000" step="1" placeholder="Other amount (min €2)" aria-label="Custom amount in euros">
+            <input id="custom-amount" type="number" inputmode="decimal" min="1" max="5000" step="1" placeholder="Other amount" aria-label="Custom amount in euros">
           </div>
         </div>
         <p class="impact" id="impact">Covers an hour of GPU testing for new open models on the Local AI Index.</p>
@@ -515,14 +588,25 @@ h1 em::after {
     return Number.isInteger(euros) ? '€' + euros : '€' + euros.toFixed(2);
   };
 
+  function tierFor(cents) {
+    if (cents === 15000) return 'Diamond';
+    if (cents === 5000) return 'Gold';
+    if (cents === 1500) return 'Silver';
+    if (cents === 500) return 'Bronze';
+    return null;
+  }
+
   function showThanks(mode, cents) {
     $('form').style.display = 'none';
     const box = $('thanks');
     box.classList.add('show');
-    if (cents >= 200) {
+    if (cents >= 100) {
+      const tier = mode === 'subscription' ? tierFor(cents) : null;
       $('thanks-copy').textContent = mode === 'subscription'
-        ? `Your ${formatEur(cents)}/month support goes straight into real hardware testing, app signing, and keeping GreenCube free and independent.`
-        : `Your ${formatEur(cents)} support goes straight into real hardware testing, app signing, and keeping GreenCube free and independent.`;
+        ? (tier
+            ? `Welcome to the ${tier} tier (${formatEur(cents)}/month). Your backing goes straight into real hardware testing, signing, and keeping GreenCube free.`
+            : `Your ${formatEur(cents)}/month backing goes straight into real hardware testing, signing, and keeping GreenCube free.`)
+        : `Your ${formatEur(cents)} contribution goes straight into real hardware testing, signing, and keeping GreenCube free.`;
     }
   }
 
@@ -532,9 +616,14 @@ h1 em::after {
   }
 
   let mode = qs.get('mode') === 'subscription' ? 'subscription' : 'payment';
-  let cents = 1000;
+  let onceCents = 1000;
+  let monthlyCents = 1500;
   const initAmt = Math.round(Number(qs.get('amount') || 0));
-  if (initAmt >= 200 && initAmt <= 500000) cents = initAmt;
+  if (initAmt >= 100 && initAmt <= 500000) {
+    if (mode === 'subscription') monthlyCents = initAmt;
+    else onceCents = initAmt;
+  }
+  const currentCents = () => (mode === 'subscription' ? monthlyCents : onceCents);
 
   let activeCheckout = null;
   let activeActionsPromise = null;
@@ -547,10 +636,10 @@ h1 em::after {
 
   function impactLine(c, m) {
     if (m === 'subscription') {
-      if (c >= 5000) return 'Helps fund real NVIDIA, AMD, Intel, and Mac test machines every month.';
-      if (c >= 2500) return 'Funds continuous multi-GPU benchmarking for every new open model release.';
-      if (c >= 1000) return 'Covers cloud GPU testing and keeps new engine updates shipping fast.';
-      return 'Steady monthly backing that helps keep GreenCube independent and free.';
+      if (c >= 15000) return 'Diamond tier: featured sponsor on GitHub and release notes, directly funding our hardware lab.';
+      if (c >= 5000) return 'Gold tier: listed in Supporters and helps fund real NVIDIA, AMD, Intel, and Mac test machines.';
+      if (c >= 1500) return 'Silver tier: covers monthly multi-GPU benchmark runs for every major model release.';
+      return 'Bronze tier: steady monthly backing that helps keep GreenCube free and independent.';
     }
     if (c >= 5000) return 'Goes straight toward real NVIDIA, AMD, and Mac test hardware for GreenCube.';
     if (c >= 2500) return 'Funds a full multi-GPU benchmark run for the free Local AI Index.';
@@ -560,27 +649,40 @@ h1 em::after {
 
   function updateUI(displayTotal) {
     const isMonthly = mode === 'subscription';
+    const cents = currentCents();
     $('mode-once').setAttribute('aria-pressed', String(!isMonthly));
     $('mode-monthly').setAttribute('aria-pressed', String(isMonthly));
+    $('once-grid').hidden = isMonthly;
+    $('monthly-grid').hidden = !isMonthly;
+    $('picker-label').textContent = isMonthly ? 'Choose a supporter tier' : 'Choose an amount';
+    $('custom-amount').placeholder = isMonthly ? 'Or any monthly amount' : 'Other amount';
     $('freq-note').textContent = isMonthly
-      ? 'Monthly backing. Cancel anytime in one click from your receipt email.'
-      : 'A one-time contribution. No recurring charge.';
+      ? 'Cancel anytime in one click from your receipt email.'
+      : 'A one-time coffee. No recurring charge.';
     $('email-hint').textContent = isMonthly
       ? 'For your receipts and one-click cancel link anytime.'
       : 'For your receipt. No spam, never shared.';
     $('impact').textContent = impactLine(cents, mode);
 
     const amountText = displayTotal || formatEur(cents);
-    $('go').textContent = isMonthly ? `Support ${amountText} / month` : `Support with ${amountText}`;
+    const tier = isMonthly ? tierFor(cents) : null;
+    $('go').textContent = isMonthly
+      ? (tier ? `Join ${tier} · ${amountText} / month` : `Support ${amountText} / month`)
+      : `Support with ${amountText}`;
 
-    const presets = document.querySelectorAll('.amt');
-    let matchedPreset = false;
-    presets.forEach((btn) => {
-      const match = Number(btn.dataset.cents) === cents && document.activeElement !== $('custom-amount');
-      btn.classList.toggle('on', match);
-      if (match) matchedPreset = true;
+    const customActive = document.activeElement === $('custom-amount') && $('custom-amount').value.trim() !== '';
+    let matched = false;
+    document.querySelectorAll('#once-grid .amt').forEach((btn) => {
+      const on = !isMonthly && !customActive && Number(btn.dataset.cents) === cents;
+      btn.classList.toggle('on', on);
+      if (on) matched = true;
     });
-    $('custom-box').classList.toggle('on', !matchedPreset);
+    document.querySelectorAll('#monthly-grid .tier').forEach((btn) => {
+      const on = isMonthly && !customActive && Number(btn.dataset.cents) === cents;
+      btn.classList.toggle('on', on);
+      if (on) matched = true;
+    });
+    $('custom-box').classList.toggle('on', !matched);
   }
 
   const look = {
@@ -627,6 +729,7 @@ h1 em::after {
 
   async function openSession() {
     const seq = ++reqSeq;
+    const cents = currentCents();
     setMsg('');
     unmountStripe();
     updateUI();
@@ -716,24 +819,39 @@ h1 em::after {
   $('mode-once').addEventListener('click', () => {
     if (mode === 'payment') return;
     mode = 'payment';
+    $('custom-amount').value = '';
     void openSession();
   });
 
   $('mode-monthly').addEventListener('click', () => {
     if (mode === 'subscription') return;
     mode = 'subscription';
+    $('custom-amount').value = '';
     void openSession();
   });
 
-  document.querySelectorAll('.amt').forEach((btn) => {
+  document.querySelectorAll('#once-grid .amt').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = Number(btn.dataset.cents);
       $('custom-amount').value = '';
-      if (next === cents && activePaymentEl) {
+      if (next === onceCents && mode === 'payment' && activePaymentEl) {
         updateUI();
         return;
       }
-      cents = next;
+      onceCents = next;
+      void openSession();
+    });
+  });
+
+  document.querySelectorAll('#monthly-grid .tier').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = Number(btn.dataset.cents);
+      $('custom-amount').value = '';
+      if (next === monthlyCents && mode === 'subscription' && activePaymentEl) {
+        updateUI();
+        return;
+      }
+      monthlyCents = next;
       void openSession();
     });
   });
@@ -742,8 +860,9 @@ h1 em::after {
     clearTimeout(customTimer);
     const val = parseFloat($('custom-amount').value);
     if (!Number.isFinite(val)) return;
-    const clamped = Math.max(200, Math.min(500000, Math.round(val * 100)));
-    cents = clamped;
+    const clamped = Math.max(100, Math.min(500000, Math.round(val * 100)));
+    if (mode === 'subscription') monthlyCents = clamped;
+    else onceCents = clamped;
     updateUI();
     customTimer = setTimeout(() => {
       void openSession();
@@ -751,7 +870,7 @@ h1 em::after {
   });
 
   $('preview-thanks').addEventListener('click', () => {
-    showThanks(mode, cents);
+    showThanks(mode, currentCents());
   });
 
   $('form').addEventListener('submit', async (e) => {

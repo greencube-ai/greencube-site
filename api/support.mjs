@@ -6,8 +6,16 @@
 // from historical €19.99 license sales in Stripe and analytics scripts.
 const API = 'https://api.stripe.com/v1/checkout/sessions';
 const LANGS = new Set(['es', 'pt', 'fr', 'de', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'ar', 'hi', 'id', 'vi', 'th', 'ja', 'ko', 'zh', 'zh-tw']);
-const MIN_CENTS = 200;     // €2.00
+const MIN_CENTS = 100;     // €1.00
 const MAX_CENTS = 500000;  // €5,000.00
+
+function monthlyTierName(cents) {
+  if (cents >= 15000) return 'GreenCube Diamond Supporter';
+  if (cents >= 5000) return 'GreenCube Gold Supporter';
+  if (cents >= 1500) return 'GreenCube Silver Supporter';
+  if (cents >= 500) return 'GreenCube Bronze Supporter';
+  return 'GreenCube Monthly Supporter';
+}
 
 export async function POST(request) {
   const key = (process.env.STRIPE_CHECKOUT_KEY || '').trim();
@@ -43,7 +51,7 @@ export async function POST(request) {
     'line_items[0][price_data][currency]': 'eur',
     'line_items[0][price_data][unit_amount]': String(amount),
     'line_items[0][price_data][product_data][name]': isMonthly
-      ? 'GreenCube Monthly Supporter'
+      ? monthlyTierName(amount)
       : 'Support GreenCube',
     'line_items[0][price_data][product_data][description]': isMonthly
       ? 'Monthly support to keep GreenCube free, private, and independent.'
