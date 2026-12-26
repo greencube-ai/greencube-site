@@ -429,12 +429,10 @@ h1 em::after {
 .preview-bar.show { display: inline-flex; }
 .preview-bar button {
   white-space: nowrap;
-  padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 999px;
-  background: #FFF8DB; color: var(--ink);
-  font: 600 12.5px/1 var(--display); cursor: pointer;
-  box-shadow: 1.5px 1.5px 0 var(--ink);
+  padding: 0; border: 0; background: none; color: var(--soft);
+  font: 500 13px/1 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
-.preview-bar button:hover { background: var(--yellow); }
+.preview-bar button:hover { color: var(--ink); }
 
 /* ---------- THANK YOU VIEW: REAL THREE.JS 3D STUDIO TURTLE (?thanks=1) ---------- */
 .thanks {
@@ -473,40 +471,10 @@ h1 em::after {
   width: 100%;
   height: 100%;
 }
-.stage-pill {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1.5px solid var(--ink);
-  background: var(--card-pill, var(--sage));
-  font: 700 13px/1 var(--display);
-  letter-spacing: .01em;
-  box-shadow: 2.5px 2.5px 0 var(--ink);
-  pointer-events: none;
-}
-.stage-hint {
-  position: absolute;
-  bottom: 12px;
-  right: 14px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(26,26,26,.2);
-  background: rgba(255,253,247,.9);
-  font: 500 12.5px/1.2 var(--sans);
-  color: var(--soft);
-  pointer-events: none;
-}
 
-.thanks-body { padding: 24px 28px 26px; }
-.thanks-badge {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 13px; border: 1.5px solid var(--ink); border-radius: 999px;
-  background: var(--sage); font: 700 13.5px/1 var(--display);
-}
+.thanks-body { padding: 26px 28px 28px; }
 .thanks h2 {
-  margin-top: 12px; font: 700 clamp(26px, 2.8vw, 38px)/1.05 var(--display); letter-spacing: -.035em;
+  font: 700 clamp(26px, 2.8vw, 38px)/1.05 var(--display); letter-spacing: -.035em;
 }
 .thanks p { margin-top: 10px; font-size: 16px; line-height: 1.58; color: var(--ink-body); }
 .thanks-actions {
@@ -630,11 +598,8 @@ h1 em::after {
       <div class="thanks" id="thanks" aria-live="polite">
         <div class="stage-wrap" id="stage-wrap" data-level="bronze">
           <div id="turtle-stage" aria-label="Interactive 3D GreenCube turtle celebrating"></div>
-          <span class="stage-pill" id="card-tag">Coffee Backer</span>
-          <span class="stage-hint">Click to backflip · drag to peek</span>
         </div>
         <div class="thanks-body">
-          <span class="thanks-badge" id="thanks-badge">Thank you!</span>
           <h2 id="thanks-title">You just helped keep local AI free.</h2>
           <p id="thanks-copy">Your support goes straight into hardware testing, signing, and making GreenCube faster on every computer.</p>
           <p>A receipt has been sent to your email. If you picked a monthly tier, you can manage or cancel anytime in one click from your receipt.</p>
@@ -840,8 +805,6 @@ h1 em::after {
     const host = $('turtle-stage');
     if (!wrap || !host) return;
     wrap.dataset.level = level;
-    const pillBg = { bronze: '#F5D0B0', silver: '#E3EAF2', gold: '#FBE274', diamond: '#CBE4FF' }[level];
-    wrap.style.setProperty('--card-pill', pillBg);
     try {
       const mod = await import('/vendor/turtle3d.mjs');
       stageStop = mod.mountTurtle3D(host, level);
@@ -865,15 +828,7 @@ h1 em::after {
       gold: 'Legend. You are powering the hardware lab.',
       diamond: 'Diamond backer. You are helping build the future.',
     };
-    const cardTags = {
-      bronze: tier ? 'Bronze Supporter' : 'Coffee Backer',
-      silver: tier ? 'Silver Supporter' : 'GPU Backer',
-      gold: tier ? 'Gold Supporter' : 'Gold Backer',
-      diamond: tier ? 'Diamond Supporter' : 'Diamond Backer',
-    };
     $('thanks-title').textContent = titles[level];
-    $('card-tag').textContent = cardTags[level];
-    $('thanks-badge').textContent = tier ? `${tier} Tier · Thank you!` : 'Thank you!';
     if (cents >= 100) {
       $('thanks-copy').textContent = mode === 'subscription'
         ? (tier
