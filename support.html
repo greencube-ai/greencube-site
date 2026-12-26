@@ -60,28 +60,41 @@ a { color: inherit; }
 
 /* ---------- LEFT: HECTOR'S NOTE & TRANSPARENCY ---------- */
 .story {
-  padding: clamp(22px, 3.8vh, 40px) clamp(28px, 5vw, 88px) 48px;
+  padding: clamp(12px, 2vh, 26px) clamp(24px, 4vw, 68px);
   border-inline-end: 1.5px solid var(--ink);
   display: flex;
   flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
 }
-.story-in { max-width: 600px; width: 100%; }
+.story-in {
+  max-width: 590px;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.story-main {
+  margin: auto 0;
+  padding: clamp(8px, 1.4vh, 18px) 0;
+}
 
-.top { display: flex; align-items: center; gap: 12px; }
+.top { display: flex; align-items: center; gap: 10px; }
 .back {
-  display: inline-grid; place-items: center; width: 38px; height: 38px;
+  display: inline-grid; place-items: center; width: 34px; height: 34px;
   border-radius: 50%; text-decoration: none; transition: background .15s;
 }
 .back:hover { background: rgba(26, 26, 26, .08); }
 .logo {
-  display: inline-flex; align-items: center; gap: 10px;
-  font: 600 20px/1 var(--display); letter-spacing: -.015em; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 9px;
+  font: 600 18.5px/1 var(--display); letter-spacing: -.015em; text-decoration: none;
 }
-.logo i { width: 17px; height: 17px; border: 2.6px solid currentColor; border-radius: 4px; }
+.logo i { width: 16px; height: 16px; border: 2.5px solid currentColor; border-radius: 4px; }
 
 h1 {
-  margin-top: clamp(24px, 4.8vh, 52px);
-  font: 700 clamp(38px, 4.6vw, 68px)/.98 var(--display);
+  font: 700 clamp(32px, min(4.1vw, 5.8vh), 58px)/.97 var(--display);
   letter-spacing: -.045em;
   text-wrap: balance;
 }
@@ -89,148 +102,165 @@ h1 em {
   position: relative; display: inline-block; font-style: normal; color: var(--olive);
 }
 h1 em::after {
-  content: ''; position: absolute; left: -2%; right: -2%; bottom: -10px; height: 12px;
+  content: ''; position: absolute; left: -2%; right: -2%; bottom: -8px; height: 10px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23F2C83D' stroke-width='3.4' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M3 6C30 4 56 8 84 5S134 3 162 6S196 8 217 4'/%3E%3Cpath fill='none' stroke='%23F2C83D' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M10 10C44 8 80 12 114 9S170 8 210 10'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 /* Personal letter card */
 .letter {
   position: relative;
-  margin-top: clamp(44px, 5.6vh, 60px);
-  padding: 28px 28px 22px;
+  margin-top: clamp(26px, 3.8vh, 46px);
+  padding: clamp(16px, 2.3vh, 24px) clamp(18px, 2.4vw, 26px) clamp(14px, 1.9vh, 20px);
   background: var(--card);
   border: 1.5px solid var(--ink);
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow: 5px 5px 0 var(--ink);
 }
 .tape {
-  position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
-  width: 86px; height: 21px;
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
+  width: 78px; height: 19px;
   background: rgba(249, 221, 94, .82);
   border: 1px solid rgba(26, 26, 26, .22);
   pointer-events: none;
 }
 .tt {
-  position: absolute; bottom: 100%; inset-inline-end: 24px;
-  width: 56px; height: auto; pointer-events: none;
+  position: absolute; bottom: 100%; inset-inline-end: 20px;
+  width: clamp(42px, 5.4vh, 54px); height: auto; pointer-events: none;
 }
 .letter p {
-  font-size: 16px; line-height: 1.62; color: var(--ink-body);
+  font-size: clamp(13.5px, 1.75vh, 15.5px); line-height: 1.52; color: var(--ink-body);
 }
-.letter p + p { margin-top: 12px; }
+.letter p + p { margin-top: clamp(7px, 1vh, 11px); }
 .sig {
-  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+  margin-top: clamp(10px, 1.5vh, 16px); padding-top: clamp(8px, 1.2vh, 12px); border-top: 1px solid var(--line);
   display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
 }
 .sig-svg {
   display: block;
-  width: 152px;
-  height: 48px;
+  width: clamp(114px, 15vh, 144px);
+  height: clamp(34px, 4.6vh, 45px);
   color: var(--olive-deep);
   overflow: visible;
 }
 .sig-meta {
-  text-align: right; font-size: 13px; line-height: 1.4; color: var(--soft);
+  text-align: right; font-size: clamp(11.5px, 1.45vh, 13px); line-height: 1.35; color: var(--soft);
 }
 .sig-meta b { display: block; color: var(--ink); font-weight: 600; }
 
 /* Where every euro goes */
 .where-title {
-  margin-top: clamp(28px, 4.2vh, 40px);
-  font: 600 13px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em;
+  margin-top: clamp(14px, 2.3vh, 26px);
+  font: 600 12px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em;
   color: var(--soft);
 }
 .where {
-  list-style: none; display: grid; gap: 16px; margin-top: 14px;
+  list-style: none; display: grid; gap: clamp(9px, 1.4vh, 14px); margin-top: clamp(8px, 1.2vh, 12px);
 }
-.where li { display: flex; gap: 14px; align-items: center; }
+.where li { display: flex; gap: 12px; align-items: center; }
 .ico {
-  flex: 0 0 46px; width: 46px; height: 46px;
-  border-radius: 13px; border: 1.5px solid var(--ink); background: var(--tile);
+  flex: 0 0 clamp(36px, 4.8vh, 44px); width: clamp(36px, 4.8vh, 44px); height: clamp(36px, 4.8vh, 44px);
+  border-radius: 11px; border: 1.5px solid var(--ink); background: var(--tile);
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
 }
 .ico svg {
-  display: block; width: 22px; height: 22px;
+  display: block; width: clamp(18px, 2.4vh, 21px); height: clamp(18px, 2.4vh, 21px);
   fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
-.where-copy b { display: block; font: 600 16.5px/1.25 var(--display); letter-spacing: -.01em; }
-.where-copy span { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.45; color: var(--soft); }
+.where-copy b { display: block; font: 600 clamp(14px, 1.85vh, 16px)/1.2 var(--display); letter-spacing: -.01em; }
+.where-copy span { display: block; margin-top: 1px; font-size: clamp(12.5px, 1.6vh, 14px); line-height: 1.35; color: var(--soft); }
 
 /* ---------- RIGHT: INTERACTIVE SUPPORT FORM ---------- */
 .pay {
-  padding: clamp(22px, 3.8vh, 40px) clamp(28px, 5vw, 88px) 52px;
+  padding: clamp(8px, 1.4vh, 22px) clamp(24px, 4vw, 68px);
   background: #fff;
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
-.pay-in { max-width: 540px; width: 100%; }
+.pay-in {
+  max-width: 540px;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
 .pay-top {
-  display: flex; justify-content: flex-end; align-items: center; gap: 7px;
-  min-height: 38px; font-size: 13.5px; color: var(--soft);
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  min-height: 26px; font-size: 12.5px; color: var(--soft);
 }
-.pay-top svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.pay-secure {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.pay-secure svg { width: 14px; height: 14px; flex: 0 0 auto; }
 
-.panel { margin-top: clamp(18px, 4vh, 40px); }
+.panel { margin: auto 0; padding: 4px 0; }
 
 /* Frequency switch */
 .freq-wrap {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-  padding: 5px; border: 1.5px solid var(--ink); border-radius: 14px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  padding: 3.5px; border: 1.5px solid var(--ink); border-radius: 12px;
   background: var(--paper);
 }
 .freq-btn {
-  min-height: 44px; border: 1.5px solid transparent; border-radius: 10px;
+  min-height: clamp(32px, 4.1vh, 38px); border: 1.5px solid transparent; border-radius: 8.5px;
   background: transparent; color: var(--soft);
-  font: 600 15.5px/1 var(--display); letter-spacing: -.01em;
+  font: 600 14.5px/1 var(--display); letter-spacing: -.01em;
   cursor: pointer; transition: background .16s, color .16s, box-shadow .16s, border-color .16s, transform .14s;
 }
 .freq-btn:hover { color: var(--ink); }
 .freq-btn[aria-pressed="true"] {
   background: var(--yellow); color: var(--ink);
-  border-color: var(--ink); box-shadow: 2.5px 2.5px 0 var(--ink);
-}
-.freq-note {
-  margin-top: 8px; font-size: 13.5px; color: var(--soft); min-height: 20px;
+  border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink);
 }
 
+.picker-head {
+  margin-top: clamp(7px, 1.1vh, 14px);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
 .sec-label {
-  margin-top: 22px; margin-bottom: 10px;
-  font: 600 18px/1.25 var(--display); letter-spacing: -.015em;
+  margin: 0;
+  font: 600 clamp(14.5px, 1.85vh, 16.5px)/1.2 var(--display); letter-spacing: -.015em;
 }
 
 /* One-time amount grid */
 .amounts {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
 }
 .amt {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  min-height: 68px; padding: 10px 6px;
-  border: 1.5px solid var(--ink); border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: clamp(54px, 7vh, 66px); padding: 7px 6px;
+  border: 1.5px solid var(--ink); border-radius: 13px;
   background: var(--card); color: var(--ink);
   cursor: pointer; transition: transform .16s cubic-bezier(.34,1.56,.64,1), box-shadow .16s, background .16s;
 }
-.amt b { font: 700 22px/1 var(--display); letter-spacing: -.03em; }
-.amt small { font: 500 12px/1.1 var(--sans); color: var(--soft); }
-.amt:hover { transform: translate(-1.5px, -2px); box-shadow: 3.5px 3.5px 0 var(--ink); }
+.amt b { font: 700 clamp(18px, 2.3vh, 21px)/1 var(--display); letter-spacing: -.03em; }
+.amt small { font: 500 11.5px/1.1 var(--sans); color: var(--soft); }
+.amt:hover { transform: translate(-1.5px, -2px); box-shadow: 3px 3px 0 var(--ink); }
 .amt:active { transform: translate(0, 0); box-shadow: 1.5px 1.5px 0 var(--ink); }
 .amt.on {
   background: var(--yellow);
   transform: translate(-1.5px, -2px);
-  box-shadow: 3.5px 3.5px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 .amt.on small { color: var(--ink); }
 
-/* Monthly Supporter Tiers (Bronze / Silver / Gold / Diamond) */
+/* Monthly Supporter Tiers (Bronze / Silver / Gold / Diamond — 4-across progression!) */
 .tiers {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
 }
 .tier {
   position: relative;
   overflow: hidden;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
-  padding: 15px 16px 14px; text-align: left;
-  border: 1.5px solid var(--ink); border-radius: 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: clamp(6px, .95vh, 10px) 6px; text-align: center;
+  border: 1.5px solid var(--ink); border-radius: 13px;
   background: var(--card); color: var(--ink);
   cursor: pointer;
   transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s, background .18s;
@@ -239,13 +269,13 @@ h1 em::after {
   content: '';
   position: absolute;
   inset: -40% -70%;
-  background: linear-gradient(112deg, transparent 40%, rgba(255,255,255,.78) 50%, transparent 60%);
+  background: linear-gradient(112deg, transparent 40%, rgba(255,255,255,.8) 50%, transparent 60%);
   transform: translateX(-115%);
   pointer-events: none;
 }
 .tier:hover {
-  transform: translate(-2px, -2.5px);
-  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-1.5px, -2px);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
 }
 .tier:active {
   transform: translate(0, 0);
@@ -253,8 +283,8 @@ h1 em::after {
 }
 .tier.on {
   background: var(--tier-bg);
-  transform: translate(-2px, -2.5px);
-  box-shadow: 4.5px 4.5px 0 var(--ink);
+  transform: translate(-1.5px, -2px);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
 }
 .tier.on::after {
   animation: tier-sheen .75s cubic-bezier(.22,1,.36,1) both;
@@ -264,43 +294,35 @@ h1 em::after {
   to   { transform: translateX(115%); }
 }
 
-.tier-head {
-  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.tier-id {
-  display: inline-flex; align-items: center; gap: 9px;
-}
 .tier-emblem {
-  width: 34px; height: 34px; flex: 0 0 34px;
-  border-radius: 10px; border: 1.5px solid var(--ink);
+  width: clamp(26px, 3.8vh, 32px); height: clamp(26px, 3.8vh, 32px); flex: 0 0 auto;
+  border-radius: 8.5px; border: 1.5px solid var(--ink);
   background: #fff;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 2px 2px 0 var(--ink);
   transition: transform .26s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
 }
 .tier:hover .tier-emblem {
-  transform: rotate(-6deg) scale(1.07);
+  transform: rotate(-6deg) scale(1.08);
 }
 .tier.on .tier-emblem {
   transform: scale(1.08);
   animation: emblem-pop .42s cubic-bezier(.34,1.56,.64,1);
 }
 @keyframes emblem-pop {
-  0%   { transform: scale(.86) rotate(-12deg); }
+  0%   { transform: scale(.84) rotate(-12deg); }
   60%  { transform: scale(1.18) rotate(5deg); }
   100% { transform: scale(1.08) rotate(0deg); }
 }
-.tier-emblem svg { display: block; width: 23px; height: 23px; overflow: visible; }
+.tier-emblem svg { display: block; width: clamp(18px, 2.6vh, 22px); height: clamp(18px, 2.6vh, 22px); overflow: visible; }
 .tier-name {
-  font: 700 16px/1.1 var(--display); letter-spacing: -.02em;
+  font: 700 13.5px/1.05 var(--display); letter-spacing: -.015em;
 }
 .tier-price {
-  font: 700 20px/1 var(--display); letter-spacing: -.035em; white-space: nowrap;
+  font: 700 15.5px/1 var(--display); letter-spacing: -.03em; white-space: nowrap;
 }
-.tier-price small { font: 500 12px/1 var(--sans); color: var(--soft); }
+.tier-price small { font: 500 10.5px/1 var(--sans); color: var(--soft); }
 .tier.on .tier-price small { color: var(--ink-body); }
-.tier-desc { font: 400 13px/1.4 var(--sans); color: var(--soft); }
-.tier.on .tier-desc { color: var(--ink-body); }
 
 .sparkle-glint {
   transform-origin: center;
@@ -313,104 +335,110 @@ h1 em::after {
 
 [hidden] { display: none !important; }
 
-.custom-row {
-  margin-top: 12px; display: flex; align-items: center; gap: 10px;
-}
 .custom-box {
-  position: relative; flex: 1;
+  position: relative;
+  width: 150px;
+  flex: 0 0 auto;
 }
 .custom-box span {
-  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
-  font: 600 18px/1 var(--display); color: var(--soft); pointer-events: none;
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  font: 600 14px/1 var(--display); color: var(--soft); pointer-events: none;
 }
 .custom-box input {
-  width: 100%; height: 50px; padding: 0 16px 0 36px;
-  border: 1.5px solid #CFC9BC; border-radius: 12px; background: #fff;
-  font: 500 17px/1 var(--sans); color: var(--ink);
+  width: 100%; height: 32px; padding: 0 10px 0 24px;
+  border: 1.5px solid #CFC9BC; border-radius: 9px; background: #fff;
+  font: 500 13.5px/1 var(--sans); color: var(--ink);
   transition: border-color .15s, box-shadow .15s;
 }
 .custom-box input:focus {
   outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(142, 166, 116, .35);
 }
 .custom-box.on input {
-  border-color: var(--ink); background: #FFFDF7; box-shadow: 3px 3px 0 var(--ink);
+  border-color: var(--ink); background: #FFFDF7; box-shadow: 2px 2px 0 var(--ink);
 }
 
 .impact {
-  margin-top: 12px; padding: 11px 14px;
-  border-radius: 11px; background: var(--paper); border: 1px solid var(--line);
-  font-size: 14px; line-height: 1.45; color: var(--ink-body);
+  margin-top: 6px; padding: 5px 10px;
+  border-radius: 9px; background: var(--paper); border: 1px solid var(--line);
+  font-size: 12px; line-height: 1.32; color: var(--ink-body);
 }
 
 /* Email + Stripe Elements */
-.block { margin-top: 22px; }
-.block label {
-  display: block; font: 600 18px/1.25 var(--display); letter-spacing: -.015em; margin-bottom: 10px;
+.block { margin-top: clamp(6px, 1vh, 12px); }
+.block-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  margin-bottom: 4px;
 }
+.block label {
+  display: block; font: 600 clamp(14px, 1.8vh, 16px)/1.2 var(--display); letter-spacing: -.015em; margin-bottom: 4px;
+}
+.block-head label { margin-bottom: 0; }
+.hint { font-size: 11.5px; color: var(--soft); text-align: right; }
 .text-in {
-  width: 100%; height: 52px; padding: 0 16px;
-  border: 1px solid #CFC9BC; border-radius: 12px; background: #fff;
-  font: 400 16px/1 var(--sans); color: var(--ink);
+  width: 100%; height: clamp(34px, 4.2vh, 42px); padding: 0 12px;
+  border: 1px solid #CFC9BC; border-radius: 10px; background: #fff;
+  font: 400 14px/1 var(--sans); color: var(--ink);
 }
 .text-in::placeholder { color: #8A8577; }
 .text-in:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(142, 166, 116, .35); }
-.hint { margin-top: 7px; font-size: 13.5px; color: var(--soft); }
 
-.pay-shell { position: relative; min-height: 148px; }
-.pay-wait { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.pay-shell { position: relative; min-height: clamp(104px, 14vh, 140px); }
+.pay-wait { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .pay-ready .pay-wait { display: none; }
 .pay-wait i {
-  display: block; border-radius: 6px;
+  display: block; border-radius: 5px;
   background: linear-gradient(90deg, #EFEBE3 30%, #F8F5EF 50%, #EFEBE3 70%) 0 0 / 300% 100%;
   animation: pw 1.4s linear infinite;
 }
-.pw-open { display: grid; gap: 10px; padding: 16px; border-bottom: 1px solid var(--line); }
-.pw-row { display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 16px; }
+.pw-open { display: grid; gap: 7px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.pw-row { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; }
 .pw-row + .pw-row { border-top: 1px solid var(--line); }
-.pay-wait .r { flex: 0 0 auto; width: 15px; height: 15px; border-radius: 50%; }
-.pay-wait .t { width: 96px; height: 13px; }
-.pay-wait .in { height: 44px; border-radius: 10px; }
-.pw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pay-wait .r { flex: 0 0 auto; width: 13px; height: 13px; border-radius: 50%; }
+.pay-wait .t { width: 88px; height: 11px; }
+.pay-wait .in { height: 30px; border-radius: 8px; }
+.pw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @keyframes pw { to { background-position: -150% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .pay-wait i, .tier.on::after, .tier.on .tier-emblem, .sparkle-glint { animation: none !important; }
 }
-#cur:not(:empty) { margin-bottom: 12px; }
+#cur:not(:empty) { margin-bottom: 6px; }
 
 .go {
-  margin-top: 22px; width: 100%; min-height: 60px; padding: 0 22px;
-  border: 1.5px solid var(--ink); border-radius: 14px;
+  margin-top: clamp(7px, 1.1vh, 13px); width: 100%; min-height: clamp(40px, 5vh, 48px); padding: 0 20px;
+  border: 1.5px solid var(--ink); border-radius: 12px;
   background: var(--ink); color: #fff;
-  font: 600 18.5px/1 var(--display); letter-spacing: -.01em;
-  cursor: pointer; box-shadow: 4px 4px 0 var(--cta-shadow);
+  font: 600 clamp(14.5px, 1.85vh, 16.5px)/1 var(--display); letter-spacing: -.01em;
+  cursor: pointer; box-shadow: 3.5px 3.5px 0 var(--cta-shadow);
   transition: transform .15s, box-shadow .15s, opacity .15s;
 }
-.go:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--cta-shadow); }
+.go:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5.5px 5.5px 0 var(--cta-shadow); }
 .go:disabled { opacity: .55; cursor: default; transform: none; }
 
-.msg { margin-top: 12px; text-align: center; font-size: 14px; color: #A33A22; min-height: 20px; }
+.msg { margin-top: 5px; text-align: center; font-size: 12.5px; color: #A33A22; }
+.msg:empty { display: none; }
 .safe {
-  margin-top: 14px; text-align: center; font-size: 13.5px; line-height: 1.55; color: var(--soft);
+  margin-top: 5px; text-align: center; font-size: 11px; line-height: 1.35; color: var(--soft);
 }
 .safe a { text-underline-offset: 2px; }
 
 .preview-bar {
-  margin-top: 16px; padding: 10px 14px;
-  border-radius: 10px; background: #FFF8DB; border: 1px dashed #B59B2C;
-  font-size: 13px; color: #594A0F; display: none; align-items: center; justify-content: space-between; gap: 10px;
+  display: none; align-items: center; gap: 6px;
 }
-.preview-bar.show { display: flex; }
+.preview-bar.show { display: inline-flex; }
 .preview-bar button {
-  flex: 0 0 auto; white-space: nowrap;
-  padding: 7px 12px; border: 1.5px solid var(--ink); border-radius: 8px;
-  background: #fff; font: 600 12.5px/1 var(--display); cursor: pointer;
+  white-space: nowrap;
+  padding: 4px 9px; border: 1.5px solid var(--ink); border-radius: 999px;
+  background: #FFF8DB; color: var(--ink);
+  font: 600 11.5px/1 var(--display); cursor: pointer;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
 }
+.preview-bar button:hover { background: var(--yellow); }
 
 /* ---------- THANK YOU VIEW: REAL THREE.JS 3D STUDIO TURTLE (?thanks=1) ---------- */
 .thanks {
   display: none;
-  margin-top: clamp(12px, 3vh, 28px);
-  border: 1.5px solid var(--ink); border-radius: 20px;
+  margin: auto 0;
+  border: 1.5px solid var(--ink); border-radius: 18px;
   background: var(--card); box-shadow: 6px 6px 0 var(--ink);
   overflow: hidden;
 }
@@ -423,7 +451,7 @@ h1 em::after {
 .stage-wrap {
   position: relative;
   width: 100%;
-  height: 310px;
+  height: clamp(220px, 36vh, 310px);
   border-bottom: 1.5px solid var(--ink);
   overflow: hidden;
   user-select: none;
@@ -469,47 +497,53 @@ h1 em::after {
   pointer-events: none;
 }
 
-.thanks-body { padding: 26px 28px 28px; }
+.thanks-body { padding: clamp(16px, 2.5vh, 26px) clamp(18px, 2.6vw, 26px); }
 .thanks-badge {
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 999px;
-  background: var(--sage); font: 700 13px/1 var(--display);
+  padding: 5px 11px; border: 1.5px solid var(--ink); border-radius: 999px;
+  background: var(--sage); font: 700 12.5px/1 var(--display);
 }
 .thanks h2 {
-  margin-top: 14px; font: 700 clamp(26px, 2.8vw, 36px)/1.05 var(--display); letter-spacing: -.035em;
+  margin-top: clamp(9px, 1.5vh, 14px); font: 700 clamp(22px, min(2.6vw, 3.6vh), 34px)/1.06 var(--display); letter-spacing: -.035em;
 }
-.thanks p { margin-top: 11px; font-size: 15.5px; line-height: 1.6; color: var(--ink-body); }
+.thanks p { margin-top: clamp(7px, 1.2vh, 11px); font-size: clamp(13.5px, 1.75vh, 15px); line-height: 1.52; color: var(--ink-body); }
 .thanks-actions {
-  margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: clamp(14px, 2.2vh, 20px); display: flex; flex-wrap: wrap; gap: 10px;
 }
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 0 22px; border: 1.5px solid var(--ink); border-radius: 12px;
+  min-height: clamp(40px, 5.2vh, 46px); padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 11px;
   background: var(--ink); color: #fff; text-decoration: none;
-  font: 600 15px/1 var(--display); box-shadow: 3.5px 3.5px 0 var(--yellow);
+  font: 600 14.5px/1 var(--display); box-shadow: 3.5px 3.5px 0 var(--yellow);
   transition: transform .15s, box-shadow .15s;
 }
 .btn-primary:hover { transform: translate(-1.5px, -1.5px); box-shadow: 5px 5px 0 var(--yellow); }
 .btn-plain {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 12px;
+  min-height: clamp(40px, 5.2vh, 46px); padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 11px;
   background: #fff; color: var(--ink); text-decoration: none;
-  font: 600 15px/1 var(--display); cursor: pointer;
+  font: 600 14.5px/1 var(--display); cursor: pointer;
 }
 .btn-plain:hover { background: var(--paper); }
 
 @media (max-width: 900px) {
   .page { display: block; }
-  .story { padding: 20px 20px 36px; border-inline-end: 0; border-bottom: 1.5px solid var(--ink); }
+  .story { position: static; height: auto; padding: 20px 20px 32px; border-inline-end: 0; border-bottom: 1.5px solid var(--ink); }
   .story-in, .pay-in { max-width: 560px; margin: 0 auto; }
-  .pay { padding: 24px 20px 48px; }
-  .pay-top { justify-content: flex-start; }
+  .story-main { margin: 20px 0 0; padding: 0; }
+  .pay { min-height: auto; padding: 22px 20px 44px; }
+  .pay-top { margin-bottom: 12px; }
+  .panel, .thanks { margin: 0; padding: 0; }
+  .picker-head { flex-wrap: wrap; }
+  .custom-box { width: 100%; }
   .amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tiers { grid-template-columns: 1fr; }
-  .letter { padding: 22px 20px 20px; }
-  .tt { width: 46px; inset-inline-end: 16px; }
+  .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .letter { padding: 20px 18px 18px; }
+  .tt { width: 44px; inset-inline-end: 16px; }
   .stage-wrap { height: 250px; }
-  .thanks-body { padding: 22px 20px 24px; }
+  .thanks-body { padding: 20px 18px 22px; }
+  .block-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .hint { text-align: left; }
 }
 </style>
 </head>
@@ -524,6 +558,7 @@ h1 em::after {
         <a class="logo" href="/"><i aria-hidden="true"></i>GreenCube</a>
       </div>
 
+      <div class="story-main">
       <h1>Keep AI in<br><em>everyone's hands.</em></h1>
 
       <article class="letter" aria-label="A personal note from Hector">
@@ -574,14 +609,20 @@ h1 em::after {
           </div>
         </li>
       </ul>
+      </div>
     </div>
   </section>
 
   <section class="pay" aria-label="Support form">
     <div class="pay-in">
       <div class="pay-top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        Secure checkout by Stripe
+        <div class="preview-bar" id="preview-bar">
+          <button type="button" id="preview-thanks">Preview thank-you</button>
+        </div>
+        <span class="pay-secure">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Secure checkout by Stripe
+        </span>
       </div>
 
       <div class="thanks" id="thanks" aria-live="polite">
@@ -608,9 +649,14 @@ h1 em::after {
           <button type="button" class="freq-btn" id="mode-once" aria-pressed="true">One-time</button>
           <button type="button" class="freq-btn" id="mode-monthly" aria-pressed="false">Monthly</button>
         </div>
-        <p class="freq-note" id="freq-note">A one-time coffee. No recurring charge.</p>
 
-        <div class="sec-label" id="picker-label">Choose an amount</div>
+        <div class="picker-head">
+          <div class="sec-label" id="picker-label">Choose an amount</div>
+          <div class="custom-box" id="custom-box">
+            <span aria-hidden="true">€</span>
+            <input id="custom-amount" type="number" inputmode="decimal" min="1" max="5000" step="1" placeholder="Other amount" aria-label="Custom amount in euros">
+          </div>
+        </div>
 
         <!-- One-time coffee presets -->
         <div class="amounts" id="once-grid" role="group" aria-label="One-time amounts">
@@ -623,123 +669,99 @@ h1 em::after {
         <!-- Monthly supporter tiers with bespoke metallic/gem emblems -->
         <div class="tiers" id="monthly-grid" role="group" aria-label="Monthly supporter tiers" hidden>
           <button type="button" class="tier" data-cents="500" data-tier="Bronze" data-shadow="#E59B62" style="--tier-bg:var(--bronze)">
-            <div class="tier-head">
-              <span class="tier-id">
-                <span class="tier-emblem" aria-hidden="true">
-                  <svg viewBox="0 0 28 28">
-                    <defs>
-                      <linearGradient id="g-bronze" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#F6C596"/>
-                        <stop offset="50%" stop-color="#CD7F45"/>
-                        <stop offset="100%" stop-color="#8A481E"/>
-                      </linearGradient>
-                    </defs>
-                    <polygon points="14,2 24,8 24,20 14,26 4,20 4,8" fill="url(#g-bronze)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
-                    <polygon points="14,6 20.5,9.8 20.5,18.2 14,22 7.5,18.2 7.5,9.8" fill="none" stroke="#FFF4E6" stroke-width="1.1" opacity=".75"/>
-                    <polygon points="14,9.2 15.6,12.5 19.2,13 16.6,15.5 17.2,19 14,17.3 10.8,19 11.4,15.5 8.8,13 12.4,12.5" fill="#FFF4E6" stroke="#1A1A1A" stroke-width="1.1" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <span class="tier-name">Bronze</span>
-              </span>
-              <span class="tier-price">€5<small>/mo</small></span>
-            </div>
-            <span class="tier-desc">Steady monthly backing to keep GreenCube free.</span>
+            <span class="tier-emblem" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <defs>
+                  <linearGradient id="g-bronze" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#F6C596"/>
+                    <stop offset="50%" stop-color="#CD7F45"/>
+                    <stop offset="100%" stop-color="#8A481E"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="14,2 24,8 24,20 14,26 4,20 4,8" fill="url(#g-bronze)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
+                <polygon points="14,6 20.5,9.8 20.5,18.2 14,22 7.5,18.2 7.5,9.8" fill="none" stroke="#FFF4E6" stroke-width="1.1" opacity=".75"/>
+                <polygon points="14,9.2 15.6,12.5 19.2,13 16.6,15.5 17.2,19 14,17.3 10.8,19 11.4,15.5 8.8,13 12.4,12.5" fill="#FFF4E6" stroke="#1A1A1A" stroke-width="1.1" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="tier-name">Bronze</span>
+            <span class="tier-price">€5<small>/mo</small></span>
           </button>
 
           <button type="button" class="tier on" data-cents="1500" data-tier="Silver" data-shadow="#A8BCD4" style="--tier-bg:var(--silver)">
-            <div class="tier-head">
-              <span class="tier-id">
-                <span class="tier-emblem" aria-hidden="true">
-                  <svg viewBox="0 0 28 28">
-                    <defs>
-                      <linearGradient id="g-silver" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#FFFFFF"/>
-                        <stop offset="45%" stop-color="#CBD5E1"/>
-                        <stop offset="100%" stop-color="#64748B"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M14 2.2 L23.5 6.2 V13.5 C23.5 19.2 19.3 23.4 14 25.8 C8.7 23.4 4.5 19.2 4.5 13.5 V6.2 Z" fill="url(#g-silver)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
-                    <path d="M14 2.2 L23.5 6.2 V13.5 C23.5 19.2 19.3 23.4 14 25.8 Z" fill="#94A3B8" opacity=".32"/>
-                    <path d="M9.5 13.8 L12.8 17.1 L19.2 10.4" fill="none" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <span class="tier-name">Silver</span>
-              </span>
-              <span class="tier-price">€15<small>/mo</small></span>
-            </div>
-            <span class="tier-desc">Covers monthly GPU tests for new open models.</span>
+            <span class="tier-emblem" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <defs>
+                  <linearGradient id="g-silver" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="45%" stop-color="#CBD5E1"/>
+                    <stop offset="100%" stop-color="#64748B"/>
+                  </linearGradient>
+                </defs>
+                <path d="M14 2.2 L23.5 6.2 V13.5 C23.5 19.2 19.3 23.4 14 25.8 C8.7 23.4 4.5 19.2 4.5 13.5 V6.2 Z" fill="url(#g-silver)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M14 2.2 L23.5 6.2 V13.5 C23.5 19.2 19.3 23.4 14 25.8 Z" fill="#94A3B8" opacity=".32"/>
+                <path d="M9.5 13.8 L12.8 17.1 L19.2 10.4" fill="none" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="tier-name">Silver</span>
+            <span class="tier-price">€15<small>/mo</small></span>
           </button>
 
           <button type="button" class="tier" data-cents="5000" data-tier="Gold" data-shadow="#F9DD5E" style="--tier-bg:var(--gold)">
-            <div class="tier-head">
-              <span class="tier-id">
-                <span class="tier-emblem" aria-hidden="true">
-                  <svg viewBox="0 0 28 28">
-                    <defs>
-                      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#FFF6B3"/>
-                        <stop offset="50%" stop-color="#F5C531"/>
-                        <stop offset="100%" stop-color="#B97A0C"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M3.5 21.5 L5.5 9.5 L10.5 14.5 L14 6.5 L17.5 14.5 L22.5 9.5 L24.5 21.5 Z" fill="url(#g-gold)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
-                    <rect x="4" y="21.5" width="20" height="3.2" rx="1.4" fill="#E6A91A" stroke="#1A1A1A" stroke-width="1.5"/>
-                    <circle cx="14" cy="5.2" r="1.8" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.3"/>
-                    <circle cx="5.2" cy="8.4" r="1.5" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.2"/>
-                    <circle cx="22.8" cy="8.4" r="1.5" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.2"/>
-                  </svg>
-                </span>
-                <span class="tier-name">Gold</span>
-              </span>
-              <span class="tier-price">€50<small>/mo</small></span>
-            </div>
-            <span class="tier-desc">Funds real test hardware + listed in Supporters.</span>
+            <span class="tier-emblem" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <defs>
+                  <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFF6B3"/>
+                    <stop offset="50%" stop-color="#F5C531"/>
+                    <stop offset="100%" stop-color="#B97A0C"/>
+                  </linearGradient>
+                </defs>
+                <path d="M3.5 21.5 L5.5 9.5 L10.5 14.5 L14 6.5 L17.5 14.5 L22.5 9.5 L24.5 21.5 Z" fill="url(#g-gold)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
+                <rect x="4" y="21.5" width="20" height="3.2" rx="1.4" fill="#E6A91A" stroke="#1A1A1A" stroke-width="1.5"/>
+                <circle cx="14" cy="5.2" r="1.8" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.3"/>
+                <circle cx="5.2" cy="8.4" r="1.5" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.2"/>
+                <circle cx="22.8" cy="8.4" r="1.5" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.2"/>
+              </svg>
+            </span>
+            <span class="tier-name">Gold</span>
+            <span class="tier-price">€50<small>/mo</small></span>
           </button>
 
           <button type="button" class="tier" data-cents="15000" data-tier="Diamond" data-shadow="#7EB8F7" style="--tier-bg:var(--diamond)">
-            <div class="tier-head">
-              <span class="tier-id">
-                <span class="tier-emblem" aria-hidden="true">
-                  <svg viewBox="0 0 28 28">
-                    <defs>
-                      <linearGradient id="g-dia-top" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#FFFFFF"/>
-                        <stop offset="55%" stop-color="#BAE6FD"/>
-                        <stop offset="100%" stop-color="#60A5FA"/>
-                      </linearGradient>
-                      <linearGradient id="g-dia-bot" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#93C5FD"/>
-                        <stop offset="55%" stop-color="#3B82F6"/>
-                        <stop offset="100%" stop-color="#1D4ED8"/>
-                      </linearGradient>
-                    </defs>
-                    <polygon points="7.5,4.5 20.5,4.5 25.5,11 14,24.8 2.5,11" fill="url(#g-dia-bot)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
-                    <polygon points="7.5,4.5 20.5,4.5 25.5,11 2.5,11" fill="url(#g-dia-top)" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round"/>
-                    <polyline points="7.5,4.5 10.2,11 14,24.8 17.8,11 20.5,4.5" fill="none" stroke="#1A1A1A" stroke-width="1.25" stroke-linejoin="round"/>
-                    <polygon points="10.2,11 17.8,11 14,24.8" fill="#E0F2FE" opacity=".48"/>
-                    <path class="sparkle-glint" d="M23.5 1.5 L24.2 3.8 L26.5 4.5 L24.2 5.2 L23.5 7.5 L22.8 5.2 L20.5 4.5 L22.8 3.8 Z" fill="#FFF59D" stroke="#1A1A1A" stroke-width=".9"/>
-                  </svg>
-                </span>
-                <span class="tier-name">Diamond</span>
-              </span>
-              <span class="tier-price">€150<small>/mo</small></span>
-            </div>
-            <span class="tier-desc">Featured sponsor on GitHub and release notes.</span>
+            <span class="tier-emblem" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <defs>
+                  <linearGradient id="g-dia-top" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="55%" stop-color="#BAE6FD"/>
+                    <stop offset="100%" stop-color="#60A5FA"/>
+                  </linearGradient>
+                  <linearGradient id="g-dia-bot" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#93C5FD"/>
+                    <stop offset="55%" stop-color="#3B82F6"/>
+                    <stop offset="100%" stop-color="#1D4ED8"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="7.5,4.5 20.5,4.5 25.5,11 14,24.8 2.5,11" fill="url(#g-dia-bot)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
+                <polygon points="7.5,4.5 20.5,4.5 25.5,11 2.5,11" fill="url(#g-dia-top)" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round"/>
+                <polyline points="7.5,4.5 10.2,11 14,24.8 17.8,11 20.5,4.5" fill="none" stroke="#1A1A1A" stroke-width="1.25" stroke-linejoin="round"/>
+                <polygon points="10.2,11 17.8,11 14,24.8" fill="#E0F2FE" opacity=".48"/>
+                <path class="sparkle-glint" d="M23.5 1.5 L24.2 3.8 L26.5 4.5 L24.2 5.2 L23.5 7.5 L22.8 5.2 L20.5 4.5 L22.8 3.8 Z" fill="#FFF59D" stroke="#1A1A1A" stroke-width=".9"/>
+              </svg>
+            </span>
+            <span class="tier-name">Diamond</span>
+            <span class="tier-price">€150<small>/mo</small></span>
           </button>
         </div>
 
-        <div class="custom-row">
-          <div class="custom-box" id="custom-box">
-            <span aria-hidden="true">€</span>
-            <input id="custom-amount" type="number" inputmode="decimal" min="1" max="5000" step="1" placeholder="Other amount" aria-label="Custom amount in euros">
-          </div>
-        </div>
         <p class="impact" id="impact">Covers an hour of GPU testing for new open models on the Local AI Index.</p>
 
         <div class="block">
-          <label for="email">Your email</label>
+          <div class="block-head">
+            <label for="email">Your email</label>
+            <span class="hint" id="email-hint">For your receipt. No spam, never shared.</span>
+          </div>
           <input class="text-in" id="email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="email-hint">
-          <p class="hint" id="email-hint">For your receipt. No spam, never shared.</p>
         </div>
 
         <div class="block">
@@ -748,11 +770,10 @@ h1 em::after {
           <div class="pay-shell" id="pay-shell">
             <div class="pay-wait" aria-hidden="true">
               <div class="pw-open">
-                <div class="pw-row" style="height:auto;padding:0 0 6px"><i class="r"></i><i class="t"></i></div>
+                <div class="pw-row" style="height:auto;padding:0 0 4px"><i class="r"></i><i class="t"></i></div>
                 <i class="in"></i>
                 <div class="pw-two"><i class="in"></i><i class="in"></i></div>
               </div>
-              <div class="pw-row"><i class="r"></i><i class="t"></i></div>
               <div class="pw-row"><i class="r"></i><i class="t"></i></div>
             </div>
             <div id="pay-el"></div>
@@ -762,14 +783,8 @@ h1 em::after {
         <button class="go" id="go" type="submit">Support with €10</button>
         <p class="msg" id="msg" role="alert"></p>
         <p class="safe">
-          Stripe handles the payment. We never see your card.<br>
-          Optional support for GreenCube (Edunexis SL). <a href="https://legal.greencube.app/terms" target="_blank" rel="noopener">Terms</a> · <a href="/your-data">Your data</a>
+          Stripe handles the payment (we never see your card) · Edunexis SL · <a href="https://legal.greencube.app/terms" target="_blank" rel="noopener">Terms</a> · <a href="/your-data">Your data</a>
         </p>
-
-        <div class="preview-bar" id="preview-bar">
-          <span>Local design preview (nothing is charged)</span>
-          <button type="button" id="preview-thanks">Preview thank-you</button>
-        </div>
       </form>
     </div>
   </section>
@@ -918,13 +933,10 @@ h1 em::after {
     $('once-grid').hidden = isMonthly;
     $('monthly-grid').hidden = !isMonthly;
     $('picker-label').textContent = isMonthly ? 'Choose a supporter tier' : 'Choose an amount';
-    $('custom-amount').placeholder = isMonthly ? 'Or any monthly amount' : 'Other amount';
-    $('freq-note').textContent = isMonthly
-      ? 'Cancel anytime in one click from your receipt email.'
-      : 'A one-time coffee. No recurring charge.';
+    $('custom-amount').placeholder = isMonthly ? 'Other €/mo' : 'Other amount';
     $('email-hint').textContent = isMonthly
-      ? 'For your receipts and one-click cancel link anytime.'
-      : 'For your receipt. No spam, never shared.';
+      ? 'Receipts + 1-click cancel anytime.'
+      : 'For your receipt. No spam.';
     $('impact').textContent = impactLine(cents, mode);
 
     const amountText = displayTotal || formatEur(cents);
@@ -959,27 +971,27 @@ h1 em::after {
       theme: 'stripe',
       variables: {
         fontFamily: 'Geist, system-ui, sans-serif',
-        fontSizeBase: '16px',
+        fontSizeBase: '13.5px',
         colorPrimary: '#1A1A1A',
         colorText: '#1A1A1A',
         colorTextSecondary: '#55534C',
         colorTextPlaceholder: '#8A8577',
         colorDanger: '#A33A22',
         colorBackground: '#ffffff',
-        borderRadius: '12px',
-        spacingUnit: '4.5px',
+        borderRadius: '9px',
+        spacingUnit: '2.5px',
       },
       rules: {
-        '.Input': { border: '1px solid #CFC9BC', boxShadow: 'none', padding: '13px 14px' },
+        '.Input': { border: '1px solid #CFC9BC', boxShadow: 'none', padding: '7px 10px' },
         '.Input:focus': { border: '1px solid #1A1A1A', boxShadow: '0 0 0 3px rgba(142,166,116,.35)' },
-        '.Label': { fontWeight: '500', fontSize: '14px', marginBottom: '6px' },
-        '.AccordionItem': { border: '1px solid #DDD8CE', boxShadow: 'none' },
-        '.AccordionItem--selected': { color: '#1A1A1A' },
+        '.Label': { fontWeight: '500', fontSize: '12px', marginBottom: '2px' },
+        '.Tab': { border: '1px solid #DDD8CE', boxShadow: 'none', padding: '6px 9px' },
+        '.Tab--selected': { borderColor: '#1A1A1A', color: '#1A1A1A', boxShadow: '2px 2px 0 #1A1A1A' },
       },
     },
   };
   const paymentLayout = {
-    layout: { type: 'accordion', defaultCollapsed: false, radios: 'if_multiple', spacedAccordionItems: false },
+    layout: 'tabs',
     wallets: { link: 'never' },
   };
 
