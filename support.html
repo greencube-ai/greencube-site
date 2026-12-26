@@ -779,7 +779,7 @@ h1 em::after {
                   <path d="M91,47 q4,3.4 8,0" fill="none" stroke-width="2.1"/>
 
                   <!-- PROP 1: Steaming coffee cup (Bronze / Coffee level) -->
-                  <g id="prop-coffee" hidden>
+                  <g id="prop-coffee" style="display:none">
                     <path class="steam-wisp" d="M111 63 q-2 -5 2 -9" fill="none" stroke="#8A6B52" stroke-width="1.8"/>
                     <path class="steam-wisp s2" d="M118 62 q2 -5 -1 -9" fill="none" stroke="#8A6B52" stroke-width="1.8"/>
                     <path d="M104 69 h21 v14 a7 7 0 0 1 -7 7 h-7 a7 7 0 0 1 -7 -7 Z" fill="#FFFDF7" stroke="#1A1A1A" stroke-width="2.1"/>
@@ -788,7 +788,7 @@ h1 em::after {
                   </g>
 
                   <!-- PROP 2: Cool sleek shades (Silver level) -->
-                  <g id="prop-shades" hidden>
+                  <g id="prop-shades" style="display:none">
                     <rect x="79" y="28" width="16" height="10" rx="3.5" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1.6"/>
                     <rect x="96" y="28" width="13" height="10" rx="3.5" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1.6"/>
                     <line x1="70" y1="32" x2="79" y2="32" stroke="#1A1A1A" stroke-width="2"/>
@@ -797,7 +797,7 @@ h1 em::after {
                   </g>
 
                   <!-- PROP 3: Golden Crown (Gold & Diamond levels) -->
-                  <g id="prop-crown" hidden>
+                  <g id="prop-crown" style="display:none">
                     <path d="M62 17 L65 2 L74 10 L81 -2 L88 10 L97 2 L98 17 Z" fill="#F9DD5E" stroke="#1A1A1A" stroke-width="2.1"/>
                     <rect x="63" y="15" width="34" height="4.5" rx="2" fill="#E6A91A" stroke="#1A1A1A" stroke-width="1.8"/>
                     <circle cx="81" cy="-3.5" r="2.4" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.5"/>
@@ -806,7 +806,7 @@ h1 em::after {
                   </g>
 
                   <!-- PROP 4: Floating faceted diamonds (Diamond level) -->
-                  <g id="prop-diamonds" hidden>
+                  <g id="prop-diamonds" style="display:none">
                     <g class="orbit-gem">
                       <polygon points="10,-2 20,-2 24,4 15,15 6,4" fill="#60A5FA" stroke="#1A1A1A" stroke-width="1.8"/>
                       <polygon points="10,-2 20,-2 24,4 6,4" fill="#E0F2FE" stroke="#1A1A1A" stroke-width="1.4"/>
@@ -1058,10 +1058,10 @@ h1 em::after {
     if (!wrap || !canvas || !card) return;
 
     wrap.dataset.level = level;
-    $('prop-coffee').hidden = level !== 'bronze';
-    $('prop-shades').hidden = level !== 'silver';
-    $('prop-crown').hidden = !(level === 'gold' || level === 'diamond');
-    $('prop-diamonds').hidden = level !== 'diamond';
+    $('prop-coffee').style.display = level === 'bronze' ? '' : 'none';
+    $('prop-shades').style.display = level === 'silver' ? '' : 'none';
+    $('prop-crown').style.display = (level === 'gold' || level === 'diamond') ? '' : 'none';
+    $('prop-diamonds').style.display = level === 'diamond' ? '' : 'none';
 
     const pillBg = { bronze: '#F5D0B0', silver: '#E3EAF2', gold: '#FBE274', diamond: '#CBE4FF' }[level];
     card.style.setProperty('--card-pill', pillBg);
