@@ -23,7 +23,7 @@
       ours: '<a href="{u}">Measured on a tester’s PC</a> with this card.', oursLap: '<a href="{u}">Measured on a tester’s laptop</a> like this one.',
       pub: 'Measured by others ({n} {tt}).', test1: 'test', testN: 'tests', est: 'Worked out for your PC from other tests.',
       nofit: '', nofitRam: '', unknown: '',
-      buy: 'Download GreenCube free', buyUrl: '/download', index: 'Every model on your PC, in the Local AI Index', restart: 'Start again'
+      buy: 'Download GreenCube', buyUrl: '/download', index: 'Every model on your PC, in the Local AI Index', restart: 'Start again'
     },
     es: {
       seen: 'Lo leímos de tu navegador: <b>{n}</b>. Tócala abajo si es correcta.',
@@ -37,7 +37,7 @@
       ours: '<a href="{u}">Medido en el PC de un tester</a> con esta tarjeta.', oursLap: '<a href="{u}">Medido en el portátil de un tester</a> como este.',
       pub: 'Medido por otros ({n} {tt}).', test1: 'prueba', testN: 'pruebas', est: 'Calculado para tu PC a partir de otras pruebas.',
       nofit: '', nofitRam: '', unknown: '',
-      buy: 'Descarga GreenCube gratis', buyUrl: '/es/download', index: 'Todos los modelos en tu PC, en el Local AI Index', restart: 'Empezar de nuevo'
+      buy: 'Descarga GreenCube', buyUrl: '/es/download', index: 'Todos los modelos en tu PC, en el Local AI Index', restart: 'Empezar de nuevo'
     }
   }[L];
   function f(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }

@@ -137,19 +137,19 @@ footer { border-top: 0; } footer .f-mail { border: var(--line2); border-radius: 
 
 header .help { order: 3; }
 @media (max-width: 1040px) { header .help { order: 2; } }
-/* download: the first screen in two halves, then what happens next */
-#dl-title { font: 700 clamp(40px, 5.6vw, 104px)/.98 var(--display); letter-spacing: -.045em; color: #1A1A1A; text-align: start; text-wrap: balance; } #dl-title em { font: inherit; letter-spacing: inherit; color: #7E8A5A; }
-main:has(> #dl-title) { position: relative; box-sizing: border-box; max-width: none; margin: 0; padding: clamp(44px, 5vw, 84px) var(--pad); text-align: start; background: var(--graph), #F5F1E8; border-bottom: var(--line2); }
-main:has(> #dl-title) > * { box-sizing: border-box; max-width: 760px; margin-inline: 0; text-align: start; }
-main:has(> #dl-title) .eyebrow { font: 600 17px/1.2 var(--display); letter-spacing: -.01em; text-transform: none; color: #5F5A4C; justify-content: flex-start; }
-main:has(> #dl-title) .lede { font: 500 clamp(18px, 1.55vw, 24px)/1.45 var(--sans); color: #2E2C27; }
-main:has(> #dl-title) .card { border: var(--line2); border-radius: 18px; box-shadow: 6px 6px 0 #1A1A1A; background: #FFFDF7; } main:has(> #dl-title) .card-label { font: 700 24px/1.1 var(--display); letter-spacing: -.03em; text-transform: none; color: #1A1A1A; }
-main:has(> #dl-title) .dl-primary { min-height: 58px; border: var(--line2); border-radius: 14px; background: #F9DD5E; color: #1A1A1A; font: 600 18px/1.2 var(--display); box-shadow: 4px 4px 0 #1A1A1A; } main:has(> #dl-title) .dl-primary:hover { background: #F9DD5E; color: #1A1A1A; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #1A1A1A; }
-@media (min-width: 901px) {
-  main:has(> #dl-title) { padding-inline-end: calc(42% + var(--pad)); }
-  main:has(> #dl-title)::after { content: ""; position: absolute; inset: 0; inset-inline-start: 58%; border-inline-start: var(--line2); background: var(--hills) 50% 100% / 101% 40% no-repeat, #CFDFF6; }
-  .gt.dl-turtle { position: absolute; z-index: 1; inset-inline-start: 71%; bottom: 14%; width: clamp(130px, 15vw, 260px); margin: 0; }
-}
+/* download: one screen, two big buttons */
+main.dl { position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); max-width: none; min-height: min(620px, calc(100vh - 86px)); margin: 0; padding: 0; background: var(--graph), #F5F1E8; border-bottom: var(--line2); text-align: start; }
+main.dl::after { content: none; }
+.dl-in { display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 4vw, 72px) var(--pad); }
+#dl-title { margin: 0; font: 700 clamp(42px, 5.6vw, 104px)/.98 var(--display); letter-spacing: -.045em; color: #1A1A1A; text-align: start; } #dl-title em { display: block; font: inherit; letter-spacing: inherit; color: #7E8A5A; }
+.dl .lede { margin: 20px 0 0; max-width: none; font: 500 clamp(18px, 1.55vw, 24px)/1.45 var(--sans); color: #2E2C27; text-align: start; }
+.dl-go { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+.dl-big { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 210px; min-height: 74px; padding: 0 32px; border: var(--line2); border-radius: 16px; background: #F9DD5E; color: #1A1A1A; font: 700 24px/1 var(--display); letter-spacing: -.03em; text-decoration: none; box-shadow: 5px 5px 0 #1A1A1A; transition: transform .15s, box-shadow .15s; } .dl-big:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #1A1A1A; }
+.dl-mac, .dl-has, .dl-phone { margin: 24px 0 0; font: 500 17px/1.45 var(--sans); color: #2E2C27; } .dl-has { margin-top: 10px; }
+.dl-mac button { margin-inline-start: 8px; padding: 7px 13px; border: var(--line2); border-radius: 10px; background: #FFFDF7; color: #1A1A1A; font: 600 15px/1.2 var(--display); cursor: pointer; } .dl-mac button:disabled { background: #C9D8B4; cursor: default; }
+.dl-phone, .dl.phone .dl-go, .dl.phone .dl-has, .dl.phone .lede { display: none; } .dl.phone .dl-phone { display: block; font-size: 19px; }
+.dl .gt.dl-turtle { position: relative; inset: auto; width: auto; margin: 0; border-inline-start: var(--line2); background: var(--hills) 50% 100% / 101% 40% no-repeat, #CFDFF6; } .dl .dl-turtle svg { position: absolute; inset-inline-start: 50%; bottom: 13%; width: min(46%, 240px); height: auto; transform: translateX(-50%); }
+@media (max-width: 900px) { main.dl { grid-template-columns: minmax(0, 1fr); min-height: 0; } .dl-in { padding: 38px 22px 34px; } .dl-big { flex: 1 1 100%; } .dl .gt.dl-turtle { height: 230px; border-inline-start: 0; border-top: var(--line2); } .dl .dl-turtle svg { width: 120px; } }
 
 /* the two-question check: words on graph paper, the turtle's panel beside them, the homepage's buttons */
 body > .game { position: relative; display: block; box-sizing: border-box; max-width: none; min-height: clamp(560px, 78vh, 820px); padding: clamp(44px, 5vw, 84px) calc(42% + var(--pad)) clamp(44px, 5vw, 84px) var(--pad); text-align: start; background: var(--graph), #F5F1E8; border-bottom: var(--line2); }
@@ -167,7 +167,5 @@ body > .game .pips { justify-content: flex-start; } body > .game .go { border-ra
 .pcr-bub { border-width: 2px; border-radius: 14px; } .pcr-btn { border-width: 2px; border-radius: 14px; box-shadow: 4px 4px 0 #1A1A1A; font-family: var(--display); }
 @media (max-width: 900px) { body > .game { min-height: 0; padding: 40px 22px 300px; } body > .game::after { inset: auto 0 0; height: 250px; border-inline-start: 0; border-top: var(--line2); } body > .game .wyg-turtle { inset-inline-start: calc(50% - 70px); bottom: 42px; width: 140px; } }
 
-/* the download page, free (26 Dec) */
-.dl-has { margin: 16px 0 0; font: 500 16.5px/1.45 var(--sans); color: #2E2C27; }
-.dl-want { margin-inline-start: 10px; padding: 9px 14px; border: var(--line2); border-radius: 11px; background: #F9DD5E; color: #1A1A1A; font: 600 15px/1.2 var(--display); cursor: pointer; } .dl-want:disabled { background: #C9D8B4; cursor: default; }
+/* the big numbers of the three steps */
 #next .w-steps2 b { font: 700 clamp(64px, 7vw, 128px)/.84 var(--display); letter-spacing: -.06em; }
