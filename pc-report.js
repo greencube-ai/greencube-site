@@ -14,30 +14,30 @@
     en: {
       seen: 'We read this from your browser: <b>{n}</b>. Tap it below if that is right.',
       kicker: 'Your report', h: 'GreenCube on <em>your {pc}</em>', pcNone: 'PC', ram: 'with {ram} of RAM', guessRam: 'RAM we had to guess',
-      faster: '<b>{m}</b> writes <b>{t} tokens a second</b> on it: about {w} words a second, {x} times faster than you read.',
-      same: '<b>{m}</b> writes <b>{t} tokens a second</b> on it: about {w} words a second, about as fast as you read.',
-      slower: '<b>{m}</b> writes <b>{t} tokens a second</b> on it: about {w} words a second, a bit slower than you read.',
+      faster: '<b>{m}</b> writes about <b>{w} words a second</b> on it, {x} times faster than you read. ({t} tokens a second.)',
+      same: '<b>{m}</b> writes about <b>{w} words a second</b> on it, about as fast as you read. ({t} tokens a second.)',
+      slower: '<b>{m}</b> writes about <b>{w} words a second</b> on it, a bit slower than you read. ({t} tokens a second.)',
       none: 'We have no speed tests for this card yet. The Local AI Index shows everything we know about it.',
       live: '{m} at your speed', again: 'Play again',
       demo: 'Sure. Here is a plan for your week: on Monday, read chapter three and make ten flashcards from it. On Tuesday, test yourself on the flashcards and write down the three you got wrong. On Wednesday, summarise the chapter in five lines, then ask me to quiz you on it. Every answer stays on your PC.',
       ours: '<a href="{u}">Measured on a tester’s PC</a> with this card.', oursLap: '<a href="{u}">Measured on a tester’s laptop</a> like this one.',
       pub: 'Measured by others ({n} {tt}).', test1: 'test', testN: 'tests', est: 'Worked out for your PC from other tests.',
       nofit: '', nofitRam: '', unknown: '',
-      buy: 'Get GreenCube · €19.99 once', buyUrl: '/buy', index: 'Every model on your PC, in the Local AI Index', restart: 'Start again'
+      buy: 'Download GreenCube free', buyUrl: '/download', index: 'Every model on your PC, in the Local AI Index', restart: 'Start again'
     },
     es: {
       seen: 'Lo leímos de tu navegador: <b>{n}</b>. Tócala abajo si es correcta.',
       kicker: 'Tu informe', h: 'GreenCube en <em>tu {pc}</em>', pcNone: 'PC', ram: 'con {ram} de RAM', guessRam: 'una RAM que tuvimos que adivinar',
-      faster: '<b>{m}</b> escribe <b>{t} tokens por segundo</b>: unas {w} palabras por segundo, {x} veces más rápido de lo que lees.',
-      same: '<b>{m}</b> escribe <b>{t} tokens por segundo</b>: unas {w} palabras por segundo, más o menos lo que tú lees.',
-      slower: '<b>{m}</b> escribe <b>{t} tokens por segundo</b>: unas {w} palabras por segundo, algo más lento de lo que lees.',
+      faster: '<b>{m}</b> escribe unas <b>{w} palabras por segundo</b>, {x} veces más rápido de lo que lees. ({t} tokens por segundo.)',
+      same: '<b>{m}</b> escribe unas <b>{w} palabras por segundo</b>, más o menos lo que tú lees. ({t} tokens por segundo.)',
+      slower: '<b>{m}</b> escribe unas <b>{w} palabras por segundo</b>, algo más lento de lo que lees. ({t} tokens por segundo.)',
       none: 'Aún no tenemos pruebas de velocidad de esta tarjeta. El Local AI Index muestra todo lo que sabemos de ella.',
       live: '{m} a tu velocidad', again: 'Otra vez',
       demo: 'Claro. Aquí tienes un plan para la semana: el lunes, lee el tema tres y haz diez tarjetas de estudio. El martes, ponte a prueba con las tarjetas y apunta las tres que fallaste. El miércoles, resume el tema en cinco líneas y pídeme que te pregunte. Todas las respuestas se quedan en tu PC.',
       ours: '<a href="{u}">Medido en el PC de un tester</a> con esta tarjeta.', oursLap: '<a href="{u}">Medido en el portátil de un tester</a> como este.',
       pub: 'Medido por otros ({n} {tt}).', test1: 'prueba', testN: 'pruebas', est: 'Calculado para tu PC a partir de otras pruebas.',
       nofit: '', nofitRam: '', unknown: '',
-      buy: 'Consigue GreenCube · 19,99 € una vez', buyUrl: '/es/buy', index: 'Todos los modelos en tu PC, en el Local AI Index', restart: 'Empezar de nuevo'
+      buy: 'Descarga GreenCube gratis', buyUrl: '/es/download', index: 'Todos los modelos en tu PC, en el Local AI Index', restart: 'Empezar de nuevo'
     }
   }[L];
   function f(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
