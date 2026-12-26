@@ -1,6 +1,6 @@
 # Ollama vs GreenCube: Which Local AI Should You Use? (2026)
 
-> We gave Ollama and GreenCube the same jobs on the same laptop, with the same AI models. Speed, right answers, price and what each one does, so you can choose.
+> We gave Ollama and GreenCube the same jobs on the same laptop, with the same AI models. Speed, right answers and what each one does, so you can choose.
 
 Canonical: https://blog.greencube.app/blog/ollama-vs-greencube  
 Published: 2026-09-20 · Updated: 2026-12-24  
@@ -8,23 +8,23 @@ Author: Hector Gras
 
 Tested side by side on the same laptop, December 2026
 
-Ollama is a free, open-source app that runs AI models on your computer, for people who like to choose models and build things. GreenCube runs AI models on your Windows PC and adapts each one to it. It costs €19.99 once, sets itself up, and makes slides, documents and email replies on your own PC.
+Ollama is a free, open-source app that runs AI models on your computer, for people who like to choose models and build things. GreenCube runs AI models on your PC and adapts each one to it. It sets itself up, and makes slides, documents and email replies on your own PC.
 
 We gave both the same jobs and the same AI models. On our laptop, GreenCube was faster with long reports and code, Ollama was faster with short questions and stories, and they tied on right answers.
 
 ## Pick GreenCube if
 
-- you're on Windows and want nothing to set up
+- you're on Windows or Linux and want nothing to set up
 - you want finished slides, Word documents, flashcards and quizzes
 - you want help with your email and files, on your own PC
 - you don't want to choose or compare AI models
 
-[Get GreenCube, €19.99 once](https://greencube.app/buy)[Click around it first](https://blog.greencube.app/blog/ollama-vs-greencube#try)
+[Download GreenCube](https://greencube.app/download)[Click around it first](https://blog.greencube.app/blog/ollama-vs-greencube#try)
 
 ## Pick Ollama if
 
-- you want it free and open source
-- you're on a Mac or Linux
+- you want it open source
+- you're on a Mac
 - you like choosing and comparing models
 - you write code and want an API to build on
 
@@ -117,8 +117,8 @@ This is the bigger difference. Ollama gives you the AI. GreenCube gives you the 
 
 |  | GreenCube | Ollama |
 | --- | --- | --- |
-| Price | €19.99 once, with a refund within 15 days | Free on your own computer. Its cloud models cost extra, by use or from $20 a month |
-| Computers | Windows | Windows, Mac and Linux |
+| Price | Nothing for personal use | Free on your own computer. Its cloud models cost extra, by use or from $20 a month |
+| Computers | Windows and Linux | Windows, Mac and Linux |
 | Choosing a model | It picks one that fits your PC | You pick from a large library |
 | Slides, documents, flashcards, quizzes | Yes, as PowerPoint and Word files you can edit, and cards you can study | Not in its own app, which answers in text |
 | Your email | Reads your inbox on your PC and drafts replies. You press Send | Not in its own app |
@@ -133,15 +133,15 @@ Ollama's facts come from its [price page](https://ollama.com/pricing), its [docs
 
 ## An AI that's yours
 
-GreenCube picks the AI that fits your PC and sets itself up. You pay €19.99 once, and you can get a refund within 15 days.
+GreenCube picks the AI that fits your PC and sets itself up. There’s no account to make.
 
-[Get GreenCube](https://greencube.app/buy)[Will it run on my PC?](https://greencube.app/what-you-get)
+[Download GreenCube](https://greencube.app/download)[Will it run on my PC?](https://greencube.app/what-you-get)
 
 ## FAQ
 
 ### Is GreenCube better than Ollama?
 
-It depends on what you want. GreenCube is the better fit if you use Windows and want AI models set up and tuned for your PC with nothing to do, plus slides, documents and flashcards in the same app. Ollama is the better fit if you want something free and open source, use a Mac or Linux, or want to build your own apps. With the same AI model, both give equally good answers.
+It depends on what you want. GreenCube is the better fit if you use Windows or Linux and want AI models set up and tuned for your PC with nothing to do, plus slides, documents and flashcards in the same app. Ollama is the better fit if you want something open source, use a Mac, or want to build your own apps. With the same AI model, both give equally good answers.
 
 ### Which is faster, Ollama or GreenCube?
 
@@ -153,7 +153,7 @@ Yes. Running models on your own computer with Ollama is free, and it is open sou
 
 ### Is GreenCube free?
 
-No. GreenCube costs €19.99 once, with no subscription and no message limits. You can get a refund within 15 days.
+Yes, for personal use. There is no account, no subscription and no message limit.
 
 ### Do Ollama and GreenCube work offline?
 

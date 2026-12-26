@@ -1,6 +1,6 @@
 # LM Studio vs GreenCube: Which Local AI App Should You Use? (2026)
 
-> We gave LM Studio and GreenCube the same jobs on the same laptop, with the same AI models. Speed, price, the new Bionic app and what each one does, so you can choose.
+> We gave LM Studio and GreenCube the same jobs on the same laptop, with the same AI models. Speed, the new Bionic app and what each one does, so you can choose.
 
 Canonical: https://blog.greencube.app/blog/lm-studio-vs-greencube  
 Published: 2026-12-08 · Updated: 2026-12-24  
@@ -8,23 +8,23 @@ Author: Hector Gras
 
 Tested side by side on the same laptop, December 2026
 
-LM Studio is a free app for running AI models on your computer. You choose the models. Since July it has a second app, Bionic, that makes documents and writes code. GreenCube runs AI models on your Windows PC and adapts each one to it. It costs €19.99 once, chooses the AI for you, and makes slides, documents and email replies on your own PC.
+LM Studio is a free app for running AI models on your computer. You choose the models. Since July it has a second app, Bionic, that makes documents and writes code. GreenCube runs AI models on your PC and adapts each one to it. It chooses the AI for you, and makes slides, documents and email replies on your own PC.
 
 We gave both the same jobs and the same AI models. GreenCube was faster at editing code, LM Studio was faster at writing a story, and the rest depended on the model.
 
 ## Pick GreenCube if
 
-- you're on Windows and don't want to choose AI models
+- you're on Windows or Linux and don't want to choose AI models
 - your PC has 8 GB of memory
 - you want slides, Word documents, flashcards and quizzes made on your own PC
 - you want help with email from Gmail, iCloud, Yahoo or others
 
-[Get GreenCube, €19.99 once](https://greencube.app/buy)[Click around it first](https://blog.greencube.app/blog/lm-studio-vs-greencube#try)
+[Download GreenCube](https://greencube.app/download)[Click around it first](https://blog.greencube.app/blog/lm-studio-vs-greencube#try)
 
 ## Pick LM Studio if
 
-- you want it free, also at work
-- you're on a Mac with an Apple chip, or on Linux
+- you want to use it at work for free
+- you're on a Mac with an Apple chip
 - you like trying many models and changing their settings
 - you write code, or want big cloud models too
 
@@ -106,7 +106,7 @@ Our [Local AI Index](https://greencube.app/local-ai-index) shows which models yo
 
 ## Which one fits a small PC?
 
-GreenCube works on a Windows PC with 8 GB of memory and no graphics card. It's slow there: 5 to 7 tokens a second on our 8 GB laptop, which is about as fast as you read.
+GreenCube works on a PC with 8 GB of memory and no graphics card. It's slow there: 5 to 7 tokens a second on our 8 GB laptop, which is about as fast as you read.
 
 LM Studio [recommends](https://lmstudio.ai/docs/app/system-requirements) at least 16 GB on Windows, and a graphics card with 4 GB. That's advice and not a limit: it ran well on our 16 GB laptop without a card.
 
@@ -119,8 +119,8 @@ LM Studio used to be only a place to chat with models. With Bionic it also makes
 
 |  | GreenCube | LM Studio |
 | --- | --- | --- |
-| Price | €19.99 once, with a refund within 15 days | Free, also at work. Its cloud models cost extra, with credits or from $20 a month |
-| Computers | Windows | Windows, Mac with an Apple chip, and Linux |
+| Price | Nothing for personal use | Free, also at work. Its cloud models cost extra, with credits or from $20 a month |
+| Computers | Windows and Linux | Windows, Mac with an Apple chip, and Linux |
 | Choosing a model | It picks one that fits your PC | You pick from a large library, and it shows what fits your computer |
 | Slides and documents | Yes, as PowerPoint and Word files you can edit, made on your PC | Yes, in Bionic. [LM Studio's own example](https://lmstudio.ai/blog/kimi-k3-bionic-documents-slides) uses a large cloud model |
 | Flashcards and quizzes | Yes, ready to study with | Not among the features it lists |
@@ -136,15 +136,15 @@ LM Studio's facts come from its [price page](https://lmstudio.ai/pricing), the [
 
 ## An AI that's yours
 
-GreenCube picks the AI that fits your PC and sets itself up. You pay €19.99 once, and you can get a refund within 15 days.
+GreenCube picks the AI that fits your PC and sets itself up. There’s no account to make.
 
-[Get GreenCube](https://greencube.app/buy)[Will it run on my PC?](https://greencube.app/what-you-get)
+[Download GreenCube](https://greencube.app/download)[Will it run on my PC?](https://greencube.app/what-you-get)
 
 ## FAQ
 
 ### Is GreenCube better than LM Studio?
 
-It depends on what you want. GreenCube is the better fit if you use Windows, don't want to choose AI models, or have a PC with 8 GB of memory. LM Studio is the better fit if you want something free, use a Mac or Linux, like trying many models, or write code.
+It depends on what you want. GreenCube is the better fit if you use Windows or Linux, don't want to choose AI models, or have a PC with 8 GB of memory. LM Studio is the better fit if you use a Mac, want it for work, or like trying many models.
 
 ### Which is faster, LM Studio or GreenCube?
 
@@ -160,7 +160,7 @@ Yes, at home and at work, as long as the AI runs on your own computer. Its cloud
 
 ### Are LM Studio and GreenCube open source?
 
-LM Studio is closed source. GreenCube's full source code is public and source-available on GitHub (github.com/greencube-ai/greencube) so anyone can inspect it, though it is a paid app rather than MIT or Apache 2.0 open source. Both run open AI models with llama.cpp. If you want a free MIT or Apache 2.0 app, look at Ollama or Jan.
+LM Studio is closed source. GreenCube's full source code is public and source-available on GitHub (github.com/greencube-ai/greencube) so anyone can inspect it, but its licence is not an open-source one like MIT or Apache 2.0. Both run open AI models with llama.cpp. If you want an MIT or Apache 2.0 app, look at Ollama or Jan.
 
 ### Do LM Studio and GreenCube work offline?
 

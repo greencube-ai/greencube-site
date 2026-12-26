@@ -53,7 +53,7 @@ Si sobre todo chateas, ChatGPT gratis te sirve ahora que el texto es ilimitado, 
 
 Si estudias con PDFs y diapositivas, ahí es donde aprietan los límites de la nube. Una IA en tu PC lee todos los archivos que le des, y si tu PC tiene 12 GB de RAM también puede crear imágenes sin contador.
 
-Si lo quieres gratis e ilimitado, LM Studio, Jan, Ollama y GPT4All no cuestan nada y no tienen límites, pero el modelo lo eliges y lo descargas tú. [GreenCube](https://greencube.app/es/) cuesta 19,99 € una vez, elige el modelo para tu PC y crea imágenes. Todas están comparadas en [12 apps de IA sin internet](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet).
+Si lo quieres gratis e ilimitado, [GreenCube](https://greencube.app/es/), LM Studio, Jan, Ollama y GPT4All no cuestan nada para uso personal y no tienen límites. En la mayoría eliges y descargas tú el modelo. GreenCube elige el modelo para tu PC y crea imágenes. Todas están comparadas en [12 apps de IA sin internet](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet).
 
 Los planes cambian a menudo, así que volvemos a leer estas páginas de ayuda cada mes.
 
@@ -69,7 +69,7 @@ Ninguna de las IAs en la nube que comprobamos: ChatGPT gratis permite 3 subidas 
 
 ### ¿Hay una IA gratis sin límites?
 
-Para chatear con texto, ChatGPT gratis ya no tiene límite. Para todo, archivos incluidos, las apps gratis que ejecutan la IA en tu PC (LM Studio, Jan, Ollama, GPT4All) no tienen límites de uso; eliges y descargas tú el modelo. GreenCube cuesta 19,99 € una vez y además crea imágenes.
+Para chatear con texto, ChatGPT gratis ya no tiene límite. Para todo, archivos incluidos, las apps gratis que ejecutan la IA en tu PC (GreenCube, LM Studio, Jan, Ollama, GPT4All) no tienen límites de uso. En la mayoría eliges tú el modelo; GreenCube lo elige para tu PC y además crea imágenes.
 
 ### ¿Qué IA crea imágenes sin límite?
 
