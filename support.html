@@ -406,7 +406,7 @@ h1 em::after {
   background: #fff; font: 600 12.5px/1 var(--display); cursor: pointer;
 }
 
-/* ---------- THANK YOU VIEW WITH 3D DANCING TURTLE (?thanks=1) ---------- */
+/* ---------- THANK YOU VIEW: TIER-SCALED CELEBRATION STAGE (?thanks=1) ---------- */
 .thanks {
   display: none;
   margin-top: clamp(12px, 3vh, 28px);
@@ -423,32 +423,213 @@ h1 em::after {
 .stage-wrap {
   position: relative;
   width: 100%;
-  height: 290px;
-  background:
-    radial-gradient(circle at 50% 42%, #FFFDF7 0%, #E7F0D6 56%, #CFDFF6 100%);
+  height: 296px;
   border-bottom: 1.5px solid var(--ink);
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
   user-select: none;
-  touch-action: pan-y;
+  cursor: pointer;
 }
-#turtle-3d {
-  display: block;
+.stage-wrap[data-level="bronze"] { background: radial-gradient(circle at 50% 45%, #FFFDF7 0%, #F9E5CF 65%, #F2C9A4 100%); }
+.stage-wrap[data-level="silver"] { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #E7EEF7 60%, #CBD8E8 100%); }
+.stage-wrap[data-level="gold"]   { background: radial-gradient(circle at 50% 45%, #FFFDF2 0%, #FCE89D 58%, #F6CC48 100%); }
+.stage-wrap[data-level="diamond"] {
+  background:
+    radial-gradient(circle at 22% 24%, rgba(186,230,253,.9), transparent 52%),
+    radial-gradient(circle at 78% 28%, rgba(254,240,138,.75), transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(196,181,253,.65), transparent 55%),
+    linear-gradient(145deg, #F0F9FF 0%, #DBEAFE 52%, #E0E7FF 100%);
+}
+
+/* Spinning subtle sunburst rays for Gold & Diamond */
+.stage-rays {
+  position: absolute;
+  width: 560px; height: 560px;
+  opacity: 0;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.34) 0deg 14deg, transparent 14deg 30deg);
+  animation: rays-spin 22s linear infinite;
+}
+.stage-wrap[data-level="gold"] .stage-rays { opacity: .7; }
+.stage-wrap[data-level="diamond"] .stage-rays {
+  opacity: .85;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.52) 0deg 12deg, rgba(147,197,253,.18) 12deg 24deg, transparent 24deg 36deg);
+}
+@keyframes rays-spin { to { transform: rotate(360deg); } }
+
+#confetti-fx {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  cursor: grab;
+  pointer-events: none;
 }
-#turtle-3d:active { cursor: grabbing; }
+
+/* Mouse-reactive 3D foil stage card holding the official animated GreenCube turtle */
+.holo-card {
+  position: relative;
+  z-index: 2;
+  width: 244px;
+  height: 224px;
+  border-radius: 22px;
+  border: 1.5px solid var(--ink);
+  background: rgba(255, 253, 247, .92);
+  box-shadow: 5px 5px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform .16s ease-out, box-shadow .16s ease-out;
+  overflow: hidden;
+}
+.holo-glare {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.78), rgba(255,255,255,.15) 36%, transparent 62%);
+  transition: opacity .2s;
+}
+.stage-wrap[data-level="diamond"] .holo-glare {
+  opacity: .65;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.85), rgba(147,197,253,.35) 30%, rgba(253,224,71,.22) 48%, transparent 68%);
+}
+.stage-wrap:hover .holo-glare { opacity: .88; }
+
+.turtle-rig {
+  position: relative;
+  width: 150px;
+  height: 146px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translateZ(26px);
+}
+.turtle-shadow {
+  position: absolute;
+  bottom: 8px;
+  width: 90px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(26,26,26,.16);
+  animation: shadow-pulse .68s ease-in-out infinite alternate;
+}
+@keyframes shadow-pulse {
+  from { transform: scaleX(1.06) scaleY(1); opacity: .22; }
+  to   { transform: scaleX(.76) scaleY(.82); opacity: .11; }
+}
+
+.dance-svg {
+  position: relative;
+  z-index: 2;
+  width: 144px;
+  height: 136px;
+  overflow: visible;
+  transform-origin: 50% 92%;
+  animation: turtle-groove .68s cubic-bezier(.34,1.35,.64,1) infinite alternate;
+}
+.stage-wrap[data-level="gold"] .dance-svg,
+.stage-wrap[data-level="diamond"] .dance-svg {
+  animation: turtle-party .54s cubic-bezier(.34,1.45,.64,1) infinite alternate;
+}
+.dance-svg.jump {
+  animation: turtle-jump .52s cubic-bezier(.22,1,.36,1) !important;
+}
+@keyframes turtle-groove {
+  0%   { transform: translateY(0) rotate(-4deg) scale(1.04, .95); }
+  100% { transform: translateY(-12px) rotate(4.5deg) scale(.97, 1.05); }
+}
+@keyframes turtle-party {
+  0%   { transform: translateY(0) rotate(-6deg) scale(1.06, .93); }
+  100% { transform: translateY(-18px) rotate(6.5deg) scale(.96, 1.07); }
+}
+@keyframes turtle-jump {
+  0%   { transform: translateY(0) rotate(0deg) scale(1.12, .86); }
+  45%  { transform: translateY(-38px) rotate(190deg) scale(.98, 1.06); }
+  80%  { transform: translateY(2px) rotate(360deg) scale(1.08, .92); }
+  100% { transform: translateY(0) rotate(360deg) scale(1, 1); }
+}
+
+.dance-svg .d-arm {
+  transform-box: fill-box;
+  transform-origin: 18% 82%;
+  animation: arm-pump .34s ease-in-out infinite alternate;
+}
+@keyframes arm-pump {
+  from { transform: rotate(-24deg); }
+  to   { transform: rotate(22deg); }
+}
+.dance-svg .d-leg-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leg-tap .34s ease-in-out infinite alternate;
+}
+.dance-svg .d-leg-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leg-tap .34s ease-in-out infinite alternate-reverse;
+}
+@keyframes leg-tap {
+  from { transform: translateY(0) rotate(-8deg); }
+  to   { transform: translateY(-5px) rotate(10deg); }
+}
+.dance-svg .d-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: d-blink 4.2s infinite;
+}
+@keyframes d-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96%           { transform: scaleY(.12); }
+}
+.dance-svg .steam-wisp {
+  animation: steam-rise 1.6s ease-in-out infinite;
+}
+.dance-svg .steam-wisp.s2 { animation-delay: .55s; }
+@keyframes steam-rise {
+  0%   { opacity: 0; transform: translateY(3px); }
+  45%  { opacity: .85; }
+  100% { opacity: 0; transform: translateY(-7px); }
+}
+.dance-svg .orbit-gem {
+  animation: gem-bob 1.4s ease-in-out infinite alternate;
+}
+.dance-svg .orbit-gem.g2 { animation-delay: .45s; }
+@keyframes gem-bob {
+  from { transform: translateY(0) scale(.94); }
+  to   { transform: translateY(-6px) scale(1.08); }
+}
+
+.card-tag {
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--card-pill, var(--sage));
+  font: 700 12px/1 var(--display);
+  letter-spacing: .01em;
+  transform: translateZ(18px);
+}
 .stage-hint {
   position: absolute;
   bottom: 10px;
   right: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(26,26,26,.22);
-  background: rgba(255,253,247,.84);
+  border: 1px solid rgba(26,26,26,.2);
+  background: rgba(255,253,247,.86);
   font: 500 11.5px/1.2 var(--sans);
   color: var(--soft);
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-rays, .turtle-shadow, .dance-svg, .dance-svg * { animation: none !important; }
 }
 
 .thanks-body { padding: 26px 28px 28px; }
@@ -567,13 +748,84 @@ h1 em::after {
       </div>
 
       <div class="thanks" id="thanks" aria-live="polite">
-        <div class="stage-wrap">
-          <canvas id="turtle-3d" aria-label="3D dancing GreenCube turtle celebrating"></canvas>
-          <span class="stage-hint">Drag to spin · click to flip</span>
+        <div class="stage-wrap" id="stage-wrap" data-level="bronze">
+          <div class="stage-rays" aria-hidden="true"></div>
+          <canvas id="confetti-fx" aria-hidden="true"></canvas>
+          <div class="holo-card" id="holo-card">
+            <div class="holo-glare" aria-hidden="true"></div>
+            <div class="turtle-rig">
+              <div class="turtle-shadow" aria-hidden="true"></div>
+              <svg class="dance-svg" id="dance-svg" viewBox="-8 -18 144 128" role="img" aria-label="GreenCube turtle celebrating">
+                <!-- Official GreenCube turtle rigged for tier-scaled dance -->
+                <g stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+                  <ellipse class="d-leg-a" cx="40" cy="91" rx="12" ry="8" fill="#AFCB7C"/>
+                  <ellipse class="d-leg-b" cx="80" cy="92" rx="12" ry="8" fill="#AFCB7C"/>
+                  <g transform="rotate(15 39 63) translate(15.4 11) scale(.55 .9)">
+                    <path d="M20,78 C10,54 24,30 47,30 C62,30 69,44 67,60 C65,78 44,88 20,78 Z" fill="#6F8B52" vector-effect="non-scaling-stroke"/>
+                    <path d="M27,71 C21,55 31,38 46,38 C57,38 61,48 59,60 C57,71 42,77 27,71 Z" fill="#8EA674" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+                  </g>
+                  <ellipse cx="68" cy="69" rx="22" ry="20.5" fill="#AFCB7C"/>
+                  <ellipse cx="73" cy="72" rx="10.5" ry="12.5" fill="#F4ECD6" stroke-width="1.8"/>
+                  <g class="d-arm"><ellipse cx="92" cy="64" rx="6.8" ry="11.5" fill="#AFCB7C" transform="rotate(-38 92 64)"/></g>
+                  <circle cx="80" cy="37" r="25" fill="#AFCB7C"/>
+                  <g stroke="none">
+                    <g class="d-eyes">
+                      <circle cx="89" cy="34" r="3.5" fill="#1A1A1A"/>
+                      <circle cx="101.5" cy="33.5" r="2.7" fill="#1A1A1A"/>
+                    </g>
+                    <circle cx="90.2" cy="32.7" r="1.1" fill="#fff"/>
+                    <ellipse cx="95" cy="43" rx="4.8" ry="2.7" fill="#FA9F75" opacity=".7"/>
+                  </g>
+                  <path d="M91,47 q4,3.4 8,0" fill="none" stroke-width="2.1"/>
+
+                  <!-- PROP 1: Steaming coffee cup (Bronze / Coffee level) -->
+                  <g id="prop-coffee" hidden>
+                    <path class="steam-wisp" d="M111 63 q-2 -5 2 -9" fill="none" stroke="#8A6B52" stroke-width="1.8"/>
+                    <path class="steam-wisp s2" d="M118 62 q2 -5 -1 -9" fill="none" stroke="#8A6B52" stroke-width="1.8"/>
+                    <path d="M104 69 h21 v14 a7 7 0 0 1 -7 7 h-7 a7 7 0 0 1 -7 -7 Z" fill="#FFFDF7" stroke="#1A1A1A" stroke-width="2.1"/>
+                    <path d="M125 73 h4 a4 4 0 0 1 0 8 h-4" fill="none" stroke="#1A1A1A" stroke-width="2.1"/>
+                    <rect x="106" y="71" width="17" height="4" rx="2" fill="#9E5629" stroke="none"/>
+                  </g>
+
+                  <!-- PROP 2: Cool sleek shades (Silver level) -->
+                  <g id="prop-shades" hidden>
+                    <rect x="79" y="28" width="16" height="10" rx="3.5" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1.6"/>
+                    <rect x="96" y="28" width="13" height="10" rx="3.5" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1.6"/>
+                    <line x1="70" y1="32" x2="79" y2="32" stroke="#1A1A1A" stroke-width="2"/>
+                    <line x1="82" y1="30.5" x2="86" y2="30.5" stroke="#BAE6FD" stroke-width="1.5"/>
+                    <line x1="99" y1="30.5" x2="103" y2="30.5" stroke="#BAE6FD" stroke-width="1.5"/>
+                  </g>
+
+                  <!-- PROP 3: Golden Crown (Gold & Diamond levels) -->
+                  <g id="prop-crown" hidden>
+                    <path d="M62 17 L65 2 L74 10 L81 -2 L88 10 L97 2 L98 17 Z" fill="#F9DD5E" stroke="#1A1A1A" stroke-width="2.1"/>
+                    <rect x="63" y="15" width="34" height="4.5" rx="2" fill="#E6A91A" stroke="#1A1A1A" stroke-width="1.8"/>
+                    <circle cx="81" cy="-3.5" r="2.4" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.5"/>
+                    <circle cx="65" cy="1" r="2" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.4"/>
+                    <circle cx="97" cy="1" r="2" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.4"/>
+                  </g>
+
+                  <!-- PROP 4: Floating faceted diamonds (Diamond level) -->
+                  <g id="prop-diamonds" hidden>
+                    <g class="orbit-gem">
+                      <polygon points="10,-2 20,-2 24,4 15,15 6,4" fill="#60A5FA" stroke="#1A1A1A" stroke-width="1.8"/>
+                      <polygon points="10,-2 20,-2 24,4 6,4" fill="#E0F2FE" stroke="#1A1A1A" stroke-width="1.4"/>
+                    </g>
+                    <g class="orbit-gem g2">
+                      <polygon points="112,8 122,8 126,14 117,25 108,14" fill="#60A5FA" stroke="#1A1A1A" stroke-width="1.8"/>
+                      <polygon points="112,8 122,8 126,14 108,14" fill="#E0F2FE" stroke="#1A1A1A" stroke-width="1.4"/>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <span class="card-tag" id="card-tag">Coffee Supporter</span>
+          </div>
+          <span class="stage-hint">Move mouse to tilt · click to flip</span>
         </div>
         <div class="thanks-body">
           <span class="thanks-badge" id="thanks-badge">Thank you!</span>
-          <h2>You just helped keep local AI free.</h2>
+          <h2 id="thanks-title">You just helped keep local AI free.</h2>
           <p id="thanks-copy">Your support goes straight into hardware testing, signing, and making GreenCube faster on every computer.</p>
           <p>A receipt has been sent to your email. If you picked a monthly tier, you can manage or cancel anytime in one click from your receipt.</p>
           <div class="thanks-actions">
@@ -779,25 +1031,58 @@ h1 em::after {
   }
 
   /* =====================================================================
-     TRUE 3D CEL-SHADED DANCING GREENCUBE TURTLE STAGE (zero external deps)
-     Real 3D coordinates, depth-sorted cel-shaded spheres/ellipsoids,
-     matching GreenCube's exact turtle colors (#AFCB7C / #6F8B52 / #8EA674
-     / #F4ECD6 / #FA9F75), 3D tumbling confetti, drag-to-spin, click-to-flip.
+     TIER-SCALED CELEBRATION STAGE: official rigged GreenCube SVG turtle
+     + dynamic tier props (coffee / shades / gold crown / floating diamonds)
+     + 3D mouse-reactive holographic card tilt + physics confetti cannon.
      ===================================================================== */
-  let turtleStop = null;
-  function startDancingTurtle3D() {
-    if (turtleStop) turtleStop();
-    const canvas = $('turtle-3d');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+  let stageStop = null;
+  function celebrationLevel(mode, cents) {
+    if (mode === 'subscription') {
+      if (cents >= 15000) return 'diamond';
+      if (cents >= 5000) return 'gold';
+      if (cents >= 1500) return 'silver';
+      return 'bronze';
+    }
+    if (cents >= 10000) return 'diamond';
+    if (cents >= 2500) return 'gold';
+    if (cents >= 1000) return 'silver';
+    return 'bronze';
+  }
+
+  function startCelebrationStage(level) {
+    if (stageStop) stageStop();
+    const wrap = $('stage-wrap');
+    const card = $('holo-card');
+    const canvas = $('confetti-fx');
+    const turtle = $('dance-svg');
+    if (!wrap || !canvas || !card) return;
+
+    wrap.dataset.level = level;
+    $('prop-coffee').hidden = level !== 'bronze';
+    $('prop-shades').hidden = level !== 'silver';
+    $('prop-crown').hidden = !(level === 'gold' || level === 'diamond');
+    $('prop-diamonds').hidden = level !== 'diamond';
+
+    const pillBg = { bronze: '#F5D0B0', silver: '#E3EAF2', gold: '#FBE274', diamond: '#CBE4FF' }[level];
+    card.style.setProperty('--card-pill', pillBg);
+
+    const palettes = {
+      bronze: ['#CD7F45', '#F5D0B0', '#AFCB7C', '#FFFDF7'],
+      silver: ['#94A3B8', '#E2E8F0', '#8EABE1', '#FFFDF7'],
+      gold: ['#F9DD5E', '#E6A91A', '#FFF3A8', '#AFCB7C', '#FA9F75'],
+      diamond: ['#60A5FA', '#BAE6FD', '#F9DD5E', '#C4B5FD', '#AFCB7C', '#FFFFFF'],
+    };
+    const colors = palettes[level] || palettes.gold;
+    const count = { bronze: 22, silver: 34, gold: 52, diamond: 72 }[level] || 36;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let W = 0, H = 0, dpr = 1;
+    const ctx = canvas.getContext('2d');
+    let W = 1, H = 1, dpr = 1;
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
+      const r = wrap.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = Math.max(1, rect.width);
-      H = Math.max(1, rect.height);
+      W = Math.max(1, r.width);
+      H = Math.max(1, r.height);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -805,369 +1090,119 @@ h1 em::after {
     resize();
     window.addEventListener('resize', resize);
 
-    // Interactive orbit & celebration jump state
-    let yaw = 0.45;
-    let yawVel = 0;
-    let dragging = false;
-    let dragMoved = false;
-    let lastX = 0;
-    let flipT = 0; // 0..1 celebratory flip impulse
-
-    const confettiColors = ['#F9DD5E', '#AFCB7C', '#8EABE1', '#FA9F75', '#FFFDF7', '#7E8A5A'];
-    const confetti = Array.from({ length: 34 }, (_, idx) => ({
-      angle: (idx / 34) * Math.PI * 2 + Math.random() * 0.4,
-      radius: 1.55 + Math.random() * 1.35,
-      y: -1.4 + Math.random() * 3.2,
-      speed: 0.45 + Math.random() * 0.75,
-      wobble: Math.random() * Math.PI * 2,
-      size: 4.5 + Math.random() * 4.5,
-      color: confettiColors[idx % confettiColors.length],
-      shape: idx % 3, // 0 ribbon, 1 star, 2 circle
-    }));
-
-    function burstConfetti() {
-      flipT = 1.0;
-      confetti.forEach((p) => {
-        p.y = -0.3 + Math.random() * 0.8;
-        p.radius = 1.1 + Math.random() * 1.8;
-      });
-    }
-
-    const onDown = (e) => {
-      dragging = true;
-      dragMoved = false;
-      lastX = e.clientX;
-      canvas.setPointerCapture?.(e.pointerId);
-    };
-    const onMove = (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      if (Math.abs(dx) > 2) dragMoved = true;
-      yaw += dx * 0.013;
-      yawVel = dx * 0.013;
-    };
-    const onUp = () => {
-      if (dragging && !dragMoved) burstConfetti();
-      dragging = false;
-    };
-    canvas.addEventListener('pointerdown', onDown);
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-
-    // 3D transform helpers (Y-up right-handed, camera at z = +5.4 looking at origin)
-    const CAM_Z = 5.4;
-    const FOV = 340;
-    const PITCH = 0.22; // slight top-down angle so shell & floor ring both read clearly
-    const cosP = Math.cos(PITCH), sinP = Math.sin(PITCH);
-
-    function rot3D(x, y, z, ay, az, ax) {
-      // Local roll (dance lean) around Z
-      let x1 = x * Math.cos(az) - y * Math.sin(az);
-      let y1 = x * Math.sin(az) + y * Math.cos(az);
-      let z1 = z;
-      // Optional flip pitch around X
-      if (ax) {
-        const ca = Math.cos(ax), sa = Math.sin(ax);
-        const y2 = y1 * ca - z1 * sa;
-        const z2 = y1 * sa + z1 * ca;
-        y1 = y2; z1 = z2;
+    const particles = [];
+    function spawnBurst(cx, cy, n) {
+      for (let i = 0; i < n; i++) {
+        const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.45;
+        const spd = 2.6 + Math.random() * (level === 'diamond' ? 6.2 : 4.6);
+        particles.push({
+          x: cx + (Math.random() - 0.5) * 40,
+          y: cy + (Math.random() - 0.5) * 20,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.5,
+          g: 0.11 + Math.random() * 0.06,
+          size: 5 + Math.random() * 5.5,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.22,
+          color: colors[i % colors.length],
+          kind: level === 'diamond' && i % 3 === 0 ? 'diamond' : i % 3 === 1 ? 'star' : 'ribbon',
+          life: 1,
+          decay: 0.0055 + Math.random() * 0.005,
+        });
       }
-      // Spin around Y
-      const cy = Math.cos(ay), sy = Math.sin(ay);
-      const x3 = x1 * cy + z1 * sy;
-      const z3 = -x1 * sy + z1 * cy;
-      // Camera pitch around X
-      const y4 = y1 * cosP - z3 * sinP;
-      const z4 = y1 * sinP + z3 * cosP;
-      return { x: x3, y: y4, z: z4 };
     }
 
-    function project(p) {
-      const scale = (FOV * Math.min(W / 440, H / 290)) / (CAM_Z - p.z);
-      return {
-        sx: W * 0.5 + p.x * scale,
-        sy: H * 0.54 - p.y * scale,
-        scale,
-        z: p.z,
-      };
-    }
+    if (!reduced) spawnBurst(W * 0.5, H * 0.52, count);
 
-    function drawCelBall(item) {
-      const { sx, sy, rx, ry, fill, shade, hi, stroke, rot } = item;
-      ctx.save();
-      ctx.translate(sx, sy);
-      if (rot) ctx.rotate(rot);
+    const onMove = (e) => {
+      if (reduced) return;
+      const r = wrap.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width;
+      const ny = (e.clientY - r.top) / r.height;
+      const rx = (0.5 - ny) * 18;
+      const ry = (nx - 0.5) * 22;
+      card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      card.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+    };
+    const onLeave = () => {
+      card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    };
+    const onClick = (e) => {
+      const r = wrap.getBoundingClientRect();
+      turtle.classList.remove('jump');
+      void turtle.offsetWidth;
+      turtle.classList.add('jump');
+      if (!reduced) spawnBurst(e.clientX - r.left, e.clientY - r.top, Math.round(count * 0.65));
+    };
+    wrap.addEventListener('pointermove', onMove);
+    wrap.addEventListener('pointerleave', onLeave);
+    wrap.addEventListener('click', onClick);
 
-      ctx.beginPath();
-      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fillStyle = fill;
-      ctx.fill();
-
-      // Cel-shaded shadow crescent on bottom-right
-      if (shade) {
+    let rafId = 0;
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.g;
+        p.vx *= 0.985;
+        p.rot += p.vr;
+        p.life -= p.decay;
+        if (p.life <= 0 || p.y > H + 30) {
+          particles.splice(i, 1);
+          continue;
+        }
         ctx.save();
-        ctx.clip();
-        ctx.beginPath();
-        ctx.ellipse(rx * 0.26, ry * 0.28, rx * 0.96, ry * 0.96, 0, 0, Math.PI * 2);
-        ctx.fillStyle = shade;
-        ctx.globalAlpha = 0.26;
-        ctx.fill();
-        if (hi) {
+        ctx.globalAlpha = Math.min(1, p.life * 1.4);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = '#1A1A1A';
+        ctx.lineWidth = 1.1;
+        const s = p.size;
+        if (p.kind === 'diamond') {
           ctx.beginPath();
-          ctx.ellipse(-rx * 0.34, -ry * 0.36, rx * 0.36, ry * 0.26, -0.45, 0, Math.PI * 2);
-          ctx.fillStyle = hi;
-          ctx.globalAlpha = 0.55;
+          ctx.moveTo(0, -s * 0.8);
+          ctx.lineTo(s * 0.6, 0);
+          ctx.lineTo(0, s * 0.8);
+          ctx.lineTo(-s * 0.6, 0);
+          ctx.closePath();
           ctx.fill();
+          ctx.stroke();
+        } else if (p.kind === 'star') {
+          ctx.beginPath();
+          for (let k = 0; k < 4; k++) {
+            const a = (k * Math.PI) / 2;
+            const a2 = a + Math.PI / 4;
+            ctx.lineTo(Math.cos(a) * s * 0.78, Math.sin(a) * s * 0.78);
+            ctx.lineTo(Math.cos(a2) * s * 0.3, Math.sin(a2) * s * 0.3);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.fillRect(-s * 0.65, -s * 0.3, s * 1.3, s * 0.6);
+          ctx.strokeRect(-s * 0.65, -s * 0.3, s * 1.3, s * 0.6);
         }
         ctx.restore();
       }
-
-      if (stroke !== false) {
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-        ctx.lineWidth = Math.max(1.5, Math.min(2.4, rx * 0.085));
-        ctx.strokeStyle = '#1A1A1A';
-        ctx.stroke();
+      // Gentle ongoing sparkles for Gold and Diamond
+      if (!reduced && (level === 'gold' || level === 'diamond') && particles.length < 18 && Math.random() < 0.08) {
+        spawnBurst(W * (0.2 + Math.random() * 0.6), H * 0.15, 3);
       }
-      ctx.restore();
+      rafId = requestAnimationFrame(tick);
     }
+    rafId = requestAnimationFrame(tick);
 
-    let rafId = 0;
-    const t0 = performance.now();
-
-    function frame(now) {
-      const t = (now - t0) / 1000;
-      const beat = reduced ? 0 : t * 4.4;
-
-      if (!dragging) {
-        if (!reduced) yaw += 0.011 + yawVel;
-        else yaw += yawVel;
-        yawVel *= 0.92;
-      }
-
-      // Celebratory jump-flip decay
-      let flipAngle = 0;
-      let flipBoost = 0;
-      if (flipT > 0) {
-        flipT = Math.max(0, flipT - 0.026);
-        const p = 1 - flipT;
-        flipAngle = p * Math.PI * 2;
-        flipBoost = Math.sin(p * Math.PI) * 0.85;
-      }
-
-      const hop = reduced ? 0 : Math.abs(Math.sin(beat)) * 0.34 + flipBoost;
-      const sway = reduced ? 0 : Math.sin(beat) * 0.16;
-      const danceYaw = yaw + (reduced ? 0 : Math.sin(beat * 0.5) * 0.28);
-
-      ctx.clearRect(0, 0, W, H);
-
-      // Floor 3D stage ring + reactive ground shadow
-      const floorCenter = project(rot3D(0, -1.06, 0, 0, 0, 0));
-      const shadowScale = Math.max(0.55, 1 - hop * 0.35);
-      const unitPx = floorCenter.scale;
-
-      // Rotating dashed golden halo ring on the floor
-      ctx.save();
-      ctx.translate(floorCenter.sx, floorCenter.sy);
-      ctx.scale(1, 0.36);
-      ctx.beginPath();
-      ctx.arc(0, 0, unitPx * 1.18, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(26, 26, 26, 0.16)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.rotate(t * (reduced ? 0 : 0.8));
-      ctx.setLineDash([12, 10]);
-      ctx.beginPath();
-      ctx.arc(0, 0, unitPx * 0.95, 0, Math.PI * 2);
-      ctx.strokeStyle = '#E6B828';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.restore();
-
-      // Ground contact shadow
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(
-        floorCenter.sx,
-        floorCenter.sy,
-        unitPx * 0.72 * shadowScale,
-        unitPx * 0.24 * shadowScale,
-        0, 0, Math.PI * 2
-      );
-      ctx.fillStyle = 'rgba(26, 26, 26, 0.18)';
-      ctx.fill();
-      ctx.restore();
-
-      const drawList = [];
-
-      // Helper to add a 3D ellipsoid part in turtle-local space
-      function addPart(lx, ly, lz, rx, ry, fill, shade, hi, stroke = true, kind = 'ball', extra = null) {
-        const world = rot3D(lx, ly + hop, lz, danceYaw, sway, flipAngle);
-        const proj = project(world);
-        drawList.push({
-          z: proj.z,
-          kind,
-          sx: proj.sx,
-          sy: proj.sy,
-          rx: rx * proj.scale,
-          ry: ry * proj.scale,
-          fill,
-          shade,
-          hi,
-          stroke,
-          extra,
-        });
-      }
-
-      // ---- Build GreenCube's exact turtle in 3D ----
-      const armL = reduced ? 0.25 : Math.sin(beat * 2) * 0.26;
-      const armR = reduced ? -0.25 : -Math.sin(beat * 2) * 0.26;
-      const legL = reduced ? 0 : Math.max(0, Math.sin(beat * 2)) * 0.18;
-      const legR = reduced ? 0 : Math.max(0, -Math.sin(beat * 2)) * 0.18;
-      const tailWag = reduced ? 0 : Math.sin(beat * 3) * 0.16;
-
-      // Cute little wagging tail on back
-      addPart(tailWag, -0.68, -0.78, 0.15, 0.13, '#AFCB7C', '#5C773E', null);
-
-      // 3D Shell (outer olive dome + raised inner sage plate + back ridge dots)
-      addPart(0, -0.14, -0.46, 0.58, 0.64, '#6F8B52', '#3D5229', '#A8C686');
-      addPart(0, -0.14, -0.58, 0.44, 0.48, '#8EA674', '#556B3D', '#C9D8B4');
-
-      // Plump torso + warm cream belly patch
-      addPart(0, -0.24, 0.04, 0.62, 0.60, '#AFCB7C', '#6A8749', '#DDF0BC');
-      addPart(0, -0.27, 0.46, 0.36, 0.40, '#F4ECD6', '#D5C7A4', '#FFFDF7');
-
-      // Dancing feet
-      addPart(-0.40, -0.82 + legL, 0.14, 0.27, 0.18, '#AFCB7C', '#6A8749', null);
-      addPart(0.40, -0.82 + legR, 0.14, 0.27, 0.18, '#AFCB7C', '#6A8749', null);
-
-      // Celebratory waving arms
-      addPart(-0.68, -0.05 + armL, 0.22, 0.21, 0.30, '#AFCB7C', '#6A8749', '#DDF0BC');
-      addPart(0.68, -0.05 + armR, 0.22, 0.21, 0.30, '#AFCB7C', '#6A8749', '#DDF0BC');
-
-      // Big expressive head
-      const headBob = reduced ? 0 : Math.sin(beat * 2 - 0.5) * 0.05;
-      const hy = 0.62 + headBob;
-      const hz = 0.18;
-      addPart(0, hy, hz, 0.58, 0.56, '#AFCB7C', '#6A8749', '#E2F3C4');
-
-      // Eyes, blush cheeks & happy smile (true 3D coordinates on the front of the head!)
-      const blink = !reduced && ((t % 4.2) > 4.02);
-      const eyeRy = blink ? 0.02 : 0.095;
-      addPart(-0.20, hy + 0.06, hz + 0.52, 0.088, eyeRy, '#1A1A1A', null, null, false);
-      addPart(0.20, hy + 0.06, hz + 0.52, 0.088, eyeRy, '#1A1A1A', null, null, false);
-      if (!blink) {
-        addPart(-0.17, hy + 0.09, hz + 0.56, 0.032, 0.032, '#FFFFFF', null, null, false);
-        addPart(0.23, hy + 0.09, hz + 0.56, 0.032, 0.032, '#FFFFFF', null, null, false);
-      }
-      // Rosy tangerine cheeks
-      addPart(-0.34, hy - 0.10, hz + 0.45, 0.11, 0.065, 'rgba(250, 159, 117, 0.72)', null, null, false);
-      addPart(0.34, hy - 0.10, hz + 0.45, 0.11, 0.065, 'rgba(250, 159, 117, 0.72)', null, null, false);
-
-      // Happy smile arc (only drawn when face is in front of head center)
-      const headCenterWorld = rot3D(0, hy + hop, hz, danceYaw, sway, flipAngle);
-      const smileWorld = rot3D(0, hy - 0.17 + hop, hz + 0.55, danceYaw, sway, flipAngle);
-      if (smileWorld.z > headCenterWorld.z) {
-        const sp = project(smileWorld);
-        drawList.push({
-          z: sp.z + 0.05,
-          kind: 'smile',
-          sx: sp.sx,
-          sy: sp.sy,
-          rx: 0.16 * sp.scale,
-          ry: 0.09 * sp.scale,
-          rot: sway * 0.6,
-        });
-      }
-
-      // 3D orbiting celebration confetti
-      confetti.forEach((p) => {
-        if (!reduced) {
-          p.angle += p.speed * 0.015;
-          p.y -= p.speed * 0.008;
-          if (p.y < -1.2) p.y = 1.85;
-        }
-        const cx = Math.cos(p.angle) * p.radius;
-        const cz = Math.sin(p.angle) * p.radius;
-        const cy = p.y + Math.sin(t * 2.4 + p.wobble) * 0.12;
-        const wp = rot3D(cx, cy, cz, 0, 0, 0);
-        const pp = project(wp);
-        drawList.push({
-          z: pp.z,
-          kind: 'confetti',
-          sx: pp.sx,
-          sy: pp.sy,
-          size: p.size * (pp.scale / 68),
-          color: p.color,
-          shape: p.shape,
-          rot: t * 2.5 + p.wobble,
-        });
-      });
-
-      // Painter's depth sort: back to front
-      drawList.sort((a, b) => a.z - b.z);
-
-      for (const item of drawList) {
-        if (item.kind === 'ball') {
-          drawCelBall(item);
-        } else if (item.kind === 'smile') {
-          ctx.save();
-          ctx.translate(item.sx, item.sy);
-          ctx.rotate(item.rot || 0);
-          ctx.beginPath();
-          ctx.moveTo(-item.rx, 0);
-          ctx.quadraticCurveTo(0, item.ry * 1.45, item.rx, 0);
-          ctx.lineWidth = Math.max(1.8, item.rx * 0.24);
-          ctx.lineCap = 'round';
-          ctx.strokeStyle = '#1A1A1A';
-          ctx.stroke();
-          ctx.restore();
-        } else if (item.kind === 'confetti') {
-          ctx.save();
-          ctx.translate(item.sx, item.sy);
-          ctx.rotate(item.rot);
-          ctx.fillStyle = item.color;
-          ctx.strokeStyle = '#1A1A1A';
-          ctx.lineWidth = 1;
-          const s = Math.max(2.5, item.size);
-          if (item.shape === 0) {
-            ctx.fillRect(-s * 0.6, -s * 0.32, s * 1.2, s * 0.64);
-            ctx.strokeRect(-s * 0.6, -s * 0.32, s * 1.2, s * 0.64);
-          } else if (item.shape === 1) {
-            ctx.beginPath();
-            for (let k = 0; k < 4; k++) {
-              const a = (k * Math.PI) / 2;
-              const a2 = a + Math.PI / 4;
-              ctx.lineTo(Math.cos(a) * s * 0.72, Math.sin(a) * s * 0.72);
-              ctx.lineTo(Math.cos(a2) * s * 0.28, Math.sin(a2) * s * 0.28);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-          } else {
-            ctx.beginPath();
-            ctx.arc(0, 0, s * 0.42, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-      }
-
-      rafId = requestAnimationFrame(frame);
-    }
-
-    rafId = requestAnimationFrame(frame);
-    turtleStop = () => {
+    stageStop = () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
-      canvas.removeEventListener('pointerdown', onDown);
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      turtleStop = null;
+      wrap.removeEventListener('pointermove', onMove);
+      wrap.removeEventListener('pointerleave', onLeave);
+      wrap.removeEventListener('click', onClick);
+      stageStop = null;
     };
   }
 
@@ -1176,20 +1211,36 @@ h1 em::after {
     const box = $('thanks');
     box.classList.add('show');
     $('back-to-form').hidden = !isPreview;
+
+    const level = celebrationLevel(mode, cents);
+    const tier = mode === 'subscription' ? tierFor(cents) : null;
+    const titles = {
+      bronze: 'Coffee received. Back to building!',
+      silver: 'You just fueled the next benchmark run.',
+      gold: 'Legend. You are powering the hardware lab.',
+      diamond: 'Diamond backer. You are helping build the future.',
+    };
+    const cardTags = {
+      bronze: tier ? 'Bronze Supporter' : 'Coffee Backer',
+      silver: tier ? 'Silver Supporter' : 'GPU Backer',
+      gold: tier ? 'Gold Supporter' : 'Gold Backer',
+      diamond: tier ? 'Diamond Supporter' : 'Diamond Backer',
+    };
+    $('thanks-title').textContent = titles[level];
+    $('card-tag').textContent = cardTags[level];
+    $('thanks-badge').textContent = tier ? `${tier} Tier · Thank you!` : 'Thank you!';
     if (cents >= 100) {
-      const tier = mode === 'subscription' ? tierFor(cents) : null;
-      $('thanks-badge').textContent = tier ? `${tier} Supporter · Thank you!` : 'Thank you!';
       $('thanks-copy').textContent = mode === 'subscription'
         ? (tier
             ? `Welcome to the ${tier} tier (${formatEur(cents)}/month). Your backing goes straight into real hardware testing, signing, and keeping GreenCube free.`
             : `Your ${formatEur(cents)}/month backing goes straight into real hardware testing, signing, and keeping GreenCube free.`)
         : `Your ${formatEur(cents)} contribution goes straight into real hardware testing, signing, and keeping GreenCube free.`;
     }
-    requestAnimationFrame(startDancingTurtle3D);
+    requestAnimationFrame(() => startCelebrationStage(level));
   }
 
   $('back-to-form').addEventListener('click', () => {
-    if (turtleStop) turtleStop();
+    if (stageStop) stageStop();
     $('thanks').classList.remove('show');
     $('form').style.display = '';
   });
