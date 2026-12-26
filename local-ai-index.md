@@ -177,5 +177,5 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 GreenCube runs AI models on your Windows or Linux PC. It reads your PC and adapts every model to it, so each one runs the best way it can: the models it suggests, or a model file you bring. 100% private, works offline.
 
 - Why GreenCube: https://blog.greencube.app/blog/why-greencube
-- Price: https://greencube.app/buy
+- Download: https://greencube.app/download
 - Methodology: https://greencube.app/local-ai-index/methods
