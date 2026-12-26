@@ -7,7 +7,7 @@
   if (!window.matchMedia || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var R = 40, KX = 0.09, KY = 0.18, MAXX = 5, MAXY = 3, OTHER = 0.6;
   var SEL = 'button, [role="button"], .nav-cta, .buy-btn, .header-nav a, .lang, .scroll-cue, .cta-pill, .w-cta, .fit-cta, .dl-link, a[class*="btn"]';
-  var buyPath = /^\/([a-z]{2}(-[a-z]{2})?\/)?(buy|get)\/?$/;
+  var buyPath = /^\/([a-z]{2}(-[a-z]{2})?\/)?(download|get)\/?$/;
 
   function isBuy(el) {
     if (el.id === 'buy-btn' || el.classList.contains('buy-btn') || el.classList.contains('nav-cta') || el.classList.contains('fit-cta')) return true;
@@ -15,7 +15,7 @@
     if (!h) return false;
     try {
       var u = new URL(h, location.href);
-      return u.hostname === 'buy.stripe.com' || (u.hostname === location.hostname && buyPath.test(u.pathname));
+      return u.hostname === location.hostname && buyPath.test(u.pathname);
     } catch (e) { return false; }
   }
 
