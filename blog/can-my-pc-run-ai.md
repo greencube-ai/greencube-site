@@ -50,7 +50,9 @@ On the RX 5700 XT desktop, the same AI wrote 5 tokens a second on the processor 
 
 ### VRAM decides how big an AI fits
 
-The AI has to fit in the card's own memory (VRAM) to run at full speed. That same desktop had 48 GB of RAM, and it didn't save a bigger model: a 12-billion-parameter AI fitted on the 8 GB card for one short question, then crashed once the chat got longer, with the card almost full. For AI, VRAM matters more than RAM ([the full VRAM test](https://blog.greencube.app/blog/how-much-vram-for-ai)).
+The AI has to fit in the card's own memory (VRAM) to run at full speed. That same desktop had 48 GB of RAM, and it didn't help with a normal 12-billion-parameter AI: it fitted on the 8 GB card for one short question, then crashed once the chat got longer, with the card almost full. For most models, VRAM matters more than RAM ([the full VRAM test](https://blog.greencube.app/blog/how-much-vram-for-ai)).
+
+Mixture-of-experts models are the exception. Qwen4 35B A3B uses only a small part of itself for each word, so the rest can wait in RAM: that's how an 8 GB card runs it in a PC with 32 GB of RAM.
 
 VRAM isn't speed, though. Four 8 GB cards we measured wrote anywhere from about 11 tokens a second (RX 580) to 72 (RX 5700 XT). That's why [GreenCube](https://greencube.app/) checks your card and picks an AI that fits, rather than the biggest one.
 
@@ -88,7 +90,7 @@ Ready to try it? [How to run AI on your PC](https://blog.greencube.app/blog/loca
 
 ### Does AI on my PC work with an AMD graphics card?
 
-Yes. GreenCube uses Vulkan, which works on AMD and NVIDIA, and we measured AMD cards too (RX 5700 XT, RX 6600, RX 580).
+Yes. GreenCube runs on AMD and NVIDIA cards, and we measured AMD cards too (RX 5700 XT, RX 6600, RX 580).
 
 ### How much VRAM do I need to run AI?
 
@@ -100,7 +102,7 @@ Yes. A 16 GB laptop with only Intel graphics wrote 14 to 18 tokens a second with
 
 ### Does more RAM make AI faster?
 
-Not on its own. On a desktop with 48 GB of RAM, the same model ran 14 times faster on its 8 GB graphics card than on the processor. RAM matters when you have no card; with one, VRAM matters most.
+Not on its own. On a desktop with 48 GB of RAM, the same model ran 14 times faster on its 8 GB graphics card than on the processor. RAM matters when you have no card, and it lets a card run mixture-of-experts models like Qwen4 35B A3B, which can keep part of the model in RAM. For every other model, VRAM matters most.
 
 ### Do I need internet to run AI on my PC?
 

@@ -7,7 +7,7 @@ Published: 2026-12-09 · Updated: 2026-12-26
 Author: Hector Gras
 
 - VRAM decides which AI model fits on the card; the card itself decides how fast it writes. 8 GB is enough for the small models that run comfortably at home, and 12 to 16 GB opens bigger ones.
-- Fastest home cards on llama.cpp's standard test: RTX 5090 (290 tokens a second), RTX 4090 (188), RTX 5080 (185), RX 7900 XTX (183) and RTX 5070 Ti (177).
+- Fastest home cards on llama.cpp's standard test: RTX 5090 (312 tokens a second), RTX 5080 (192), RTX 4090 (190) and RTX 5070 Ti (182). AMD's fastest is the RX 7900 XTX (170).
 - The two cards most people own, the RTX 5070 (128) and the RTX 3060 (76), both write many times faster than anyone reads.
 - On a small budget, a used 8 to 12 GB card is enough: an RX 6600 wrote 42 to 44 tokens a second with a 4B model in our tests, and an RTX 3060 53 to 55.
 
@@ -34,48 +34,50 @@ Answer speed on llama.cpp's standard test, in tokens per second (a token is abou
 
 | Graphics card | VRAM | Writes (tokens/s) |
 | --- | --- | --- |
-| RTX 5090 | 32 GB | **290** |
-| RTX 4090 | 24 GB | **188** |
-| RTX 5080 | 16 GB | **185** |
-| RX 7900 XTX | 24 GB | **183** |
-| RTX 5070 Ti | 16 GB | **177** |
-| RTX 3090 Ti | 24 GB | **171** |
-| RTX 3090 | 24 GB | **164** |
-| RTX 4080 Super | 16 GB | **148** |
+| RTX 5090 | 32 GB | **312** |
+| RTX 5080 | 16 GB | **192** |
+| RTX 4090 | 24 GB | **190** |
+| RTX 5070 Ti | 16 GB | **182** |
+| RTX 3090 Ti | 24 GB | **172** |
+| RX 7900 XTX | 24 GB | **170** |
+| RTX 3090 | 24 GB | **169** |
+| RTX 4080 Super | 16 GB | **150** |
+| RX 7900 XT | 20 GB | **138** |
 | RX 9070 XT | 16 GB | **137** |
-| RTX 4070 Ti Super | 16 GB | **132** |
-| RX 7900 XT | 20 GB | **123** |
+| RTX 4070 Ti Super | 16 GB | **136** |
+| RX 7800 XT | 16 GB | **124** |
 | RX 9070 | 16 GB | **120** |
-| RX 7800 XT | 16 GB | **118** |
 | RX 6800 XT | 16 GB | **100** |
 
 ### 10 to 12 GB: the sweet spot for most people
 
 | Graphics card | VRAM | Writes (tokens/s) |
 | --- | --- | --- |
-| RTX 3080 | 10 GB | **140** |
+| RTX 3080 | 10 GB | **144** |
 | RTX 5070 | 12 GB | **128** |
-| RTX 4070 Ti | 12 GB | **111** |
-| RTX 4070 Super | 12 GB | **109** |
-| RTX 2080 Ti | 11 GB | **108** |
+| RTX 4070 Ti | 12 GB | **114** |
+| RTX 4070 Super | 12 GB | **112** |
+| RTX 2080 Ti | 11 GB | **109** |
 | RTX 4070 | 12 GB | **92** |
-| RX 6700 XT | 12 GB | **84** |
-| Intel Arc B580 | 12 GB | **70–84**, depending on the PC and backend |
+| RX 6700 XT | 12 GB | **88** |
 | RTX 3060 | 12 GB | **76** |
+| Intel Arc B580 | 12 GB | **72** |
 
 ### 8 GB: enough for small models
 
 | Graphics card | VRAM | Writes (tokens/s) |
 | --- | --- | --- |
+| RTX 5060 | 8 GB | **101** |
+| RTX 3060 Ti | 8 GB | **97** |
 | RTX 2070 Super | 8 GB | **88** |
-| RTX 3060 Ti | 8 GB | **87** |
-| RTX 3070 | 8 GB | **79** |
+| RTX 3070 | 8 GB | **85** |
 | RTX 4060 Ti | 8 GB | **64** |
-| RX 7600 | 8 GB | **58** |
+| RX 7600 | 8 GB | **61** |
+| RTX 4060 | 8 GB | **60** |
 | RX 6600 XT | 8 GB | **54** |
-| RX 6600 | 8 GB | **51** |
+| RX 6600 | 8 GB | **53** |
 
-The RTX 5060 Ti (101) and RX 9060 XT (71) also have results, but the posts don't say whether it was the 8 GB or the 16 GB version. Every card, including laptop chips, Apple chips and workstation cards, is on the [Local AI Index hardware page](https://greencube.app/local-ai-index/hardware).
+The RTX 5060 Ti (101) and RX 9060 XT (74) also have results, but the posts don't say whether it was the 8 GB or the 16 GB version. Every card, including laptop chips, Apple chips and workstation cards, is on the [Local AI Index hardware page](https://greencube.app/local-ai-index/hardware).
 
 ## The cards people actually own
 
@@ -87,7 +89,7 @@ These are the most common graphics cards in Steam's hardware survey for November
 | RTX 3060 | 3.74% | **76** |
 | RTX 4060 Laptop | 3.61% | **60** |
 | RTX 4060 | 3.44% | **60** |
-| RTX 3050 | 3.26% | **38** |
+| RTX 3050 | 3.26% | **39** |
 | RTX 5060 | 3.20% | **101** |
 | RTX 5060 Ti | 2.74% | **101** |
 | GTX 1650 | 2.41% | **about 20** in our own chats with a 4B model, split between card and processor |
@@ -115,7 +117,7 @@ The RX 580 and the RX 5700 XT both have 8 GB. One wrote 10 to 11 tokens a second
 
 ## AMD, NVIDIA or Intel?
 
-For chatting with a local AI, all three work. On the standard test, the RX 7900 XTX (183) sits right next to the RTX 4090 (188), and in our own chats the RX 5700 XT matched the RTX 2080 Ti. Intel's Arc B580 lands between 70 and 84, around an RTX 3060.
+For chatting with a local AI, all three work. On the standard test, the RX 7900 XTX writes 170 against 190 for the RTX 4090, and in our own chats the RX 5700 XT matched the RTX 2080 Ti. Intel's Arc B580 (72) comes close to an RTX 3060 (76).
 
 The difference is outside chat. Many picture tools and AI apps you install with Python are built first for CUDA, which only NVIDIA has. They often work on AMD and Intel too, with more steps or fewer options. If you want to tinker with those, NVIDIA is easier. If you'll use an app that handles it for you, buy whichever card is the better price.
 
@@ -133,7 +135,7 @@ Most likely it's enough. A 6 GB card from a few years ago already writes several
 
 ### What is the best graphics card for local AI?
 
-For the fastest answers, the RTX 5090 (32 GB): 290 tokens a second on llama.cpp's standard test. For most people, any card with 8 to 12 GB is plenty: an RTX 3060 (12 GB) writes 76 there, and 53 to 55 in real chats with a 4B model on our own PC, about ten times faster than you read.
+For the fastest answers, the RTX 5090 (32 GB): 312 tokens a second on llama.cpp's standard test. For most people, any card with 8 to 12 GB is plenty: an RTX 3060 (12 GB) writes 76 there, and 53 to 55 in real chats with a 4B model on our own PC, about ten times faster than you read.
 
 ### How much VRAM do I need for local AI?
 
@@ -141,7 +143,7 @@ The model's size plus about 1.5 GB for the chat and Windows. A 4B model (4.2 GB)
 
 ### Is AMD or NVIDIA better for local AI?
 
-For chat, both work: on llama.cpp's standard test an RX 7900 XTX (183 tokens a second) sits next to an RTX 4090 (188), and in our own tests an RX 5700 XT matched an RTX 2080 Ti. Many image and Python AI tools are built for NVIDIA's CUDA first, so NVIDIA is easier if you want to tinker.
+For chat, both work: on llama.cpp's standard test an RX 7900 XTX writes 170 tokens a second against 190 for an RTX 4090, and in our own tests an RX 5700 XT matched an RTX 2080 Ti. Many image and Python AI tools are built for NVIDIA's CUDA first, so NVIDIA is easier if you want to tinker.
 
 ### Do I need a graphics card to run AI on my PC?
 

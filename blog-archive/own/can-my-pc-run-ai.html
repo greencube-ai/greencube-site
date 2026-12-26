@@ -10,10 +10,10 @@
  "lang": "en",
  "alt": "ia-en-mi-pc",
  "faq": [
-  {"q": "Does AI on my PC work with an AMD graphics card?", "a": "Yes. GreenCube uses Vulkan, which works on AMD and NVIDIA, and we measured AMD cards too (RX 5700 XT, RX 6600, RX 580)."},
+  {"q": "Does AI on my PC work with an AMD graphics card?", "a": "Yes. GreenCube runs on AMD and NVIDIA cards, and we measured AMD cards too (RX 5700 XT, RX 6600, RX 580)."},
   {"q": "How much VRAM do I need to run AI?", "a": "None is required, but 4 GB or more makes a big difference. On our test PCs a 4 GB GTX 1650 wrote about 20 tokens a second and an 8 GB RTX 5060 about 56, and more VRAM lets a bigger model fit."},
   {"q": "Can I run AI on a laptop with no graphics card?", "a": "Yes. A 16 GB laptop with only Intel graphics wrote 14 to 18 tokens a second with a small model, faster than you read. An 8 GB laptop works too, more slowly, but can't make pictures."},
-  {"q": "Does more RAM make AI faster?", "a": "Not on its own. On a desktop with 48 GB of RAM, the same model ran 14 times faster on its 8 GB graphics card than on the processor. RAM matters when you have no card; with one, VRAM matters most."},
+  {"q": "Does more RAM make AI faster?", "a": "Not on its own. On a desktop with 48 GB of RAM, the same model ran 14 times faster on its 8 GB graphics card than on the processor. RAM matters when you have no card, and it lets a card run mixture-of-experts models like Qwen4 35B A3B, which can keep part of the model in RAM. For every other model, VRAM matters most."},
   {"q": "Do I need internet to run AI on my PC?", "a": "Only once, to download the app and the AI and to activate it. After that, chatting works with no internet at all."}
  ]
 }
@@ -45,7 +45,8 @@
 <p>On the RX 5700 XT desktop, the same AI wrote 5 tokens a second on the processor and 72 on the graphics card. That's 14 times faster, on the same PC, with the same AI. AI is mostly the kind of maths graphics cards are built for, so any card from the last few years helps a lot. Even an old 4 GB GTX 1650 wrote about 20 tokens a second.</p>
 
 <h3>VRAM decides how big an AI fits</h3>
-<p>The AI has to fit in the card's own memory (VRAM) to run at full speed. That same desktop had 48 GB of RAM, and it didn't save a bigger model: a 12-billion-parameter AI fitted on the 8 GB card for one short question, then crashed once the chat got longer, with the card almost full. For AI, VRAM matters more than RAM (<a href="/blog/how-much-vram-for-ai">the full VRAM test</a>).</p>
+<p>The AI has to fit in the card's own memory (VRAM) to run at full speed. That same desktop had 48 GB of RAM, and it didn't help with a normal 12-billion-parameter AI: it fitted on the 8 GB card for one short question, then crashed once the chat got longer, with the card almost full. For most models, VRAM matters more than RAM (<a href="/blog/how-much-vram-for-ai">the full VRAM test</a>).</p>
+<p>Mixture-of-experts models are the exception. Qwen4 35B A3B uses only a small part of itself for each word, so the rest can wait in RAM: that's how an 8 GB card runs it in a PC with 32 GB of RAM.</p>
 <p>VRAM isn't speed, though. Four 8 GB cards we measured wrote anywhere from about 11 tokens a second (RX 580) to 72 (RX 5700 XT). That's why GreenCube checks your card and picks an AI that fits, rather than the biggest one.</p>
 
 <h3>No graphics card still works</h3>

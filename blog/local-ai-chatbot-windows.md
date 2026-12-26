@@ -49,7 +49,7 @@ The one exception we found was an older AMD RX 580, which wrote about 11 tokens 
 
 On the same Windows desktop, the same AI wrote 5 tokens a second on the processor and 72 on an RX 5700 XT. Running an AI is mostly the kind of maths a graphics card is built for, so any recent gaming card makes a big difference.
 
-What decides how big an AI fits is the card's own memory (VRAM), not your RAM. There's more on that in [why the model must fit on the card](https://blog.greencube.app/blog/how-much-vram-for-ai).
+For most models, what decides how big an AI fits is the card's own memory (VRAM), not your RAM ([why the model must fit on the card](https://blog.greencube.app/blog/how-much-vram-for-ai)). Mixture-of-experts models like Qwen4 35B A3B are the exception: they can keep part of the model in RAM, so an 8 GB card runs that one in a PC with 32 GB of RAM.
 
 ### No graphics card is still fine for study and chat
 
@@ -57,7 +57,7 @@ A normal 16 GB laptop with only Intel graphics finished a full study answer, an 
 
 ## Apps that run AI offline on Windows
 
-This comes from each app's own website, checked on 21 October 2026. We haven't timed the other apps on our PCs, so the table doesn't compare speed.
+This comes from each app's own website, checked on 21 October 2026. The table doesn't compare speed. We timed [GreenCube](https://greencube.app/), Ollama and LM Studio side by side on one 16 GB laptop in December: see [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube) and [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube).
 
 | App | Windows | Price | Picks the model for you? | Reads your PDFs |
 | --- | --- | --- | --- | --- |
