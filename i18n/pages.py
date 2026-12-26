@@ -4,7 +4,7 @@
   python i18n/pages.py build [lang ...]      -> <lang>/<page>.html for the pages below (the homepage: i18n.py home)
 
 A text is a whole sentence with its inline tags as <1>..</1>, so a translation can move them where its grammar needs them.
-Words: i18n/pages/<lang>.json ("English": "translation"), then the older i18n/<lang>.json.
+Words: i18n/pages/<lang>.txt (number|text, the numbers of en.txt), then the older i18n/<lang>.json.
 """
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -108,11 +108,17 @@ def key(toks, a, b):
     return o.strip()
 
 
+def rows(lang):
+    f = os.path.join(I.ROOT, 'i18n', 'pages', lang + '.txt')
+    if not os.path.exists(f):
+        return {}
+    return {int(n): x for n, x in (l.rstrip('\n').split('|', 1) for l in open(f, encoding='utf-8') if '|' in l)}
+
+
 def words(lang):
-    d = dict(I.dictionary(lang))
-    p = os.path.join(I.ROOT, 'i18n', 'pages', lang + '.json')
-    if os.path.exists(p):
-        d.update(json.load(open(p, encoding='utf-8')))
+    """The older dictionary, with i18n/pages/<lang>.txt on top (same numbers as en.txt)."""
+    d, en, tr = dict(I.dictionary(lang)), rows('en'), rows(lang)
+    d.update({en[n]: x for n, x in tr.items() if n in en})
     return d
 
 
