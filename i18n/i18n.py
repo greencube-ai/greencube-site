@@ -271,7 +271,7 @@ COMMA = ('es', 'pt', 'fr', 'de', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'id', 'vi')
 PRICE = {'nl': '€ 19,99', 'pt': '€19,99', 'id': '€19,99', 'ar': '19.99 €'}
 STOP = {'ja': '。', 'zh': '。', 'zh-tw': '。', 'hi': '।', 'th': ''}
 # what stays as it is in every language: names, languages, what a terminal prints
-SAME = {'GreenCube', 'Local AI Index', 'English', 'Español', 'Português', 'Français', 'Deutsch', 'Italiano', 'Nederlands', 'Polski',
+SAME = {'GreenCube', 'Claude Code', 'Codex', 'Crush', 'Goose', 'Qwen Code', 'Kilo Code', 'Local AI Index', 'English', 'Español', 'Português', 'Français', 'Deutsch', 'Italiano', 'Nederlands', 'Polski',
         'Türkçe', 'Indonesia', 'Tiếng Việt', 'Ollama', 'LM Studio', 'Gemma 4 E4B', 'Gemma 4 12B', 'Qwen3.5 4B', 'llama.cpp', 'Cube 2B',
         '&uarr;', '&rarr;', '&times;', 'Terminal', 'my-shop', 'C:\\code\\my-shop&gt;', 'opencode', 'OpenCode', 'Cube 4B &middot; GreenCube',
         'Read  invoice.js', 'Edit  invoice.js', '-   for (let i = 1; i &lt; items.length; i++)', '+   for (let i = 0; i &lt; items.length; i++)',
@@ -287,10 +287,13 @@ def home_words(lang):
 
 
 def cmd_home(langs):
-    page, en = read('index.html'), home_words('en')
+    import pages as P
+    source, en = read('index.html'), home_words('en')
     fit = json.load(open(os.path.join(HOME, 'fit.json'), encoding='utf-8'))
     for lang in langs or [l for l in LANGS if l != 'en']:
         w, d = home_words(lang), dictionary(lang)
+        page, said, whole = P.sentences(source, lang)
+        plain = {P.plain(k): P.plain(v) for k, v in whole.items()}
         price = PRICE.get(lang, '19,99 €' if lang in COMMA else '€19.99')
         by_text = {en[n]: t for n, t in w.items() if n in en}
         # the app window shows the demo's own words, so nothing changes when the demo starts
@@ -302,7 +305,7 @@ def cmd_home(langs):
                         'On your computer &middot; Cube 2B': ui['foot'], 'Causes of World War I': demo['jobs']['slides']['recent'], 'Style': ui['style'],
                         'Save as PowerPoint': ui['save'], en[62]: ui['label'], 'Send': ui['send'], 'Answer': ui['fc_answer']})
         by_text.update(zip((en[n] for n in range(44, 48)), ui['recent_seed']))
-        words = lambda k: by_text.get(k) or d.get(k)
+        words = lambda k: whole.get(k) or by_text.get(k) or d.get(k)
         buy = words('Buy now')
         chart = {k: w[300 + i] for i, k in enumerate(CHART)}
         by_text.update({en[84]: chart['faster'].replace('{a}', 'Ollama'), en[85]: chart['write'].replace('{m}', 'Gemma 4 E4B'),
@@ -314,6 +317,8 @@ def cmd_home(langs):
 
         def tr(text):
             k = text.strip()
+            if k in said:
+                return text
             if k in ('€19.99', '&euro;19.99'):
                 return text.replace(k, price)
             if not re.search(r'[A-Za-z]', re.sub(r'&\w+;', '', k)):
@@ -321,7 +326,7 @@ def cmd_home(langs):
                 return text.replace(k, STOP.get(lang, '.') if k == '.' else k2)
             new = LANGS[lang][0] if k == 'EN' else words(k)
             if new is None:
-                if k not in SAME and k not in NAMES.values():
+                if k not in SAME and k not in P.SAME and k not in NAMES.values():
                     missing.append(k)
                 return text
             return text.replace(k, new)
@@ -346,6 +351,8 @@ def cmd_home(langs):
                     t = t.replace(json.dumps(en[263], ensure_ascii=False), json.dumps(w[263], ensure_ascii=False))
                     for n in range(400, 408):
                         t = t.replace(json.dumps(en[n], ensure_ascii=False), json.dumps(w[n], ensure_ascii=False))
+                    for k_, v_ in plain.items():
+                        t = t.replace(json.dumps(k_, ensure_ascii=False), json.dumps(v_, ensure_ascii=False))
                     t = re.sub(r'"inLanguage":\s*"[^"]*"', f'"inLanguage": "{LANGS[lang][1]}"', t)
                     if '"WebSite"' in t:
                         t = t.replace('"url": "https://greencube.app/"', f'"url": "{url(lang, "index.html")}"')
@@ -355,7 +362,7 @@ def cmd_home(langs):
                 elif 'src="/pc-report.js' in t:
                     if lang != 'es':   # Spanish and English live in pc-report.js itself
                         check = {k: w[n] for n, k in CHECK.items()}
-                        check.update(nofit='', nofitRam='', unknown='', buy=f"{words('Get GreenCube')} · {price}", buyUrl=f'/{lang}/buy', restart=words('Start again'))
+                        check.update(nofit='', nofitRam='', unknown='', buy=words('Download GreenCube'), buyUrl=f'/{lang}/download', restart=words('Start again'))
                         t = '<script>window.PCW = ' + json.dumps(check, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n' + t
                 else:
                     t = re.sub(r"'Address copied'", lambda m: json.dumps(words('Address copied'), ensure_ascii=False), t)
@@ -414,10 +421,7 @@ def cmd_scripts():
             '  withMem: (card, extra, mem) => f(S.withMem, { card, extra, mem }), sized: (v) => f(S.sized, { v }),\n'
             '  none: (mem) => f(S.none, { mem }), guessed: (mem) => f(S.guessed, { mem }),\n'
             '  builtInSpec: (mem) => f(S.builtInSpec, { mem }), mac: S.mac, feels: S.feels };')
-    dl = 'const TT = ' + table('dl') + ';\n' + PICK + '\nconst W = S;'
-    months = 'const TT = ' + table('months') + ';\n' + PICK + '\nconst LOC = S;'
-    jobs = {'tier-quiz.js': quiz, 'send-to-pc.js': 'const TT = ' + table('stp') + ';\n' + PICK + '\nconst T = S;',
-            'download.html': dl, 'es/download.html': dl, 'index.html': months, 'es/index.html': months}
+    jobs = {'tier-quiz.js': quiz, 'send-to-pc.js': 'const TT = ' + table('stp') + ';\n' + PICK + '\nconst T = S;'}
     for f, body in jobs.items():
         p = os.path.join(ROOT, f)
         s = open(p, encoding='utf-8').read()

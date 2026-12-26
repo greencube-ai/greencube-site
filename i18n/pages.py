@@ -112,7 +112,25 @@ def rows(lang):
     f = os.path.join(I.ROOT, 'i18n', 'pages', lang + '.txt')
     if not os.path.exists(f):
         return {}
-    return {int(n): x for n, x in (l.rstrip('\n').split('|', 1) for l in open(f, encoding='utf-8') if '|' in l)}
+    fix = (lambda x: re.sub(r'(\d)\.(\d)(&times;)', r'\1,\2\3', x)) if lang in I.COMMA else (lambda x: x)
+    return {int(n): fix(x) for n, x in (l.rstrip('\n').split('|', 1) for l in open(f, encoding='utf-8') if '|' in l)}
+
+
+def sentences(page, lang):
+    """For the homepage: whole sentences from pages/<lang>.txt go in first. Returns (page, their words, {English: translation})."""
+    en, tr, toks = rows('en'), rows(lang), I.TOK.findall(page)
+    d, said = {en[n]: x for n, x in tr.items() if n in en}, set()
+    for a, b in reversed(runs(toks)):
+        v = d.get(key(toks, a, b))
+        if v is not None:
+            lead, tail = re.match(r'\s*', toks[a]).group(0), re.search(r'\s*$', toks[b - 1]).group(0)
+            new = put(toks, a, b, v)
+            said |= {x.strip() for x in I.TOK.findall(new) if not x.startswith('<')}
+            toks[a:b] = [lead + new + tail]
+    return ''.join(toks), said, d
+
+
+BRANDS = {'Google', 'WhatsApp', 'Spotify'}   # labels in the connections drawing that are names
 
 
 def words(lang):
@@ -201,6 +219,15 @@ def fill(page, lang, missing):
 def build(lang, page):
     s, missing = I.read(page + '.html'), []
     s = fill(s, lang, missing)
+    w = words(lang)
+
+    def label(m):   # the words inside a drawing
+        k = m.group(2).strip()
+        if k in w or k in I.SAME or k in BRANDS or not letters(k):
+            return m.group(1) + w.get(k, k) + m.group(3)
+        missing.append(k)
+        return m.group(0)
+    s = re.sub(r'(<text\b[^>]*>)([^<]+)(</text>)', label, s)
 
     def link(m):
         path = m.group(2)

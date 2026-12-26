@@ -1368,17 +1368,20 @@
     .use-link:hover { text-decoration-color: var(--green); }
     /* connect your agent */
     .hp-agent { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .hp-agent h2 { text-wrap: balance; }
+    [dir="rtl"] .use-link span { display: inline-block; transform: scaleX(-1); }
     .hp-agent .hp-ticks { margin: 34px 0 32px; }
     .ag-side { display: flex; flex-direction: column; justify-content: center; gap: 22px; min-width: 0; padding: clamp(40px, 5vw, 84px) clamp(22px, 4vw, 72px); background: #C3D3F2; border-inline-start: var(--line2); }
     .ag-box { background: #FFFDF7; border: var(--line2); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 24px 26px 26px; }
     .ag-box h3 { font: 700 clamp(20px, 1.7vw, 27px)/1.15 var(--display); letter-spacing: -.03em; margin: 0; }
     .ag-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
     .ag-chips span { padding: 9px 15px; border: var(--line2); border-radius: 999px; background: #F9DD5E; font: 600 16px/1.2 var(--display); }
-    .ag-addr + .ag-chips span { background: #fff; }
-    .ag-addr { margin: 18px 0 0; padding: 14px 18px; border-radius: 12px; background: #1C1B19; color: #EDE8DB; }
-    .ag-addr div { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 5px 0; }
-    .ag-addr dt { min-width: 5.5em; color: #B9B3A3; font: 600 14px/1.6 var(--sans); }
-    .ag-addr dd { margin: 0; direction: ltr; overflow-wrap: anywhere; font: 500 15px/1.5 ui-monospace, 'Cascadia Mono', Consolas, monospace; }
+    .ag-next { background: transparent; box-shadow: none; border-style: dashed; }
+    .ag-next .ag-chips span { background: #FFFDF7; }
+    .ag-apps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+    .ag-apps li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border: var(--line2); border-radius: 14px; background: #F9DD5E; font: 700 clamp(20px, 1.6vw, 25px)/1.2 var(--display); letter-spacing: -.02em; }
+    .ag-on { position: relative; flex: none; width: 58px; height: 32px; border: var(--line2); border-radius: 999px; background: #4C9A3C; }
+    .ag-on::after { content: ''; position: absolute; top: 3px; inset-inline-end: 3px; width: 22px; height: 22px; border-radius: 50%; background: #FFFDF7; border: 2px solid var(--ink); box-sizing: border-box; }
     @media (max-width: 1000px) { .hp-agent { grid-template-columns: 1fr; } .ag-side { border-inline-start: 0; border-top: var(--line2); } }
 
     /* check your PC */
@@ -1497,7 +1500,6 @@
     .md small { min-height: 2.6em; } .md h3 { margin: auto 0 0; padding-top: 30px; font: 700 clamp(26px, 2.5vw, 42px)/1.04 var(--display); letter-spacing: -.04em; } .md p { margin: 10px 0 22px; font: 500 clamp(16px, 1.2vw, 19px)/1.45 var(--sans); color: #2E2C27; }
     .md span { align-self: flex-start; padding: 7px 13px; border: var(--line2); border-radius: 999px; background: #FFFDF7; font: 600 15px/1.2 var(--display); }
     .md-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; padding: 26px var(--pad); border-top: var(--line2); background: #FFFDF7; font: 500 clamp(16.5px, 1.25vw, 20px)/1.45 var(--sans); } .md-foot p { margin: 0; } .md-foot .use-link { align-self: auto; margin: 0; }
-    .ag-p { margin: 10px 0 0; font: 500 16px/1.45 var(--sans); color: #4A463B; }
     .hp-free { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr); } .hp-free .hp-ticks { margin: 34px 0 32px; }
     .fr-side { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(44px, 5vw, 84px) var(--pad) clamp(44px, 5vw, 84px) clamp(24px, 4vw, 72px); background: #FBC3A6; border-inline-start: var(--line2); }
     .fr-side h3 { margin: 0 0 26px; font: 700 clamp(26px, 2.4vw, 40px)/1.05 var(--display); letter-spacing: -.035em; }
@@ -1509,7 +1511,9 @@
     @media (max-width: 900px) { .hp-free { grid-template-columns: minmax(0, 1fr); } .fr-side { border-inline-start: 0; border-top: var(--line2); padding-inline: 22px; } .wt .ac-step { min-height: 0; } }
     @media (max-width: 640px) { .md { grid-template-columns: 1fr; } .md li, .md li:nth-child(3) { min-height: 0; padding: 26px 22px 30px; } .md li + li { border-inline-start: 0; border-top: var(--line2); } .md small { min-height: 0; } .md h3 { padding-top: 14px; } .fr-t th, .fr-t td { padding: 13px 11px; } }
     @media (prefers-reduced-motion: reduce) { .cmp-track i, .w-track i, .w-qs details, #zero .zs-yes li { transition: none !important; } .use-panel.on, #game .step.on { animation: none; } }
-  </style>
+  html:lang(vi) { --display: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans', sans-serif; --sans: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans', sans-serif; } /* our two fonts miss some Vietnamese letters */
+html:lang(hi) :is(h1, h2, h3), html:lang(th) :is(h1, h2, h3), html:lang(vi) :is(h1, h2, h3) { line-height: 1.2 !important; } /* room for the marks above and below the letters */
+</style>
 </head>
 <body>
 
@@ -1813,21 +1817,19 @@
      Address, model and key are the app's own (src-tauri/src/model_server.rs). -->
 <section class="hp hp-agent" id="agent">
   <div class="hp-say">
-    <h2>Got your own agent? <em>Connect it.</em></h2>
-    <p class="hp-sub">Keep the one you like. Your PC does the thinking.</p>
+    <h2>Already use an AI app? <em>Connect it.</em></h2>
+    <p class="hp-sub">One click, and your PC does the thinking.</p>
     <ul class="hp-ticks"><li>No monthly bill</li><li>Your work stays on your PC</li></ul>
     <a class="use-link" href="/connections">See what it connects to <span aria-hidden="true">&rarr;</span></a>
   </div>
   <div class="ag-side">
     <div class="ag-box">
       <h3>One click</h3>
-      
-      <p class="ag-chips"><span>OpenCode</span><span>Pi</span></p>
+      <ul class="ag-apps"><li>OpenCode<i class="ag-on" aria-hidden="true"></i></li><li>Pi<i class="ag-on" aria-hidden="true"></i></li></ul>
     </div>
-    <div class="ag-box">
-      <h3>Any other app</h3>
-      <p class="ag-p">Paste this into its AI settings.</p>
-      <dl class="ag-addr"><div><dt>Address</dt><dd>http://127.0.0.1:8484/v1</dd></div><div><dt>Model</dt><dd>greencube</dd></div><div><dt>Key</dt><dd>greencube</dd></div></dl>
+    <div class="ag-box ag-next">
+      <h3>Coming next</h3>
+      <p class="ag-chips"><span>Claude Code</span><span>Codex</span><span>Crush</span><span>Goose</span><span>Qwen Code</span><span>Kilo Code</span></p>
     </div>
   </div>
 </section>
@@ -1921,7 +1923,7 @@
 </section>
 
 <section class="hp hp-quote" aria-label="What people say">
-  <figure><blockquote>[Local AI] is a direction I believe in, and GreenCube is helping push it forward.</blockquote>
+  <figure><blockquote>Local AI is a direction I believe in, and GreenCube is helping push it forward.</blockquote>
   <figcaption><img src="/img/jack-price.webp" alt="" width="56" height="56" loading="lazy" decoding="async"/><span>Jack Price<small>120K+ followers</small></span></figcaption></figure>
 </section>
 
