@@ -44,7 +44,7 @@ They're made by OpenAI, but they aren't ChatGPT: they don't know your ChatGPT ac
 | Setup | Install, it picks the model for your PC | You pick and download a model | One model download; needs about 16 GB of memory |
 | Beyond chat | Slides, flashcards, quizzes, pictures, your PDFs and photos | Chat and documents; more with add-ons | Chat |
 | Works with Wi-Fi off | Yes, after the first download | Yes, after the model download | Yes |
-| Computers | Windows | Windows, Mac, Linux | Windows, Mac, Linux |
+| Computers | Windows and Linux | Windows, Mac, Linux | Windows, Mac, Linux |
 | Price | Nothing for personal use | Free | Free |
 
 ## Will it run on your computer?

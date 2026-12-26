@@ -17,7 +17,7 @@ The prices below come from each company's own site, checked on 18 October 2026.
 
 Each row links to the company's own price page. Dollar prices can change with each country's taxes.
 
-| AI | Paid plans | One-time? | A school year (9 months) |
+| AI | Paid plans | No subscription? | A school year (9 months) |
 | --- | --- | --- | --- |
 | **ChatGPT** | Go: $8 a month. Plus: $20 a month. No annual billing. ([OpenAI](https://chatgpt.com/pricing/), [help](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)) | No | Plus: **$180** |
 | **Claude** | Pro: $20 a month, or $17 a month paid yearly ($200). ([Anthropic](https://claude.com/pricing)) | No | Pro: **$180** |

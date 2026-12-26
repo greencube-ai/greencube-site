@@ -15,13 +15,13 @@ Energía
 
 ## Los centros de datos crecen rápido.
 
-**1.5%** de la electricidad del mundo fue a centros de datos en 2024.
+**1,5 %** de la electricidad del mundo fue a centros de datos en 2024.
 
 **2×** Para 2030 van camino de gastar más del doble.
 
 **945 TWh** al año en 2030: algo más de lo que gasta hoy todo Japón.
 
-Fuente: [IEA, Energy and AI (2025)](https://www.iea.org/reports/energy-and-ai/executive-summary).
+Fuente: [AIE, Energy and AI (2025)](https://www.iea.org/reports/energy-and-ai/executive-summary).
 
 ## ¿Cuánta agua gastan *tus preguntas*?
 

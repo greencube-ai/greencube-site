@@ -48,7 +48,7 @@ Gemini te da los modelos más grandes de Google, con imágenes, vídeo, voz y do
 | Crear vídeos | No | En los planes de pago |
 | Noticias de hoy | Sí, con la búsqueda online opcional | Sí |
 | Chats de voz | No | Sí, con Gemini Live en Android, iPhone y iPad. No en la web |
-| Dispositivos | Windows | Web, Android, iPhone, Windows, Mac con chip de Apple, y más |
+| Dispositivos | Windows y Linux | Web, Android, iPhone, Windows, Mac con chip de Apple, y más |
 
 Los datos de Gemini salen de los [precios de Google en España](https://gemini.google/es/subscriptions/?hl=es) y de sus páginas sobre los [límites y funciones de cada plan](https://support.google.com/gemini/answer/16275805?hl=es), la [privacidad](https://support.google.com/gemini/answer/13594961?hl=es), [Canvas](https://support.google.com/gemini/answer/16047321?hl=es), [Gemini Live](https://support.google.com/gemini/answer/15274899?hl=es) y [su app de escritorio](https://gemini.google/desktop/), comprobadas el 15 de diciembre de 2026. Google dice que los límites pueden cambiar sin aviso.
 

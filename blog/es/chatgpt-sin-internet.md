@@ -44,7 +44,7 @@ Los hace OpenAI, pero no son ChatGPT: no conocen tu cuenta ni tus chats de ChatG
 | Instalación | La instalas y elige el modelo para tu PC | Eliges y descargas tú un modelo | Una descarga del modelo; necesita unos 16 GB de memoria |
 | Además de chatear | Presentaciones, tarjetas, tests, imágenes, tus PDF y fotos | Chat y documentos; más con complementos | Chat |
 | Funciona con el wifi apagado | Sí, tras la primera descarga | Sí, tras descargar el modelo | Sí |
-| Ordenadores | Windows | Windows, Mac, Linux | Windows, Mac, Linux |
+| Ordenadores | Windows y Linux | Windows, Mac, Linux | Windows, Mac, Linux |
 | Precio | Nada para uso personal | Gratis | Gratis |
 
 ## ¿Funcionará en tu ordenador?
