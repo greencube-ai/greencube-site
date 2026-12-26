@@ -33,10 +33,11 @@
   --olive-deep: #5C663F;
   --blue: #C3D3F2;
   --peach: #FBC3A6;
-  --bronze: #F1C9A8;
-  --silver: #DDE4EC;
-  --gold: #F9DD5E;
-  --diamond: #C5DCF8;
+  --bronze: #F5D0B0;
+  --silver: #E3EAF2;
+  --gold: #FBE274;
+  --diamond: #CBE4FF;
+  --cta-shadow: #F9DD5E;
   --display: 'General Sans', 'Geist', system-ui, sans-serif;
   --sans: 'Geist', system-ui, 'Segoe UI', sans-serif;
   --grid:
@@ -182,7 +183,7 @@ h1 em::after {
   min-height: 44px; border: 1.5px solid transparent; border-radius: 10px;
   background: transparent; color: var(--soft);
   font: 600 15.5px/1 var(--display); letter-spacing: -.01em;
-  cursor: pointer; transition: background .15s, color .15s, box-shadow .15s, border-color .15s;
+  cursor: pointer; transition: background .16s, color .16s, box-shadow .16s, border-color .16s, transform .14s;
 }
 .freq-btn:hover { color: var(--ink); }
 .freq-btn[aria-pressed="true"] {
@@ -207,51 +208,108 @@ h1 em::after {
   min-height: 68px; padding: 10px 6px;
   border: 1.5px solid var(--ink); border-radius: 14px;
   background: var(--card); color: var(--ink);
-  cursor: pointer; transition: transform .13s, box-shadow .13s, background .13s;
+  cursor: pointer; transition: transform .16s cubic-bezier(.34,1.56,.64,1), box-shadow .16s, background .16s;
 }
 .amt b { font: 700 22px/1 var(--display); letter-spacing: -.03em; }
 .amt small { font: 500 12px/1.1 var(--sans); color: var(--soft); }
-.amt:hover { transform: translate(-1.5px, -1.5px); box-shadow: 3px 3px 0 var(--ink); }
+.amt:hover { transform: translate(-1.5px, -2px); box-shadow: 3.5px 3.5px 0 var(--ink); }
+.amt:active { transform: translate(0, 0); box-shadow: 1.5px 1.5px 0 var(--ink); }
 .amt.on {
   background: var(--yellow);
-  transform: translate(-1.5px, -1.5px);
+  transform: translate(-1.5px, -2px);
   box-shadow: 3.5px 3.5px 0 var(--ink);
 }
 .amt.on small { color: var(--ink); }
 
 /* Monthly Supporter Tiers (Bronze / Silver / Gold / Diamond) */
 .tiers {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
 }
 .tier {
   position: relative;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-  padding: 14px 15px; text-align: left;
-  border: 1.5px solid var(--ink); border-radius: 14px;
+  overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  padding: 15px 16px 14px; text-align: left;
+  border: 1.5px solid var(--ink); border-radius: 16px;
   background: var(--card); color: var(--ink);
-  cursor: pointer; transition: transform .13s, box-shadow .13s, background .13s;
+  cursor: pointer;
+  transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s, background .18s;
 }
-.tier:hover { transform: translate(-1.5px, -1.5px); box-shadow: 3px 3px 0 var(--ink); }
+.tier::after {
+  content: '';
+  position: absolute;
+  inset: -40% -70%;
+  background: linear-gradient(112deg, transparent 40%, rgba(255,255,255,.78) 50%, transparent 60%);
+  transform: translateX(-115%);
+  pointer-events: none;
+}
+.tier:hover {
+  transform: translate(-2px, -2.5px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.tier:active {
+  transform: translate(0, 0);
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
 .tier.on {
   background: var(--tier-bg);
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: 3.5px 3.5px 0 var(--ink);
+  transform: translate(-2px, -2.5px);
+  box-shadow: 4.5px 4.5px 0 var(--ink);
 }
-.tier-top {
+.tier.on::after {
+  animation: tier-sheen .75s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes tier-sheen {
+  from { transform: translateX(-115%); }
+  to   { transform: translateX(115%); }
+}
+
+.tier-head {
   width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
-.tier-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 3px 9px; border: 1.5px solid var(--ink); border-radius: 999px;
-  background: var(--tier-bg); font: 700 12px/1 var(--display); letter-spacing: .01em;
+.tier-id {
+  display: inline-flex; align-items: center; gap: 9px;
 }
-.tier.on .tier-badge { background: #fff; }
-.tier-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
-.tier-price { font: 700 20px/1 var(--display); letter-spacing: -.03em; }
-.tier-price small { font: 500 12.5px/1 var(--sans); color: var(--soft); }
+.tier-emblem {
+  width: 34px; height: 34px; flex: 0 0 34px;
+  border-radius: 10px; border: 1.5px solid var(--ink);
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .26s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
+}
+.tier:hover .tier-emblem {
+  transform: rotate(-6deg) scale(1.07);
+}
+.tier.on .tier-emblem {
+  transform: scale(1.08);
+  animation: emblem-pop .42s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes emblem-pop {
+  0%   { transform: scale(.86) rotate(-12deg); }
+  60%  { transform: scale(1.18) rotate(5deg); }
+  100% { transform: scale(1.08) rotate(0deg); }
+}
+.tier-emblem svg { display: block; width: 23px; height: 23px; overflow: visible; }
+.tier-name {
+  font: 700 16px/1.1 var(--display); letter-spacing: -.02em;
+}
+.tier-price {
+  font: 700 20px/1 var(--display); letter-spacing: -.035em; white-space: nowrap;
+}
+.tier-price small { font: 500 12px/1 var(--sans); color: var(--soft); }
 .tier.on .tier-price small { color: var(--ink-body); }
-.tier-desc { font: 400 13px/1.35 var(--sans); color: var(--soft); }
+.tier-desc { font: 400 13px/1.4 var(--sans); color: var(--soft); }
 .tier.on .tier-desc { color: var(--ink-body); }
+
+.sparkle-glint {
+  transform-origin: center;
+  animation: glint 2.8s ease-in-out infinite;
+}
+@keyframes glint {
+  0%, 100% { opacity: .45; transform: scale(.85); }
+  50%      { opacity: 1; transform: scale(1.18); }
+}
 
 [hidden] { display: none !important; }
 
@@ -314,7 +372,9 @@ h1 em::after {
 .pay-wait .in { height: 44px; border-radius: 10px; }
 .pw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @keyframes pw { to { background-position: -150% 0; } }
-@media (prefers-reduced-motion: reduce) { .pay-wait i { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pay-wait i, .tier.on::after, .tier.on .tier-emblem, .sparkle-glint { animation: none !important; }
+}
 #cur:not(:empty) { margin-bottom: 12px; }
 
 .go {
@@ -322,10 +382,10 @@ h1 em::after {
   border: 1.5px solid var(--ink); border-radius: 14px;
   background: var(--ink); color: #fff;
   font: 600 18.5px/1 var(--display); letter-spacing: -.01em;
-  cursor: pointer; box-shadow: 4px 4px 0 var(--yellow);
+  cursor: pointer; box-shadow: 4px 4px 0 var(--cta-shadow);
   transition: transform .15s, box-shadow .15s, opacity .15s;
 }
-.go:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--yellow); }
+.go:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--cta-shadow); }
 .go:disabled { opacity: .55; cursor: default; transform: none; }
 
 .msg { margin-top: 12px; text-align: center; font-size: 14px; color: #A33A22; min-height: 20px; }
@@ -341,44 +401,82 @@ h1 em::after {
 }
 .preview-bar.show { display: flex; }
 .preview-bar button {
-  padding: 6px 11px; border: 1.5px solid var(--ink); border-radius: 8px;
+  flex: 0 0 auto; white-space: nowrap;
+  padding: 7px 12px; border: 1.5px solid var(--ink); border-radius: 8px;
   background: #fff; font: 600 12.5px/1 var(--display); cursor: pointer;
 }
 
-/* ---------- THANK YOU VIEW (?thanks=1) ---------- */
+/* ---------- THANK YOU VIEW WITH 3D DANCING TURTLE (?thanks=1) ---------- */
 .thanks {
   display: none;
-  margin-top: clamp(20px, 5vh, 48px);
-  padding: 32px 28px;
-  border: 1.5px solid var(--ink); border-radius: 18px;
-  background: var(--card); box-shadow: 5px 5px 0 var(--sage);
+  margin-top: clamp(12px, 3vh, 28px);
+  border: 1.5px solid var(--ink); border-radius: 20px;
+  background: var(--card); box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
 }
-.thanks.show { display: block; }
+.thanks.show { display: block; animation: thanks-pop .45s cubic-bezier(.22,1,.36,1) both; }
+@keyframes thanks-pop {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.stage-wrap {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  background:
+    radial-gradient(circle at 50% 42%, #FFFDF7 0%, #E7F0D6 56%, #CFDFF6 100%);
+  border-bottom: 1.5px solid var(--ink);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+#turtle-3d {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+#turtle-3d:active { cursor: grabbing; }
+.stage-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(26,26,26,.22);
+  background: rgba(255,253,247,.84);
+  font: 500 11.5px/1.2 var(--sans);
+  color: var(--soft);
+  pointer-events: none;
+}
+
+.thanks-body { padding: 26px 28px 28px; }
 .thanks-badge {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 7px;
   padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 999px;
-  background: var(--sage); font: 600 13px/1 var(--display);
+  background: var(--sage); font: 700 13px/1 var(--display);
 }
 .thanks h2 {
-  margin-top: 18px; font: 700 clamp(28px, 3vw, 40px)/1.05 var(--display); letter-spacing: -.035em;
+  margin-top: 14px; font: 700 clamp(26px, 2.8vw, 36px)/1.05 var(--display); letter-spacing: -.035em;
 }
-.thanks p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--ink-body); }
+.thanks p { margin-top: 11px; font-size: 15.5px; line-height: 1.6; color: var(--ink-body); }
 .thanks-actions {
-  margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;
+  margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px;
 }
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 50px; padding: 0 22px; border: 1.5px solid var(--ink); border-radius: 12px;
+  min-height: 48px; padding: 0 22px; border: 1.5px solid var(--ink); border-radius: 12px;
   background: var(--ink); color: #fff; text-decoration: none;
-  font: 600 15.5px/1 var(--display); box-shadow: 3.5px 3.5px 0 var(--yellow);
+  font: 600 15px/1 var(--display); box-shadow: 3.5px 3.5px 0 var(--yellow);
   transition: transform .15s, box-shadow .15s;
 }
 .btn-primary:hover { transform: translate(-1.5px, -1.5px); box-shadow: 5px 5px 0 var(--yellow); }
 .btn-plain {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 50px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 12px;
+  min-height: 48px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 12px;
   background: #fff; color: var(--ink); text-decoration: none;
-  font: 600 15.5px/1 var(--display);
+  font: 600 15px/1 var(--display); cursor: pointer;
 }
 .btn-plain:hover { background: var(--paper); }
 
@@ -392,6 +490,8 @@ h1 em::after {
   .tiers { grid-template-columns: 1fr; }
   .letter { padding: 22px 20px 20px; }
   .tt { width: 46px; inset-inline-end: 16px; }
+  .stage-wrap { height: 250px; }
+  .thanks-body { padding: 22px 20px 24px; }
 }
 </style>
 </head>
@@ -415,7 +515,6 @@ h1 em::after {
         <p>If GreenCube helps you, a one-time coffee or a monthly tier directly funds hardware testing and keeps it free for everyone.</p>
         <div class="sig">
           <svg class="sig-svg" viewBox="0 0 210 64" fill="none" role="img" aria-label="Hector">
-            <!-- Flowing handwritten pen signature: Hector -->
             <path d="M14 48 C18 32, 23 16, 26 8 M17 29 C26 26, 36 25, 45 24 M46 9 C42 22, 38 37, 36 48 C35 51, 39 46, 46 39 C52 33, 60 28, 63 31 C65 33, 57 38, 53 39 C49 40, 50 45, 58 45 C65 45, 72 39, 77 33 C82 28, 88 27, 89 30 C84 28, 76 34, 75 41 C75 46, 83 46, 92 38 C98 32, 105 18, 109 10 C105 23, 100 37, 100 43 C100 47, 108 44, 116 37 C122 32, 129 29, 133 32 C137 35, 134 44, 126 45 C120 46, 117 41, 121 35 C125 30, 134 33, 141 39 C145 35, 149 30, 152 30 C150 35, 148 41, 149 44 C150 46, 157 42, 166 36" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M95 22 C104 20, 115 19, 125 19" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
             <path d="M22 54 C64 49, 126 48, 186 50" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
@@ -468,13 +567,20 @@ h1 em::after {
       </div>
 
       <div class="thanks" id="thanks" aria-live="polite">
-        <span class="thanks-badge">Thank you</span>
-        <h2>You just helped keep local AI free.</h2>
-        <p id="thanks-copy">Your support goes straight into hardware testing, signing, and making GreenCube faster on every computer.</p>
-        <p>A receipt has been sent to your email. If you picked a monthly tier, you can manage or cancel anytime in one click from your receipt.</p>
-        <div class="thanks-actions">
-          <a class="btn-primary" href="/download">Download GreenCube</a>
-          <a class="btn-plain" href="/local-ai-index">Browse Local AI Index</a>
+        <div class="stage-wrap">
+          <canvas id="turtle-3d" aria-label="3D dancing GreenCube turtle celebrating"></canvas>
+          <span class="stage-hint">Drag to spin · click to flip</span>
+        </div>
+        <div class="thanks-body">
+          <span class="thanks-badge" id="thanks-badge">Thank you!</span>
+          <h2>You just helped keep local AI free.</h2>
+          <p id="thanks-copy">Your support goes straight into hardware testing, signing, and making GreenCube faster on every computer.</p>
+          <p>A receipt has been sent to your email. If you picked a monthly tier, you can manage or cancel anytime in one click from your receipt.</p>
+          <div class="thanks-actions">
+            <a class="btn-primary" href="/download">Download GreenCube</a>
+            <a class="btn-plain" href="/local-ai-index">Local AI Index</a>
+            <button type="button" class="btn-plain" id="back-to-form" hidden>Back to form</button>
+          </div>
         </div>
       </div>
 
@@ -495,32 +601,108 @@ h1 em::after {
           <button type="button" class="amt" data-cents="5000"><b>€50</b><small>Lab boost</small></button>
         </div>
 
-        <!-- Monthly supporter tiers -->
+        <!-- Monthly supporter tiers with bespoke metallic/gem emblems -->
         <div class="tiers" id="monthly-grid" role="group" aria-label="Monthly supporter tiers" hidden>
-          <button type="button" class="tier" data-cents="500" data-tier="Bronze" style="--tier-bg:var(--bronze)">
-            <div class="tier-top">
-              <span class="tier-badge"><i class="tier-dot" aria-hidden="true"></i>Bronze</span>
+          <button type="button" class="tier" data-cents="500" data-tier="Bronze" data-shadow="#E59B62" style="--tier-bg:var(--bronze)">
+            <div class="tier-head">
+              <span class="tier-id">
+                <span class="tier-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 28 28">
+                    <defs>
+                      <linearGradient id="g-bronze" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#F6C596"/>
+                        <stop offset="50%" stop-color="#CD7F45"/>
+                        <stop offset="100%" stop-color="#8A481E"/>
+                      </linearGradient>
+                    </defs>
+                    <polygon points="14,2 24,8 24,20 14,26 4,20 4,8" fill="url(#g-bronze)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
+                    <polygon points="14,6 20.5,9.8 20.5,18.2 14,22 7.5,18.2 7.5,9.8" fill="none" stroke="#FFF4E6" stroke-width="1.1" opacity=".75"/>
+                    <polygon points="14,9.2 15.6,12.5 19.2,13 16.6,15.5 17.2,19 14,17.3 10.8,19 11.4,15.5 8.8,13 12.4,12.5" fill="#FFF4E6" stroke="#1A1A1A" stroke-width="1.1" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="tier-name">Bronze</span>
+              </span>
               <span class="tier-price">€5<small>/mo</small></span>
             </div>
             <span class="tier-desc">Steady monthly backing to keep GreenCube free.</span>
           </button>
-          <button type="button" class="tier on" data-cents="1500" data-tier="Silver" style="--tier-bg:var(--silver)">
-            <div class="tier-top">
-              <span class="tier-badge"><i class="tier-dot" aria-hidden="true"></i>Silver</span>
+
+          <button type="button" class="tier on" data-cents="1500" data-tier="Silver" data-shadow="#A8BCD4" style="--tier-bg:var(--silver)">
+            <div class="tier-head">
+              <span class="tier-id">
+                <span class="tier-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 28 28">
+                    <defs>
+                      <linearGradient id="g-silver" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="45%" stop-color="#CBD5E1"/>
+                        <stop offset="100%" stop-color="#64748B"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M14 2.2 L23.5 6.2 V13.5 C23.5 19.2 19.3 23.4 14 25.8 C8.7 23.4 4.5 19.2 4.5 13.5 V6.2 Z" fill="url(#g-silver)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path d="M14 2.2 L23.5 6.2 V13.5 C23.5 19.2 19.3 23.4 14 25.8 Z" fill="#94A3B8" opacity=".32"/>
+                    <path d="M9.5 13.8 L12.8 17.1 L19.2 10.4" fill="none" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="tier-name">Silver</span>
+              </span>
               <span class="tier-price">€15<small>/mo</small></span>
             </div>
             <span class="tier-desc">Covers monthly GPU tests for new open models.</span>
           </button>
-          <button type="button" class="tier" data-cents="5000" data-tier="Gold" style="--tier-bg:var(--gold)">
-            <div class="tier-top">
-              <span class="tier-badge"><i class="tier-dot" aria-hidden="true"></i>Gold</span>
+
+          <button type="button" class="tier" data-cents="5000" data-tier="Gold" data-shadow="#F9DD5E" style="--tier-bg:var(--gold)">
+            <div class="tier-head">
+              <span class="tier-id">
+                <span class="tier-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 28 28">
+                    <defs>
+                      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFF6B3"/>
+                        <stop offset="50%" stop-color="#F5C531"/>
+                        <stop offset="100%" stop-color="#B97A0C"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M3.5 21.5 L5.5 9.5 L10.5 14.5 L14 6.5 L17.5 14.5 L22.5 9.5 L24.5 21.5 Z" fill="url(#g-gold)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
+                    <rect x="4" y="21.5" width="20" height="3.2" rx="1.4" fill="#E6A91A" stroke="#1A1A1A" stroke-width="1.5"/>
+                    <circle cx="14" cy="5.2" r="1.8" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.3"/>
+                    <circle cx="5.2" cy="8.4" r="1.5" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.2"/>
+                    <circle cx="22.8" cy="8.4" r="1.5" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.2"/>
+                  </svg>
+                </span>
+                <span class="tier-name">Gold</span>
+              </span>
               <span class="tier-price">€50<small>/mo</small></span>
             </div>
             <span class="tier-desc">Funds real test hardware + listed in Supporters.</span>
           </button>
-          <button type="button" class="tier" data-cents="15000" data-tier="Diamond" style="--tier-bg:var(--diamond)">
-            <div class="tier-top">
-              <span class="tier-badge"><i class="tier-dot" aria-hidden="true"></i>Diamond</span>
+
+          <button type="button" class="tier" data-cents="15000" data-tier="Diamond" data-shadow="#7EB8F7" style="--tier-bg:var(--diamond)">
+            <div class="tier-head">
+              <span class="tier-id">
+                <span class="tier-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 28 28">
+                    <defs>
+                      <linearGradient id="g-dia-top" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="55%" stop-color="#BAE6FD"/>
+                        <stop offset="100%" stop-color="#60A5FA"/>
+                      </linearGradient>
+                      <linearGradient id="g-dia-bot" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#93C5FD"/>
+                        <stop offset="55%" stop-color="#3B82F6"/>
+                        <stop offset="100%" stop-color="#1D4ED8"/>
+                      </linearGradient>
+                    </defs>
+                    <polygon points="7.5,4.5 20.5,4.5 25.5,11 14,24.8 2.5,11" fill="url(#g-dia-bot)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
+                    <polygon points="7.5,4.5 20.5,4.5 25.5,11 2.5,11" fill="url(#g-dia-top)" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round"/>
+                    <polyline points="7.5,4.5 10.2,11 14,24.8 17.8,11 20.5,4.5" fill="none" stroke="#1A1A1A" stroke-width="1.25" stroke-linejoin="round"/>
+                    <polygon points="10.2,11 17.8,11 14,24.8" fill="#E0F2FE" opacity=".48"/>
+                    <path class="sparkle-glint" d="M23.5 1.5 L24.2 3.8 L26.5 4.5 L24.2 5.2 L23.5 7.5 L22.8 5.2 L20.5 4.5 L22.8 3.8 Z" fill="#FFF59D" stroke="#1A1A1A" stroke-width=".9"/>
+                  </svg>
+                </span>
+                <span class="tier-name">Diamond</span>
+              </span>
               <span class="tier-price">€150<small>/mo</small></span>
             </div>
             <span class="tier-desc">Featured sponsor on GitHub and release notes.</span>
@@ -596,22 +778,424 @@ h1 em::after {
     return null;
   }
 
-  function showThanks(mode, cents) {
+  /* =====================================================================
+     TRUE 3D CEL-SHADED DANCING GREENCUBE TURTLE STAGE (zero external deps)
+     Real 3D coordinates, depth-sorted cel-shaded spheres/ellipsoids,
+     matching GreenCube's exact turtle colors (#AFCB7C / #6F8B52 / #8EA674
+     / #F4ECD6 / #FA9F75), 3D tumbling confetti, drag-to-spin, click-to-flip.
+     ===================================================================== */
+  let turtleStop = null;
+  function startDancingTurtle3D() {
+    if (turtleStop) turtleStop();
+    const canvas = $('turtle-3d');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let W = 0, H = 0, dpr = 1;
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, rect.width);
+      H = Math.max(1, rect.height);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Interactive orbit & celebration jump state
+    let yaw = 0.45;
+    let yawVel = 0;
+    let dragging = false;
+    let dragMoved = false;
+    let lastX = 0;
+    let flipT = 0; // 0..1 celebratory flip impulse
+
+    const confettiColors = ['#F9DD5E', '#AFCB7C', '#8EABE1', '#FA9F75', '#FFFDF7', '#7E8A5A'];
+    const confetti = Array.from({ length: 34 }, (_, idx) => ({
+      angle: (idx / 34) * Math.PI * 2 + Math.random() * 0.4,
+      radius: 1.55 + Math.random() * 1.35,
+      y: -1.4 + Math.random() * 3.2,
+      speed: 0.45 + Math.random() * 0.75,
+      wobble: Math.random() * Math.PI * 2,
+      size: 4.5 + Math.random() * 4.5,
+      color: confettiColors[idx % confettiColors.length],
+      shape: idx % 3, // 0 ribbon, 1 star, 2 circle
+    }));
+
+    function burstConfetti() {
+      flipT = 1.0;
+      confetti.forEach((p) => {
+        p.y = -0.3 + Math.random() * 0.8;
+        p.radius = 1.1 + Math.random() * 1.8;
+      });
+    }
+
+    const onDown = (e) => {
+      dragging = true;
+      dragMoved = false;
+      lastX = e.clientX;
+      canvas.setPointerCapture?.(e.pointerId);
+    };
+    const onMove = (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      if (Math.abs(dx) > 2) dragMoved = true;
+      yaw += dx * 0.013;
+      yawVel = dx * 0.013;
+    };
+    const onUp = () => {
+      if (dragging && !dragMoved) burstConfetti();
+      dragging = false;
+    };
+    canvas.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+
+    // 3D transform helpers (Y-up right-handed, camera at z = +5.4 looking at origin)
+    const CAM_Z = 5.4;
+    const FOV = 340;
+    const PITCH = 0.22; // slight top-down angle so shell & floor ring both read clearly
+    const cosP = Math.cos(PITCH), sinP = Math.sin(PITCH);
+
+    function rot3D(x, y, z, ay, az, ax) {
+      // Local roll (dance lean) around Z
+      let x1 = x * Math.cos(az) - y * Math.sin(az);
+      let y1 = x * Math.sin(az) + y * Math.cos(az);
+      let z1 = z;
+      // Optional flip pitch around X
+      if (ax) {
+        const ca = Math.cos(ax), sa = Math.sin(ax);
+        const y2 = y1 * ca - z1 * sa;
+        const z2 = y1 * sa + z1 * ca;
+        y1 = y2; z1 = z2;
+      }
+      // Spin around Y
+      const cy = Math.cos(ay), sy = Math.sin(ay);
+      const x3 = x1 * cy + z1 * sy;
+      const z3 = -x1 * sy + z1 * cy;
+      // Camera pitch around X
+      const y4 = y1 * cosP - z3 * sinP;
+      const z4 = y1 * sinP + z3 * cosP;
+      return { x: x3, y: y4, z: z4 };
+    }
+
+    function project(p) {
+      const scale = (FOV * Math.min(W / 440, H / 290)) / (CAM_Z - p.z);
+      return {
+        sx: W * 0.5 + p.x * scale,
+        sy: H * 0.54 - p.y * scale,
+        scale,
+        z: p.z,
+      };
+    }
+
+    function drawCelBall(item) {
+      const { sx, sy, rx, ry, fill, shade, hi, stroke, rot } = item;
+      ctx.save();
+      ctx.translate(sx, sy);
+      if (rot) ctx.rotate(rot);
+
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+
+      // Cel-shaded shadow crescent on bottom-right
+      if (shade) {
+        ctx.save();
+        ctx.clip();
+        ctx.beginPath();
+        ctx.ellipse(rx * 0.26, ry * 0.28, rx * 0.96, ry * 0.96, 0, 0, Math.PI * 2);
+        ctx.fillStyle = shade;
+        ctx.globalAlpha = 0.26;
+        ctx.fill();
+        if (hi) {
+          ctx.beginPath();
+          ctx.ellipse(-rx * 0.34, -ry * 0.36, rx * 0.36, ry * 0.26, -0.45, 0, Math.PI * 2);
+          ctx.fillStyle = hi;
+          ctx.globalAlpha = 0.55;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      if (stroke !== false) {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.lineWidth = Math.max(1.5, Math.min(2.4, rx * 0.085));
+        ctx.strokeStyle = '#1A1A1A';
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    let rafId = 0;
+    const t0 = performance.now();
+
+    function frame(now) {
+      const t = (now - t0) / 1000;
+      const beat = reduced ? 0 : t * 4.4;
+
+      if (!dragging) {
+        if (!reduced) yaw += 0.011 + yawVel;
+        else yaw += yawVel;
+        yawVel *= 0.92;
+      }
+
+      // Celebratory jump-flip decay
+      let flipAngle = 0;
+      let flipBoost = 0;
+      if (flipT > 0) {
+        flipT = Math.max(0, flipT - 0.026);
+        const p = 1 - flipT;
+        flipAngle = p * Math.PI * 2;
+        flipBoost = Math.sin(p * Math.PI) * 0.85;
+      }
+
+      const hop = reduced ? 0 : Math.abs(Math.sin(beat)) * 0.34 + flipBoost;
+      const sway = reduced ? 0 : Math.sin(beat) * 0.16;
+      const danceYaw = yaw + (reduced ? 0 : Math.sin(beat * 0.5) * 0.28);
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Floor 3D stage ring + reactive ground shadow
+      const floorCenter = project(rot3D(0, -1.06, 0, 0, 0, 0));
+      const shadowScale = Math.max(0.55, 1 - hop * 0.35);
+      const unitPx = floorCenter.scale;
+
+      // Rotating dashed golden halo ring on the floor
+      ctx.save();
+      ctx.translate(floorCenter.sx, floorCenter.sy);
+      ctx.scale(1, 0.36);
+      ctx.beginPath();
+      ctx.arc(0, 0, unitPx * 1.18, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(26, 26, 26, 0.16)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.rotate(t * (reduced ? 0 : 0.8));
+      ctx.setLineDash([12, 10]);
+      ctx.beginPath();
+      ctx.arc(0, 0, unitPx * 0.95, 0, Math.PI * 2);
+      ctx.strokeStyle = '#E6B828';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Ground contact shadow
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(
+        floorCenter.sx,
+        floorCenter.sy,
+        unitPx * 0.72 * shadowScale,
+        unitPx * 0.24 * shadowScale,
+        0, 0, Math.PI * 2
+      );
+      ctx.fillStyle = 'rgba(26, 26, 26, 0.18)';
+      ctx.fill();
+      ctx.restore();
+
+      const drawList = [];
+
+      // Helper to add a 3D ellipsoid part in turtle-local space
+      function addPart(lx, ly, lz, rx, ry, fill, shade, hi, stroke = true, kind = 'ball', extra = null) {
+        const world = rot3D(lx, ly + hop, lz, danceYaw, sway, flipAngle);
+        const proj = project(world);
+        drawList.push({
+          z: proj.z,
+          kind,
+          sx: proj.sx,
+          sy: proj.sy,
+          rx: rx * proj.scale,
+          ry: ry * proj.scale,
+          fill,
+          shade,
+          hi,
+          stroke,
+          extra,
+        });
+      }
+
+      // ---- Build GreenCube's exact turtle in 3D ----
+      const armL = reduced ? 0.25 : Math.sin(beat * 2) * 0.26;
+      const armR = reduced ? -0.25 : -Math.sin(beat * 2) * 0.26;
+      const legL = reduced ? 0 : Math.max(0, Math.sin(beat * 2)) * 0.18;
+      const legR = reduced ? 0 : Math.max(0, -Math.sin(beat * 2)) * 0.18;
+      const tailWag = reduced ? 0 : Math.sin(beat * 3) * 0.16;
+
+      // Cute little wagging tail on back
+      addPart(tailWag, -0.68, -0.78, 0.15, 0.13, '#AFCB7C', '#5C773E', null);
+
+      // 3D Shell (outer olive dome + raised inner sage plate + back ridge dots)
+      addPart(0, -0.14, -0.46, 0.58, 0.64, '#6F8B52', '#3D5229', '#A8C686');
+      addPart(0, -0.14, -0.58, 0.44, 0.48, '#8EA674', '#556B3D', '#C9D8B4');
+
+      // Plump torso + warm cream belly patch
+      addPart(0, -0.24, 0.04, 0.62, 0.60, '#AFCB7C', '#6A8749', '#DDF0BC');
+      addPart(0, -0.27, 0.46, 0.36, 0.40, '#F4ECD6', '#D5C7A4', '#FFFDF7');
+
+      // Dancing feet
+      addPart(-0.40, -0.82 + legL, 0.14, 0.27, 0.18, '#AFCB7C', '#6A8749', null);
+      addPart(0.40, -0.82 + legR, 0.14, 0.27, 0.18, '#AFCB7C', '#6A8749', null);
+
+      // Celebratory waving arms
+      addPart(-0.68, -0.05 + armL, 0.22, 0.21, 0.30, '#AFCB7C', '#6A8749', '#DDF0BC');
+      addPart(0.68, -0.05 + armR, 0.22, 0.21, 0.30, '#AFCB7C', '#6A8749', '#DDF0BC');
+
+      // Big expressive head
+      const headBob = reduced ? 0 : Math.sin(beat * 2 - 0.5) * 0.05;
+      const hy = 0.62 + headBob;
+      const hz = 0.18;
+      addPart(0, hy, hz, 0.58, 0.56, '#AFCB7C', '#6A8749', '#E2F3C4');
+
+      // Eyes, blush cheeks & happy smile (true 3D coordinates on the front of the head!)
+      const blink = !reduced && ((t % 4.2) > 4.02);
+      const eyeRy = blink ? 0.02 : 0.095;
+      addPart(-0.20, hy + 0.06, hz + 0.52, 0.088, eyeRy, '#1A1A1A', null, null, false);
+      addPart(0.20, hy + 0.06, hz + 0.52, 0.088, eyeRy, '#1A1A1A', null, null, false);
+      if (!blink) {
+        addPart(-0.17, hy + 0.09, hz + 0.56, 0.032, 0.032, '#FFFFFF', null, null, false);
+        addPart(0.23, hy + 0.09, hz + 0.56, 0.032, 0.032, '#FFFFFF', null, null, false);
+      }
+      // Rosy tangerine cheeks
+      addPart(-0.34, hy - 0.10, hz + 0.45, 0.11, 0.065, 'rgba(250, 159, 117, 0.72)', null, null, false);
+      addPart(0.34, hy - 0.10, hz + 0.45, 0.11, 0.065, 'rgba(250, 159, 117, 0.72)', null, null, false);
+
+      // Happy smile arc (only drawn when face is in front of head center)
+      const headCenterWorld = rot3D(0, hy + hop, hz, danceYaw, sway, flipAngle);
+      const smileWorld = rot3D(0, hy - 0.17 + hop, hz + 0.55, danceYaw, sway, flipAngle);
+      if (smileWorld.z > headCenterWorld.z) {
+        const sp = project(smileWorld);
+        drawList.push({
+          z: sp.z + 0.05,
+          kind: 'smile',
+          sx: sp.sx,
+          sy: sp.sy,
+          rx: 0.16 * sp.scale,
+          ry: 0.09 * sp.scale,
+          rot: sway * 0.6,
+        });
+      }
+
+      // 3D orbiting celebration confetti
+      confetti.forEach((p) => {
+        if (!reduced) {
+          p.angle += p.speed * 0.015;
+          p.y -= p.speed * 0.008;
+          if (p.y < -1.2) p.y = 1.85;
+        }
+        const cx = Math.cos(p.angle) * p.radius;
+        const cz = Math.sin(p.angle) * p.radius;
+        const cy = p.y + Math.sin(t * 2.4 + p.wobble) * 0.12;
+        const wp = rot3D(cx, cy, cz, 0, 0, 0);
+        const pp = project(wp);
+        drawList.push({
+          z: pp.z,
+          kind: 'confetti',
+          sx: pp.sx,
+          sy: pp.sy,
+          size: p.size * (pp.scale / 68),
+          color: p.color,
+          shape: p.shape,
+          rot: t * 2.5 + p.wobble,
+        });
+      });
+
+      // Painter's depth sort: back to front
+      drawList.sort((a, b) => a.z - b.z);
+
+      for (const item of drawList) {
+        if (item.kind === 'ball') {
+          drawCelBall(item);
+        } else if (item.kind === 'smile') {
+          ctx.save();
+          ctx.translate(item.sx, item.sy);
+          ctx.rotate(item.rot || 0);
+          ctx.beginPath();
+          ctx.moveTo(-item.rx, 0);
+          ctx.quadraticCurveTo(0, item.ry * 1.45, item.rx, 0);
+          ctx.lineWidth = Math.max(1.8, item.rx * 0.24);
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#1A1A1A';
+          ctx.stroke();
+          ctx.restore();
+        } else if (item.kind === 'confetti') {
+          ctx.save();
+          ctx.translate(item.sx, item.sy);
+          ctx.rotate(item.rot);
+          ctx.fillStyle = item.color;
+          ctx.strokeStyle = '#1A1A1A';
+          ctx.lineWidth = 1;
+          const s = Math.max(2.5, item.size);
+          if (item.shape === 0) {
+            ctx.fillRect(-s * 0.6, -s * 0.32, s * 1.2, s * 0.64);
+            ctx.strokeRect(-s * 0.6, -s * 0.32, s * 1.2, s * 0.64);
+          } else if (item.shape === 1) {
+            ctx.beginPath();
+            for (let k = 0; k < 4; k++) {
+              const a = (k * Math.PI) / 2;
+              const a2 = a + Math.PI / 4;
+              ctx.lineTo(Math.cos(a) * s * 0.72, Math.sin(a) * s * 0.72);
+              ctx.lineTo(Math.cos(a2) * s * 0.28, Math.sin(a2) * s * 0.28);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, s * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    rafId = requestAnimationFrame(frame);
+    turtleStop = () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      canvas.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      turtleStop = null;
+    };
+  }
+
+  function showThanks(mode, cents, isPreview = false) {
     $('form').style.display = 'none';
     const box = $('thanks');
     box.classList.add('show');
+    $('back-to-form').hidden = !isPreview;
     if (cents >= 100) {
       const tier = mode === 'subscription' ? tierFor(cents) : null;
+      $('thanks-badge').textContent = tier ? `${tier} Supporter · Thank you!` : 'Thank you!';
       $('thanks-copy').textContent = mode === 'subscription'
         ? (tier
             ? `Welcome to the ${tier} tier (${formatEur(cents)}/month). Your backing goes straight into real hardware testing, signing, and keeping GreenCube free.`
             : `Your ${formatEur(cents)}/month backing goes straight into real hardware testing, signing, and keeping GreenCube free.`)
         : `Your ${formatEur(cents)} contribution goes straight into real hardware testing, signing, and keeping GreenCube free.`;
     }
+    requestAnimationFrame(startDancingTurtle3D);
   }
 
+  $('back-to-form').addEventListener('click', () => {
+    if (turtleStop) turtleStop();
+    $('thanks').classList.remove('show');
+    $('form').style.display = '';
+  });
+
   if (qs.get('thanks') === '1') {
-    showThanks(qs.get('mode') || 'payment', Number(qs.get('amount') || 0));
+    showThanks(qs.get('mode') || 'payment', Number(qs.get('amount') || 0), false);
     return;
   }
 
@@ -672,6 +1256,7 @@ h1 em::after {
 
     const customActive = document.activeElement === $('custom-amount') && $('custom-amount').value.trim() !== '';
     let matched = false;
+    let ctaShadow = '#F9DD5E';
     document.querySelectorAll('#once-grid .amt').forEach((btn) => {
       const on = !isMonthly && !customActive && Number(btn.dataset.cents) === cents;
       btn.classList.toggle('on', on);
@@ -680,8 +1265,12 @@ h1 em::after {
     document.querySelectorAll('#monthly-grid .tier').forEach((btn) => {
       const on = isMonthly && !customActive && Number(btn.dataset.cents) === cents;
       btn.classList.toggle('on', on);
-      if (on) matched = true;
+      if (on) {
+        matched = true;
+        if (btn.dataset.shadow) ctaShadow = btn.dataset.shadow;
+      }
     });
+    document.documentElement.style.setProperty('--cta-shadow', ctaShadow);
     $('custom-box').classList.toggle('on', !matched);
   }
 
@@ -870,7 +1459,7 @@ h1 em::after {
   });
 
   $('preview-thanks').addEventListener('click', () => {
-    showThanks(mode, currentCents());
+    showThanks(mode, currentCents(), true);
   });
 
   $('form').addEventListener('submit', async (e) => {
