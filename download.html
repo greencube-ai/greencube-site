@@ -432,29 +432,18 @@
       <a class="dl-big" id="dl-linux" href="https://models.greencube.app/downloads/latest/GreenCube-linux-x86_64.AppImage" download>Linux <span aria-hidden="true">&darr;</span></a>
     </div>
     <p class="dl-phone">You&rsquo;re on a phone. Open <b>greencube.app/download</b> on your computer.</p>
-    <p class="dl-mac"><span>Mac is coming soon.</span> <button type="button" id="dl-mac" data-done="Thanks, noted!">I want it</button></p>
+    <div class="dl-mac" id="dl-mac">
+      <p class="dl-mac-a"><b>Mac</b> is coming soon. <button type="button" id="dl-want">I want it</button></p>
+      <form class="dl-mac-b" id="dl-form" hidden novalidate>
+        <label for="dl-email"><b>Thanks, noted!</b> Want an email when it&rsquo;s ready?</label>
+        <span class="dl-field"><input id="dl-email" type="email" autocomplete="email" placeholder="you@email.com" required/><button type="submit">Tell me</button></span>
+        <small>One email, only about the Mac version. Then we delete it.</small>
+      </form>
+      <p class="dl-mac-c" id="dl-said" role="status" data-ok="Done. We&rsquo;ll write to you when it&rsquo;s ready." data-bad="That email doesn&rsquo;t look right." data-fail="That didn&rsquo;t work. Write to support@greencube.app and we&rsquo;ll add you."></p>
+    </div>
     <p class="dl-has">Already have it? Install over it. Your chats stay.</p>
   </div>
-  <div class="gt dl-turtle" aria-hidden="true"><svg viewBox="0 0 120 104" aria-hidden="true" focusable="false">
-    <g class="tt-body"><g class="tt-bob" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-      <ellipse class="tt-leg a" cx="40" cy="91" rx="12" ry="8" fill="#AFCB7C"/>
-      <ellipse class="tt-leg b" cx="80" cy="92" rx="12" ry="8" fill="#AFCB7C"/>
-      <g transform="rotate(15 39 63) translate(15.4 11) scale(.55 .9)">
-        <path d="M20,78 C10,54 24,30 47,30 C62,30 69,44 67,60 C65,78 44,88 20,78 Z" fill="#6F8B52" vector-effect="non-scaling-stroke"/>
-        <path d="M27,71 C21,55 31,38 46,38 C57,38 61,48 59,60 C57,71 42,77 27,71 Z" fill="#8EA674" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
-      </g>
-      <ellipse cx="68" cy="69" rx="24" ry="22" fill="#AFCB7C"/>
-      <ellipse cx="74" cy="73" rx="13" ry="15" fill="#F4ECD6" stroke-width="1.8"/>
-      <g class="tt-arm"><ellipse cx="92" cy="66" rx="6.5" ry="11" fill="#AFCB7C" transform="rotate(-35 92 66)"/></g>
-      <circle cx="80" cy="37" r="25" fill="#AFCB7C"/>
-      <g stroke="none">
-        <g class="tt-eyes"><circle cx="89" cy="34" r="3.4" fill="#1A1A1A"/><circle cx="101.5" cy="33.5" r="2.5" fill="#1A1A1A"/></g>
-        <circle cx="90.2" cy="32.8" r="1" fill="#fff"/>
-        <ellipse cx="95" cy="43" rx="4.5" ry="2.6" fill="#FA9F75" opacity=".6"/>
-      </g>
-      <path d="M92,47 q3,2.2 6,0" fill="none" stroke-width="2"/>
-    </g>
-  </g></svg></div>
+  <figure class="dl-jack"><span class="rb-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span><blockquote>I believe running models locally and keeping control of your own data is a huge part of the future of AI. As these tools become more involved in our work and everyday lives, having a say in where our information goes really matters. I tried GreenCube live on stream, and that&rsquo;s what excites me about what they&rsquo;re building: putting AI directly on your computer and more control in your hands. It&rsquo;s a direction I believe in, and GreenCube is helping push it forward.</blockquote><figcaption><img src="/img/jack-price.webp" alt="" width="64" height="64" decoding="async"/><span>Jack Price<small>Tech creator &middot; 120K+ followers</small></span></figcaption></figure>
 </main>
 
 <section class="w-sec" id="next">
@@ -602,9 +591,19 @@
   const h = (navigator.userAgentData && navigator.userAgentData.mobile) || /iphone|ipad|ipod|android|mobile/i.test(navigator.userAgent || '');
   if (h) document.querySelector('.dl').classList.add('phone');
 
-  // One press = one more person who wants the Mac version. Counted like a visit: no email, no name.
-  const mac = document.getElementById('dl-mac');
-  mac.addEventListener('click', () => { if (window.gcMark) window.gcMark('want-mac'); mac.textContent = mac.dataset.done; mac.disabled = true; });
+  // Mac: one press counts as one person who wants it (like a visit, no name). The email is optional and goes to its own list
+  // in our own database (greencube-bench/visits, POST /m), never next to the visits.
+  const want = document.getElementById('dl-want'), form = document.getElementById('dl-form'), box = document.getElementById('dl-email'), said = document.getElementById('dl-said');
+  want.addEventListener('click', () => { if (window.gcMark) window.gcMark('want-mac'); want.closest('p').hidden = true; form.hidden = false; box.focus(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const mail = box.value.trim();
+    if (!box.checkValidity() || !/^\S+@\S+\.\S{2,}$/.test(mail)) { said.textContent = said.dataset.bad; box.focus(); return; }
+    const go = form.querySelector('button'); go.disabled = true; said.textContent = '';
+    let ok = false;
+    try { ok = (await fetch('https://gc-visits.greencube.workers.dev/m', { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ e: mail, l: document.documentElement.lang || 'en' }) })).ok; } catch (err) {}
+    go.disabled = false; form.hidden = ok; said.textContent = ok ? said.dataset.ok : said.dataset.fail;
+  });
 })();
 </script>
 <script>

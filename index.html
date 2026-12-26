@@ -1177,13 +1177,14 @@
     /* First screen (rebuilt from zero, 20 Dec): two wide halves like the payment page. Left, what GreenCube is.
        Right, GreenCube jumps into a computer, takes the size of its screen, and the writing speeds appear; two buttons change the computer. Under them, the five facts. */
     .hm { --head: 84px; position: relative; z-index: 2; margin-top: var(--head); border-block: var(--line2); background: var(--paper); }
-    .hm-top { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); height: calc(100svh - var(--head) - 184px); min-height: 440px; max-height: 800px; }
+    .hm-top { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); height: calc(100svh - var(--head) - 196px); min-height: 440px; max-height: 800px; }
     .hm-say { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: start; padding: 0 clamp(32px, 4.4vw, 92px); border-inline-end: var(--line2);
       background: linear-gradient(rgba(26,26,26,.06) 1px, transparent 1px) 0 0 / 45px 45px, linear-gradient(90deg, rgba(26,26,26,.06) 1px, transparent 1px) 0 0 / 45px 45px, var(--paper); }
     .hm h1 { font-family: var(--display); font-weight: 700; font-size: calc(clamp(40px, min(6.5vw, 15.5vh), 128px) * var(--fit-h1, 1)); line-height: .98; letter-spacing: -.045em; color: var(--ink); white-space: nowrap; }
     .hm h1 span, .hm h1 em { display: block; font-style: normal; }
     .hm h1 em { color: #7E8A5A; }
     .hm-line { margin-top: clamp(18px, 3.2vh, 32px); max-width: 27em; font-size: clamp(18px, min(1.6vw, 2.9vh), 26px); line-height: 1.45; font-weight: 500; color: #2E2C27; text-wrap: balance; }
+    .hm-line b { font-weight: 700; }
     .hm-line mark { position: relative; background: none; color: inherit; white-space: nowrap; }
     .hm-line mark::after { content: ""; position: absolute; inset-inline: -.04em; bottom: -.3em; height: .5em; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23EFC73B' stroke-linecap='round'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='3' d='M3 6C22 4 40 8 62 5S104 3 128 6S170 8 197 4'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='2.4' d='M8 10C36 8 66 12 96 9S152 8 192 10'/%3E%3C/g%3E%3C/svg%3E"); }
     .hm-acts { display: flex; flex-wrap: wrap; gap: 18px; margin-top: clamp(26px, 4.8vh, 46px); }
@@ -1196,12 +1197,13 @@
     .hm-btn:focus-visible, .hm-note a:focus-visible, .hm-facts a:focus-visible { outline: 3px solid #5F86CF; outline-offset: 3px; }
 
     .hm-facts { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0; padding: 0; border-block: var(--line2); background: #FFFDF7; }
-    .hm-facts li { display: grid; place-items: center; min-height: 70px; padding: 0 12px; font: 600 clamp(16px, 1.35vw, 21px)/1.2 var(--display); letter-spacing: -.015em; color: var(--ink); text-align: center; }
+    .hm-facts li { display: grid; place-items: center; min-height: 88px; padding: 0 12px; background: var(--t, none); font: 700 clamp(19px, 1.75vw, 28px)/1.1 var(--display); letter-spacing: -.03em; color: var(--ink); text-align: center; }
+    .hm-facts li:not(.water) { display: flex; align-items: center; justify-content: center; gap: 11px; } .hm-facts li > svg { width: 1.15em; height: 1.15em; flex: none; }
     .hm-facts li + li { border-inline-start: var(--line2); }
     .hm-facts .water { padding: 0; }
     .hm-facts .water a { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; min-height: inherit; background: #CFDFF6; transition: background .2s; }
     .hm-facts .water a:hover { background: #B9CFF2; }
-    .hm-facts .water svg { width: 19px; height: 19px; flex: 0 0 auto; }
+    .hm-facts .water svg { width: 1.1em; height: 1.1em; flex: 0 0 auto; }
 
     /* the computer: 1em = one unit of a 62 x 64 stage. Writing speed in tokens a second on an NVIDIA T4 (Google Colab), 24 Dec 2026: the median
        of two chat questions, three rounds (6 runs), thinking off in every app. Each app with its own download of the model; GreenCube = the 0.1.56 code
@@ -1250,7 +1252,7 @@
     @media (max-width: 1040px) { .hm { --head: 134px; } }  /* the menu drops to a second row */
     @media (max-width: 760px) { .hm { --head: 115px; } }
     @media (max-width: 900px) {
-      .hm-top { grid-template-columns: 1fr; height: auto; max-height: none; min-height: 0; }
+      .hm { display: flex; flex-direction: column; } .hm-top { display: contents; } .hm-facts { order: 1; margin-top: -2px; } .hm-scene { order: 2; } .hm > :not(.hm-top):not(.hm-facts) { order: 3; }
       .hm-say { padding: 44px 22px 48px; border-inline-end: 0; border-bottom: var(--line2); }
       .hm h1 { font-size: calc(clamp(36px, 12.4vw, 96px) * var(--fit-h1m, 1)); }
       .hm-line { margin-top: 20px; font-size: clamp(18px, 2.6vw, 23px); }
@@ -1258,7 +1260,7 @@
       .hm-btn { min-height: 56px; }
       .hm-scene { height: min(104vw, 600px); }
       .hm-facts { grid-template-columns: 1fr 1fr; }
-      .hm-facts li { min-height: 58px; font-size: 17px; }
+      .hm-facts li { min-height: 64px; font-size: 19px; }
       .hm-facts li:nth-child(odd) { border-inline-start: 0; }
       .hm-facts li:nth-child(n+3) { border-top: var(--line2); }
       .hm-facts li:last-child { grid-column: 1 / -1; }
@@ -1535,13 +1537,12 @@
 <section class="hm" id="top">
   <div class="hm-top">
     <div class="hm-say">
-      <h1><span>Run AI models</span> <em>on your PC.</em></h1>
-      <p class="hm-line">Your own AI, on your own computer. <mark>It sets itself up.</mark></p>
+      <h1><span>Run AI</span> <em>on your PC.</em></h1>
+      <p class="hm-line"><b>Own your AI.</b> It lives on your computer, and <mark>it sets itself up.</mark></p>
       <div class="hm-acts">
         <a href="/download" class="hm-btn main">Download</a>
         <a href="#try" class="hm-btn">Try it right here <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hm-also">For Windows and Linux.</p>
     </div>
     <figure class="hm-scene pc">
       <svg class="hm-land" viewBox="0 0 640 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -1567,10 +1568,10 @@
     </figure>
   </div>
   <ul class="hm-facts">
-    <li>Private</li>
-    <li>Works offline</li>
-    <li>No limits</li>
-    <li>No account</li>
+    <li style="--t:#F9DD5E"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Private</li>
+    <li style="--t:#C9D8B4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M8.5 15.5a5 5 0 0 1 7 0M5 12a10 10 0 0 1 4-2.4M19 12a10 10 0 0 0-5-2.7M12 19.5h.01"/></svg>Works offline</li>
+    <li style="--t:#FBC3A6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8.5a3.5 3.5 0 1 0 0 7c3.5 0 6.5-7 10-7a3.5 3.5 0 1 1 0 7c-3.5 0-6.5-7-10-7z"/></svg>No limits</li>
+    <li style="--t:#FFFDF7"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0M3 3l18 18"/></svg>No account</li>
     <li class="water"><a href="/how-much-water-does-ai-use"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.4 6 10.6a6 6 0 0 1-12 0c0-4.2 6-10.6 6-10.6z"/></svg>Saves water</a></li>
   </ul>
 
@@ -1921,7 +1922,7 @@
 
 <section class="hp hp-quote" aria-label="What people say">
   <figure><blockquote>It&rsquo;s a direction I believe in, and GreenCube is helping push it forward.</blockquote>
-  <figcaption><img src="/img/jack-price.webp" alt="" width="56" height="56" loading="lazy" decoding="async"/><span>Jack Price<small>Tech creator, tried GreenCube live on stream</small></span></figcaption></figure>
+  <figcaption><img src="/img/jack-price.webp" alt="" width="56" height="56" loading="lazy" decoding="async"/><span>Jack Price<small>120K+ followers</small></span></figcaption></figure>
 </section>
 
 <section class="hp hp-faq" id="questions">
