@@ -81,7 +81,7 @@ That's what [GreenCube](https://greencube.app/) does. You download it once, and 
 | Works with no internet | No | Yes, after one download |
 | How smart | One of the strongest AIs there is | Small models (Gemma 4) that fit on a normal PC: good for studying, writing and everyday questions, weaker on hard reasoning and big code |
 | Speed | Fast on any device | Depends on your PC: 5 to 7 tokens a second on an 8 GB laptop, 14 to 18 on a 16 GB laptop, 37 to 76 on most gaming PCs in our tests |
-| Price | $20 a month | €19.99 once |
+| Price | $20 a month | Nothing for personal use |
 
 To be clear, for a hard bug in a big codebase or a long piece of careful reasoning, Claude is the stronger tool, and a small model on a laptop won't replace it. Where a local AI helps is the everyday volume that eats your limit: summarising notes, rewording, quick questions, quizzing yourself on a PDF. Move that to your PC and keep Claude's limit for the work that needs it.
 
@@ -115,4 +115,4 @@ Anthropic doesn't say. The weekly limit sits on top of the 5-hour one: the 5-hou
 
 ### Is there an AI with no usage limit at all?
 
-Yes, an AI that runs on your own PC, because no server pays per message. GreenCube is one: no caps on chats, files or pictures, works without internet, €19.99 once. The catch is that it runs smaller models than Claude, and its speed depends on your PC.
+Yes, an AI that runs on your own PC, because no server pays per message. GreenCube is one: no caps on chats, files or pictures, works without internet. The catch is that it runs smaller models than Claude, and its speed depends on your PC.

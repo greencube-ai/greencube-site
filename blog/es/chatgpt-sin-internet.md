@@ -25,7 +25,7 @@ Lo mismo pasa con las descargas de "ChatGPT offline" o "ChatGPT sin conexión" q
 
 ### GreenCube
 
-[GreenCube](https://greencube.app/es/) es para quien quiere una IA sin internet sin configurar nada. La instalas, elige la IA que le va bien a tu PC y a partir de ahí funciona con el wifi apagado: chat, presentaciones, tarjetas de estudio, tests, imágenes, y tus PDF y fotos. Tus chats se quedan en tu ordenador. Es para Windows y cuesta 19,99 € una vez; inicias sesión una vez para activarla.
+[GreenCube](https://greencube.app/es/) es para quien quiere una IA sin internet sin configurar nada. La instalas, elige la IA que le va bien a tu PC y a partir de ahí funciona con el wifi apagado: chat, presentaciones, tarjetas de estudio, tests, imágenes, y tus PDF y fotos. Tus chats se quedan en tu ordenador. Es para Windows y Linux, sin cuenta.
 
 ### Apps de IA local gratuitas
 
@@ -45,7 +45,7 @@ Los hace OpenAI, pero no son ChatGPT: no conocen tu cuenta ni tus chats de ChatG
 | Además de chatear | Presentaciones, tarjetas, tests, imágenes, tus PDF y fotos | Chat y documentos; más con complementos | Chat |
 | Funciona con el wifi apagado | Sí, tras la primera descarga | Sí, tras descargar el modelo | Sí |
 | Ordenadores | Windows | Windows, Mac, Linux | Windows, Mac, Linux |
-| Precio | 19,99 € una vez | Gratis | Gratis |
+| Precio | Nada para uso personal | Gratis | Gratis |
 
 ## ¿Funcionará en tu ordenador?
 
@@ -69,7 +69,7 @@ Una IA en tu portátil es más pequeña que la de ChatGPT, así que flojea en la
 | Problemas más difíciles | Más fuerte | Buena para estudiar, escribir y dudas del día a día |
 | Noticias de hoy | Sí, con búsqueda | No |
 | Dónde se guardan tus chats | En los servidores de OpenAI | En tu PC |
-| Precio | Gratis, o 20 $ al mes con Plus | Apps gratis, o [GreenCube](https://greencube.app/es/) 19,99 € una vez |
+| Precio | Gratis, o 20 $ al mes con Plus | Nada para uso personal |
 
 Mucha gente usa las dos: ChatGPT cuando tiene conexión, y una IA sin internet en el tren o para los apuntes que prefiere guardarse.
 
@@ -93,7 +93,7 @@ De ChatGPT en sí, no. Lo más parecido de OpenAI es gpt-oss-20b, un modelo de p
 
 ### ¿Cuál es la mejor alternativa a ChatGPT sin internet?
 
-Una app que ejecute un modelo de IA en tu propio PC: LM Studio, Jan, Ollama y GPT4All son gratis (eliges tú el modelo); GreenCube cuesta 19,99 € una vez y elige el modelo para tu PC. Tras la primera descarga funcionan con el wifi apagado.
+Una app que ejecute un modelo de IA en tu propio PC: LM Studio, Jan, Ollama y GPT4All te dejan elegir el modelo; GreenCube lo elige para tu PC. Tras la primera descarga funcionan con el wifi apagado.
 
 ### ¿Cómo de rápida es una alternativa a ChatGPT sin internet?
 

@@ -9,9 +9,9 @@ Author: Hector Gras
 - Apple Intelligence solo funciona sin internet en parte en el Mac.
 - En un Mac con chip de Apple, LM Studio, Jan, Ollama, GPT4All, Msty y AnythingLLM funcionan sin conexión cuando ya has descargado un modelo.
 - LM Studio y Jan son los más fáciles para empezar; en un Mac Intel antiguo, la lista se queda en Ollama con el procesador.
-- [GreenCube](https://greencube.app/es/), otra IA sin internet, no tiene versión para Mac: funciona en Windows.
+- [GreenCube](https://greencube.app/es/), otra IA sin internet, no tiene versión para Mac: funciona en Windows y Linux.
 
-[GreenCube](https://greencube.app/es/), una app de IA sin internet, es solo para Windows, así que no es una de las opciones de aquí. Todo lo de abajo sale de las propias páginas de cada app, que leímos el 21 y el 23 de octubre de 2026.
+[GreenCube](https://greencube.app/es/), una app de IA sin internet, es para Windows y Linux, así que no es una de las opciones de aquí. Todo lo de abajo sale de las propias páginas de cada app, que leímos el 21 y el 23 de octubre de 2026.
 
 ## Apps de IA sin internet para Mac, comprobadas
 
@@ -48,7 +48,7 @@ Nosotros medimos en PCs con Windows, así que no tenemos velocidades propias de 
 
 ## ¿Tienes un PC con Windows?
 
-Si también tienes un PC con Windows, ahí es donde funciona [GreenCube](https://greencube.app/es/). Elige la IA que encaja con el PC, lee PDFs y fotos y hace imágenes, todo sin internet, por 19,99 € una vez. No hay versión para Mac a la venta. La parte de Windows, con velocidades, está en [IA sin internet en Windows, medida en 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+Si también tienes un PC con Windows, ahí es donde funciona [GreenCube](https://greencube.app/es/). Elige la IA que encaja con el PC, lee PDFs y fotos y hace imágenes, todo sin internet. No hay versión para Mac. La parte de Windows, con velocidades, está en [IA sin internet en Windows, medida en 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## FAQ
 
@@ -66,4 +66,4 @@ Sí, con límites. LM Studio y Jan necesitan chip de Apple. Ollama incluye los M
 
 ### ¿GreenCube funciona en Mac?
 
-No, GreenCube es para Windows. En un Mac, usa una de las apps de esta página.
+No, GreenCube es para Windows y Linux. En un Mac, usa una de las apps de esta página.

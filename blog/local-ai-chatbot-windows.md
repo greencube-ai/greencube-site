@@ -17,7 +17,7 @@ All the speeds here are from [GreenCube](https://greencube.app/), because that's
 
 1. Press Ctrl + Shift + Esc, open Performance and write down your RAM (under Memory) and your graphics card (under GPU).
 2. Pick your computer on the [Local AI Index](https://greencube.app/local-ai-index). It shows which AI models fit and how fast they write.
-3. Install an app that runs AI on your PC. LM Studio, Jan and Ollama are free. [GreenCube](https://greencube.app/) costs €19.99 once and picks the model for you.
+3. Install an app that runs AI on your PC. LM Studio, Jan and Ollama are free. [GreenCube](https://greencube.app/) picks the model for you.
 4. Download the model inside the app. A small one is about 3 GB, a big one 20 GB or more.
 5. Turn off your Wi-Fi and ask it something. If it answers, the AI is running on your PC.
 
@@ -61,7 +61,7 @@ This comes from each app's own website, checked on 21 October 2026. The table do
 
 | App | Windows | Price | Picks the model for you? | Reads your PDFs |
 | --- | --- | --- | --- | --- |
-| **[GreenCube](https://greencube.app/)** | Windows | €19.99 once | Yes, from your card and RAM | Yes |
+| **[GreenCube](https://greencube.app/)** | Windows and Linux | Nothing for personal use | Yes, from your card and RAM | Yes |
 | **LM Studio** | Needs a processor with AVX2 | Free | No, you choose from a list | Yes |
 | **Jan** | Windows 10 or newer | Free, open source | No | Yes |
 | **Ollama** | Windows; chat window since July 2025 | Free on your PC | No | Yes |
@@ -110,4 +110,4 @@ No, but it helps a lot. On gaming PCs with a 6 GB or bigger card we measured 37 
 
 ### Is there a free offline AI for Windows?
 
-Yes: LM Studio, Jan, Ollama, GPT4All and AnythingLLM are free, and you pick and download a model yourself. GreenCube is €19.99 once and picks the model that fits your PC.
+Yes: LM Studio, Jan, Ollama, GPT4All and AnythingLLM are free, and you pick and download a model yourself. GreenCube picks the model that fits your PC.

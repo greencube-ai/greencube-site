@@ -69,7 +69,7 @@ Depende de lo que hagas con ella y de las normas de tu centro. Usar la IA para e
 
 ChatGPT gratis ya permite chats de texto ilimitados para el día a día, pero limita la subida de archivos y las imágenes, y está empezando a mostrar anuncios en algunos países ([miramos los detalles](https://blog.greencube.app/blog/chatgpt-free-limits)). ChatGPT Plus cuesta 20 dólares al mes, unos 23 euros en España, así que más de 200 euros en un curso.
 
-[GreenCube](https://greencube.app/es/) cuesta 19,99 € una sola vez, sin límites de mensajes, archivos ni imágenes, porque todo funciona en tu propio ordenador. Además, no entrena con lo que escribes. Casi todas las IAs en la nube lo hacen por defecto, y [lo comprobamos en 9](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
+[GreenCube](https://greencube.app/es/) no tiene límite de mensajes, archivos ni imágenes, porque todo funciona en tu propio ordenador. Además, no entrena con lo que escribes. Casi todas las IAs en la nube lo hacen por defecto, y [lo comprobamos en 9](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 
 ¿Preparas una oposición? [Cómo usar la IA con tu temario](https://blog.greencube.app/blog/es/ia-para-estudiar-oposiciones).
 
@@ -89,7 +89,7 @@ Depende de las normas de tu centro. Usarla para entender el temario, ponerte a p
 
 ### ¿Necesito una cuenta para usar GreenCube?
 
-Inicias sesión una vez con Google o Microsoft para activarlo, y la primera vez que lo abres descarga la IA. Después funciona sin internet, y tus chats y archivos se quedan en tu PC.
+No. La primera vez que lo abres descarga la IA. Después funciona sin internet, y tus chats y archivos se quedan en tu PC.
 
 ### ¿Cuánto espacio en disco necesita una IA sin internet?
 

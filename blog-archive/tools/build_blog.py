@@ -231,8 +231,8 @@ def bridge_mid(lang, slug, body):
             f' <span aria-hidden="true">&rarr;</span></a></p>\n')
     return body[:heads[1]] + line + body[heads[1]:]
 
-_G = open('get.html', encoding='utf-8').read()
-DEMO_WIN = re.search(r'  <div class="gd-win" id="gd">.*?\n  </div>\n(?=\s*<p class="gd-label">)', _G, re.S).group(0)
+_G = open('index.html', encoding='utf-8').read()
+DEMO_WIN = re.search(r'  <div class="gd-win" id="gd">.*?\n  </div>\n(?=\s*</div>\s*<p class="gd-label">)', _G, re.S).group(0)
 def group_try(lang, slug):
     """This post's group has its own demo words: its buttons that said 'try it in your browser' scroll to the demo."""
     B = WD[lang]['post'].get('bridge'); g = bridge_group(slug)
@@ -242,7 +242,7 @@ def has_try(lang, slug):
     B = WD[lang]['post'].get('bridge')
     return bool(B and ('try_h' in B or group_try(lang, slug)))
 def try_box(lang, slug):
-    """The clickable app (the /get demo window, replaying example answers) inside the post: the easiest first step."""
+    """The clickable app (the home page's demo window, replaying example answers) inside the post: the easiest first step."""
     if not has_try(lang, slug): return ''
     B = WD[lang]['post']['bridge']; w = B[bridge_group(slug)] if group_try(lang, slug) else B
     lab = json.load(open(f'demo/i18n/{lang}.json', encoding='utf-8'))['ui']['label']
@@ -506,7 +506,7 @@ def clean(body):
 NOTE_PARTS = {
     'models': 'today GreenCube picks the right AI model for your computer automatically '
               '(Cube 2B on smaller PCs, Cube 4B with a graphics card, both built on Google’s Gemma), so you no longer choose between two models',
-    'account': 'today you sign in once with Google or Microsoft to activate it, and the first launch downloads the AI model; '
+    'account': 'today the first launch downloads the AI model; '
                'after that it works offline, and your chats and files stay on your PC',
 }
 
@@ -517,7 +517,6 @@ def note(kinds):
     text = parts[0][0].upper() + parts[0][1:] + ('. Also, ' + parts[1].replace('today you', 'you') if len(parts) > 1 else '')
     return ('<aside class="update" role="note"><strong>Updated October 2026</strong>'
             '<p>Parts of this article describe an earlier version of GreenCube. ' + text + '. '
-            'It costs &euro;19.99, paid once. '
             '<a href="https://greencube.app/what-you-get">Check what runs on your PC</a></p></aside>')
 
 def nice_date(iso):

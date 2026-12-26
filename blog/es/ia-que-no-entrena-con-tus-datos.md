@@ -44,7 +44,7 @@ La tercera es lo que ya se ha usado. Anthropic y Perplexity dicen que los datos 
 
 Todos los servicios de arriba ejecutan la IA en sus propios servidores, así que lo que escribes tiene que viajar hasta allí, diga lo que diga el ajuste de entrenamiento. Una IA que funciona en tu propio ordenador va al revés. El modelo es un archivo en tu PC, tus chats y documentos se guardan ahí, y ningún servidor de ninguna empresa los tiene.
 
-Así funciona [GreenCube](https://greencube.app/es/), y su política de privacidad lo dice sin rodeos: "Nunca recibimos tus chats, archivos, recuerdos ni imágenes". Las excepciones, para ser honestos, son que inicias sesión una vez para activarlo, que descarga la IA y sus actualizaciones, y que si activas la búsqueda Online para algo actual, envía a los buscadores términos de búsqueda sacados de tu pregunta. Online empieza apagado cada vez que abres la app.
+Así funciona [GreenCube](https://greencube.app/es/), y su política de privacidad lo dice sin rodeos: "Nunca recibimos tus chats, archivos, recuerdos ni imágenes". Las excepciones, para ser honestos, son que descarga la IA y sus actualizaciones, y que si activas la búsqueda Online para algo actual, envía a los buscadores términos de búsqueda sacados de tu pregunta. Online empieza apagado cada vez que abres la app.
 
 La contrapartida es que el trabajo lo hace tu ordenador. En los PCs que medimos, escribe más o menos a tu ritmo de lectura en un portátil de 8 GB y muchas veces más rápido en un PC gaming. Puedes [comprobar qué puede ejecutar el tuyo](https://blog.greencube.app/blog/can-my-pc-run-ai#checker).
 
@@ -68,4 +68,4 @@ No del todo. Los comentarios que des se pueden seguir usando, algunas empresas g
 
 ### ¿Hay alguna IA que guarde mis chats en mi ordenador?
 
-Sí: una IA que funciona en local, como GreenCube, guarda los chats y archivos en tu PC. Aparte de iniciar sesión una vez y descargar la IA y sus actualizaciones, su única parte online es una búsqueda web opcional que envía términos de búsqueda, y empieza apagada cada vez.
+Sí: una IA que funciona en local, como GreenCube, guarda los chats y archivos en tu PC. Aparte de descargar la IA y sus actualizaciones, su única parte online es una búsqueda web opcional que envía términos de búsqueda, y empieza apagada cada vez.

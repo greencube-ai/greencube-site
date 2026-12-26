@@ -8,7 +8,7 @@ Author: Hector Gras
 
 Datos de Gemini comprobados en las páginas de Google, 15 de diciembre de 2026
 
-Gemini es la IA en la nube de Google. Es muy capaz, lee documentos enormes en los planes de pago y crea imágenes y vídeos. Funciona en los servidores de Google, con un límite que se renueva cada 5 horas hasta que llegas a uno semanal. GreenCube adapta cada modelo de IA a tu PC con Windows y lo ejecuta lo mejor que puede. Cuesta 19,99 € una sola vez, funciona en tu propio PC sin internet y no tiene ningún límite.
+Gemini es la IA en la nube de Google. Es muy capaz, lee documentos enormes en los planes de pago y crea imágenes y vídeos. Funciona en los servidores de Google, con un límite que se renueva cada 5 horas hasta que llegas a uno semanal. GreenCube adapta cada modelo de IA a tu PC y lo ejecuta lo mejor que puede. Funciona en tu propio PC sin internet y no tiene ningún límite.
 
 Los dos hacen presentaciones, documentos e imágenes. Gemini lo hace en la nube con un modelo más grande. GreenCube lo hace en tu ordenador, donde nadie cuenta lo que pides.
 
@@ -17,9 +17,9 @@ Los dos hacen presentaciones, documentos e imágenes. Gemini lo hace en la nube 
 - te topas una y otra vez con el límite semanal de Gemini
 - quieres que tus chats y archivos se queden en tu propio PC
 - trabajas a menudo sin internet, o con un wifi que falla
-- prefieres pagar una vez a pagar cada mes
+- prefieres no pagar cada mes
 
-[Consigue GreenCube, 19,99 € una vez](https://greencube.app/es/buy)[Pruébalo aquí primero](https://blog.greencube.app/blog/es/gemini-vs-greencube#try)
+[Descargar GreenCube](https://greencube.app/es/download)[Pruébalo aquí primero](https://blog.greencube.app/blog/es/gemini-vs-greencube#try)
 
 ## Elige Gemini si
 
@@ -36,7 +36,7 @@ Gemini te da los modelos más grandes de Google, con imágenes, vídeo, voz y do
 
 |  | GreenCube | Gemini |
 | --- | --- | --- |
-| Precio | 19,99 € una vez, con 15 días para pedir la devolución | Gratis con límites. En España: Google AI Plus 4,99 € al mes, Pro 21,99 €, Ultra desde 99,99 € |
+| Precio | Nada para uso personal | Gratis con límites. En España: Google AI Plus 4,99 € al mes, Pro 21,99 €, Ultra desde 99,99 € |
 | Dónde funciona la IA | En tu PC con Windows | En los servidores de Google |
 | Sin internet | Sí, una vez instalado | No |
 | Preguntas difíciles | Bien para estudiar, escribir y el trabajo del día a día. Más flojo en las preguntas más difíciles | Mucho más potente: sus modelos son mucho más grandes que cualquiera que quepa en un PC |
@@ -75,7 +75,7 @@ La IA de GreenCube funciona en tu PC, así que no hay nada que desactivar. Puede
 
 ## ¿Cuál sale más barato?
 
-El plan gratuito de Gemini no cuesta nada, con límites más estrictos y menos capacidad de lectura. Google AI Pro cuesta 21,99 € cada mes, unos 264 € al año. GreenCube cuesta 19,99 € una vez, menos que un mes de Pro, y tienes 15 días para pedir la devolución.
+El plan gratuito de Gemini no cuesta nada, con límites más estrictos y menos capacidad de lectura. Google AI Pro cuesta 21,99 € cada mes, unos 264 € al año. GreenCube no cuesta nada para uso personal, y no pide cuenta.
 
 ## ¿Cuál va en tu ordenador?
 
@@ -85,15 +85,15 @@ Gemini funciona en cualquier ordenador o móvil con internet, porque el trabajo 
 
 ## Una IA que es tuya
 
-GreenCube elige la IA que encaja en tu PC y se instala sola. Pagas 19,99 € una vez, y tienes 15 días para pedir la devolución.
+GreenCube elige la IA que encaja en tu PC y se instala sola. No hace falta ninguna cuenta.
 
-[Consigue GreenCube](https://greencube.app/es/buy)[¿Funcionará en mi PC?](https://greencube.app/es/what-you-get)
+[Descargar GreenCube](https://greencube.app/es/download)[¿Funcionará en mi PC?](https://greencube.app/es/what-you-get)
 
 ## FAQ
 
 ### ¿GreenCube es mejor que Gemini?
 
-En las preguntas más difíciles o en documentos muy largos no: los modelos de Gemini son mucho más grandes, y Google AI Pro lee hasta 1 millón de tokens de una vez. GreenCube te conviene más si quieres trabajar sin internet, que tus chats y archivos se queden en tu ordenador, no toparte nunca con un límite o pagar una vez en lugar de cada mes.
+En las preguntas más difíciles o en documentos muy largos no: los modelos de Gemini son mucho más grandes, y Google AI Pro lee hasta 1 millón de tokens de una vez. GreenCube te conviene más si quieres trabajar sin internet, que tus chats y archivos se queden en tu ordenador, no toparte nunca con un límite o no pagar cada mes.
 
 ### ¿Gemini tiene límites de uso?
 
@@ -109,7 +109,7 @@ Sí. Canvas hace presentaciones y documentos en todos los planes, y los exportas
 
 ### ¿Cuánto cuesta Gemini?
 
-Gemini tiene un plan gratuito con límites. En España, Google AI Plus cuesta 4,99 € al mes, Google AI Pro 21,99 € al mes y Google AI Ultra desde 99,99 € al mes. GreenCube cuesta 19,99 € una vez.
+Gemini tiene un plan gratuito con límites. En España, Google AI Plus cuesta 4,99 € al mes, Google AI Pro 21,99 € al mes y Google AI Ultra desde 99,99 € al mes. GreenCube no cuesta nada para uso personal.
 
 ### ¿Gemini funciona sin internet?
 

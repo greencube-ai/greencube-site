@@ -45,7 +45,7 @@ Perplexity's local option is the one exception worth knowing about. It's for Pro
 
 | App | Windows needs | Price | Picks the model? |
 | --- | --- | --- | --- |
-| [GreenCube](https://greencube.app/) | Windows; 8 GB RAM minimum | €19.99 once | Yes, from your card and RAM |
+| [GreenCube](https://greencube.app/) | Windows and Linux; 8 GB RAM minimum | Nothing for personal use | Yes, from your card and RAM |
 | LM Studio | A processor with AVX2 | Free | No |
 | Jan | Windows 10 or later | Free, open source | No |
 | GPT4All | Windows (not ARM PCs); last release Feb 2025 | Free, open source | No |
@@ -71,7 +71,7 @@ Plenty of people run one of each: a cloud app for the hardest questions, and a l
 
 ### What is the best AI desktop app for Windows?
 
-It depends on whether you want the strongest cloud AI or one that works offline. ChatGPT, Claude, Gemini, Perplexity and Copilot have Windows apps but need internet; LM Studio, Jan and GPT4All (free) and GreenCube (€19.99 once) run the AI on your PC and work offline.
+It depends on whether you want the strongest cloud AI or one that works offline. ChatGPT, Claude, Gemini, Perplexity and Copilot have Windows apps but need internet; GreenCube, LM Studio, Jan and GPT4All run the AI on your PC and work offline.
 
 ### Is there a ChatGPT desktop app for Windows?
 

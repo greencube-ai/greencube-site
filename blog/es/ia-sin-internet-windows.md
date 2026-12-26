@@ -53,7 +53,7 @@ Esto sale de la web de cada app, comprobado el 21 de octubre de 2026. No hemos c
 
 | App | Windows | Precio | ¿Elige el modelo por ti? | Lee tus PDFs |
 | --- | --- | --- | --- | --- |
-| **[GreenCube](https://greencube.app/es/)** | Windows | 19,99 € una vez | Sí, según tu tarjeta y tu RAM | Sí |
+| **[GreenCube](https://greencube.app/es/)** | Windows y Linux | Nada para uso personal | Sí, según tu tarjeta y tu RAM | Sí |
 | **LM Studio** | Necesita un procesador con AVX2 | Gratis | No, eliges tú de una lista | Sí |
 | **Jan** | Windows 10 o posterior | Gratis, código abierto | No | Sí |
 | **Ollama** | Windows; ventana de chat desde julio de 2025 | Gratis en tu PC | No | Sí |
@@ -72,7 +72,7 @@ La IA funciona igual en los dos, porque lo que importa es tu RAM y tu tarjeta gr
 
 1. Después de la primera descarga, activa el modo avión (o desenchufa el cable) y chatea. Si responde, la IA está funcionando en tu PC.
 2. Vigila la red. Pulsa **Windows + R**, escribe **resmon** y abre la pestaña **Red**. "Procesos con actividad de red" muestra todos los programas que envían o reciben datos mientras chateas.
-3. Lee lo que la app dice que se conecta a internet. [GreenCube](https://greencube.app/es/) inicia sesión una vez para activarse, descarga la IA y sus actualizaciones, y su búsqueda Online (que empieza apagada cada vez que abres la app) envía términos de búsqueda a buscadores. No sale nada más: "Nunca recibimos tus chats, archivos, recuerdos ni imágenes".
+3. Lee lo que la app dice que se conecta a internet. [GreenCube](https://greencube.app/es/) descarga la IA y sus actualizaciones, y su búsqueda Online (que empieza apagada cada vez que abres la app) envía términos de búsqueda a buscadores. No sale nada más: "Nunca recibimos tus chats, archivos, recuerdos ni imágenes".
 
 ## Lo que no puede hacer una IA sin internet en Windows
 
@@ -102,4 +102,4 @@ No, pero ayuda mucho. En PCs gaming con una tarjeta de 6 GB o más medimos de 37
 
 ### ¿Hay alguna IA sin internet gratis para Windows?
 
-Sí: LM Studio, Jan, Ollama, GPT4All y AnythingLLM son gratis, y eliges y descargas tú el modelo. GreenCube cuesta 19,99 € una vez y elige por ti el modelo que encaja con tu PC.
+Sí: LM Studio, Jan, Ollama, GPT4All y AnythingLLM son gratis, y eliges y descargas tú el modelo. GreenCube elige por ti el modelo que encaja con tu PC.

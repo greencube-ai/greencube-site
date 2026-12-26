@@ -7,7 +7,7 @@ Published: 2026-07-16 · Updated: 2026-10-07
 
 AI & the planet
 
-# AI runs on water and power.
+# AI runs on  water and power.
 
 Here are the real numbers, and what changes when the AI is on your PC.
 
@@ -67,4 +67,4 @@ Want more? [How much water does AI use?](https://greencube.app/how-much-water-do
 
 ## AI on the PC you already have.
 
-[Get GreenCube, €19.99 →](https://greencube.app/buy) [See what it does](https://greencube.app/#what)
+[Download →](https://greencube.app/download) [See what it does](https://greencube.app/#uses)

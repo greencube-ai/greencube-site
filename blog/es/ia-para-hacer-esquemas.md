@@ -35,14 +35,14 @@ Lo probamos con un PDF real de apuntes de oposiciones, el Título I de la Consti
 
 También hubo que corregir: el esquema dice que el artículo 12 trata de restricciones para españoles (trata de la mayoría de edad, a los 18 años), mete el artículo 30 en el sistema tributario (el 30 es el deber de defender España; los impuestos son el 31) y se salta el artículo 14. Justo lo que el primer paso de abajo te pide comprobar.
 
-Para cambiarlo, se lo pides: «añade cuándo entró España en la OTAN» y vuelve a dibujarlo con ese dato. Lo que todavía no hace bien es cambiar de tipo (pasar una línea de tiempo a tabla, por ejemplo): mejor pide el tipo que quieres desde el principio. No es un editor donde arrastras cajas, solo funciona en Windows y cuesta 19,99 € una vez.
+Para cambiarlo, se lo pides: «añade cuándo entró España en la OTAN» y vuelve a dibujarlo con ese dato. Lo que todavía no hace bien es cambiar de tipo (pasar una línea de tiempo a tabla, por ejemplo): mejor pide el tipo que quieres desde el principio. No es un editor donde arrastras cajas, y todavía no hay versión para Mac.
 
 ## Cuál elegir
 
 |  | Chat de IA | Gemini Notebook | GreenCube |
 | --- | --- | --- | --- |
 | Formato | Texto o tabla | Mapa mental ramificado | Flujo, línea de tiempo, mapa conceptual, ciclo y más |
-| Gratis | Sí, con límites de subida | Sí, con límites de uso | No, 19,99 € una vez |
+| Gratis | Sí, con límites de subida | Sí, con límites de uso | Sí, para uso personal |
 | Se suben tus apuntes | Sí | Sí | No |
 | Sin internet | No | No | Sí |
 | En el móvil | Sí | No, solo navegador | No, solo Windows |

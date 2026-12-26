@@ -20,7 +20,7 @@ Some messages are easy. Others take ten minutes: telling your landlord the heati
 | WhatsApp Private Writing Help | In the WhatsApp phone app, on Meta's Private Processing | The message you're writing | You | Free, off until you turn it on |
 | Your phone keyboard's AI (Apple Intelligence Writing Tools, Galaxy AI) | On the phone or the maker's cloud | The text you select | You | Free on phones that have it |
 | Copy from ChatGPT, Claude or Gemini | Their servers | Whatever you paste | You | Free plans, or about $20 a month |
-| [GreenCube](https://greencube.app/) | Your Windows PC | Only what you type to it; it can't see WhatsApp | You (Enter) | €19.99 once |
+| [GreenCube](https://greencube.app/) | Your Windows PC | Only what you type to it; it can't see WhatsApp | You (Enter) | Nothing for personal use |
 | A bot that sends for you | Logged in as your WhatsApp | Every chat | The bot | Risk of losing your number |
 
 WhatsApp's own Writing Help is the easiest if you write on your phone: you turn it on, and it suggests rewrites of what you've typed in a different tone. Meta says the text goes to its Private Processing system, which it says it can't read and doesn't keep. The phone keyboard tools work the same way across every app, not just WhatsApp. Copying from a chatbot works anywhere but means pasting names and details into a company's servers.
@@ -48,7 +48,7 @@ That's why [GreenCube](https://greencube.app/) only types: opening WhatsApp with
 
 ## What GreenCube can't do
 
-It can't read WhatsApp, so it can't tell you who wrote, sum up a group chat or answer a message it hasn't seen. To reply to something, paste the message into [GreenCube](https://greencube.app/) and ask for an answer. It can't send by itself or schedule a message for later. You need WhatsApp Desktop or WhatsApp Web signed in on the PC. And it runs on Windows only.
+It can't read WhatsApp, so it can't tell you who wrote, sum up a group chat or answer a message it hasn't seen. To reply to something, paste the message into [GreenCube](https://greencube.app/) and ask for an answer. It can't send by itself or schedule a message for later. You need WhatsApp Desktop or WhatsApp Web signed in on the PC. And it has no Mac version yet.
 
 Besides WhatsApp, the same app writes your email replies, tidies your inbox and finds your files, all on your PC. If you want to see what it writes, you can [try GreenCube in your browser](https://greencube.app/#try).
 

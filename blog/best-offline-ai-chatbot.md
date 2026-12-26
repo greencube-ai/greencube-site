@@ -9,7 +9,7 @@ Author: Hector Gras
 - Free on a computer: LM Studio, Jan, Ollama and GPT4All work offline once you've downloaded a model yourself.
 - On a phone: Google AI Edge Gallery, PocketPal AI and Atomic Chat run models on the phone itself, for free.
 - Every app needs internet once, for the first download. After that, speed depends on your computer more than on the app.
-- Don't want to pick and download models yourself? [GreenCube](https://greencube.app/) does that part on Windows: it chooses the AI that fits your PC, then chats, reads PDFs and makes slides and pictures with the Wi-Fi off.
+- Don't want to pick and download models yourself? [GreenCube](https://greencube.app/) does that part on Windows and Linux: it chooses the AI that fits your PC, then chats, reads PDFs and makes slides and pictures with the Wi-Fi off.
 
 The apps aren't ranked. Every fact below comes from the app's own website, documentation or GitHub page, read on 21 October 2026 and linked in each row; prices and licences were checked again on 6 December 2026, and release dates and the phone apps on 16 December 2026. Where an app's pages don't say something, the table says "not stated". We timed [GreenCube](https://greencube.app/), Ollama and LM Studio side by side on one laptop in December (see [How fast is offline AI?](https://blog.greencube.app/blog/best-offline-ai-chatbot#speed)); the other apps we haven't timed.
 
@@ -19,7 +19,7 @@ The apps aren't ranked. Every fact below comes from the app's own website, docum
 | --- | --- | --- | --- | --- | --- |
 | LM Studio ([site](https://lmstudio.ai/docs/app/system-requirements)) | Windows (needs AVX2), Mac with Apple chip (macOS 14+), Linux | Free, also for work ([source](https://lmstudio.ai/blog/free-for-work)). Closed source | Desktop app with a chat window; also a local server | Yes: PDF, DOCX, TXT ([docs](https://lmstudio.ai/docs/app/basics/rag)) | Yes, with vision models ([docs](https://lmstudio.ai/docs/typescript/llm-prediction/image-input)) |
 | Jan ([site](https://github.com/janhq/jan)) | Windows 10+, macOS 13.6+, Linux | Free, open source (Apache 2.0) | Desktop app with a chat window | Yes: PDF, Office files, code ([docs](https://docs.jan.ai/desktop/file-upload)) | Yes, with vision models |
-| [GreenCube](https://greencube.app/) ([site](https://greencube.app)) | Windows | €19.99 once, no limits. Source-available ([GitHub](https://github.com/greencube-ai/greencube)) | Desktop app with a chat window; picks and downloads the AI that fits your PC. Can also reach your email, Google Drive and WhatsApp when you ask (those parts go online) | Yes: PDFs, notes, contracts | Yes: photos and screenshots; also makes pictures |
+| [GreenCube](https://greencube.app/) ([site](https://greencube.app)) | Windows and Linux | Nothing for personal use, no limits. Source-available ([GitHub](https://github.com/greencube-ai/greencube)) | Desktop app with a chat window; picks and downloads the AI that fits your PC. Can also reach your email, Google Drive and WhatsApp when you ask (those parts go online) | Yes: PDFs, notes, contracts | Yes: photos and screenshots; also makes pictures |
 | Ollama ([site](https://ollama.com/download)) | Windows, macOS, Linux | Free on your computer; optional cloud models, pay as you go or from $20 a month ([source](https://ollama.com/pricing)). Open source (MIT) | Command line, plus a desktop chat window on Windows and Mac since July 2025 ([source](https://ollama.com/blog/new-app)) | Yes, drag and drop text or PDFs | Yes, with models that support it |
 | GPT4All ([site](https://github.com/nomic-ai/gpt4all)) | Windows, macOS 12.6+, Linux (not ARM PCs) | Free, open source (MIT) | Desktop app with a chat window | Yes: PDF, TXT, MD with LocalDocs ([docs](https://docs.gpt4all.io/gpt4all_desktop/localdocs.html)) | Not stated |
 | AnythingLLM ([site](https://anythingllm.com/desktop)) | Windows, macOS, Linux; Android app | Desktop free, open source (MIT) | Desktop app; or a server for teams (Docker) | Yes: PDF, TXT, DOCX ([source](https://github.com/Mintplex-Labs/anything-llm)) | Not stated on the pages we read |
@@ -50,7 +50,7 @@ This is from each app's own privacy page or docs, summarised in their words. We 
 | --- | --- |
 | LM Studio | Running models locally, "none of your messages, chat histories, and documents are ever transmitted"; the app "does not include telemetry". Update checks and model searches and downloads do go online. Cloud models and web search are paid extras you choose ([privacy](https://lmstudio.ai/app-privacy)). |
 | Jan | Doesn't collect personally identifying information; conversations "are stored locally and never leave your computer". If you connect a cloud AI (OpenAI, Anthropic and others), your messages go to that company ([privacy](https://jan.ai/docs/privacy)). |
-| [GreenCube](https://greencube.app/) | "We never receive your chats, files, memories or images." You sign in once to activate it, it downloads the AI and its updates, and if you switch on Online search it sends search terms to search engines. Online starts off every time you open the app. If you connect your email or Google, it reaches them straight from your PC, never through us. |
+| [GreenCube](https://greencube.app/) | "We never receive your chats, files, memories or images." It downloads the AI and its updates, and if you switch on Online search it sends search terms to search engines. Online starts off every time you open the app. If you connect your email or Google, it reaches them straight from your PC, never through us. |
 | Ollama | Running locally, Ollama doesn't see your prompts; it "may collect limited device and usage metadata (such as app version and request counts)". Cloud models run on Ollama's servers ([privacy](https://ollama.com/privacy)). |
 | GPT4All | "No data leaves your machine"; sharing chats with the GPT4All community is opt-in and off by default ([settings](https://docs.gpt4all.io/gpt4all_desktop/settings.html)). Its last release was 25 February 2025 ([releases](https://github.com/nomic-ai/gpt4all/releases)). |
 | AnythingLLM | Messages, chats and documents stay on your device; the app has anonymous usage telemetry that you can turn off in its settings ([privacy](https://docs.anythingllm.com/installation-desktop/privacy)). |
@@ -64,11 +64,11 @@ This is from each app's own privacy page or docs, summarised in their words. We 
 
 ### You're on Windows and don't want to choose models
 
-This is the person [GreenCube](https://greencube.app/) is for. It looks at your graphics card and memory and downloads the AI that fits, so there's nothing to pick. It reads PDFs and photos, makes flashcards and study guides, and generates pictures, for €19.99 once. If you'd rather not pay and don't mind choosing a model from a list, LM Studio, Jan and [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) are free desktop apps. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+This is the person [GreenCube](https://greencube.app/) is for. It looks at your graphics card and memory and downloads the AI that fits, so there's nothing to pick. It reads PDFs and photos, makes flashcards and study guides, and generates pictures. If you'd rather choose a model from a list yourself, LM Studio, Jan and [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) are free desktop apps. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ### You're on a Mac
 
-LM Studio (Apple chips only, macOS 14+), Jan, Ollama, GPT4All, Msty and Atomic Chat all have Mac versions, and so do the iPhone apps Enclave and Locally AI. [GreenCube](https://greencube.app/) is Windows only.
+LM Studio (Apple chips only, macOS 14+), Jan, Ollama, GPT4All, Msty and Atomic Chat all have Mac versions, and so do the iPhone apps Enclave and Locally AI. [GreenCube](https://greencube.app/) is for Windows and Linux.
 
 ### You want it on your phone
 
@@ -119,7 +119,7 @@ And your device does the work. On an 8 GB laptop it writes about as fast as you 
 
 ### What is the best offline AI chatbot?
 
-There isn't one best for everyone. Free on a computer, picking the model yourself: LM Studio, Jan, Ollama or GPT4All; on a phone: Google AI Edge Gallery, PocketPal AI or Atomic Chat; for developers: Ollama, llama.cpp or KoboldCpp. GreenCube (Windows, €19.99 once) picks the AI for your PC by itself and also makes pictures.
+There isn't one best for everyone. Free on a computer, picking the model yourself: LM Studio, Jan, Ollama or GPT4All; on a phone: Google AI Edge Gallery, PocketPal AI or Atomic Chat; for developers: Ollama, llama.cpp or KoboldCpp. GreenCube (Windows and Linux) picks the AI for your PC by itself and also makes pictures.
 
 ### Is there an offline AI chatbot for iPhone or Android?
 
@@ -131,7 +131,7 @@ Yes, once the model is downloaded. That first download needs internet (usually a
 
 ### Is there a free offline AI chatbot?
 
-Yes. LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Atomic Chat, KoboldCpp, llama.cpp and PocketPal AI are free, and Msty has a free plan. Of the 12 we checked, only GreenCube has no free version (€19.99 once).
+Yes. LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Atomic Chat, KoboldCpp, llama.cpp and PocketPal AI are free, and Msty has a free plan. GreenCube is too, for personal use.
 
 ### Can an offline AI chatbot read my PDFs?
 
@@ -143,4 +143,4 @@ Yes: Google AI Edge Gallery (Google's own free app, Android 12 and up), PocketPa
 
 ### Is there an offline AI chatbot for iPhone?
 
-Yes: PocketPal AI, Google AI Edge Gallery (iOS 17 and up), Atomic Chat, Enclave and Locally AI run the model on the iPhone itself. GreenCube is Windows only.
+Yes: PocketPal AI, Google AI Edge Gallery (iOS 17 and up), Atomic Chat, Enclave and Locally AI run the model on the iPhone itself. GreenCube is for Windows and Linux.

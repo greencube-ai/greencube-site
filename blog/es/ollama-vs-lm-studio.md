@@ -34,9 +34,9 @@ Les dimos a las dos las mismas tareas y los mismos archivos de modelo. LM Studio
 
 ## ¿Prefieres no elegir ningún modelo?
 
-GreenCube mira tu PC con Windows y prepara un modelo que encaja, en tu tarjeta gráfica o en el procesador, sin tocar nada. También puedes traer cualquier archivo GGUF. Cuesta 19,99 € una sola vez.
+GreenCube mira tu PC con Windows y prepara un modelo que encaja, en tu tarjeta gráfica o en el procesador, sin tocar nada. También puedes traer cualquier archivo GGUF.
 
-[Consigue GreenCube](https://greencube.app/es/buy)[Pruébalo aquí primero](https://blog.greencube.app/blog/es/ollama-vs-lm-studio#try)
+[Descargar GreenCube](https://greencube.app/es/download)[Pruébalo aquí primero](https://blog.greencube.app/blog/es/ollama-vs-lm-studio#try)
 
 ## ¿Cuál va más rápido?
 
@@ -166,13 +166,13 @@ Los datos salen de las páginas de cada app. Gráficas, archivos de modelo, APIs
 
 ## ¿Y GreenCube?
 
-GreenCube es una app para Windows que elige sola el modelo y sus ajustes para tu PC, y abre cualquier archivo GGUF que traigas. Esa noche la medimos en el mismo portátil, pero allí Ollama usó nuestro archivo de modelo en vez de su propia descarga de Gemma 4, así que enseñaremos esa carrera cuando hayamos medido las tres tal como vienen. Lo que hace cada una está en [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube) y [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube), y hay más apps para elegir en [alternativas a LM Studio](https://blog.greencube.app/blog/lm-studio-alternatives).
+GreenCube es una app para Windows y Linux que elige sola el modelo y sus ajustes para tu PC, y abre cualquier archivo GGUF que traigas. Esa noche la medimos en el mismo portátil, pero allí Ollama usó nuestro archivo de modelo en vez de su propia descarga de Gemma 4, así que enseñaremos esa carrera cuando hayamos medido las tres tal como vienen. Lo que hace cada una está en [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube) y [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube), y hay más apps para elegir en [alternativas a LM Studio](https://blog.greencube.app/blog/lm-studio-alternatives).
 
 ## Ejecuta modelos de IA en tu PC
 
-GreenCube elige el modelo que encaja en tu PC y se instala sola. Pagas 19,99 € una vez, y tienes 15 días para pedir la devolución.
+GreenCube elige el modelo que encaja en tu PC y se instala sola. No hace falta ninguna cuenta.
 
-[Consigue GreenCube](https://greencube.app/es/buy)[¿Funcionará en mi PC?](https://greencube.app/es/what-you-get)
+[Descargar GreenCube](https://greencube.app/es/download)[¿Funcionará en mi PC?](https://greencube.app/es/what-you-get)
 
 ## FAQ
 
@@ -186,7 +186,7 @@ Ollama es de código abierto (MIT). Funciona en segundo plano, con línea de com
 
 ### ¿Cuál es mejor para empezar, Ollama o LM Studio?
 
-LM Studio, porque buscas un modelo, lo descargas y chateas en la misma ventana. Ollama es mejor comienzo si quieres conectar la IA con otros programas. Si prefieres no elegir modelo, GreenCube (Windows, 19,99 € una vez) elige uno para tu PC.
+LM Studio, porque buscas un modelo, lo descargas y chateas en la misma ventana. Ollama es mejor comienzo si quieres conectar la IA con otros programas. Si prefieres no elegir modelo, GreenCube (Windows y Linux) elige uno para tu PC.
 
 ### ¿Cómo hago que Ollama vaya más rápido en un portátil?
 

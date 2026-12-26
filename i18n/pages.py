@@ -219,6 +219,10 @@ def fill(page, lang, missing):
     return s
 
 
+DECIMAL = {**dict.fromkeys(('es', 'fr', 'de'), r'<b>\1,\2&nbsp;%</b>'), 'tr': r'<b>%\1,\2</b>',
+           **dict.fromkeys(('pt', 'it', 'nl', 'pl', 'ru', 'uk', 'id', 'vi'), r'<b>\1,\2%</b>')}
+
+
 def build(lang, page):
     s, missing = I.read(page + '.html'), []
     s = fill(s, lang, missing)
@@ -231,6 +235,9 @@ def build(lang, page):
         missing.append(k)
         return m.group(0)
     s = re.sub(r'(<text\b[^>]*>)([^<]+)(</text>)', label, s)
+    # a big number on its own is written the way the language writes it: 1.5% -> 1,5 %
+    if lang in DECIMAL:
+        s = re.sub(r'<b>(\d+)\.(\d+)%</b>', DECIMAL[lang], s)
 
     def link(m):
         path = m.group(2)

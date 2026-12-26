@@ -9,7 +9,7 @@ Author: Hector Gras
 - For open source, Jan is the closest swap for LM Studio (Apache 2.0, on Windows, Mac and Linux), and Ollama (MIT) is the other big one.
 - On an Intel Mac, Ollama is the one whose docs still list Intel support.
 - On a phone, try PocketPal AI or Atomic Chat.
-- Tired of LM Studio's model list? [GreenCube](https://greencube.app/) reads your Windows PC and downloads the AI that fits, so there's nothing to choose.
+- Tired of LM Studio's model list? [GreenCube](https://greencube.app/) reads your PC and downloads the AI that fits, so there's nothing to choose.
 
 The nine aren't ranked. The facts come from each app's own website, docs or GitHub page, read on 21 October 2026, and on 23 October we re-checked Mac support on Jan's and Ollama's install pages. "Not stated" means an app's pages don't say. We haven't benchmarked these apps against each other.
 
@@ -37,7 +37,7 @@ PocketPal AI (iPhone and Android, MIT) and Atomic Chat (iPhone and Android, Apac
 
 ### You're on Windows and don't want to choose models
 
-This is the case [GreenCube](https://greencube.app/) is built for. It reads your graphics card and RAM and downloads the AI that fits, then chats, reads PDFs and photos, makes flashcards and generates pictures, offline. It costs €19.99 once and runs on Windows. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows), and the two side by side in [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube).
+This is the case [GreenCube](https://greencube.app/) is built for. It reads your graphics card and RAM and downloads the AI that fits, then chats, reads PDFs and photos, makes flashcards and generates pictures, offline. It runs on Windows and Linux. There's more on [what a Windows PC needs](https://blog.greencube.app/blog/local-ai-chatbot-windows), and the two side by side in [LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube).
 
 ## The 9 alternatives, side by side
 
@@ -51,7 +51,7 @@ This is the case [GreenCube](https://greencube.app/) is built for. It reads your
 | KoboldCpp ([GitHub](https://github.com/LostRuins/koboldcpp)) | Windows, Linux, Mac with Apple chip | AGPL-3.0, free; one .exe, chat in your browser | No | Text search; PDFs not stated |
 | PocketPal AI ([GitHub](https://github.com/a-ghorbani/pocketpal-ai)) | iPhone/iPad (iOS 15.1+), Android | MIT, free | No | Not stated |
 | Atomic Chat ([site](https://atomic.chat/offline-ai)) | Windows, macOS 13.6+, Linux; iPhone and Android | Apache 2.0, free | No | Yes: files and PDFs |
-| [GreenCube](https://greencube.app/) ([site](https://greencube.app)) | Windows | €19.99 once; source-available ([GitHub](https://github.com/greencube-ai/greencube)) | **Yes**, from your card and RAM | Yes: PDFs, notes, photos |
+| [GreenCube](https://greencube.app/) ([site](https://greencube.app)) | Windows and Linux | Nothing for personal use; source-available ([GitHub](https://github.com/greencube-ai/greencube)) | **Yes**, from your card and RAM | Yes: PDFs, notes, photos |
 
 Eight of the nine are free to try. If you want to know what each one sends online, from their privacy pages, see [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot). If you're leaving a self-hosted chat page rather than a desktop app, [Open WebUI alternatives](https://blog.greencube.app/blog/openwebui-alternatives) is the better list.
 
@@ -87,4 +87,4 @@ Yes, even for work, but it's closed source. On Windows it needs a processor with
 
 ### Is there an LM Studio alternative that picks the model for me?
 
-Yes, GreenCube (Windows, €19.99 once): it checks your graphics card and RAM and downloads the AI that fits, so there's no list of models. The free alternatives all let you pick one yourself, and expect you to.
+Yes, GreenCube (Windows and Linux): it checks your graphics card and RAM and downloads the AI that fits, so there's no list of models. The free alternatives all let you pick one yourself, and expect you to.

@@ -38,7 +38,7 @@ In practice, that means three things:
 | Voice | Limited; longer when signed in | Higher usage than free | Higher usage than free | Not available |
 | Ads | May appear | No | No | None |
 | Works with no internet | No | No | No | Yes, after one download |
-| Price (US) | Free | $9.99 / $12.99 a month | $19.99 a month | €19.99 once |
+| Price (US) | Free | $9.99 / $12.99 a month | $19.99 a month | Nothing for personal use |
 
 Plan names, prices and the picture wording are from Microsoft's [pricing page for individuals](https://www.microsoft.com/en-us/copilot/pricing/individuals) and its [Microsoft 365 comparison](https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products), checked on 11 December 2026. Prices are US list prices before tax; Microsoft was running first-month and first-year discounts that day, and prices differ by country. There is also a Microsoft 365 Pro plan at $99.99 a month with the highest limits. Copilot Pro, the old add-on, no longer appears on these pages.
 
@@ -72,7 +72,7 @@ If you ask Copilot a few questions a day, the free plan is enough. Sign in, keep
 
 A Microsoft 365 plan makes sense if you already pay for Office apps and hit Copilot's limits often. Premium is the one with "extensive" picture creation.
 
-An AI on your own PC suits people who keep running into limits they can't see, work through long PDFs and notes, want pictures without an allowance, or often work without Wi-Fi. [GreenCube](https://greencube.app/) is one: €19.99 once, no caps on chats, files or pictures, and it works offline after the first download. It won't match Copilot's biggest models on hard questions or today's news. For apps that replace Copilot in different ways, see [Microsoft Copilot alternatives](https://blog.greencube.app/blog/microsoft-copilot-alternatives).
+An AI on your own PC suits people who keep running into limits they can't see, work through long PDFs and notes, want pictures without an allowance, or often work without Wi-Fi. [GreenCube](https://greencube.app/) is one: no caps on chats, files or pictures, and it works offline after the first download. It won't match Copilot's biggest models on hard questions or today's news. For apps that replace Copilot in different ways, see [Microsoft Copilot alternatives](https://blog.greencube.app/blog/microsoft-copilot-alternatives).
 
 The other big chatbots ration differently, and they're clearer about it: [ChatGPT Free](https://blog.greencube.app/blog/chatgpt-free-limits) has unlimited text but 3 file uploads a day, [Gemini](https://blog.greencube.app/blog/gemini-free-limits) refreshes every 5 hours up to a weekly cap, and [Claude](https://blog.greencube.app/blog/claude-usage-limit) has a 5-hour and a weekly limit with a usage page that shows both.
 
@@ -100,4 +100,4 @@ GitHub Copilot Free, the coding assistant, includes 2,000 code completions a mon
 
 ### Is there an AI with no usage limits?
 
-Yes, an AI that runs on your own PC, because no server is rationed. GreenCube is one: no caps on chats, PDFs or pictures, works without internet, 19.99 euros once. Its speed depends on your PC and its models are smaller than Copilot's.
+Yes, an AI that runs on your own PC, because no server is rationed. GreenCube is one: no caps on chats, PDFs or pictures, works without internet. Its speed depends on your PC and its models are smaller than Copilot's.

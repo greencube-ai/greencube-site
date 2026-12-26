@@ -18,7 +18,7 @@ Todas las velocidades de este artículo son nuestras: las medimos en portátiles
 - **Vas a chatear, estudiar, resumir apuntes:** un portátil con 16 GB de RAM, sin tarjeta gráfica. Es lo que mejor relación tiene entre lo que pagas y lo que notas.
 - **Presupuesto muy justo:** 8 GB funciona, despacio y sin imágenes. Si puedes estirarte a 16 GB, hazlo antes que pagar por un procesador mejor.
 - **Quieres que vuele y hacer imágenes:** un portátil con tarjeta NVIDIA de 6 u 8 GB de VRAM. No lo hemos medido en portátil, pero en sobremesa la tarjeta cambia el juego.
-- **Tienes Mac o quieres uno:** [GreenCube](https://greencube.app/es/) hoy es solo para Windows.
+- **Tienes Mac o quieres uno:** [GreenCube](https://greencube.app/es/) hoy es para Windows y Linux.
 
 ## Los portátiles que hemos medido
 
@@ -104,7 +104,7 @@ Para la IA de [GreenCube](https://greencube.app/es/), gastar más que eso no hac
 
 ## ¿Y un Mac?
 
-[GreenCube](https://greencube.app/es/) hoy funciona solo en Windows, así que no te lo puedo recomendar para un Mac. Hay otras apps de IA sin internet para Mac, y las repaso en [IA sin internet en Mac](https://blog.greencube.app/blog/es/ia-sin-internet-mac). Tampoco hemos medido portátiles Windows con chip Snapdragon (ARM), así que si te interesa uno, no puedo decirte cómo irá.
+[GreenCube](https://greencube.app/es/) hoy funciona en Windows y Linux, así que no te lo puedo recomendar para un Mac. Hay otras apps de IA sin internet para Mac, y las repaso en [IA sin internet en Mac](https://blog.greencube.app/blog/es/ia-sin-internet-mac). Tampoco hemos medido portátiles Windows con chip Snapdragon (ARM), así que si te interesa uno, no puedo decirte cómo irá.
 
 ## Si ya tienes portátil, mira primero si te basta
 
@@ -112,7 +112,7 @@ Antes de comprar nada, mira lo que tienes. Pulsa Ctrl + Mayús + Esc, entra en R
 
 Si tu portátil tiene 16 GB, lo más probable es que ya te sirva para estudiar con IA. Si tiene 8 GB, también funciona, cerrando el navegador antes. El disco casi no importa: Cube 4B ocupa 4,2 GB.
 
-[GreenCube](https://greencube.app/es/) hace una prueba de velocidad al arrancar para decidir si usa el procesador, los gráficos o la tarjeta, y elige Cube 2B o Cube 4B según lo que quepa en tu portátil. Cuesta 19,99 € una vez y, después de instalarla, funciona sin internet. Si con lo que tienes se te queda corto, sabrás exactamente qué te falta antes de gastar dinero.
+[GreenCube](https://greencube.app/es/) hace una prueba de velocidad al arrancar para decidir si usa el procesador, los gráficos o la tarjeta, y elige Cube 2B o Cube 4B según lo que quepa en tu portátil. Después de instalarla, funciona sin internet. Si con lo que tienes se te queda corto, sabrás exactamente qué te falta antes de gastar dinero.
 
 ## FAQ
 

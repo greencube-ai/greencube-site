@@ -81,7 +81,7 @@ Eso es lo que hace [GreenCube](https://greencube.app/es/). Lo descargas una vez,
 | Funciona sin internet | No | Sí, tras una descarga |
 | Lo lista que es | Una de las IA más potentes que hay | Modelos pequeños (Gemma 4) que caben en un PC normal: buenos para estudiar, escribir y dudas del día a día, más flojos en razonamiento difícil y en código grande |
 | Velocidad | Rápida en cualquier dispositivo | Depende de tu PC: de 5 a 7 tokens por segundo en un portátil de 8 GB, de 14 a 18 en uno de 16 GB, y de 37 a 76 en la mayoría de PCs gaming en nuestras pruebas |
-| Precio | 20 $ al mes | 19,99 € una vez |
+| Precio | 20 $ al mes | Nada para uso personal |
 
 Para que quede claro: para un fallo difícil en un código grande o un razonamiento largo y cuidadoso, Claude es la herramienta más potente, y un modelo pequeño en un portátil no la va a sustituir. Donde ayuda una IA local es en el volumen de cada día que se come tu límite: resumir apuntes, reformular, dudas rápidas, preguntarte un PDF para estudiar. Pásalo a tu PC y guarda el límite de Claude para el trabajo que lo necesita.
 
@@ -115,4 +115,4 @@ El nuevo nombre del plan Max 20x: 200 dólares al mes, 10 veces el uso semanal d
 
 ### ¿Hay alguna IA sin ningún límite de uso?
 
-Sí, una IA que funciona en tu propio PC, porque ningún servidor cobra por cada mensaje. GreenCube es una: sin límites de chats, archivos ni imágenes, funciona sin internet, 19,99 euros un solo pago. A cambio, usa modelos más pequeños que Claude, y su velocidad depende de tu PC.
+Sí, una IA que funciona en tu propio PC, porque ningún servidor cobra por cada mensaje. GreenCube es una: sin límites de chats, archivos ni imágenes, y funciona sin internet. A cambio, usa modelos más pequeños que Claude, y su velocidad depende de tu PC.

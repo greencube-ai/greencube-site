@@ -9,7 +9,7 @@ Author: Hector Gras
 - ChatGPT can't work offline: every message goes to OpenAI's servers.
 - An AI that runs on your own PC does work with no internet: on a plane, somewhere remote, or when the Wi-Fi drops.
 - Prefer free? LM Studio, Jan and Ollama run offline if you set up a model yourself.
-- And with nothing to set up? [GreenCube](https://greencube.app/) picks the AI that fits your Windows PC, then chats, makes slides and reads your PDFs with the Wi-Fi off.
+- And with nothing to set up? [GreenCube](https://greencube.app/) picks the AI that fits your PC, then chats, makes slides and reads your PDFs with the Wi-Fi off.
 
 ## Why ChatGPT needs internet
 
@@ -25,7 +25,7 @@ The same goes for "ChatGPT offline installer" downloads you find around the web.
 
 ### GreenCube
 
-[GreenCube](https://greencube.app/) is for people who want an offline AI without any setup. You install it, it picks the right AI for your PC, and from then on it works with the Wi-Fi off: chat, slides, flashcards, quizzes, images, and your PDFs and photos. Your chats stay on your computer. It's for Windows and costs €19.99 once; you sign in once to activate it.
+[GreenCube](https://greencube.app/) is for people who want an offline AI without any setup. You install it, it picks the right AI for your PC, and from then on it works with the Wi-Fi off: chat, slides, flashcards, quizzes, images, and your PDFs and photos. Your chats stay on your computer. It's for Windows and Linux, with no account.
 
 ### Free local AI apps
 
@@ -45,7 +45,7 @@ They're made by OpenAI, but they aren't ChatGPT: they don't know your ChatGPT ac
 | Beyond chat | Slides, flashcards, quizzes, pictures, your PDFs and photos | Chat and documents; more with add-ons | Chat |
 | Works with Wi-Fi off | Yes, after the first download | Yes, after the model download | Yes |
 | Computers | Windows | Windows, Mac, Linux | Windows, Mac, Linux |
-| Price | €19.99 once | Free | Free |
+| Price | Nothing for personal use | Free | Free |
 
 ## Will it run on your computer?
 
@@ -69,7 +69,7 @@ An AI on your laptop is smaller than ChatGPT's, so it's weaker on the hardest ma
 | Hardest problems | Stronger | Good for study, writing and everyday questions |
 | Today's news | Yes, with search | No |
 | Where your chats are kept | OpenAI's servers | Your PC |
-| Price | Free, or $20 a month for Plus | Free apps, or [GreenCube](https://greencube.app/) €19.99 once |
+| Price | Free, or $20 a month for Plus | Nothing for personal use |
 
 Plenty of people use both: ChatGPT when they're online, and an offline AI on the train or for notes they'd rather keep to themselves.
 
@@ -93,7 +93,7 @@ Not of ChatGPT itself. The closest from OpenAI is gpt-oss-20b, an open-weight mo
 
 ### What is the best offline alternative to ChatGPT?
 
-An app that runs the AI on your own PC. LM Studio, Jan, Ollama and GPT4All are free and you choose the model; GreenCube is €19.99 once and picks it for your PC. After the first download, they all work with Wi-Fi off.
+An app that runs the AI on your own PC. In LM Studio, Jan, Ollama and GPT4All you choose the model; GreenCube picks it for your PC. After the first download, they all work with Wi-Fi off.
 
 ### How fast is an offline ChatGPT alternative?
 

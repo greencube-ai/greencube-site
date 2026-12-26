@@ -32,7 +32,7 @@ Every fact comes from the tool's own website or help pages, linked in each row. 
 | **ChatGPT** | 3 file uploads a day ([OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)) | Go $8, Plus $20 a month | Yes by default; can be turned off ([OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) | OpenAI's cloud |
 | **Claude** | Up to 20 files per chat, 500 MB each, PDFs up to 1,000 pages ([Anthropic](https://support.claude.com/en/articles/8241126-upload-files-to-claude)) | Pro $20 a month, or $17 a month paid yearly ([pricing](https://claude.com/pricing)) | Only if you allow it | Anthropic's cloud |
 | **Gemini** | Up to 10 files per message, limits refresh every 5 hours ([Google](https://support.google.com/gemini/answer/14903178?hl=en)) | Google AI Plus €4.99, AI Pro €21.99 a month | Yes, while Keep Activity is on ([Google](https://support.google.com/gemini/answer/13594961?hl=en)) | Google's cloud |
-| **[GreenCube](https://greencube.app/)** ([site](https://greencube.app)) | No free version | €19.99 once, no limits on files or pages | No: your files never reach us ([privacy](https://legal.greencube.app/privacy)) | Stays on your PC. Windows. Works offline |
+| **[GreenCube](https://greencube.app/)** ([site](https://greencube.app)) | No free version | Nothing for personal use, no limits on files or pages | No: your files never reach us ([privacy](https://legal.greencube.app/privacy)) | Stays on your PC. Windows. Works offline |
 | **LM Studio** | Free | None | No: "none of your messages, chat histories, and documents are ever transmitted" ([privacy](https://lmstudio.ai/app-privacy)) | Stays on your computer. PDF, DOCX, TXT ([docs](https://lmstudio.ai/docs/app/basics/rag)). Windows, Mac, Linux |
 | **Jan** | Free, open source | None | No: conversations "stay on your computer" ([privacy](https://jan.ai/docs/privacy)) | Stays on your computer. PDF and Office files ([docs](https://docs.jan.ai/desktop/file-upload)) |
 | **GPT4All** | Free, open source | None | No; sharing chats is opt-in and off by default | Stays on your computer. PDFs with LocalDocs ([docs](https://docs.gpt4all.io/gpt4all_desktop/localdocs.html)). Last release February 2025 |
@@ -56,11 +56,11 @@ ChatGPT, Claude and Gemini all read PDFs too. They're general chatbots rather th
 
 ### You don't want to upload your files, or you keep hitting page limits
 
-An app that runs the AI on your own computer reads PDFs from your disk, so nothing is uploaded and nothing counts pages. What it costs you is your computer's time. [GreenCube](https://greencube.app/) (Windows, €19.99 once) picks the AI that fits your PC by itself. LM Studio, Jan and AnythingLLM are free, and there you choose a model yourself. GPT4All is free as well, but its last release was in February 2025. There's more on all of them in [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+An app that runs the AI on your own computer reads PDFs from your disk, so nothing is uploaded and nothing counts pages. What it costs you is your computer's time. [GreenCube](https://greencube.app/) (Windows and Linux) picks the AI that fits your PC by itself. LM Studio, Jan and AnythingLLM are free, and there you choose a model yourself. GPT4All is free as well, but its last release was in February 2025. There's more on all of them in [our comparison of 12 offline AI chatbots](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 ### What a year costs
 
-Humata Expert at $9.99 a month comes to $119.88 a year. Acrobat Studio on the yearly plan is $299.88. ChatGPT Plus and Claude Pro are $20 a month. A local app is free or paid once; [GreenCube](https://greencube.app/) is €19.99 once.
+Humata Expert at $9.99 a month comes to $119.88 a year. Acrobat Studio on the yearly plan is $299.88. ChatGPT Plus and Claude Pro are $20 a month. A local app like [GreenCube](https://greencube.app/) has nothing to pay for personal use.
 
 ## How fast is a PDF AI on your own PC? What we measured
 
@@ -101,7 +101,7 @@ Humata says it doesn't. Your files are stored in its cloud (it names Amazon Web 
 
 ### Is there a Humata alternative that works offline?
 
-Yes, an app that runs the AI on your own computer. GreenCube (Windows, €19.99 once) and the free LM Studio, Jan, GPT4All and AnythingLLM read PDFs without uploading them; speed depends on your PC.
+Yes, an app that runs the AI on your own computer. GreenCube, LM Studio, Jan, GPT4All and AnythingLLM read PDFs without uploading them; speed depends on your PC.
 
 ### Which alternatives cite the page an answer comes from?
 

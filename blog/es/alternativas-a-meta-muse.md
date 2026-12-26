@@ -55,9 +55,9 @@ Lo que hace por ti:
 
 Dónde van tus datos: la IA funciona en tu PC, así que ninguno de tus datos nos llega a nosotros. Cuando conectas tu email o tus reservas, tu PC habla con ellos directamente, igual que tu app de correo. El chat, los archivos, las presentaciones y las imágenes siguen funcionando con el wifi apagado.
 
-Lo que no hace, y esto importa si lo comparas con Muse: [GreenCube](https://greencube.app/es/) nunca compra nada, nunca reserva por ti y nunca inicia sesión en webs para rellenar formularios. No sigue trabajando cuando lo cierras, y es una app para Windows, no para el móvil. También necesita un PC razonablemente reciente: elige un modelo que encaje con el tuyo, y un PC más lento da respuestas más lentas.
+Lo que no hace, y esto importa si lo comparas con Muse: [GreenCube](https://greencube.app/es/) nunca compra nada, nunca reserva por ti y nunca inicia sesión en webs para rellenar formularios. No sigue trabajando cuando lo cierras, y es una app para Windows y Linux, no para el móvil. También necesita un PC razonablemente reciente: elige un modelo que encaje con el tuyo, y un PC más lento da respuestas más lentas.
 
-Cuesta 19,99 € una vez, sin suscripción y con 15 días de reembolso si cambias de opinión.
+No hay nada que pagar para uso personal, ni cuenta ni suscripción.
 
 ### 2. OpenAI dots
 
@@ -80,8 +80,8 @@ Grok Bot, de xAI, te da una lista de Bots con nombre, cada uno con su propio ord
 | Reserva y compra por ti | Sí, pregunta antes de pagar | No, nunca |
 | Funciona con la app cerrada | Sí | No |
 | Sin internet | No | Chat, archivos, presentaciones e imágenes funcionan |
-| Precio | Gratis, planes de pago para más uso | 19,99 € una vez |
-| Dónde puedes tenerlo | EE. UU., Singapur, Australia (app móvil, web, WhatsApp) | En cualquier sitio, en Windows |
+| Precio | Gratis, planes de pago para más uso | Nada para uso personal |
+| Dónde puedes tenerlo | EE. UU., Singapur, Australia (app móvil, web, WhatsApp) | En cualquier sitio, en Windows y Linux |
 
 ## ¿Cuál deberías elegir?
 

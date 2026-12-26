@@ -38,7 +38,7 @@ En la práctica, eso significa tres cosas:
 | Voz | Limitada; más larga con sesión iniciada | Más uso que gratis | Más uso que gratis | No disponible |
 | Anuncios | Pueden aparecer | No | No | No |
 | Funciona sin internet | No | No | No | Sí, tras una descarga |
-| Precio (EE. UU.) | Gratis | 9,99 / 12,99 $ al mes | 19,99 $ al mes | 19,99 € una vez |
+| Precio (EE. UU.) | Gratis | 9,99 / 12,99 $ al mes | 19,99 $ al mes | Nada para uso personal |
 
 Los nombres de los planes, los precios y lo que dice cada uno sobre imágenes salen de la [página de precios para particulares](https://www.microsoft.com/en-us/copilot/pricing/individuals) de Microsoft y de su [comparativa de Microsoft 365](https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products), comprobadas el 11 de diciembre de 2026. Son precios de lista en Estados Unidos, sin impuestos; ese día había descuentos para el primer mes y el primer año, y en otros países los precios cambian. También existe Microsoft 365 Pro, a 99,99 dólares al mes, con los límites más altos. Copilot Pro, el antiguo complemento, ya no aparece en esas páginas.
 
@@ -72,7 +72,7 @@ Si le haces a Copilot unas cuantas preguntas al día, el plan gratuito te basta.
 
 Un plan de Microsoft 365 tiene sentido si ya pagas las apps de Office y chocas a menudo con los límites de Copilot. Premium es el que tiene creación de imágenes "amplia".
 
-Una IA en tu propio PC le va bien a quien choca con límites que no puede ver, trabaja con PDFs y apuntes largos, quiere imágenes sin cupo o suele estar sin wifi. [GreenCube](https://greencube.app/es/) es una: 19,99 € una vez, sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. No iguala a los modelos más grandes de Copilot en preguntas difíciles ni sabe las noticias de hoy.
+Una IA en tu propio PC le va bien a quien choca con límites que no puede ver, trabaja con PDFs y apuntes largos, quiere imágenes sin cupo o suele estar sin wifi. [GreenCube](https://greencube.app/es/) es una: sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. No iguala a los modelos más grandes de Copilot en preguntas difíciles ni sabe las noticias de hoy.
 
 Los otros grandes chatbots racionan de otra manera, y lo explican mejor: [ChatGPT gratis](https://blog.greencube.app/blog/es/limite-chatgpt-gratis) tiene texto ilimitado pero 3 subidas de archivos al día, y [Gemini](https://blog.greencube.app/blog/es/limite-gemini-gratis) se recarga cada 5 horas hasta un tope semanal.
 
@@ -100,4 +100,4 @@ GitHub Copilot Free, el asistente para programar, incluye 2.000 sugerencias de c
 
 ### ¿Hay alguna IA sin límites de uso?
 
-Sí, una IA que funciona en tu propio PC, porque no hay servidores que racionar. GreenCube es una: sin límites de chats, PDFs ni imágenes, funciona sin internet, 19,99 euros un solo pago. Su velocidad depende de tu PC y sus modelos son más pequeños que los de Copilot.
+Sí, una IA que funciona en tu propio PC, porque no hay servidores que racionar. GreenCube es una: sin límites de chats, PDFs ni imágenes, y funciona sin internet. Su velocidad depende de tu PC y sus modelos son más pequeños que los de Copilot.

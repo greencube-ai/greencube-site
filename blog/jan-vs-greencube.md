@@ -1,6 +1,6 @@
 # Jan AI vs GreenCube: Which Local AI App Should You Use? (2026)
 
-> Jan is a free, open-source app for chatting with AI on your computer. GreenCube runs AI models on your Windows PC, picks and tunes them for it, and makes slides and documents. What each one does, so you can choose.
+> Jan is a free, open-source app for chatting with AI on your computer. GreenCube runs AI models on your PC, picks and tunes them for it, and makes slides and documents. What each one does, so you can choose.
 
 Canonical: https://blog.greencube.app/blog/jan-vs-greencube  
 Published: 2026-12-08 · Updated: 2026-12-14  
@@ -8,18 +8,18 @@ Author: Hector Gras
 
 Checked against Jan's own docs, December 2026
 
-Jan is a free, open-source app for chatting with AI on your computer. It works on Windows, Mac and Linux, and you can add cloud models like ChatGPT and Claude. GreenCube runs AI models on your Windows PC and adapts each one to it. It costs €19.99 once, chooses the AI for you, and makes slides, documents and email replies on your own PC.
+Jan is a free, open-source app for chatting with AI on your computer. It works on Windows, Mac and Linux, and you can add cloud models like ChatGPT and Claude. GreenCube runs AI models on your PC and adapts each one to it. It chooses the AI for you, and makes slides, documents and email replies on your own PC.
 
 Both can run the same AI models on your computer. The difference is what you get back: with Jan it's mostly an answer in the chat, and with GreenCube it can be a finished file.
 
 ## Pick GreenCube if
 
-- you're on Windows and don't want to choose AI models
+- you're on Windows or Linux and don't want to choose AI models
 - you want slides, Word documents, flashcards and quizzes made on your own PC
 - you want help with email from Gmail, iCloud, Yahoo or others
 - you want help finding files and tidying folders
 
-[Get GreenCube, €19.99 once](https://greencube.app/buy)[Click around it first](https://blog.greencube.app/blog/jan-vs-greencube#try)
+[Download GreenCube](https://greencube.app/download)[Click around it first](https://blog.greencube.app/blog/jan-vs-greencube#try)
 
 ## Pick Jan if
 
@@ -36,8 +36,8 @@ Jan is free under Apache 2.0 and lets you swap models or add cloud AIs. GreenCub
 
 |  | GreenCube | Jan |
 | --- | --- | --- |
-| Price | €19.99 once, with a refund within 15 days | Free. Cloud models are paid to the company that runs them |
-| Computers | Windows | Windows, Mac with an Apple chip, and Linux |
+| Price | Nothing for personal use | Free. Cloud models are paid to the company that runs them |
+| Computers | Windows and Linux | Windows, Mac with an Apple chip, and Linux |
 | Choosing a model | It picks one that fits your PC | It starts you with a first model. After that you pick from its library, which shows what fits your computer |
 | Slides and documents | Yes, as PowerPoint and Word files you can edit, made on your PC | Not among the features it lists. [Cowork](https://jan.ai/docs/desktop/cowork), a preview in its nightly version for testers, creates files |
 | Flashcards and quizzes | Yes, ready to study with | Not among the features it lists |
@@ -70,19 +70,19 @@ Jan has one advantage here. If you connect a big cloud model, its answers will b
 
 ## Which one fits a small PC?
 
-Both start at 8 GB of memory. GreenCube works on a Windows PC with 8 GB and no graphics card. It's slow there: 5 to 7 tokens a second on our 8 GB laptop, which is about as fast as you read. Jan [asks for](https://jan.ai/docs/desktop/install/windows) 8 GB on Windows and recommends 16 GB.
+Both start at 8 GB of memory. GreenCube works on a PC with 8 GB and no graphics card. It's slow there: 5 to 7 tokens a second on our 8 GB laptop, which is about as fast as you read. Jan [asks for](https://jan.ai/docs/desktop/install/windows) 8 GB on Windows and recommends 16 GB.
 
 ## An AI that's yours
 
-GreenCube picks the AI that fits your PC and sets itself up. You pay €19.99 once, and you can get a refund within 15 days.
+GreenCube picks the AI that fits your PC and sets itself up. There’s no account to make.
 
-[Get GreenCube](https://greencube.app/buy)[Will it run on my PC?](https://greencube.app/what-you-get)
+[Download GreenCube](https://greencube.app/download)[Will it run on my PC?](https://greencube.app/what-you-get)
 
 ## FAQ
 
 ### Is GreenCube better than Jan?
 
-It depends on what you want. GreenCube is the better fit if you use Windows and want slides, documents, flashcards or help with email, all made on your own PC. Jan is the better fit if you want something free and open source, use a Mac or Linux, or want local and cloud AI models in one app.
+It depends on what you want. GreenCube is the better fit if you want slides, documents, flashcards or help with email, all made on your own PC. Jan is the better fit if you want something open source, use a Mac, or want local and cloud AI models in one app.
 
 ### Is Jan AI free and open source?
 

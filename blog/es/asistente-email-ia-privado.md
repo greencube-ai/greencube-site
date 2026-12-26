@@ -9,7 +9,7 @@ Author: Hector Gras
 - Un asistente de email con IA privado es uno en el que la IA lee tu correo en tu propio ordenador en lugar de en los servidores de una empresa.
 - La mayoría de herramientas de email con IA (Gemini en Gmail, Copilot en Outlook, Superhuman, Shortwave) hacen el trabajo en la nube.
 - Sea cual sea la herramienta, comprueba que no se envía nada hasta que pulsas Enviar.
-- ¿Quieres que tu correo se lea en tu propio PC? [GreenCube](https://greencube.app/es/) ejecuta la IA en Windows: encuentra y resume tus emails y escribe la respuesta, y no sale nada hasta que pulsas Enviar.
+- ¿Quieres que tu correo se lea en tu propio PC? [GreenCube](https://greencube.app/es/) ejecuta la IA ahí: encuentra y resume tus emails y escribe la respuesta, y no sale nada hasta que pulsas Enviar.
 
 El email es donde acaban las partes más privadas de la vida: citas médicas, cartas del banco, mensajes del colegio sobre tus hijos, contratos, discusiones. También es donde más ayuda una IA, porque gran parte del correo es leer hilos largos y escribir respuestas educadas. Es una combinación difícil: la bandeja con la que más ayuda quieres es justo la que menos te apetece entregar a un servidor.
 
@@ -56,7 +56,7 @@ Todos estos funcionan en la nube, que es el precio de estar integrados en tu ban
 | Funciona dentro de tu bandeja de entrada | Sí | No, se lo pides en [GreenCube](https://greencube.app/es/) |
 | Gmail, iCloud, Yahoo | Depende de la herramienta | Sí |
 | Outlook, Hotmail | Copilot sí | Todavía no |
-| Precio | Normalmente mensual | 19,99 € una vez |
+| Precio | Normalmente mensual | Nada para uso personal |
 
 ## Qué mirar antes de conectar cualquier IA a tu email
 

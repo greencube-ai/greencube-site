@@ -100,4 +100,4 @@ No por sí sola. En un PC con 48 GB de RAM, la misma IA fue 14 veces más rápid
 
 ### ¿Necesito internet para usar IA en mi PC?
 
-Solo una vez, para descargar la app y la IA y activarla. Después, puedes chatear sin ninguna conexión.
+Solo una vez, para descargar la app y la IA. Después, puedes chatear sin ninguna conexión.

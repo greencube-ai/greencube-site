@@ -41,7 +41,7 @@ Still, a cloud agent needs the internet for everything, and it only works in the
 
 ### 1. GreenCube: does the work on your own PC
 
-[GreenCube](https://greencube.app/) runs AI models on your Windows PC instead of in the cloud. It's for people who want the help without handing their inbox and files to a server.
+[GreenCube](https://greencube.app/) runs AI models on your PC instead of in the cloud. It's for people who want the help without handing their inbox and files to a server.
 
 What it does for you:
 
@@ -57,7 +57,7 @@ Where your data goes: the AI runs on your PC, so none of your data goes to us. W
 
 What it doesn't do, and this matters if you're comparing it with Muse: [GreenCube](https://greencube.app/) never buys anything, never books for you and never signs into websites to fill in forms. It doesn't keep working after you close it, and it's a Windows app, not a phone app. It also needs a reasonably recent PC: it picks a model that fits yours, and a slower PC means slower answers.
 
-It costs €19.99 once, with no subscription and a 15-day refund if you change your mind.
+There’s nothing to pay for personal use, no account and no subscription.
 
 ### 2. OpenAI dots
 
@@ -80,7 +80,7 @@ Grok Bot, from xAI, gives you a list of named Bots, each with its own computer, 
 | Books and buys for you | Yes, asks before paying | No, never |
 | Works while closed | Yes | No |
 | Without internet | No | Chat, files, slides and pictures work |
-| Price | Free, paid plans for more use | €19.99 once |
+| Price | Free, paid plans for more use | Nothing for personal use |
 | Where you can get it | US, Singapore, Australia (phone app, web, WhatsApp) | Anywhere, on Windows |
 
 ## Which one should you pick?
@@ -105,4 +105,4 @@ Not yet. Meta launched it in the US, then announced Singapore (October 2026) and
 
 ### Is there a Muse alternative that runs on my own computer?
 
-Yes. GreenCube runs its AI on your Windows PC. It reads and answers your email, tidies your folders, finds your files and subscriptions and makes slides and pictures, and none of your data goes to GreenCube. It does not book or buy things for you.
+Yes. GreenCube runs its AI on your PC. It reads and answers your email, tidies your folders, finds your files and subscriptions and makes slides and pictures, and none of your data goes to GreenCube. It does not book or buy things for you.

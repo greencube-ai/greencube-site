@@ -7,7 +7,7 @@ Published: 2026-07-10 · Updated: 2026-11-11
 
 La IA y el agua
 
-# ¿Cuánta agua gasta la IA?
+# ¿Cuánta agua usa la IA?
 
 Las cifras reales, por qué no coinciden y cómo cuenta GreenCube el agua que ahorras.
 
@@ -31,11 +31,11 @@ La respuesta corta
 
 **700000 L** para entrenar GPT-3 una vez, según el mismo estudio de UC Riverside.
 
-Fuentes: [Google (2025)](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference/) · [UC Riverside, «Making AI Less Thirsty» (2023)](https://arxiv.org/abs/2304.03271).
+Fuentes: [Google (2025)](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference/) · [UC Riverside, “Making AI Less Thirsty” (2023)](https://arxiv.org/abs/2304.03271).
 
 ¿Por qué agua?
 
-## Va a dos sitios.
+## Dos sitios a los que va.
 
 ### Refrigeración
 
@@ -89,8 +89,8 @@ Unos 5 mL por cada respuesta que GreenCube hace en tu PC: la parte del centro de
 
 No gasta agua para enfriar centros de datos. Tu PC sigue gastando electricidad, y producirla gasta algo de agua.
 
-¿Quieres ver el panorama completo? [La IA y el planeta](https://greencube.app/es/ai-environmental-impact)
+¿Quieres verlo todo? [La IA y el planeta](https://greencube.app/es/ai-environmental-impact)
 
-## Ninguna torre de refrigeración para tus preguntas.
+## Sin torre de refrigeración para tus preguntas.
 
-[Consigue GreenCube, 19,99 € →](https://greencube.app/es/buy) [La IA y el planeta](https://greencube.app/es/ai-environmental-impact)
+[Descargar →](https://greencube.app/es/download) [La IA y el planeta](https://greencube.app/es/ai-environmental-impact)

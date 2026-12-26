@@ -8,7 +8,7 @@ Author: Hector Gras
 
 Comprobado en la documentación de Jan, diciembre de 2026
 
-Jan es una app gratis y de código abierto para chatear con IA en tu ordenador. Funciona en Windows, Mac y Linux, y puedes añadirle modelos en la nube como ChatGPT y Claude. GreenCube adapta cada modelo de IA a tu PC con Windows y lo ejecuta lo mejor que puede. Cuesta 19,99 € una sola vez, elige la IA por ti y hace presentaciones, documentos y respuestas a correos en tu propio PC.
+Jan es una app gratis y de código abierto para chatear con IA en tu ordenador. Funciona en Windows, Mac y Linux, y puedes añadirle modelos en la nube como ChatGPT y Claude. GreenCube adapta cada modelo de IA a tu PC y lo ejecuta lo mejor que puede. Elige la IA por ti y hace presentaciones, documentos y respuestas a correos en tu propio PC.
 
 Las dos pueden usar los mismos modelos de IA en tu ordenador. La diferencia es lo que recibes: con Jan casi siempre es una respuesta en el chat, y con GreenCube puede ser un archivo terminado.
 
@@ -19,7 +19,7 @@ Las dos pueden usar los mismos modelos de IA en tu ordenador. La diferencia es l
 - quieres ayuda con tu correo de Gmail, iCloud, Yahoo u otros
 - quieres ayuda para encontrar archivos y ordenar carpetas
 
-[Consigue GreenCube, 19,99 € una vez](https://greencube.app/es/buy)[Pruébalo aquí primero](https://blog.greencube.app/blog/es/jan-vs-greencube#try)
+[Descargar GreenCube](https://greencube.app/es/download)[Pruébalo aquí primero](https://blog.greencube.app/blog/es/jan-vs-greencube#try)
 
 ## Elige Jan si
 
@@ -36,7 +36,7 @@ Jan es gratis bajo licencia Apache 2.0 y te deja cambiar de modelo o añadir IA 
 
 |  | GreenCube | Jan |
 | --- | --- | --- |
-| Precio | 19,99 € una vez, con 15 días para pedir la devolución | Gratis. Los modelos en la nube se los pagas a la empresa que los ofrece |
+| Precio | Nada para uso personal | Gratis. Los modelos en la nube se los pagas a la empresa que los ofrece |
 | Ordenadores | Windows | Windows, Mac con chip de Apple y Linux |
 | Elegir un modelo | Elige por ti uno que encaja en tu PC | Empiezas con un primer modelo. Después eliges tú de su biblioteca, que te dice cuáles caben en tu ordenador |
 | Presentaciones y documentos | Sí, en archivos de PowerPoint y Word que puedes editar, hechos en tu PC | No están entre las funciones que anuncia. [Cowork](https://jan.ai/docs/desktop/cowork), una versión previa que solo está en su versión nightly, crea archivos |
@@ -74,9 +74,9 @@ Las dos empiezan en 8 GB de memoria. GreenCube funciona en un PC con Windows, 8 
 
 ## Una IA que es tuya
 
-GreenCube elige la IA que encaja en tu PC y se instala sola. Pagas 19,99 € una vez, y tienes 15 días para pedir la devolución.
+GreenCube elige la IA que encaja en tu PC y se instala sola. No hace falta ninguna cuenta.
 
-[Consigue GreenCube](https://greencube.app/es/buy)[¿Funcionará en mi PC?](https://greencube.app/es/what-you-get)
+[Descargar GreenCube](https://greencube.app/es/download)[¿Funcionará en mi PC?](https://greencube.app/es/what-you-get)
 
 ## FAQ
 

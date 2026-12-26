@@ -73,7 +73,7 @@ Una IA que funciona en local es un archivo en tu ordenador. Tus preguntas las re
 | Portátil de 16 GB, sin tarjeta gráfica | **14–18** tokens/s |
 | PC gaming con tarjeta de 6 GB o más | **37–76** tokens/s en la mayoría de tarjetas |
 
-Si la quieres gratis, LM Studio, Jan, Ollama y GPT4All funcionan en local y no cuestan nada, aunque el modelo lo eliges y lo descargas tú ([12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). [GreenCube](https://greencube.app/es/) es para quien prefiere saltarse ese paso: es para Windows, cuesta 19,99 € una vez, elige el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes.
+Si la quieres gratis, LM Studio, Jan, Ollama y GPT4All funcionan en local y no cuestan nada, aunque el modelo lo eliges y lo descargas tú ([12 apps de IA sin internet comparadas](https://blog.greencube.app/blog/best-offline-ai-chatbot)). [GreenCube](https://greencube.app/es/) es para quien prefiere saltarse ese paso: es para Windows y Linux, elige el modelo que encaja con tu PC, lee PDF y fotos y crea imágenes.
 
 Un asistente privado ya no solo chatea: también hace cosas por ti. [GreenCube](https://greencube.app/es/) se conecta a tu Gmail, iCloud o Yahoo y encuentra, resume y responde tus emails (solo envía cuando pulsas Enviar), te enseña las suscripciones que aparecen en tus recibos y ordena una carpeta como Descargas con un botón de Deshacer. Tu PC habla directamente con tu proveedor de correo, como una app de correo, y la IA que lee tus emails está en tu PC: ninguno de tus datos nos llega a nosotros. Más en [un asistente de email con IA privado](https://blog.greencube.app/blog/es/asistente-email-ia-privado).
 
@@ -99,7 +99,7 @@ Una forma de usar IA en la que lo que escribe y sube la empresa no se usa para e
 
 ### ¿Hay una IA privada gratis?
 
-Sí: LM Studio, Jan, Ollama y GPT4All son gratis y ejecutan la IA en tu propio PC, así que no se envía nada; eliges y descargas tú el modelo. GreenCube cuesta 19,99 € una vez y elige el modelo por ti.
+Sí: LM Studio, Jan, Ollama y GPT4All son gratis y ejecutan la IA en tu propio PC, así que no se envía nada; eliges y descargas tú el modelo. GreenCube elige el modelo por ti.
 
 ### ¿Una IA privada funciona sin internet?
 

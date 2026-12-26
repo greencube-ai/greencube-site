@@ -46,7 +46,7 @@ For client files the bar is higher than training: where the file is stored, for 
 
 Every service above runs the AI on its own servers, so what you type has to travel there, whatever the training setting says. An AI that runs on your own computer works the other way round. The model is a file on your PC, your chats and documents are stored there, and no company server holds them.
 
-That's how [GreenCube](https://greencube.app/) works, and its privacy policy says it plainly: "We never receive your chats, files, memories or images." The honest exceptions are that you sign in once to activate it, it downloads the AI and its updates, and if you switch on Online search for something current, it sends search terms built from your question to search engines. Online starts off every time you open the app.
+That's how [GreenCube](https://greencube.app/) works, and its privacy policy says it plainly: "We never receive your chats, files, memories or images." The honest exceptions are that it downloads the AI and its updates, and if you switch on Online search for something current, it sends search terms built from your question to search engines. Online starts off every time you open the app.
 
 The trade-off is that your computer does the work. On the PCs we measured, it writes at about reading speed on an 8 GB laptop and many times faster on a gaming PC. You can [check what yours can run](https://blog.greencube.app/blog/can-my-pc-run-ai#checker).
 
@@ -70,4 +70,4 @@ Not completely. Feedback you give can still be used, some companies keep chats f
 
 ### Is there an AI that keeps my chats on my computer?
 
-Yes, one that runs locally, like GreenCube. Besides signing in once and downloading the AI and its updates, the only thing that goes online is an optional web search, which sends just the search terms and starts off every time.
+Yes, one that runs locally, like GreenCube. It goes online to download the AI and for small things like updates. Web search is optional: it sends just the search terms and starts off every time.

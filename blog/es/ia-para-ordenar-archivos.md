@@ -66,11 +66,11 @@ En el Explorador de archivos, ordena la carpeta por Tipo, selecciona un bloque d
 | Borra archivos | Solo con tu aprobación | Nunca | Si tú lo haces |
 | Deshacerlo todo | No lo indica | Un clic | Ctrl+Z, de movimiento en movimiento |
 | Los archivos salen de tu PC | Sí, a la nube | No | No |
-| Coste | Desde 20 $ al mes | 19,99 € una vez | Una tarde |
+| Coste | Desde 20 $ al mes | Nada para uso personal | Una tarde |
 
 ## Lo que GreenCube no hace
 
-No renombra tus archivos, no ordena por fecha ni por proyecto y no vigila una carpeta para ordenarla sola cada día: tú se lo pides y ordena. No vacía la Papelera de reciclaje ni borra duplicados por ti. Y solo funciona en Windows.
+No renombra tus archivos, no ordena por fecha ni por proyecto y no vigila una carpeta para ordenarla sola cada día: tú se lo pides y ordena. No vacía la Papelera de reciclaje ni borra duplicados por ti. Y todavía no hay versión para Mac.
 
 Si lo que buscas es una carpeta ordenada y un botón de Deshacer, puedes probar [GreenCube](https://greencube.app/es/) aquí mismo, en esta página.
 

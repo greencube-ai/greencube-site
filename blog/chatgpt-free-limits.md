@@ -49,7 +49,7 @@ Voice changed too: OpenAI retired Advanced and Standard voice on 11 December 202
 | Voice | Limited | OpenAI's pages disagree | 3 hours a day | Not available |
 | Ads | May appear in some countries | May appear | None | None |
 | Works with no internet | No ([why](https://blog.greencube.app/blog/chatgpt-offline)) | No | No | Yes, after one download |
-| Price | Free | About $8 a month (US) | $20 a month (about €23 in Spain) | €19.99 once |
+| Price | Free | About $8 a month (US) | $20 a month (about €23 in Spain) | Nothing for personal use |
 
 Plan features are from OpenAI's [pricing page](https://chatgpt.com/pricing) and its help pages on [Go](https://help.openai.com/en/articles/11989085-what-is-chatgpt-go) and [ads](https://help.openai.com/en/articles/20001047-ads-in-chatgpt), checked on 11 December 2026. OpenAI doesn't publish numbers for Go's or Plus's higher limits, only "more". Go's US price is from [MacRumors](https://www.macrumors.com/2026/01/16/chatgpt-go-now-available-worldwide/); it's localised in some countries. The Spanish Plus price is from [GEO Toolbox](https://geotoolbox.ai/es/blog/precio-chatgpt). On voice, OpenAI's voice page gives Go 3 hours a day, while its Go page says Go has the same voice limits as Free.
 
@@ -75,7 +75,7 @@ If you mostly chat and rarely upload files, stay on ChatGPT Free. Unlimited text
 
 Go is the cheap step up if it's uploads and pictures you run out of. Plus is worth it if you need the strongest models, more voice or deep research every day, and $20 a month doesn't bother you.
 
-An AI on your own PC suits people who study from PDFs and slides a lot, want pictures without a counter, often have bad Wi-Fi, or don't want another subscription. [GreenCube](https://greencube.app/) is one: €19.99 once, no caps on chats, files or pictures, and it works offline after the first download. There are free apps that run AI on your PC too, which we've listed in [which AIs have no limits at all](https://blog.greencube.app/blog/unlimited-ai).
+An AI on your own PC suits people who study from PDFs and slides a lot, want pictures without a counter, often have bad Wi-Fi, or don't want another subscription. [GreenCube](https://greencube.app/) is one: no caps on chats, files or pictures, and it works offline after the first download. There are free apps that run AI on your PC too, which we've listed in [which AIs have no limits at all](https://blog.greencube.app/blog/unlimited-ai).
 
 Plenty of people mix the two: ChatGPT for quick questions, and an AI on their own PC for the heavy, repetitive work, like summarising a whole semester of PDFs. The caps bite hardest right before exams, when you want every PDF turned into a summary and flashcards in one evening, so it pays to have one tool without a counter for that night.
 
@@ -109,4 +109,4 @@ A cheaper paid plan, about $8 a month in the US, with more uploads, more image c
 
 ### Is there an AI with no limits on files and pictures?
 
-Yes, an AI that runs on your own PC, because nobody pays for servers per message. GreenCube is one: no caps on chats, PDFs or pictures, works without internet, 19.99 euros once. The catch is that its speed depends on your PC.
+Yes, an AI that runs on your own PC, because nobody pays for servers per message. GreenCube is one: no caps on chats, PDFs or pictures, works without internet. The catch is that its speed depends on your PC.

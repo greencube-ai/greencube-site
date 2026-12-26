@@ -8,7 +8,7 @@ Author: Hector Gras
 
 - [GreenCube](https://greencube.app/es/) es IA local: los modelos funcionan en tu propio PC con Windows, no en los servidores de una empresa.
 - Chatea, hace presentaciones, documentos, flashcards y tests, lee tus PDF y fotos, y te ayuda con tu correo y tus archivos.
-- Funciona sin internet, guarda tus chats en tu ordenador y cuesta 19,99 € una vez.
+- Funciona sin internet y guarda tus chats en tu ordenador.
 - No hay nada que configurar: elige por sí solo la IA que va bien en tu PC.
 
 La versión corta: qué es [GreenCube](https://greencube.app/es/), qué hace por ti y si encaja contigo. Todo lo que pone aquí está en la versión que puedes descargar hoy.
@@ -31,7 +31,7 @@ Nunca paga, ni entra en tus cuentas, ni borra nada por ti. Y te avisa de los cor
 
 ## Bueno saber
 
-- Funciona en Windows.
+- Funciona en Windows y Linux.
 - Con tarjeta gráfica va más rápido, y también funciona en portátiles sin ella.
 - Para las noticias de hoy, activa el interruptor opcional Online.
 - Todavía no hace chats de voz: escribes y te responde por escrito.
@@ -59,13 +59,13 @@ Algo de lo que hemos medido:
 
 ## El precio
 
-19,99 €, una vez, con 15 días para pedir la devolución. Sin suscripción, sin límite de mensajes, y todos los PCs reciben la misma app al mismo precio. Funciona en Windows. La demo de abajo lo enseña funcionando.
+Nada para uso personal. Sin suscripción, sin límite de mensajes, y todos los PCs reciben la misma app al mismo precio. Funciona en Windows y Linux. La demo de abajo lo enseña funcionando.
 
 ## FAQ
 
 ### ¿Qué es GreenCube?
 
-GreenCube adapta cada modelo de IA a tu PC con Windows y lo ejecuta lo mejor que puede. La IA funciona en tu propio PC, así que va sin internet y tus chats se quedan en tu ordenador. Chatea, hace presentaciones, documentos, flashcards y tests, lee tus PDF y fotos, y te ayuda con tu correo y tus archivos.
+GreenCube adapta cada modelo de IA a tu PC y lo ejecuta lo mejor que puede. La IA funciona en tu propio PC, así que va sin internet y tus chats se quedan en tu ordenador. Chatea, hace presentaciones, documentos, flashcards y tests, lee tus PDF y fotos, y te ayuda con tu correo y tus archivos.
 
 ### ¿Qué es la IA local?
 
@@ -73,7 +73,7 @@ IA cuyo modelo funciona en tu propio ordenador en vez de en los servidores de un
 
 ### ¿Cuánto cuesta GreenCube?
 
-19,99 € una sola vez, sin suscripción y sin límite de mensajes, con 15 días para pedir la devolución. Funciona en Windows.
+Nada para uso personal. Sin cuenta, sin suscripción y sin límite de mensajes. Funciona en Windows y Linux.
 
 ### ¿GreenCube es para mí?
 

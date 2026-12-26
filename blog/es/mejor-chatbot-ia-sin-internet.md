@@ -9,7 +9,7 @@ Author: Hector Gras
 - Gratis en el ordenador: LM Studio, Jan, Ollama y GPT4All funcionan sin internet en cuanto descargas tú un modelo.
 - En el móvil: Google AI Edge Gallery, PocketPal AI y Atomic Chat ejecutan modelos en el propio teléfono, gratis.
 - Todas necesitan internet una vez, para la primera descarga. Después, la velocidad depende más de tu ordenador que de la app.
-- ¿No quieres elegir y descargar modelos tú? [GreenCube](https://greencube.app/es/) hace esa parte en Windows: elige la IA que encaja con tu PC y después chatea, lee PDF y hace presentaciones e imágenes con el wifi apagado.
+- ¿No quieres elegir y descargar modelos tú? [GreenCube](https://greencube.app/es/) hace esa parte: elige la IA que encaja con tu PC y después chatea, lee PDF y hace presentaciones e imágenes con el wifi apagado.
 
 Las apps no están en ningún orden de mejor a peor. Cada dato de abajo sale de la web, la documentación o la página de GitHub de la propia app, leídas el 21 de octubre de 2026 y enlazadas en cada fila; los precios, las fechas de las últimas versiones y las páginas de privacidad de Jan, Ollama y Atomic Chat los volvimos a comprobar el 12 de diciembre de 2026, y las fechas de las versiones y las apps de móvil, el 16 de diciembre de 2026. Cuando las páginas de una app no dicen algo, la tabla pone "no lo dice". En diciembre cronometramos [GreenCube](https://greencube.app/es/), Ollama y LM Studio a la vez en el mismo portátil (mira [¿Qué velocidad tiene una IA sin internet?](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet#velocidad)); las demás apps no las hemos cronometrado.
 
@@ -19,7 +19,7 @@ Las apps no están en ningún orden de mejor a peor. Cada dato de abajo sale de 
 | --- | --- | --- | --- | --- | --- |
 | LM Studio ([web](https://lmstudio.ai/docs/app/system-requirements)) | Windows (necesita AVX2), Mac con chip de Apple (macOS 14+), Linux | Gratis, también para el trabajo ([fuente](https://lmstudio.ai/blog/free-for-work)). Código cerrado | App de escritorio con ventana de chat; también servidor local | Sí: PDF, DOCX, TXT ([documentación](https://lmstudio.ai/docs/app/basics/rag)) | Sí, con modelos de visión ([documentación](https://lmstudio.ai/docs/typescript/llm-prediction/image-input)) |
 | Jan ([web](https://github.com/janhq/jan)) | Windows 10+, macOS 13.6+, Linux | Gratis, código abierto (Apache 2.0) | App de escritorio con ventana de chat | Sí: PDF, archivos de Office, código ([documentación](https://docs.jan.ai/desktop/file-upload)) | Sí, con modelos de visión |
-| [GreenCube](https://greencube.app/es/) ([web](https://greencube.app)) | Windows | 19,99 € una vez, sin límites. Código visible ([GitHub](https://github.com/greencube-ai/greencube)) | App de escritorio con ventana de chat; elige y descarga la IA que encaja con tu PC. También puede llegar a tu correo, Google Drive y WhatsApp cuando se lo pides (esas partes sí salen a internet) | Sí: PDF, apuntes, contratos | Sí: fotos y capturas de pantalla; además crea imágenes |
+| [GreenCube](https://greencube.app/es/) ([web](https://greencube.app)) | Windows y Linux | Nada para uso personal, sin límites. Código visible ([GitHub](https://github.com/greencube-ai/greencube)) | App de escritorio con ventana de chat; elige y descarga la IA que encaja con tu PC. También puede llegar a tu correo, Google Drive y WhatsApp cuando se lo pides (esas partes sí salen a internet) | Sí: PDF, apuntes, contratos | Sí: fotos y capturas de pantalla; además crea imágenes |
 | Ollama ([web](https://ollama.com/download)) | Windows, macOS, Linux | Gratis en tu ordenador; modelos en la nube opcionales, con pago por uso o desde 20 $ al mes ([fuente](https://ollama.com/pricing)). Código abierto (MIT) | Línea de comandos, y una ventana de chat de escritorio en Windows y Mac desde julio de 2025 ([fuente](https://ollama.com/blog/new-app)) | Sí, arrastrando texto o PDF | Sí, con los modelos que lo admiten |
 | GPT4All ([web](https://github.com/nomic-ai/gpt4all)) | Windows, macOS 12.6+, Linux (no PCs ARM) | Gratis, código abierto (MIT) | App de escritorio con ventana de chat | Sí: PDF, TXT, MD con LocalDocs ([documentación](https://docs.gpt4all.io/gpt4all_desktop/localdocs.html)) | No lo dice |
 | AnythingLLM ([web](https://anythingllm.com/desktop)) | Windows, macOS, Linux; app para Android | Escritorio gratis, código abierto (MIT) | App de escritorio; o un servidor para equipos (Docker) | Sí: PDF, TXT, DOCX ([fuente](https://github.com/Mintplex-Labs/anything-llm)) | No lo dicen las páginas que leímos |
@@ -50,7 +50,7 @@ Esto sale de la página de privacidad o la documentación de cada app, resumido 
 | --- | --- |
 | LM Studio | Con los modelos en local, "nunca se transmiten tus mensajes, historiales de chat ni documentos"; la app "no incluye telemetría". Buscar actualizaciones y buscar y descargar modelos sí sale a internet. Los modelos en la nube y la búsqueda web son extras de pago que eliges tú ([privacidad](https://lmstudio.ai/app-privacy)). |
 | Jan | No recoge información que te identifique; las conversaciones "se guardan en local y nunca salen de tu ordenador". Si conectas una IA en la nube (OpenAI, Anthropic y otras), tus mensajes van a esa empresa ([privacidad](https://jan.ai/docs/privacy)). La primera vez que la abres te pregunta si puede contar el uso de la app de forma anónima ([detalles](https://www.jan.ai/docs/desktop/privacy)). |
-| [GreenCube](https://greencube.app/es/) | "Nunca recibimos tus chats, archivos, recuerdos ni imágenes." Inicias sesión una vez para activarla, descarga la IA y sus actualizaciones, y si activas la búsqueda Online envía los términos de búsqueda a buscadores. Online empieza apagado cada vez que abres la app. Si conectas tu correo o Google, llega a ellos directamente desde tu PC, nunca a través de nosotros. |
+| [GreenCube](https://greencube.app/es/) | "Nunca recibimos tus chats, archivos, recuerdos ni imágenes." Descarga la IA y sus actualizaciones, y si activas la búsqueda Online envía los términos de búsqueda a buscadores. Online empieza apagado cada vez que abres la app. Si conectas tu correo o Google, llega a ellos directamente desde tu PC, nunca a través de nosotros. |
 | Ollama | En local, Ollama no ve tus mensajes; "puede recoger metadatos limitados del dispositivo y de uso (como la versión de la app y el número de peticiones)". Los modelos en la nube funcionan en los servidores de Ollama ([privacidad](https://ollama.com/privacy)). |
 | GPT4All | "Ningún dato sale de tu máquina"; compartir chats con la comunidad de GPT4All es opcional y viene desactivado ([ajustes](https://docs.gpt4all.io/gpt4all_desktop/settings.html)). Su última versión salió el 25 de febrero de 2025 ([versiones](https://github.com/nomic-ai/gpt4all/releases)). |
 | AnythingLLM | Los mensajes, chats y documentos se quedan en tu dispositivo; la app tiene telemetría de uso anónima que puedes desactivar en los ajustes ([privacidad](https://docs.anythingllm.com/installation-desktop/privacy)). |
@@ -64,11 +64,11 @@ Esto sale de la página de privacidad o la documentación de cada app, resumido 
 
 ### Usas Windows y no quieres elegir modelos
 
-Esta es la persona para la que está hecho [GreenCube](https://greencube.app/es/). Mira tu tarjeta gráfica y tu memoria y descarga la IA que encaja, así que no hay nada que elegir. Lee PDF y fotos, hace tarjetas y guías de estudio, y genera imágenes, por 19,99 € una vez. Si prefieres no pagar y no te importa elegir un modelo de una lista, LM Studio, Jan y [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) son apps de escritorio gratuitas. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+Esta es la persona para la que está hecho [GreenCube](https://greencube.app/es/). Mira tu tarjeta gráfica y tu memoria y descarga la IA que encaja, así que no hay nada que elegir. Lee PDF y fotos, hace tarjetas y guías de estudio, y genera imágenes. Si prefieres elegir tú el modelo de una lista, LM Studio, Jan y [GPT4All](https://blog.greencube.app/blog/gpt4all-alternatives) son apps de escritorio gratuitas. Hay más sobre [lo que necesita un PC con Windows](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ### Usas Mac
 
-LM Studio (solo chips de Apple, macOS 14+), Jan, Ollama, GPT4All, Msty y Atomic Chat tienen versión para Mac, igual que Locally AI. [GreenCube](https://greencube.app/es/) es solo para Windows.
+LM Studio (solo chips de Apple, macOS 14+), Jan, Ollama, GPT4All, Msty y Atomic Chat tienen versión para Mac, igual que Locally AI. [GreenCube](https://greencube.app/es/) es para Windows y Linux.
 
 ### La quieres en el móvil
 
@@ -119,7 +119,7 @@ Y el trabajo lo hace tu dispositivo. En un portátil de 8 GB escribe más o meno
 
 ### ¿Cuál es el mejor chatbot de IA sin internet?
 
-No hay uno mejor para todos. Gratis en el ordenador, eligiendo tú el modelo: LM Studio, Jan, Ollama o GPT4All. En el móvil: Google AI Edge Gallery, PocketPal AI o Atomic Chat. Para programadores: Ollama, llama.cpp o KoboldCpp. GreenCube (Windows, 19,99 € una vez) elige sola la IA que encaja con tu PC y además crea imágenes.
+No hay uno mejor para todos. Gratis en el ordenador, eligiendo tú el modelo: LM Studio, Jan, Ollama o GPT4All. En el móvil: Google AI Edge Gallery, PocketPal AI o Atomic Chat. Para programadores: Ollama, llama.cpp o KoboldCpp. GreenCube (Windows y Linux) elige sola la IA que encaja con tu PC y además crea imágenes.
 
 ### ¿De verdad funcionan sin internet?
 
@@ -127,7 +127,7 @@ Sí, una vez descargado el modelo. Necesitas internet para esa primera descarga 
 
 ### ¿Hay alguna IA sin internet gratis?
 
-Sí. LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Atomic Chat, KoboldCpp, llama.cpp y PocketPal AI son gratis, y Msty tiene un plan gratuito. De las 12 que comprobamos, solo GreenCube no tiene versión gratis (19,99 € una vez).
+Sí. LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Atomic Chat, KoboldCpp, llama.cpp y PocketPal AI son gratis, y Msty tiene un plan gratuito. GreenCube tampoco cuesta nada para uso personal.
 
 ### ¿Puede una IA sin internet leer mis PDF?
 
@@ -139,4 +139,4 @@ Sí: Google AI Edge Gallery (la app gratuita de la propia Google, Android 12 o s
 
 ### ¿Hay un chatbot de IA sin internet para iPhone?
 
-Sí: PocketPal AI, Google AI Edge Gallery (iOS 17 o superior), Atomic Chat, Locally AI, Enclave y Private LLM (4,99 $ una vez) ejecutan el modelo en el propio iPhone. GreenCube es solo para Windows.
+Sí: PocketPal AI, Google AI Edge Gallery (iOS 17 o superior), Atomic Chat, Locally AI, Enclave y Private LLM (4,99 $ una vez) ejecutan el modelo en el propio iPhone. GreenCube es para Windows y Linux.

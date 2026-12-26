@@ -20,7 +20,7 @@ Algunos mensajes son fáciles. Otros cuestan diez minutos: decirle al casero que
 | Ayuda para escribir privada de WhatsApp | En la app de WhatsApp del móvil, con Private Processing de Meta | El mensaje que estás escribiendo | Tú | Gratis, apagada hasta que la activas |
 | La IA del teclado del móvil (Apple Intelligence, Galaxy AI) | En el móvil o en la nube del fabricante | El texto que seleccionas | Tú | Gratis en los móviles que la tienen |
 | Copiar de ChatGPT, Claude o Gemini | Sus servidores | Todo lo que pegues | Tú | Planes gratis, o unos 20 $ al mes |
-| [GreenCube](https://greencube.app/es/) | Tu PC con Windows | Solo lo que le escribes; no puede ver WhatsApp | Tú (Intro) | 19,99 € una vez |
+| [GreenCube](https://greencube.app/es/) | Tu PC con Windows | Solo lo que le escribes; no puede ver WhatsApp | Tú (Intro) | Nada para uso personal |
 | Un bot que envía por ti | Conectado como tu WhatsApp | Todos los chats | El bot | Riesgo de perder tu número |
 
 La ayuda para escribir de WhatsApp es lo más fácil si escribes desde el móvil: la activas y te sugiere versiones de lo que has escrito con otro tono. Meta dice que el texto va a su sistema Private Processing, que según Meta no puede leer y no guarda. Las herramientas del teclado funcionan igual en todas las apps, no solo en WhatsApp. Copiar de un chatbot sirve en cualquier sitio, pero implica pegar nombres y detalles en los servidores de una empresa.

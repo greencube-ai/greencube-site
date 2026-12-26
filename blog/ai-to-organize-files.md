@@ -66,11 +66,11 @@ In File Explorer, sort the folder by Type, select a block of the same kind and d
 | Deletes files | Only with your approval | Never | If you do |
 | Undo everything | Not stated | One click | Ctrl+Z, one move at a time |
 | Files leave your PC | Yes, to the cloud | No | No |
-| Cost | From $20 a month | €19.99 once | An afternoon |
+| Cost | From $20 a month | Nothing for personal use | An afternoon |
 
 ## What GreenCube doesn't do
 
-It doesn't rename your files, doesn't sort by date or by project, and doesn't watch a folder and tidy it on its own every day: you ask, it tidies. It doesn't empty your Recycle Bin or delete duplicates for you. And it runs on Windows only.
+It doesn't rename your files, doesn't sort by date or by project, and doesn't watch a folder and tidy it on its own every day: you ask, it tidies. It doesn't empty your Recycle Bin or delete duplicates for you. And it has no Mac version yet.
 
 If a tidy folder and an Undo button are what you're after, you can try [GreenCube](https://greencube.app/) right here on this page.
 

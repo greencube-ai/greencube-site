@@ -56,7 +56,7 @@ These all run in the cloud, which is the trade-off for being built into your inb
 | Works inside your inbox | Yes | No, you ask in [GreenCube](https://greencube.app/) |
 | Gmail, iCloud, Yahoo | Depends on the tool | Yes |
 | Outlook, Hotmail | Copilot does | Not yet |
-| Price | Usually monthly | €19.99 once |
+| Price | Usually monthly | Nothing for personal use |
 
 ## What to check before you connect any AI to your email
 

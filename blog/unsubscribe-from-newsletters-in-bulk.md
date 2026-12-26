@@ -42,7 +42,7 @@ Apps that promise to clear all your subscriptions in one go need permission to r
 | Outlook Subscriptions | Free | Microsoft, which already has your mail | Yes, one list |
 | Apple Mail Unsubscribe button | Free | Your device | No, one at a time |
 | Unsubscribe apps | Free or paid | The app's company | Yes |
-| [GreenCube](https://greencube.app/) | €19.99 once | Your own PC | The senders you name |
+| [GreenCube](https://greencube.app/) | Nothing for personal use | Your own PC | The senders you name |
 
 ## Doing it from your PC with GreenCube
 

@@ -49,7 +49,7 @@ La voz también ha cambiado: OpenAI retiró la voz avanzada y la estándar el 11
 | Voz | Limitada | Las páginas de OpenAI no coinciden | 3 horas al día | No disponible |
 | Anuncios | Pueden aparecer en algunos países | Pueden aparecer | No | No |
 | Funciona sin internet | No ([por qué](https://blog.greencube.app/blog/es/chatgpt-sin-internet)) | No | No | Sí, tras una descarga |
-| Precio | Gratis | Unos 8 $ al mes (EE. UU.) | 20 $ al mes (unos 23 € en España) | 19,99 € una vez |
+| Precio | Gratis | Unos 8 $ al mes (EE. UU.) | 20 $ al mes (unos 23 € en España) | Nada para uso personal |
 
 Las funciones de cada plan salen de la [página de precios](https://chatgpt.com/pricing) de OpenAI y de sus páginas de ayuda sobre [Go](https://help.openai.com/en/articles/11989085-what-is-chatgpt-go) y los [anuncios](https://help.openai.com/en/articles/20001047-ads-in-chatgpt), comprobadas el 11 de diciembre de 2026. OpenAI no publica números para los límites más altos de Go y Plus, solo dice "más". El precio de Go en EE. UU. es de [MacRumors](https://www.macrumors.com/2026/01/16/chatgpt-go-now-available-worldwide/), y en algunos países está adaptado a la moneda local. El precio de Plus en España es de [GEO Toolbox](https://geotoolbox.ai/es/blog/precio-chatgpt). Sobre la voz, la página de voz de OpenAI da a Go 3 horas al día, mientras que su página de Go dice que tiene los mismos límites de voz que el plan gratuito.
 
@@ -75,7 +75,7 @@ Si sobre todo chateas y casi nunca subes archivos, quédate en ChatGPT gratis. E
 
 Go es el paso barato si lo que se te acaba son las subidas y las imágenes. Plus merece la pena si necesitas los modelos más potentes, más voz o la investigación a fondo todos los días, y 20 $ al mes no te suponen un problema.
 
-Una IA en tu propio PC le va bien a quien estudia mucho con PDFs y diapositivas, quiere imágenes sin contador, suele tener mal wifi o no quiere otra suscripción. [GreenCube](https://greencube.app/es/) es una: 19,99 € una vez, sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. También hay apps gratuitas que ejecutan IA en tu PC; las tenemos en [qué IAs no tienen ningún límite](https://blog.greencube.app/blog/es/ia-sin-limites).
+Una IA en tu propio PC le va bien a quien estudia mucho con PDFs y diapositivas, quiere imágenes sin contador, suele tener mal wifi o no quiere otra suscripción. [GreenCube](https://greencube.app/es/) es una: sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. También hay apps gratuitas que ejecutan IA en tu PC; las tenemos en [qué IAs no tienen ningún límite](https://blog.greencube.app/blog/es/ia-sin-limites).
 
 Mucha gente combina las dos: ChatGPT para dudas rápidas y una IA en su propio PC para el trabajo pesado y repetitivo, como resumir los PDFs de todo un cuatrimestre. Los límites aprietan más justo antes de los exámenes, cuando quieres convertir cada PDF en un resumen y unas tarjetas de estudio en una sola tarde, así que compensa tener una herramienta sin contador para esa noche.
 
@@ -109,4 +109,4 @@ OpenAI no da un número: dice que Go tiene 'más subidas' que el plan gratuito. 
 
 ### ¿Hay alguna IA sin límites de archivos ni de imágenes?
 
-Sí, una IA que funciona en tu propio PC, porque nadie paga servidores por cada mensaje. GreenCube es una: sin límites de chats, PDFs ni imágenes, funciona sin internet, 19,99 euros un solo pago. A cambio, su velocidad depende de tu PC.
+Sí, una IA que funciona en tu propio PC, porque nadie paga servidores por cada mensaje. GreenCube es una: sin límites de chats, PDFs ni imágenes, y funciona sin internet. A cambio, su velocidad depende de tu PC.

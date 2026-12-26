@@ -44,7 +44,7 @@ There is a way to have DeepSeek truly on your computer: its models are open and 
 
 What fits depends on your PC. The small DeepSeek R1 8B is a 5.2 GB download that fits an 8 GB graphics card or 16 GB of RAM; it thinks out loud before answering and is best at maths and logic. The full DeepSeek V4 models are far bigger and need about 128 GB of memory. The sizes, and the speeds owners report, are in [DeepSeek requirements](https://blog.greencube.app/blog/deepseek-requirements).
 
-To run one, you need an app that runs models locally. Ollama and LM Studio are free and let you pick DeepSeek R1 from a list. [GreenCube](https://greencube.app/) runs AI models on your PC and does the setup for you: it picks the model that fits your PC, works offline after one download, and costs €19.99 once. In every case the honest trade-off is the same: a model that fits a normal PC is much smaller than the DeepSeek on the website, so it won't match it on the hardest questions. Other options are in [DeepSeek alternatives](https://blog.greencube.app/blog/deepseek-alternatives).
+To run one, you need an app that runs models locally. Ollama and LM Studio are free and let you pick DeepSeek R1 from a list. [GreenCube](https://greencube.app/) runs AI models on your PC and does the setup for you: it picks the model that fits your PC, and works offline after one download. In every case the honest trade-off is the same: a model that fits a normal PC is much smaller than the DeepSeek on the website, so it won't match it on the hardest questions. Other options are in [DeepSeek alternatives](https://blog.greencube.app/blog/deepseek-alternatives).
 
 ## Which one should you use?
 
