@@ -179,6 +179,13 @@ def bridge_group(slug):
 TURTLE_SVG = re.sub(r'\s*\n\s*', '', re.search(r'<div class="gt dl-turtle".*?(<svg.*?</svg>)', open('download.html', encoding='utf-8').read(), re.S).group(1))  # the waving turtle
 HW_CARD = re.compile(r'^ai-on-|^(gpu|laptop|hardware)-for-local-ai$|^how-much-vram|^run-ai-on-|-requirements$')
 
+# English posts about hardware or which model to run: their side card opens the Local AI Index (in English only).
+# Every other English post's side card opens the GreenCube homepage (Hector, 26 Dec 2026)
+INDEX_CARD = re.compile(HW_CARD.pattern + r'|^(can-my-pc-run-ai|best-local-ai-models|best-small-llm|llm-models|ollama-models|llama-3-vs-gemma'
+                        r'|gemma-4-e2b-vs-e4b|local-ai-chatbot-windows|how-we-measure-ai-speed|llm-quantization|gguf-vs-ggml|context-window-llm)$')
+INDEX_CARD_WORDS = ('Which AI runs on your PC?', 'Pick your computer on the Local AI Index: which models fit, how fast they write and how smart they are. Free.',
+                    'Check your PC')
+
 def site_url(lang, p):
     if p == '#try': return 'https://greencube.app/#try' if lang == 'en' else f'https://greencube.app/{lang}/#try'  # the clickable demo
     if p == '#here': return '#try'  # the demo inside this post
@@ -374,10 +381,16 @@ def frame(lang, key, title, byline, cover, body, tail):
     pc = B.get('pc') if HW_CARD.search(key) else None
     ch, cp = (pc['h'], pc['p']) if pc else (W['cta_h'], W['cta_p'])
     if pc: side_btn = f'<a class="cta" href="{site_url(lang, "what-you-get")}">{pc["a"]} <span aria-hidden="true">&rarr;</span></a>'
-    pic = (f'<span class="card-turtle" aria-hidden="true">{TURTLE_SVG}</span>' if pc  # it waves from the 'will it run on your PC?' card
+    phone = send_pc(lang, 'card')
+    index = lang == 'en' and INDEX_CARD.search(key)
+    if index:
+        ch, cp, a = INDEX_CARD_WORDS
+        side_btn, phone = f'<a class="cta" href="https://greencube.app/local-ai-index">{a} <span aria-hidden="true">&rarr;</span></a>', ''
+    elif lang == 'en': side_btn = '<a class="cta" href="https://greencube.app/">See GreenCube <span aria-hidden="true">&rarr;</span></a>'
+    pic = (f'<span class="card-turtle" aria-hidden="true">{TURTLE_SVG}</span>' if pc or index  # it waves from the 'will it run on your PC?' card
            else '<img src="https://greencube.app/icon-512.png" alt="" width="40" height="40" loading="lazy"/>')
     card = (f'<div class="side-card">{pic}'
-            f'<b>{ch}</b><p>{cp}</p>{side_btn}{send_pc(lang, "card")}</div>')
+            f'<b>{ch}</b><p>{cp}</p>{side_btn}{phone}</div>')
     head = (f'<div class="post-head{" no-cover" if not cover else ""}"><div class="ph-in"><div class="ph-text">'  # a div: the site's header rule is sticky
             f'<p class="crumbs">{crumbs}</p>\n<h1>{esc(title)}</h1>\n<p class="byline">{av}<span>{byline}</span></p></div>'
             + (f'<div class="ph-cover">{cover}</div>' if cover else '') + '</div></div>\n')
