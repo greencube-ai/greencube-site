@@ -74,10 +74,10 @@ Arriba está lo que medimos con [GreenCube](https://greencube.app/es/). Otras pe
 | Modelo | Puntos | Memoria que necesita | Tokens por segundo | Pruebas | Quién lo midió |
 | --- | --- | --- | --- | --- | --- |
 | LFM3 1.7B | 43 | 1,1 GB | **30** (26–33) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
-| Qwen2.5 14B | 36 | 9 GB | **6** (6–7) | 3 | [LocalScore](https://www.localscore.ai/result/4464) |
+| Qwen2.5 14B | 40 | 9 GB | **6** (6–7) | 3 | [LocalScore](https://www.localscore.ai/result/4464) |
 | Gemma 3 4B | 29 | 2,5 GB | **15** (14–15) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
 | Llama 3.1 8B | 29 | 4,9 GB | **9** (8–10) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
-| Llama 3.2 3B | 26 | 2 GB | **18** (13–22) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
+| Llama 3.2 3B | 27 | 2 GB | **18** (13–22) | 2 | [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) |
 | Llama 3.2 1B | 21 | 0,8 GB | **60** (51–70) | 3 | [LocalScore](https://www.localscore.ai/result/4471) |
 
 Puntos: el porcentaje de preguntas que un modelo acierta en seis pruebas públicas (ciencia, matemáticas, cultura general, programación, uso de herramientas y seguir instrucciones), sobre 100. [Cómo puntúa el Index](https://greencube.app/local-ai-index/models).

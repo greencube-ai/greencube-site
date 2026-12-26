@@ -78,33 +78,33 @@ In Steam's November 2026 hardware survey, 3.7% of gaming PCs had the RTX 3060: n
 
 ## Every model other people ran on the RTX 3060
 
-We measured [GreenCube](https://greencube.app/) above. Other people have run 15 models on the RTX 3060, in 64 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
+We measured [GreenCube](https://greencube.app/) above. Other people have run 15 models on the RTX 3060, in 65 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
 
-- **The smartest:** Inkling 2 Mini, with a score of 83, writes 23 tokens a second.
+- **The smartest:** Inkling 2 Mini, with a score of 83, writes 29 tokens a second.
 - **Smart and fast:** Qwen3.6 35B A3B scores 77 and still writes 41 tokens a second. It needs 23 GB and the card has 12, so part of it waits in RAM. It stays fast because only a small part of the model works on each word.
 - **The fastest:** Llama 3.2 1B writes 188 tokens a second, but scores only 21. Speed alone doesn't make a model useful.
 
 | Model | Score | Memory it needs | Tokens a second | Tests | Who measured it |
 | --- | --- | --- | --- | --- | --- |
-| Inkling 2 Mini | 83 | 16.6 GB (part in RAM) | **23** | 1 | [GitHub: jakejharris/jjh-inkling-2-mini-12gb](https://github.com/jakejharris/jjh-inkling-2-mini-12gb) |
+| Inkling 2 Mini | 83 | 16.6 GB (part in RAM) | **29** (22–35) | 2 | [GitHub: jakejharris/jjh-inkling-2-mini-12gb](https://github.com/jakejharris/jjh-inkling-2-mini-12gb), [Hugging Face posts](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/discussions/7) |
 | Qwen3.6 35B A3B | 77 | 22.7 GB (part in RAM) | **41** (32–41) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
 | Gemma 4 26B A4B | 72 | 16.9 GB (part in RAM) | **40** (35–41) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
 | Qwen3.5 9B | 66 | 5.7 GB | **55** (54–55) | 2 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
-| Mistral Small 4 119B (2603) | 64 | 73.8 GB (part in RAM) | **12** (5–19) | 4 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013) |
+| Mistral Small 4 119B (2603) | 65 | 73.8 GB (part in RAM) | **12** (5–19) | 4 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013) |
+| Gemma 4 12B | 63 | 7.1 GB | **38** (33–40) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks), [Hugging Face posts](https://huggingface.co/superkuh/gemma-4-12b-Q4_K_M-GGUF) |
 | gpt-oss 20B | 61 | 12.1 GB (part in RAM) | **50** (32–58) | 4 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
 | Qwen3 14B | 61 | 9 GB | **31** | 1 | [Hardware Corner](https://www.hardware-corner.net/gpu-llm-benchmarks/rtx-3060-12gb/) |
-| Qwen3.5 4B | 60 | 2.7 GB | **84** (83–85) | 2 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
-| Gemma 4 12B | 59 | 7.1 GB | **38** (33–40) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks), [Hugging Face posts](https://huggingface.co/superkuh/gemma-4-12b-Q4_K_M-GGUF) |
+| Qwen3.5 4B | 59 | 2.7 GB | **84** (83–85) | 2 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
+| Qwen3 Coder 30B A3B | 56 | 18.6 GB (part in RAM) | **43** (35–46) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
 | Qwen3 8B | 56 | 5 GB | **55** | 1 | [Hardware Corner](https://www.hardware-corner.net/gpu-llm-benchmarks/rtx-3060-12gb/) |
-| Qwen3 Coder 30B A3B | 48 | 18.6 GB (part in RAM) | **43** (35–46) | 3 | [LocalLLMAdvisor](https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks) |
-| Qwen2.5 14B | 36 | 9 GB | **25** | 1 | [LocalScore](https://www.localscore.ai/accelerator/43) |
+| Qwen2.5 14B | 40 | 9 GB | **25** | 1 | [LocalScore](https://www.localscore.ai/accelerator/43) |
 | Llama 3.1 8B | 29 | 4.9 GB | **44** (37–50) | 2 | [LocalScore](https://www.localscore.ai/accelerator/43) |
 | Llama 3.2 1B | 21 | 0.8 GB | **188** | 1 | [LocalScore](https://www.localscore.ai/accelerator/43) |
 | Llama 2 7B | – | 3.8 GB | **68** (10–76) | 33 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013) |
 
 Score: the share of questions a model gets right on six public tests (science, maths, general knowledge, coding, using tools and following instructions), out of 100. [How the Index scores models](https://greencube.app/local-ai-index/models).
 
-**Why [GreenCube](https://greencube.app/) suggests Cube 12B (Gemma 4 12B) on this card:** public tests score Qwen3.5 9B higher (66 against 59), but all six are in English. In [our own blind test](https://greencube.app/local-ai-index) (30 questions in English, Spanish and Catalan, thinking off for every model, run with GreenCube's engine settings on a cloud graphics card), Gemma 4 12B scored 45 of 60 and Qwen3.5 9B 31. In Spanish it was 15 against 7 of 18. And since version 0.1.54 you can also bring your own .gguf model file.
+**Why [GreenCube](https://greencube.app/) suggests Cube 12B (Gemma 4 12B) on this card:** public tests score Qwen3.5 9B higher (66 against 63), but all six are in English. In [our own blind test](https://greencube.app/local-ai-index) (30 questions in English, Spanish and Catalan, thinking off for every model, run with GreenCube's engine settings on a cloud graphics card), Gemma 4 12B scored 45 of 60 and Qwen3.5 9B 31. In Spanish it was 15 against 7 of 18. And since version 0.1.54 you can also bring your own .gguf model file.
 
 ## What AI costs in electricity on the RTX 3060
 

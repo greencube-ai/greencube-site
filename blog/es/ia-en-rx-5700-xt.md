@@ -91,13 +91,13 @@ Arriba está lo que medimos con [GreenCube](https://greencube.app/es/). Otras pe
 | Modelo | Puntos | Memoria que necesita | Tokens por segundo | Pruebas | Quién lo midió |
 | --- | --- | --- | --- | --- | --- |
 | Qwen3.5 9B | 66 | 5,7 GB | **53** (52–53) | 2 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/issues/30039), [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
-| Qwen3.5 4B | 60 | 2,7 GB | **84** (82–85) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
+| Qwen3.5 4B | 59 | 2,7 GB | **84** (82–85) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
 | LFM3 1.7B | 43 | 1,1 GB | **175** (172–178) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
 | Phi 4 mini | 33 | 2,5 GB | **98** (91–104) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
+| DeepSeek R1 Distill Qwen 7B | 32 | 4,7 GB | **66** (63–68) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
 | Gemma 3 4B | 29 | 2,5 GB | **92** (89–95) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
 | Llama 3.1 8B | 29 | 4,9 GB | **60** (57–64) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
 | Mistral 7B v0.3 | 21 | 4,4 GB | **64** (61–68) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
-| DeepSeek R1 Distill Qwen 7B | – | 4,7 GB | **66** (63–68) | 2 | [Kextcache](https://kextcache.com/local-llm-benchmarks/) |
 | Llama 2 7B | – | 3,8 GB | **70** (62–74) | 8 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013) |
 
 Puntos: el porcentaje de preguntas que un modelo acierta en seis pruebas públicas (ciencia, matemáticas, cultura general, programación, uso de herramientas y seguir instrucciones), sobre 100. [Cómo puntúa el Index](https://greencube.app/local-ai-index/models).

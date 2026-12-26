@@ -80,28 +80,28 @@ In Steam's November 2026 hardware survey, 0.2% of gaming PCs had the RTX 2080 Ti
 
 We measured [GreenCube](https://greencube.app/) above. Other people have run 13 models on the RTX 2080 Ti, in 58 tests in all, collected in the [GreenCube Local AI Index](https://greencube.app/local-ai-index). Each speed is the middle result, with the lowest and highest in brackets.
 
-- **The smartest:** Qwen4 35B A3B, with a score of 86, writes 63 tokens a second.
+- **The smartest:** Qwen4 35B A3B, with a score of 85, writes 63 tokens a second.
 - **The fastest:** Llama 3.2 1B writes 222 tokens a second, but scores only 21. Speed alone doesn't make a model useful.
 
 | Model | Score | Memory it needs | Tokens a second | Tests | Who measured it |
 | --- | --- | --- | --- | --- | --- |
-| Qwen4 35B A3B | 86 | 23 GB (part in RAM) | **63** (61–64) | 4 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
-| Laguna S 2.1 | 81 | 71.8 GB (part in RAM) | **18** (18–19) | 2 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Qwen4 35B A3B | 85 | 23 GB (part in RAM) | **63** (61–64) | 4 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Laguna S 2.1 | 80 | 71.8 GB (part in RAM) | **18** (18–19) | 2 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
 | Ornith 1.5 35B A3B | 80 | 21.9 GB (part in RAM) | **57** (47–78) | 10 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
-| Flint v1.1 | 79 | 23.4 GB (part in RAM) | **56** (52–58) | 4 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Flint v1.1 | 78 | 23.4 GB (part in RAM) | **56** (52–58) | 4 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
 | Qwen3.6 35B A3B | 77 | 22.7 GB (part in RAM) | **70** (57–72) | 14 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
-| Qwen3 Coder Next | 70 | 48.5 GB (part in RAM) | **41** | 3 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Ornith 1.5 122B | 77 | 79.7 GB (part in RAM) | **19** (18–19) | 3 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Qwen3 Coder Next | 71 | 48.5 GB (part in RAM) | **41** | 3 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
 | Qwen3.5 9B | 66 | 5.7 GB | **82** (79–127) | 9 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
-| Nemotron 3.5 Lightning 30B A3B | 55 | 18.9 GB (part in RAM) | **62** (58–65) | 2 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
-| Qwen2.5 14B | 36 | 9 GB | **40** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
+| Nemotron 3.5 Lightning 30B A3B | 56 | 18.9 GB (part in RAM) | **62** (58–65) | 2 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
+| Qwen2.5 14B | 40 | 9 GB | **40** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
 | Llama 3.1 8B | 29 | 4.9 GB | **73** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
 | Llama 3.2 1B | 21 | 0.8 GB | **222** | 1 | [LocalScore](https://www.localscore.ai/accelerator/112) |
-| Ornith 1.5 122B | – | 79.7 GB (part in RAM) | **19** (18–19) | 3 | [Elvatis](https://huggingface.co/datasets/elvatis-com/rtx-2080-ti-llm-speeds) |
 | Llama 2 7B | – | 3.8 GB | **104** (98–109) | 4 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/10879#discussioncomment-14234638) |
 
 Score: the share of questions a model gets right on six public tests (science, maths, general knowledge, coding, using tools and following instructions), out of 100. [How the Index scores models](https://greencube.app/local-ai-index/models).
 
-**Why [GreenCube](https://greencube.app/) suggests Cube 12B (Gemma 4 12B) on this card:** public tests score Qwen3.5 9B higher (66 against 59), but all six are in English. In [our own blind test](https://greencube.app/local-ai-index) (30 questions in English, Spanish and Catalan, thinking off for every model, run with GreenCube's engine settings on a cloud graphics card), Gemma 4 12B scored 45 of 60 and Qwen3.5 9B 31. In Spanish it was 15 against 7 of 18. And since version 0.1.54 you can also bring your own .gguf model file.
+**Why [GreenCube](https://greencube.app/) suggests Cube 12B (Gemma 4 12B) on this card:** public tests score Qwen3.5 9B higher (66 against 63), but all six are in English. In [our own blind test](https://greencube.app/local-ai-index) (30 questions in English, Spanish and Catalan, thinking off for every model, run with GreenCube's engine settings on a cloud graphics card), Gemma 4 12B scored 45 of 60 and Qwen3.5 9B 31. In Spanish it was 15 against 7 of 18. And since version 0.1.54 you can also bring your own .gguf model file.
 
 ## What AI costs in electricity on the RTX 2080 Ti
 

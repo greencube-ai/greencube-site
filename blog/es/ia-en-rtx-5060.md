@@ -84,12 +84,12 @@ Qué publicaron otros usuarios con su propio PC:
 
 Arriba está lo que medimos con [GreenCube](https://greencube.app/es/). Otras personas han probado 3 modelos en la RTX 5060, en 4 pruebas en total, reunidas en el [GreenCube Local AI Index](https://greencube.app/local-ai-index). Cada velocidad es el resultado del medio, con el más bajo y el más alto entre paréntesis.
 
-- **El más listo:** Qwen4 35B A3B, con 86 puntos, escribe 30 tokens por segundo.
+- **El más listo:** Qwen4 35B A3B, con 85 puntos, escribe 30 tokens por segundo.
 - **El más rápido:** Llama 3.2 1B escribe 185 tokens por segundo, pero solo saca 21 puntos. La velocidad sola no hace útil a un modelo.
 
 | Modelo | Puntos | Memoria que necesita | Tokens por segundo | Pruebas | Quién lo midió |
 | --- | --- | --- | --- | --- | --- |
-| Qwen4 35B A3B | 86 | 23 GB (parte en la RAM) | **30** | 1 | [Posts on X](https://x.com/hiwise_aigc/status/2130294794169807320) |
+| Qwen4 35B A3B | 85 | 23 GB (parte en la RAM) | **30** | 1 | [Posts on X](https://x.com/hiwise_aigc/status/2130294794169807320) |
 | Llama 3.2 1B | 21 | 0,8 GB | **185** | 1 | [LocalScore](https://www.localscore.ai/accelerator/3653) |
 | Llama 2 7B | – | 3,8 GB | **99** (97–101) | 2 | [llama.cpp community tests](https://github.com/ggml-org/llama.cpp/discussions/15013#discussioncomment-17364014) |
 
