@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Support GreenCube: Keep AI in everyone's hands</title>
+<meta name="description" content="GreenCube is free for personal use with no account and no limits. Support independent, private local AI with a one-time coffee or monthly backing.">
+<meta name="theme-color" content="#F5F1E8">
+<link rel="canonical" href="https://greencube.app/support">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/general-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-italic-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://js.stripe.com/endive/stripe.js" as="script">
+<style>
+@font-face { font-family: 'Geist'; font-weight: 300 700; font-display: swap; src: url('/fonts/geist-normal-latin.woff2') format('woff2'); }
+@font-face { font-family: 'General Sans'; font-weight: 500; font-display: swap; src: url('/fonts/general-sans-500.woff2') format('woff2'); }
+@font-face { font-family: 'General Sans'; font-weight: 600; font-display: swap; src: url('/fonts/general-sans-600.woff2') format('woff2'); }
+@font-face { font-family: 'General Sans'; font-weight: 700; font-display: swap; src: url('/fonts/general-sans-700.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-italic-latin-400.woff2') format('woff2'); }
+
+:root {
+  --ink: #1A1A1A;
+  --ink-body: #2E2C27;
+  --soft: #55534C;
+  --line: #DDD8CE;
+  --paper: #F5F1E8;
+  --card: #FFFDF7;
+  --yellow: #F9DD5E;
+  --sage: #C9D8B4;
+  --olive: #7E8A5A;
+  --olive-deep: #5C663F;
+  --blue: #C3D3F2;
+  --peach: #FBC3A6;
+  --display: 'General Sans', 'Geist', system-ui, sans-serif;
+  --sans: 'Geist', system-ui, 'Segoe UI', sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --grid:
+    linear-gradient(rgba(26, 26, 26, .06) 1px, transparent 1px) 0 0 / 45px 45px,
+    linear-gradient(90deg, rgba(26, 26, 26, .06) 1px, transparent 1px) 0 0 / 45px 45px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font: 400 16px/1.55 var(--sans); color: var(--ink); background: var(--grid), var(--paper); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #8EABE1; outline-offset: 2px; border-radius: 8px; }
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------- LEFT: HECTOR'S NOTE & TRANSPARENCY ---------- */
+.story {
+  padding: clamp(22px, 3.8vh, 40px) clamp(28px, 5vw, 88px) 48px;
+  border-inline-end: 1.5px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.story-in { max-width: 600px; width: 100%; }
+
+.top { display: flex; align-items: center; gap: 12px; }
+.back {
+  display: inline-grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 50%; text-decoration: none; transition: background .15s;
+}
+.back:hover { background: rgba(26, 26, 26, .08); }
+.logo {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 600 20px/1 var(--display); letter-spacing: -.015em; text-decoration: none;
+}
+.logo i { width: 17px; height: 17px; border: 2.6px solid currentColor; border-radius: 4px; }
+.pill-indie {
+  margin-inline-start: auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border: 1.5px solid var(--ink); border-radius: 999px;
+  background: var(--sage); font: 600 12.5px/1 var(--display); letter-spacing: -.01em;
+}
+.pill-indie::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+
+h1 {
+  margin-top: clamp(24px, 4.8vh, 52px);
+  font: 700 clamp(38px, 4.6vw, 68px)/.98 var(--display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+h1 em {
+  position: relative; display: inline-block; font-style: normal; color: var(--olive);
+}
+h1 em::after {
+  content: ''; position: absolute; left: -2%; right: -2%; bottom: -10px; height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23F2C83D' stroke-width='3.4' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M3 6C30 4 56 8 84 5S134 3 162 6S196 8 217 4'/%3E%3Cpath fill='none' stroke='%23F2C83D' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M10 10C44 8 80 12 114 9S170 8 210 10'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Personal letter card */
+.letter {
+  position: relative;
+  margin-top: clamp(30px, 4.5vh, 46px);
+  padding: 26px 28px 24px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.tape {
+  position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
+  width: 86px; height: 21px;
+  background: rgba(249, 221, 94, .82);
+  border: 1px solid rgba(26, 26, 26, .22);
+  pointer-events: none;
+}
+.tt {
+  position: absolute; bottom: 100%; inset-inline-end: 24px;
+  width: 56px; height: auto; pointer-events: none;
+}
+.letter-kicker {
+  font: 600 12.5px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em;
+  color: var(--olive-deep); margin-bottom: 10px;
+}
+.letter p {
+  font-size: 16px; line-height: 1.62; color: var(--ink-body);
+}
+.letter p + p { margin-top: 12px; }
+.sig {
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+}
+.sig-name {
+  font: italic 400 34px/.9 var(--serif); color: var(--olive-deep);
+}
+.sig-meta {
+  text-align: right; font-size: 13px; line-height: 1.4; color: var(--soft);
+}
+.sig-meta b { display: block; color: var(--ink); font-weight: 600; }
+
+/* Where every euro goes */
+.where-title {
+  margin-top: clamp(26px, 4vh, 38px);
+  font: 600 13px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em;
+  color: var(--soft);
+}
+.where {
+  list-style: none; display: grid; gap: 14px; margin-top: 14px;
+}
+.where li { display: flex; gap: 14px; align-items: flex-start; }
+.ico {
+  flex: 0 0 46px; width: 46px; height: 46px;
+  border-radius: 13px; border: 1.5px solid var(--ink); background: var(--tile);
+  display: grid; place-items: center; box-shadow: 3px 3px 0 var(--ink);
+}
+.ico svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.where b { display: block; font: 600 16.5px/1.25 var(--display); letter-spacing: -.01em; }
+.where span { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.45; color: var(--soft); }
+
+/* ---------- RIGHT: INTERACTIVE SUPPORT FORM ---------- */
+.pay {
+  padding: clamp(22px, 3.8vh, 40px) clamp(28px, 5vw, 88px) 52px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.pay-in { max-width: 540px; width: 100%; }
+.pay-top {
+  display: flex; justify-content: flex-end; align-items: center; gap: 7px;
+  min-height: 38px; font-size: 13.5px; color: var(--soft);
+}
+.pay-top svg { width: 15px; height: 15px; flex: 0 0 auto; }
+
+.panel { margin-top: clamp(18px, 4vh, 40px); }
+
+/* Frequency switch */
+.freq-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  padding: 5px; border: 1.5px solid var(--ink); border-radius: 14px;
+  background: var(--paper);
+}
+.freq-btn {
+  min-height: 44px; border: 1.5px solid transparent; border-radius: 10px;
+  background: transparent; color: var(--soft);
+  font: 600 15.5px/1 var(--display); letter-spacing: -.01em;
+  cursor: pointer; transition: background .15s, color .15s, box-shadow .15s, border-color .15s;
+}
+.freq-btn:hover { color: var(--ink); }
+.freq-btn[aria-pressed="true"] {
+  background: var(--yellow); color: var(--ink);
+  border-color: var(--ink); box-shadow: 2.5px 2.5px 0 var(--ink);
+}
+.freq-note {
+  margin-top: 8px; font-size: 13.5px; color: var(--soft); min-height: 20px;
+}
+
+/* Amount presets + custom */
+.sec-label {
+  margin-top: 24px; margin-bottom: 10px;
+  font: 600 18px/1.25 var(--display); letter-spacing: -.015em;
+}
+.amounts {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+.amt {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 70px; padding: 10px 6px;
+  border: 1.5px solid var(--ink); border-radius: 14px;
+  background: var(--card); color: var(--ink);
+  cursor: pointer; transition: transform .13s, box-shadow .13s, background .13s;
+}
+.amt b { font: 700 22px/1 var(--display); letter-spacing: -.03em; }
+.amt small { font: 500 12px/1.1 var(--sans); color: var(--soft); }
+.amt:hover { transform: translate(-1.5px, -1.5px); box-shadow: 3px 3px 0 var(--ink); }
+.amt.on {
+  background: var(--yellow);
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+}
+.amt.on small { color: var(--ink); }
+
+.custom-row {
+  margin-top: 12px; display: flex; align-items: center; gap: 10px;
+}
+.custom-box {
+  position: relative; flex: 1;
+}
+.custom-box span {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  font: 600 18px/1 var(--display); color: var(--soft); pointer-events: none;
+}
+.custom-box input {
+  width: 100%; height: 50px; padding: 0 16px 0 36px;
+  border: 1.5px solid #CFC9BC; border-radius: 12px; background: #fff;
+  font: 500 17px/1 var(--sans); color: var(--ink);
+  transition: border-color .15s, box-shadow .15s;
+}
+.custom-box input:focus {
+  outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(142, 166, 116, .35);
+}
+.custom-box.on input {
+  border-color: var(--ink); background: #FFFDF7; box-shadow: 3px 3px 0 var(--ink);
+}
+
+.impact {
+  margin-top: 12px; padding: 11px 14px;
+  border-radius: 11px; background: var(--paper); border: 1px solid var(--line);
+  font-size: 14px; line-height: 1.45; color: var(--ink-body);
+}
+
+/* Email + Stripe Elements */
+.block { margin-top: 24px; }
+.block label {
+  display: block; font: 600 18px/1.25 var(--display); letter-spacing: -.015em; margin-bottom: 10px;
+}
+.text-in {
+  width: 100%; height: 52px; padding: 0 16px;
+  border: 1px solid #CFC9BC; border-radius: 12px; background: #fff;
+  font: 400 16px/1 var(--sans); color: var(--ink);
+}
+.text-in::placeholder { color: #8A8577; }
+.text-in:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(142, 166, 116, .35); }
+.hint { margin-top: 7px; font-size: 13.5px; color: var(--soft); }
+
+.pay-shell { position: relative; min-height: 148px; }
+.pay-wait { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.pay-ready .pay-wait { display: none; }
+.pay-wait i {
+  display: block; border-radius: 6px;
+  background: linear-gradient(90deg, #EFEBE3 30%, #F8F5EF 50%, #EFEBE3 70%) 0 0 / 300% 100%;
+  animation: pw 1.4s linear infinite;
+}
+.pw-open { display: grid; gap: 10px; padding: 16px; border-bottom: 1px solid var(--line); }
+.pw-row { display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 16px; }
+.pw-row + .pw-row { border-top: 1px solid var(--line); }
+.pay-wait .r { flex: 0 0 auto; width: 15px; height: 15px; border-radius: 50%; }
+.pay-wait .t { width: 96px; height: 13px; }
+.pay-wait .in { height: 44px; border-radius: 10px; }
+.pw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@keyframes pw { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .pay-wait i { animation: none; } }
+#cur:not(:empty) { margin-bottom: 12px; }
+
+.go {
+  margin-top: 24px; width: 100%; min-height: 60px; padding: 0 22px;
+  border: 1.5px solid var(--ink); border-radius: 14px;
+  background: var(--ink); color: #fff;
+  font: 600 18.5px/1 var(--display); letter-spacing: -.01em;
+  cursor: pointer; box-shadow: 4px 4px 0 var(--yellow);
+  transition: transform .15s, box-shadow .15s, opacity .15s;
+}
+.go:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--yellow); }
+.go:disabled { opacity: .55; cursor: default; transform: none; }
+
+.msg { margin-top: 12px; text-align: center; font-size: 14px; color: #A33A22; min-height: 20px; }
+.safe {
+  margin-top: 14px; text-align: center; font-size: 13.5px; line-height: 1.55; color: var(--soft);
+}
+.safe a { text-underline-offset: 2px; }
+
+.preview-bar {
+  margin-top: 16px; padding: 10px 14px;
+  border-radius: 10px; background: #FFF8DB; border: 1px dashed #B59B2C;
+  font-size: 13px; color: #594A0F; display: none; align-items: center; justify-content: space-between; gap: 10px;
+}
+.preview-bar.show { display: flex; }
+.preview-bar button {
+  padding: 6px 11px; border: 1.5px solid var(--ink); border-radius: 8px;
+  background: #fff; font: 600 12.5px/1 var(--display); cursor: pointer;
+}
+
+/* ---------- THANK YOU VIEW (?thanks=1) ---------- */
+.thanks {
+  display: none;
+  margin-top: clamp(20px, 5vh, 48px);
+  padding: 32px 28px;
+  border: 1.5px solid var(--ink); border-radius: 18px;
+  background: var(--card); box-shadow: 5px 5px 0 var(--sage);
+}
+.thanks.show { display: block; }
+.thanks-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 999px;
+  background: var(--sage); font: 600 13px/1 var(--display);
+}
+.thanks h2 {
+  margin-top: 18px; font: 700 clamp(28px, 3vw, 40px)/1.05 var(--display); letter-spacing: -.035em;
+}
+.thanks p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--ink-body); }
+.thanks-actions {
+  margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: 0 22px; border: 1.5px solid var(--ink); border-radius: 12px;
+  background: var(--ink); color: #fff; text-decoration: none;
+  font: 600 15.5px/1 var(--display); box-shadow: 3.5px 3.5px 0 var(--yellow);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-primary:hover { transform: translate(-1.5px, -1.5px); box-shadow: 5px 5px 0 var(--yellow); }
+.btn-plain {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 12px;
+  background: #fff; color: var(--ink); text-decoration: none;
+  font: 600 15.5px/1 var(--display);
+}
+.btn-plain:hover { background: var(--paper); }
+
+@media (max-width: 900px) {
+  .page { display: block; }
+  .story { padding: 20px 20px 36px; border-inline-end: 0; border-bottom: 1.5px solid var(--ink); }
+  .story-in, .pay-in { max-width: 560px; margin: 0 auto; }
+  .pay { padding: 24px 20px 48px; }
+  .pay-top { justify-content: flex-start; }
+  .amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .letter { padding: 22px 20px 20px; }
+  .tt { width: 46px; inset-inline-end: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="story" aria-label="Why support GreenCube">
+    <div class="story-in">
+      <div class="top">
+        <a class="back" href="/download" aria-label="Back to GreenCube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </a>
+        <a class="logo" href="/"><i aria-hidden="true"></i>GreenCube</a>
+        <span class="pill-indie">Independent</span>
+      </div>
+
+      <h1>Keep AI in<br><em>everyone's hands.</em></h1>
+
+      <article class="letter" aria-label="A personal note from Hector">
+        <span class="tape" aria-hidden="true"></span>
+        <img class="tt" src="/img/turtle.svg" alt="" width="56" height="49" aria-hidden="true">
+        <div class="letter-kicker">A note from Hector</div>
+        <p>Big tech wants to own AI, lock it behind monthly subscriptions, and control how everyone uses it. I built GreenCube because the future belongs to all of us: fast, private AI that runs right on your own PC, free for personal use, with no account and no limits.</p>
+        <p>We don't sell your data or take strings that would force us to lock GreenCube down later. If it helps you, a one-time coffee or a small monthly contribution directly funds hardware testing and keeps GreenCube free and independent.</p>
+        <div class="sig">
+          <span class="sig-name">Hector</span>
+          <span class="sig-meta">
+            <b>Founder of GreenCube</b>
+            hector.gras@greencube.app
+          </span>
+        </div>
+      </article>
+
+      <div class="where-title">Where every euro goes</div>
+      <ul class="where">
+        <li>
+          <span class="ico" style="--tile:var(--sage)" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          </span>
+          <div>
+            <b>Testing real hardware</b>
+            <span>NVIDIA, AMD, Intel, and Mac machines so GreenCube automatically runs fast on every PC.</span>
+          </div>
+        </li>
+        <li>
+          <span class="ico" style="--tile:var(--blue)" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
+          </span>
+          <div>
+            <b>The free Local AI Index</b>
+            <span>Honest, reproducible model speed tests on real computers, open for everyone to read.</span>
+          </div>
+        </li>
+        <li>
+          <span class="ico" style="--tile:var(--yellow)" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <div>
+            <b>Keeping GreenCube free</b>
+            <span>Windows, Linux, and Mac signing certificates, fast downloads, and full-time engine work.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pay" aria-label="Support form">
+    <div class="pay-in">
+      <div class="pay-top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Secure checkout by Stripe · 0% middleman fee
+      </div>
+
+      <div class="thanks" id="thanks" aria-live="polite">
+        <span class="thanks-badge">Thank you</span>
+        <h2>You just helped keep local AI free.</h2>
+        <p id="thanks-copy">Your support goes straight into hardware testing, signing, and making GreenCube faster on every computer.</p>
+        <p>A receipt has been sent to your email. If you picked monthly support, you can manage or cancel anytime in one click from your receipt.</p>
+        <div class="thanks-actions">
+          <a class="btn-primary" href="/download">Download GreenCube</a>
+          <a class="btn-plain" href="/local-ai-index">Browse Local AI Index</a>
+        </div>
+      </div>
+
+      <form class="panel" id="form" novalidate>
+        <div class="freq-wrap" role="group" aria-label="Support frequency">
+          <button type="button" class="freq-btn" id="mode-once" aria-pressed="true">One-time</button>
+          <button type="button" class="freq-btn" id="mode-monthly" aria-pressed="false">Monthly</button>
+        </div>
+        <p class="freq-note" id="freq-note">A one-time contribution. No recurring charge.</p>
+
+        <div class="sec-label">Choose an amount</div>
+        <div class="amounts" role="group" aria-label="Preset amounts">
+          <button type="button" class="amt" data-cents="500"><b>€5</b><small>Coffee</small></button>
+          <button type="button" class="amt on" data-cents="1000"><b>€10</b><small>2 coffees</small></button>
+          <button type="button" class="amt" data-cents="2500"><b>€25</b><small>GPU test</small></button>
+          <button type="button" class="amt" data-cents="5000"><b>€50</b><small>Lab boost</small></button>
+        </div>
+
+        <div class="custom-row">
+          <div class="custom-box" id="custom-box">
+            <span aria-hidden="true">€</span>
+            <input id="custom-amount" type="number" inputmode="decimal" min="2" max="5000" step="1" placeholder="Other amount (min €2)" aria-label="Custom amount in euros">
+          </div>
+        </div>
+        <p class="impact" id="impact">Covers an hour of GPU testing for new open models on the Local AI Index.</p>
+
+        <div class="block">
+          <label for="email">Your email</label>
+          <input class="text-in" id="email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="email-hint">
+          <p class="hint" id="email-hint">For your receipt. No spam, never shared.</p>
+        </div>
+
+        <div class="block">
+          <label>How you want to pay</label>
+          <div id="cur"></div>
+          <div class="pay-shell" id="pay-shell">
+            <div class="pay-wait" aria-hidden="true">
+              <div class="pw-open">
+                <div class="pw-row" style="height:auto;padding:0 0 6px"><i class="r"></i><i class="t"></i></div>
+                <i class="in"></i>
+                <div class="pw-two"><i class="in"></i><i class="in"></i></div>
+              </div>
+              <div class="pw-row"><i class="r"></i><i class="t"></i></div>
+              <div class="pw-row"><i class="r"></i><i class="t"></i></div>
+            </div>
+            <div id="pay-el"></div>
+          </div>
+        </div>
+
+        <button class="go" id="go" type="submit">Support with €10</button>
+        <p class="msg" id="msg" role="alert"></p>
+        <p class="safe">
+          Stripe handles the payment. We never see your card.<br>
+          Optional support for GreenCube (Edunexis SL). <a href="https://legal.greencube.app/terms" target="_blank" rel="noopener">Terms</a> · <a href="/your-data">Your data</a>
+        </p>
+
+        <div class="preview-bar" id="preview-bar">
+          <span>Local design preview (nothing is charged)</span>
+          <button type="button" id="preview-thanks">Preview thank-you</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script src="/src.js" defer></script>
+<script src="https://js.stripe.com/endive/stripe.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const qs = new URLSearchParams(location.search);
+  const local = /^(localhost|127\.)/.test(location.hostname);
+  const ref = qs.get('ref') || qs.get('client_reference_id') || '';
+
+  const formatEur = (cents) => {
+    const euros = cents / 100;
+    return Number.isInteger(euros) ? '€' + euros : '€' + euros.toFixed(2);
+  };
+
+  function showThanks(mode, cents) {
+    $('form').style.display = 'none';
+    const box = $('thanks');
+    box.classList.add('show');
+    if (cents >= 200) {
+      $('thanks-copy').textContent = mode === 'subscription'
+        ? `Your ${formatEur(cents)}/month support goes straight into real hardware testing, app signing, and keeping GreenCube free and independent.`
+        : `Your ${formatEur(cents)} support goes straight into real hardware testing, app signing, and keeping GreenCube free and independent.`;
+    }
+  }
+
+  if (qs.get('thanks') === '1') {
+    showThanks(qs.get('mode') || 'payment', Number(qs.get('amount') || 0));
+    return;
+  }
+
+  let mode = qs.get('mode') === 'subscription' ? 'subscription' : 'payment';
+  let cents = 1000;
+  const initAmt = Math.round(Number(qs.get('amount') || 0));
+  if (initAmt >= 200 && initAmt <= 500000) cents = initAmt;
+
+  let activeCheckout = null;
+  let activeActionsPromise = null;
+  let activePaymentEl = null;
+  let activeCurrencyEl = null;
+  let reqSeq = 0;
+  let customTimer = null;
+
+  const setMsg = (t) => { $('msg').textContent = t; };
+
+  function impactLine(c, m) {
+    if (m === 'subscription') {
+      if (c >= 5000) return 'Helps fund real NVIDIA, AMD, Intel, and Mac test machines every month.';
+      if (c >= 2500) return 'Funds continuous multi-GPU benchmarking for every new open model release.';
+      if (c >= 1000) return 'Covers cloud GPU testing and keeps new engine updates shipping fast.';
+      return 'Steady monthly backing that helps keep GreenCube independent and free.';
+    }
+    if (c >= 5000) return 'Goes straight toward real NVIDIA, AMD, and Mac test hardware for GreenCube.';
+    if (c >= 2500) return 'Funds a full multi-GPU benchmark run for the free Local AI Index.';
+    if (c >= 1000) return 'Covers an hour of GPU testing for new open models on the Local AI Index.';
+    return 'Buys a coffee and keeps the late-night engine builds going.';
+  }
+
+  function updateUI(displayTotal) {
+    const isMonthly = mode === 'subscription';
+    $('mode-once').setAttribute('aria-pressed', String(!isMonthly));
+    $('mode-monthly').setAttribute('aria-pressed', String(isMonthly));
+    $('freq-note').textContent = isMonthly
+      ? 'Monthly backing. Cancel anytime in one click from your receipt email.'
+      : 'A one-time contribution. No recurring charge.';
+    $('email-hint').textContent = isMonthly
+      ? 'For your receipts and one-click cancel link anytime.'
+      : 'For your receipt. No spam, never shared.';
+    $('impact').textContent = impactLine(cents, mode);
+
+    const amountText = displayTotal || formatEur(cents);
+    $('go').textContent = isMonthly ? `Support ${amountText} / month` : `Support with ${amountText}`;
+
+    const presets = document.querySelectorAll('.amt');
+    let matchedPreset = false;
+    presets.forEach((btn) => {
+      const match = Number(btn.dataset.cents) === cents && document.activeElement !== $('custom-amount');
+      btn.classList.toggle('on', match);
+      if (match) matchedPreset = true;
+    });
+    $('custom-box').classList.toggle('on', !matchedPreset);
+  }
+
+  const look = {
+    fonts: [{ family: 'Geist', weight: '300 700', src: 'url(https://greencube.app/fonts/geist-normal-latin.woff2)' }],
+    appearance: {
+      theme: 'stripe',
+      variables: {
+        fontFamily: 'Geist, system-ui, sans-serif',
+        fontSizeBase: '16px',
+        colorPrimary: '#1A1A1A',
+        colorText: '#1A1A1A',
+        colorTextSecondary: '#55534C',
+        colorTextPlaceholder: '#8A8577',
+        colorDanger: '#A33A22',
+        colorBackground: '#ffffff',
+        borderRadius: '12px',
+        spacingUnit: '4.5px',
+      },
+      rules: {
+        '.Input': { border: '1px solid #CFC9BC', boxShadow: 'none', padding: '13px 14px' },
+        '.Input:focus': { border: '1px solid #1A1A1A', boxShadow: '0 0 0 3px rgba(142,166,116,.35)' },
+        '.Label': { fontWeight: '500', fontSize: '14px', marginBottom: '6px' },
+        '.AccordionItem': { border: '1px solid #DDD8CE', boxShadow: 'none' },
+        '.AccordionItem--selected': { color: '#1A1A1A' },
+      },
+    },
+  };
+  const paymentLayout = {
+    layout: { type: 'accordion', defaultCollapsed: false, radios: 'if_multiple', spacedAccordionItems: false },
+    wallets: { link: 'never' },
+  };
+
+  function unmountStripe() {
+    try { activePaymentEl?.unmount(); } catch {}
+    try { activeCurrencyEl?.unmount(); } catch {}
+    activePaymentEl = null;
+    activeCurrencyEl = null;
+    activeCheckout = null;
+    activeActionsPromise = null;
+    $('pay-el').innerHTML = '';
+    $('cur').innerHTML = '';
+    $('pay-shell').classList.remove('pay-ready');
+  }
+
+  async function openSession() {
+    const seq = ++reqSeq;
+    setMsg('');
+    unmountStripe();
+    updateUI();
+
+    let open = null;
+    try {
+      const res = await fetch('/api/support', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode, amount: cents, ref, lang: document.documentElement.lang }),
+      });
+      if (res.ok) open = await res.json();
+    } catch {
+      open = null;
+    }
+    if (seq !== reqSeq) return;
+
+    if (typeof Stripe !== 'function') {
+      setMsg('Stripe could not load. Please check your connection or ad blocker and try again.');
+      return;
+    }
+
+    if (!open && local) {
+      $('preview-bar').classList.add('show');
+      const stripe = Stripe('pk_test_TYooMQauvdEDq54NiTphI7jx', { developerTools: { assistant: { enabled: false } } });
+      const elements = stripe.elements({
+        mode: mode === 'subscription' ? 'subscription' : 'payment',
+        amount: cents,
+        currency: 'eur',
+        locale: 'en',
+        ...look,
+      });
+      const pe = elements.create('payment', {
+        ...paymentLayout,
+        wallets: { link: 'never', applePay: 'never', googlePay: 'never' },
+        fields: { billingDetails: { email: 'never' } },
+      });
+      pe.on('ready', () => { if (seq === reqSeq) $('pay-shell').classList.add('pay-ready'); });
+      pe.mount('#pay-el');
+      activePaymentEl = pe;
+      return;
+    }
+
+    if (!open) {
+      setMsg('Could not start Stripe checkout right now. Please try again in a moment.');
+      return;
+    }
+
+    const checkout = Stripe(open.key, { locale: 'en' }).initCheckoutElementsSdk({
+      clientSecret: open.clientSecret,
+      elementsOptions: look,
+      adaptivePricing: { allowed: mode === 'payment' },
+    });
+    activeCheckout = checkout;
+
+    const showTotal = (session) => {
+      if (seq !== reqSeq) return;
+      const amt = session?.total?.total?.amount;
+      if (amt) updateUI(amt);
+    };
+    checkout.on('change', showTotal);
+
+    if (mode === 'payment') {
+      const curEl = checkout.createCurrencySelectorElement();
+      curEl.mount('#cur');
+      activeCurrencyEl = curEl;
+    }
+
+    const box = checkout.createPaymentElement(paymentLayout);
+    box.on('ready', () => { if (seq === reqSeq) $('pay-shell').classList.add('pay-ready'); });
+    box.on('loaderror', () => {
+      if (seq === reqSeq) setMsg('Could not load payment methods. Please refresh and try again.');
+    });
+    box.mount('#pay-el');
+    activePaymentEl = box;
+
+    activeActionsPromise = checkout.loadActions();
+    const loaded = await activeActionsPromise;
+    if (seq !== reqSeq) return;
+    if (loaded.type === 'error') {
+      setMsg('Could not initialize payment session. Please try again.');
+      return;
+    }
+    showTotal(loaded.actions.getSession());
+  }
+
+  $('mode-once').addEventListener('click', () => {
+    if (mode === 'payment') return;
+    mode = 'payment';
+    void openSession();
+  });
+
+  $('mode-monthly').addEventListener('click', () => {
+    if (mode === 'subscription') return;
+    mode = 'subscription';
+    void openSession();
+  });
+
+  document.querySelectorAll('.amt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = Number(btn.dataset.cents);
+      $('custom-amount').value = '';
+      if (next === cents && activePaymentEl) {
+        updateUI();
+        return;
+      }
+      cents = next;
+      void openSession();
+    });
+  });
+
+  $('custom-amount').addEventListener('input', () => {
+    clearTimeout(customTimer);
+    const val = parseFloat($('custom-amount').value);
+    if (!Number.isFinite(val)) return;
+    const clamped = Math.max(200, Math.min(500000, Math.round(val * 100)));
+    cents = clamped;
+    updateUI();
+    customTimer = setTimeout(() => {
+      void openSession();
+    }, 550);
+  });
+
+  $('preview-thanks').addEventListener('click', () => {
+    showThanks(mode, cents);
+  });
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    setMsg('');
+    const email = $('email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setMsg('Please enter a valid email address for your receipt.');
+      $('email').focus();
+      return;
+    }
+    if (local && !activeActionsPromise) {
+      setMsg('This is a local preview. Nothing is charged.');
+      return;
+    }
+    if (!activeActionsPromise) {
+      setMsg('Payment form is still loading. Try again in a moment.');
+      return;
+    }
+    $('go').disabled = true;
+    try {
+      const loaded = await activeActionsPromise;
+      if (loaded.type === 'error' || !loaded.actions) {
+        setMsg('Payment session expired. Refreshing now...');
+        $('go').disabled = false;
+        void openSession();
+        return;
+      }
+      const set = await loaded.actions.updateEmail(email);
+      const out = set.type === 'error' ? set : await loaded.actions.confirm();
+      if (out.type === 'error') {
+        setMsg(out.error.message || 'Payment could not be completed.');
+        $('go').disabled = false;
+      }
+    } catch {
+      setMsg('Something went wrong. Please try again.');
+      $('go').disabled = false;
+    }
+  });
+
+  updateUI();
+  void openSession();
+})();
+</script>
+</body>
+</html>
