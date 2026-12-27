@@ -275,7 +275,8 @@ SAME = {'GreenCube', 'Claude Code', 'Codex', 'Crush', 'Goose', 'Qwen Code', 'Kil
         'Türkçe', 'Indonesia', 'Tiếng Việt', 'Ollama', 'LM Studio', 'Gemma 4 E4B', 'Gemma 4 12B', 'Qwen3.5 4B', 'llama.cpp', 'Cube 2B',
         '&uarr;', '&rarr;', '&times;', 'Terminal', 'my-shop', 'C:\\code\\my-shop&gt;', 'opencode', 'OpenCode', 'Cube 4B &middot; GreenCube',
         'Read  invoice.js', 'Edit  invoice.js', '-   for (let i = 1; i &lt; items.length; i++)', '+   for (let i = 0; i &lt; items.length; i++)',
-        'Run   node --test', 'pass 2', 'fail 0', '8 GB', '16 GB', 'Sprout', 'support@greencube.app', 'GitHub', 'Blog', '© 2026 GreenCube. Edunexis SL. Made in Spain.'}
+        'Run   node --test', 'pass 2', 'fail 0', '8 GB', '16 GB', 'Sprout', 'support@greencube.app', 'GitHub', 'Blog', '© 2026 GreenCube. Edunexis SL. Made in Spain.',
+        'Claude Code', 'Codex', 'OpenCode', 'Pi', 'Goose', 'Crush', 'Qwen Code', 'Kilo Code'}
 CHART = ('faster', 'slower', 'same', 'lead', 'tie', 'setup', 'write', 'code', 'doc')   # numbers 300-308
 CHECK = {320: 'seen', 321: 'kicker', 322: 'h', 323: 'pcNone', 324: 'ram', 325: 'guessRam', 326: 'faster', 327: 'same', 328: 'slower', 329: 'none',
          330: 'live', 331: 'again', 332: 'demo', 333: 'ours', 334: 'oursLap', 335: 'pub', 338: 'est', 340: 'index'}   # the words of pc-report.js

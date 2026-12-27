@@ -532,7 +532,7 @@ def shell_words(lang):
     """Menu and footer words: Spanish has its own list; the others take the main site's own translations (i18n/<lang>.json)."""
     if 'shell' in WD[lang]: return WD[lang]['shell']
     d = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'i18n', f'{lang}.json'), encoding='utf-8'))
-    pairs = [(f'>{k}<', f'>{d[k]}<') for k in ('AI &amp; the planet', 'Your data', 'Our mission', 'Download',
+    pairs = [(f'>{k}<', f'>{d[k]}<') for k in ('AI &amp; the planet', 'Your data', 'Our mission', 'Donate', 'Download',
                                                'Will it run on my computer?', 'ChatGPT &amp; your data', 'Contact', 'Privacy policy', 'Terms of use')]
     pairs += [(f'<h3>{k}</h3>', f'<h3>{d[k]}</h3>') for k in ('Product', 'Learn', 'Company')]
     ai = d["AI that's"]

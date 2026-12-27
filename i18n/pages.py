@@ -85,7 +85,13 @@ def split(toks, a, b):
     if a >= b or not letters(''.join(toks[a:b])):
         return []
     p = pieces(toks, a, b)
-    if p is None:   # half a wrapper: take the stray tag off
+    if p is None:   # the run began inside a link (after its icon): its closing tag ends one text and what follows is another
+        d = 0
+        for k in range(a, b):
+            d += -1 if toks[k].startswith('</') else toks[k].startswith('<') and name(toks[k]) not in VOID
+            if d < 0 and any(letters(t) for t in toks[k + 1:b]):
+                return split(toks, a, k) + split(toks, k + 1, b)
+        # half a wrapper: take the stray tag off
         return split(toks, a + 1, b) if toks[a].startswith('<') else split(toks, a, b - 1)
     if not any(not e and toks[x].strip() and not toks[x].startswith('<') for x, y, e in p) and not any(toks[x].startswith('<br') for x, y, e in p):
         # only elements: each one is its own text

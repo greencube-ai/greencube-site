@@ -26,6 +26,12 @@ header .lang { display: inline-flex; align-items: center; min-height: 42px; box-
 }
 @media (max-width: 640px) { header .nav-cta { min-height: 40px; padding: 0 13px; } header .lang { min-height: 40px; padding: 0 9px; } }
 
+header .nav-give { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; box-sizing: border-box; padding: 0 14px; border: 2px solid #1A1A1A; border-radius: 11px; background: #FFFDF7; color: #1A1A1A; font: 600 14px/1 var(--display); white-space: nowrap; text-decoration: none; transition: transform .16s ease, background .2s; }
+header .nav-give:hover { background: #FBC3A6; transform: translate(-1px, -1px); }
+header .nav-give svg { flex: none; width: 17px; height: 17px; fill: #FA9F75; stroke: #1A1A1A; stroke-width: 2.4; stroke-linejoin: round; }
+@media (max-width: 640px) { header .nav-give { min-height: 40px; padding: 0 10px; } header .nav-give span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+@media (min-width: 1041px) and (max-width: 1180px) { header .nav-give { padding: 0 12px; } header .nav-give span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 /* first screen: the words on graph paper, a sky panel with the turtle beside them */
 .w-hero, .m-hero, .cx-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: clamp(440px, 62vh, 680px); box-sizing: border-box; margin: 0; padding: 0; background: var(--graph), #F5F1E8; border-bottom: var(--line2); text-align: start; }
 .w-hero::after, .m-hero::after { content: ""; position: absolute; inset: 0; inset-inline-start: 58%; z-index: 0; height: auto; pointer-events: none; border-inline-start: var(--line2); background: var(--hills) 50% 100% / 101% 46% no-repeat, #CFDFF6; }
@@ -201,3 +207,5 @@ body > .game::after { background: #F9DD5E; } body > .game .wyg-turtle { inset-in
 header .header-nav a, header .nav-cta { text-decoration: none; }
 html:lang(vi) { --display: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans', sans-serif; --sans: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans', sans-serif; } /* our two fonts miss some Vietnamese letters */
 html:lang(hi) :is(h1, h2, h3), html:lang(th) :is(h1, h2, h3), html:lang(vi) :is(h1, h2, h3) { line-height: 1.2 !important; } /* room for the marks above and below the letters */
+/* one long Turkish word is wider than a small phone */
+@media (max-width: 400px) { html[lang="tr"] h2.w-h2 { font-size: 32px; } }
