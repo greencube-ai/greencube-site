@@ -49,7 +49,7 @@ Meta's personal agent, which you talk to in its own app or in WhatsApp. It can s
 
 The AI runs on your PC, so none of your data goes to us. When you connect your email, your PC talks to your email provider directly, like any mail app.
 
-What it doesn't do: browse websites, book, buy or sign in anywhere for you. It doesn't keep working after you close it, and it doesn't run on phones. Its AI is smaller than the cloud ones, so for hard reasoning they are stronger. And it needs a reasonably recent Windows PC; it picks a model that fits yours.
+What it doesn't do: browse websites, book, buy or sign in anywhere for you. It doesn't keep working after you close it, and it doesn't run on phones. Its AI is smaller than the cloud ones, so for hard reasoning they are stronger. And it needs a reasonably recent PC; it picks a model that fits yours.
 
 There’s nothing to pay for personal use. No account, no subscription, no usage limits.
 

@@ -54,8 +54,8 @@ Algo de lo que hemos medido:
 | quieres las respuestas más potentes y siempre tienes conexión | ChatGPT, Claude o Gemini ([ChatGPT](https://blog.greencube.app/blog/es/chatgpt-vs-greencube), [Claude](https://blog.greencube.app/blog/es/claude-vs-greencube), [Gemini](https://blog.greencube.app/blog/es/gemini-vs-greencube) vs [GreenCube](https://greencube.app/es/)) |
 | quieres una app gratis y te gusta elegir modelos | LM Studio o Jan ([LM Studio vs GreenCube](https://blog.greencube.app/blog/es/lm-studio-vs-greencube), [Jan vs GreenCube](https://blog.greencube.app/blog/es/jan-vs-greencube)) |
 | eres desarrollador y quieres una API | Ollama ([Ollama vs GreenCube](https://blog.greencube.app/blog/es/ollama-vs-greencube)) |
-| usas Mac o Linux | Ollama, LM Studio o Jan |
-| usas Windows y quieres modelos de IA preparados para tu PC, en privado y sin configurar nada | [GreenCube](https://greencube.app/es/) |
+| usas Mac | Ollama, LM Studio o Jan |
+| usas Windows o Linux y quieres modelos de IA preparados para tu PC, en privado y sin configurar nada | [GreenCube](https://greencube.app/es/) |
 
 ## El precio
 
@@ -77,7 +77,7 @@ IA cuyo modelo funciona en tu propio ordenador en vez de en los servidores de un
 
 ### ¿GreenCube es para mí?
 
-Si usas Windows y quieres modelos de IA que funcionen en privado en tu PC, preparados y ajustados para él, con archivos terminados en la misma app, sí. Para las matemáticas o el código más difíciles, una IA grande en la nube como ChatGPT es más potente.
+Si usas Windows o Linux y quieres modelos de IA que funcionen en privado en tu PC, preparados y ajustados para él, con archivos terminados en la misma app, sí. Para las matemáticas o el código más difíciles, una IA grande en la nube como ChatGPT es más potente.
 
 ### ¿Cómo probáis GreenCube?
 

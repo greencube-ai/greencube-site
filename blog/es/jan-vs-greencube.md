@@ -24,7 +24,7 @@ Las dos pueden usar los mismos modelos de IA en tu ordenador. La diferencia es l
 ## Elige Jan si
 
 - la quieres gratis y de código abierto
-- usas un Mac con chip de Apple, o Linux
+- usas un Mac con chip de Apple
 - quieres modelos de IA locales y en la nube en una sola app
 - quieres conectar tus propias herramientas o usar su servidor local para tus proyectos
 
@@ -82,7 +82,7 @@ GreenCube elige la IA que encaja en tu PC y se instala sola. No hace falta ningu
 
 ### ¿GreenCube es mejor que Jan?
 
-Depende de lo que busques. GreenCube te encaja más si usas Windows y quieres presentaciones, documentos, flashcards o ayuda con el correo, todo hecho en tu propio PC. Jan te encaja más si quieres algo gratis y de código abierto, usas Mac o Linux, o quieres modelos de IA locales y en la nube en una sola app.
+Depende de lo que busques. GreenCube te encaja más si usas Windows o Linux y quieres presentaciones, documentos, flashcards o ayuda con el correo, todo hecho en tu propio PC. Jan te encaja más si quieres algo gratis y de código abierto, usas Mac, o quieres modelos de IA locales y en la nube en una sola app.
 
 ### ¿Jan AI es gratis y de código abierto?
 

@@ -49,7 +49,7 @@ El agente personal de Meta, con el que hablas en su propia app o en WhatsApp. Pu
 
 La IA funciona en tu PC, así que ninguno de tus datos nos llega a nosotros. Cuando conectas tu email, tu PC habla directamente con tu proveedor de correo, como cualquier app de correo.
 
-Lo que no hace: navegar por webs, reservar, comprar ni iniciar sesión en ningún sitio por ti. No sigue trabajando cuando lo cierras y no funciona en móviles. Su IA es más pequeña que las de la nube, así que para razonamientos difíciles las de la nube son mejores. Y necesita un PC con Windows razonablemente reciente; elige un modelo que encaje con el tuyo.
+Lo que no hace: navegar por webs, reservar, comprar ni iniciar sesión en ningún sitio por ti. No sigue trabajando cuando lo cierras y no funciona en móviles. Su IA es más pequeña que las de la nube, así que para razonamientos difíciles las de la nube son mejores. Y necesita un PC razonablemente reciente; elige un modelo que encaje con el tuyo.
 
 No hay nada que pagar para uso personal. Sin cuenta, sin suscripción y sin límites de uso.
 

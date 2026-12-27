@@ -24,7 +24,7 @@ Both can run the same AI models on your computer. The difference is what you get
 ## Pick Jan if
 
 - you want it free and open source
-- you're on a Mac with an Apple chip, or on Linux
+- you're on a Mac with an Apple chip
 - you want local and cloud AI models in one app
 - you want to connect your own tools, or build on its local server
 

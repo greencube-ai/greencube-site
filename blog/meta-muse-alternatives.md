@@ -75,13 +75,13 @@ Grok Bot, from xAI, gives you a list of named Bots, each with its own computer, 
 
 |  | Meta Muse | GreenCube |
 | --- | --- | --- |
-| Where the AI runs | Its own computer in Meta's cloud | Your Windows PC |
+| Where the AI runs | Its own computer in Meta's cloud | Your own PC |
 | Email | Reads, and sends if you allow it | Reads, writes; sends when you press Send |
 | Books and buys for you | Yes, asks before paying | No, never |
 | Works while closed | Yes | No |
 | Without internet | No | Chat, files, slides and pictures work |
 | Price | Free, paid plans for more use | Nothing for personal use |
-| Where you can get it | US, Singapore, Australia (phone app, web, WhatsApp) | Anywhere, on Windows |
+| Where you can get it | US, Singapore, Australia (phone app, web, WhatsApp) | Anywhere, on Windows and Linux |
 
 ## Which one should you pick?
 
