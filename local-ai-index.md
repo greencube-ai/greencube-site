@@ -1,8 +1,8 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,864 speed tests for 449 open models. Free data.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,864 speed tests for 692 open models. Free data.
 
-Published by GreenCube. Updated 2026-12-26. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv and https://github.com/greencube-ai/Local-AI-Index. Free to quote with a link to the web page.
+Published by GreenCube. Updated 2026-12-28. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv and https://github.com/greencube-ai/Local-AI-Index. Free to quote with a link to the web page.
 
 ## Quick answers
 
@@ -156,6 +156,99 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | DeepSeek V4 Flash | 156 GB | 4 × RTX 5090: 212; 2 DGX Sparks, linked: 47.3; M5 Ultra Mac: 39.4; 4 × RTX PRO 6000: 38 |
 | Qwen3.5 397B A17B | 245 GB | M5 Ultra Mac: 61.6; M3 Ultra Mac: 28.1 |
 | Ling 3.0 Flash | 79 GB | DGX Spark: 83; Ryzen AI Max+: 49.2; M2 Max Mac: 35.9 |
+
+## Models that need special software
+
+No 4-bit file for home apps, so no memory, speed or score.
+
+- A.X K1 (SK Telecom): No GGUF yet. Runs with its maker’s versions of vLLM or SGLang, on servers.
+- ALoDLM 8B (Amazon): Runs with its maker’s own code.
+- Aria 25B (Rhymes AI): No GGUF yet. Runs with vLLM or Transformers.
+- Aya Vision 8B (Cohere): No GGUF yet. Runs with Transformers, a Python toolkit.
+- BAGEL 7B (ByteDance): Runs with its maker’s own code.
+- Basil 1B (Rhine AI Lab): No GGUF yet. Runs with its maker’s own code.
+- BerryLM OS 18B (RWB): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with Transformers.
+- BitNet b1.58 2B (Microsoft): Runs with bitnet.cpp, Microsoft’s own program, on a normal processor.
+- Chroma 4B (FlashLabs): No GGUF yet. Runs with Transformers, a Python toolkit.
+- DeepSeek VL2 (DeepSeek): No GGUF yet. Runs with its maker’s own code.
+- DiffusionGemma 26B A4B (Google): A GGUF exists, but it needs a special version of llama.cpp. Also runs with Transformers.
+- Dolphin (document reader) (ByteDance): No GGUF yet. Runs with Transformers, a Python toolkit.
+- ERNIE 4.5 VL 28B A3B Thinking (Baidu): Runs with vLLM or Transformers. Nobody has made a 4-bit GGUF yet.
+- FLUNG 8B (Black Forest Labs): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with Transformers.
+- FastVLM 0.5B (Apple): Runs with Apple’s own code or Transformers.
+- Fuyu 8B (Adept): No GGUF yet. Runs with Transformers, a Python toolkit.
+- GigaEdge 129M (Sber): Runs only with its maker’s own kit for smart homes.
+- GroundAnything VLM (GroundingPI): Runs with its maker’s version of SGLang, on servers.
+- HRM Text 1B (Sapient Intelligence): Runs with Transformers, a Python toolkit. Nobody has made a 4-bit GGUF yet.
+- HY Embodied 0.5 2B (Tencent): No GGUF yet. Runs with Transformers, a Python toolkit.
+- Huginn 3.5B (University of Maryland): Runs with Transformers, a Python toolkit. Normal llama.cpp doesn’t know it.
+- Hunyuan Large 389B A52B (Tencent): No GGUF yet. Runs with vLLM, on servers.
+- Hy3 Preview (Tencent): No GGUF yet. Runs with vLLM or SGLang, on servers.
+- IQuest Coder V1 40B Loop (IQuest Lab): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with Transformers.
+- Idefics2 8B (Hugging Face): No GGUF yet. Runs with Transformers, a Python toolkit.
+- Interfaze 1.1 Lite (Interfaze): No GGUF yet. Runs with vLLM or Transformers.
+- Janus 1.3B (DeepSeek): No GGUF yet. Runs with its maker’s own code.
+- KLM 1.6 Chat 99M (Minima Labs): No GGUF yet. Runs with Transformers, a Python toolkit.
+- Kimi VL A3B Thinking (April 2025) (Moonshot AI): No GGUF of this version. Runs with vLLM or Transformers.
+- LLaDA 2.0 Uni (Ant Group): No GGUF yet. Runs with its maker’s own code.
+- LLaDA 8B (GSAI, Renmin University): A GGUF exists, but only a special llama.cpp program opens it. The usual apps don’t.
+- LLaVA OneVision 2.5 4B (LMMs Lab): No GGUF yet. Runs with vLLM or Transformers.
+- Lance (ByteDance): Runs with its maker’s own code, on a very big graphics card.
+- LingSante 3.1 flash (Ant Group): Runs with vLLM or SGLang, on servers. The only GGUF so far is a very big 8-bit one.
+- Llama 3.1 Nemotron Nano VL 8B (NVIDIA): No GGUF yet. Runs with Transformers, a Python toolkit.
+- Llama 3.2 90B Vision (Meta): Runs with Transformers, a Python toolkit. Normal llama.cpp can’t open its GGUF.
+- LocateAnything 3B (NVIDIA): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with Transformers.
+- LongCat Flash Lite (Meituan): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with SGLang.
+- LongCat Next (Meituan): No GGUF yet. Runs with Transformers or SGLang, on several big graphics cards.
+- Loyal Puli 30B (Loyal AI): Runs with its maker’s own code, or with vLLM after unpacking it. The normal GGUF is much bigger than the original.
+- Ming Flash Omni 2.0 (Ant Group): No GGUF yet. Runs with its maker’s own code.
+- MiniCPM SALA 9B (OpenBMB): No GGUF yet. Runs with Transformers or its maker’s version of SGLang.
+- MiniMax M1 80k (MiniMax): No GGUF yet. Runs with vLLM, on servers.
+- MiniMax Text 01 (MiniMax): No GGUF yet. Runs with vLLM, on servers.
+- Mirage (Cactus Compute): No GGUF yet. Runs only with Cactus, its maker’s own engine.
+- Molmo 72B (Ai2): No GGUF yet. Runs with vLLM or Transformers.
+- Molmo 7B D (Ai2): No GGUF yet. Runs with vLLM or Transformers.
+- Molmo3 8B (Ai2): No GGUF yet. Runs with vLLM or Transformers.
+- Moondream 1 (Moondream): Runs with Transformers, a Python toolkit.
+- Moondream 3 Preview (Moondream): No GGUF yet. Runs with Transformers, a Python toolkit.
+- NVLM D 72B (NVIDIA): No GGUF yet. Runs with Transformers, a Python toolkit.
+- Naive N0.5 Flash (Naive AI): Runs with Transformers, on servers. Normal llama.cpp doesn’t know it.
+- Needle 2 (Cactus Compute): No GGUF yet. Runs only with Cactus, its maker’s own engine.
+- Needle 3 (Cactus Compute): No GGUF yet. Runs only with Cactus, its maker’s own engine.
+- Nemotron Labs Diffusion 14B (NVIDIA): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with Transformers.
+- Nemotron Labs Diffusion 3B (NVIDIA): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with Transformers.
+- Nemotron Labs Diffusion 8B (NVIDIA): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with Transformers.
+- Nemotron Labs Dory 1.0 4B (NVIDIA): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with a changed vLLM.
+- North Micro Vision 2.4B (Cohere): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with vLLM or Transformers.
+- Nous Hermes 2 Vision Alpha (Nous Research): Runs with its maker’s own code. Its GGUF was made for an old, changed llama.cpp.
+- OLMo 7B (Ai2): No GGUF yet. Runs with Transformers, a Python toolkit.
+- OrbitLM 1.8B Thinking (Sber): No GGUF yet. Runs with Transformers, or with vLLM and its maker’s own add-on.
+- Ovis 2.5 9B (Alibaba): No GGUF yet. Runs with vLLM or Transformers.
+- Ovis 2.6 30B A3B (Alibaba): No GGUF yet. Runs with vLLM or Transformers.
+- Pack of Pups 35B (Loyal AI): Runs with vLLM after unpacking it with its maker’s code, on servers. The GGUF is much bigger than the original.
+- PaliGemma 3B (Google): No GGUF yet. Runs with Transformers, a Python toolkit.
+- Patram 1.5 7B (BharatGen): No GGUF yet. Runs with Transformers, a Python toolkit.
+- Phi-3 Vision (Microsoft): Runs with Transformers, a Python toolkit. Normal llama.cpp doesn’t know it.
+- Phi-3.5 Vision (Microsoft): Runs with Transformers, a Python toolkit. Normal llama.cpp doesn’t know it.
+- Realtime Venus 9B (Ant Group): No GGUF yet. Runs with its maker’s own code.
+- Ring 2.5 1T (Ant Group): No GGUF yet. Runs with its maker’s version of SGLang, on servers.
+- Sage NCP Preview 9B Agent (Shanghai AI Lab): No GGUF yet. Runs with LMDeploy or vLLM.
+- SenseNova Loop 9B Preview (SenseTime): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with Transformers.
+- SenseNova U1 8B (SenseTime): Runs with its maker’s own code. The usual apps can’t make its pictures.
+- SenseNova U1.5 8B (SenseTime): Runs with its maker’s own code. The usual apps can’t make its pictures.
+- SherryOmni 1.0 (Valendra): No GGUF yet. Runs with special versions of vLLM or SGLang.
+- Snowflake Arctic (Snowflake): Runs with vLLM or Transformers, on servers. The only GGUF so far is a 2-bit one.
+- SpatialLM Llama 1B (Manycore): No GGUF yet. Runs with its maker’s own code.
+- StarVector 8B (StarVector): Runs with Transformers, a Python toolkit. Normal llama.cpp doesn’t know it.
+- Superintelligence 1 (Plasmova): A GGUF exists, but it needs its maker’s own version of llama.cpp.
+- VLX Seek 1.5 10B (Om AI Lab): Runs only with its maker’s own code. Normal llama.cpp doesn’t know it.
+- Velvet 2 12B A2.7B (Almawave): No GGUF yet. Runs with Transformers, a Python toolkit.
+- Viridian 1 8B Preview (Sber): No GGUF yet. Runs with vLLM and its maker’s own add-on.
+- Viridian 1 8B Preview Flash (Sber): No GGUF yet. Runs with vLLM and its maker’s own add-on.
+- WeDLM 8B (Tencent): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with its maker’s own code.
+- Youtu Parsing Omni (Tencent): No GGUF yet. Runs with vLLM or Transformers.
+- ZDTaichu 5.0 9B (Zidong Taichu): Runs with vLLM or Transformers. A GGUF exists, but not from its maker.
+- ZDTaichu 5.1 4B (Zidong Taichu): No GGUF yet. Runs with vLLM or Transformers.
 
 ## Who ran the speed tests
 

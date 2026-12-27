@@ -15,7 +15,9 @@ const PAIR=['RTX 4060','RTX 3060','RTX 5070 Ti','RTX 4090','RTX 5090','RTX 4060 
 const MULTI=d=>d.k==='several cards'||d.k==='linked computers',kOf=d=>MULTI(d)?3:d.k==='PC card'||d.k==='workstation card'?0:d.k==='Mac'?1:2,own=d=>d.k==='Mac'||d.k==='mini PC'||d.k==='linked computers',memW=d=>own(d)||d.k==='phone'?'memory':'RAM',nm=d=>(d.a?d.a+' ':'')+d.s;
 const S={dev:'RTX 3060',ram:32,test:'all',tab:'b',sort:'rank',q:'',open:'',all:false,mod:'',off:new Set(),allBars:false,card:0,sk:'all',allTop:false,w:0,lg:'en',hm:0,allPairs:false,pick:'',g:(D.big.find(b=>b.r.length>8)||D.big[0]).k,gAll:false,om:D.ours[0].m};
 D.dev.forEach((d,i)=>d.i=i);
-const dev=n=>D.dev.find(d=>d.n===n),mod=k=>D.mod.find(m=>m.k===k);
+/* models no home app opens: no 4-bit file, so no memory, speed or score. m.run says what they run on */
+const MORE=D.more||[],ALL=[...D.mod,...MORE];
+const dev=n=>D.dev.find(d=>d.n===n),mod=k=>ALL.find(m=>m.k===k);
 const f1=t=>t<10?String(Math.round(t*10)/10):String(Math.round(t)),th=n=>Math.round(n).toLocaleString('en-US');
 const pos=t=>Math.max(0,Math.min(100,100*Math.log(t/2.5)/Math.log(450/2.5)));
 const tname=t=>TEST[t][2],DEF=D.mod.find(m=>m.n==='Qwen3.5 9B').k;S.mod=DEF;
@@ -32,7 +34,7 @@ function meter(m,d){const box=(x,cap,c)=>{const w=Math.max(0,Math.min(100,100*x/
  return`<div class="mem">${d.v?box(m.g,d.v,'')+box(fit(m,d).s===1?Math.max(1,m.g-d.v):0,S.ram-6,'rm'):box(m.g,S.ram,'')}</div>`}
 /* measured speed, or a worked-out one (x:1) where nobody has timed this pair: two numbers per model, one per computer, and how fast its memory is */
 const EST=['PC card','workstation card','several cards','laptop','Mac','mini PC','built-in graphics','no graphics card'],SPREAD={'PC card':1.3,'workstation card':1.3,'several cards':1.45,laptop:1.45,Mac:1.35,'mini PC':1.4,'built-in graphics':1.45,'no graphics card':1.5};
-const est=(m,d)=>EST.includes(d.k)&&m.g>=.5&&m.g+1<=(d.v||(own(d)?share(d,Math.max(...d.r)):60))?Math.exp(d.x0+m.m0+m.m1*Math.log(d.b/300)+(MULTI(d)?m.m2:0)):0;
+const est=(m,d)=>m.m0!=null&&EST.includes(d.k)&&m.g>=.5&&m.g+1<=(d.v||(own(d)?share(d,Math.max(...d.r)):60))?Math.exp(d.x0+m.m0+m.m1*Math.log(d.b/300)+(MULTI(d)?m.m2:0)):0;
 /* too big for the card, so part of it sits in RAM. Models that use a small part of themselves at a time: the middle of what people get on other cards. It's the same from the slowest card timed that way up to an RTX 5080, so only a card slower than that one gets less, by as much as it is slower, and a laptop less again, by what the laptops timed that way lose. The rest: only when it nearly fits, from cards with as much memory */
 const mid=a=>a.length?a.sort((x,y)=>x-y)[a.length>>1]:0,
  SHARED=D.dev.flatMap(d=>d.v&&/^(PC card|laptop)$/.test(d.k)?D.mod.filter(m=>m.sp&&m.v[d.n]&&m.g+1>d.v).map(m=>({d,r:m.v[d.n].t/m.sp})):[]),
@@ -42,7 +44,7 @@ const mid=a=>a.length?a.sort((x,y)=>x-y)[a.length>>1]:0,
  pace=d=>d.nt>=3?d.x0:Math.max(d.x0,mid(D.dev.filter(c=>c.v&&!MULTI(c)&&c.k===d.k&&maker(c)===maker(d)&&Math.abs(c.b/d.b-1)<=.15).map(c=>c.x0))),
  slower=d=>Math.min(1,Math.exp(pace(d)-SLOW)),
  LAP=Math.min(1,mid(SHARED.filter(o=>o.d.k==='laptop').map(o=>o.r/slower(o.d)))||1),
- spill=(m,d)=>!d.v||MULTI(d)||m.g+1<=d.v?0:m.sp?(d.v>=6?m.sp*slower(d)*(d.k==='laptop'?LAP:1):0):d.k!=='PC card'||d.b<250?0:m.g+1<=d.v*1.15?mid(D.dev.filter(c=>c.k==='PC card'&&c.v===d.v&&m.v[c.n]).map(c=>m.v[c.n].t)):0,
+ spill=(m,d)=>m.m0==null||!d.v||MULTI(d)||m.g+1<=d.v?0:m.sp?(d.v>=6?m.sp*slower(d)*(d.k==='laptop'?LAP:1):0):d.k!=='PC card'||d.b<250?0:m.g+1<=d.v*1.15?mid(D.dev.filter(c=>c.k==='PC card'&&c.v===d.v&&m.v[c.n]).map(c=>m.v[c.n].t)):0,
  /* linked computers: if one of them can hold it, it runs on that one */
  alone=(m,d)=>{if(d.k!=='linked computers')return 0;const o=D.dev.find(x=>x.n===d.n.replace(/^\d+x /,''));return o&&m.g+1<=share(o,d.r0/d.c0)?(m.v[o.n]||{}).t||est(m,o):0};
 for(const m of D.mod)m.e=D.dev.map(d=>m.v[d.n]?0:est(m,d)||spill(m,d)||alone(m,d));
@@ -60,9 +62,12 @@ const spd=(m,d)=>m.v[d.n]?{t:m.v[d.n].t,n:m.v[d.n].n,x:0}:m.e[d.i]?{t:m.e[d.i],n
 const band=(m,d)=>spills(m,d)&&m.sp?1.9:Math.max(m.nt?1.6:1,(SPREAD[d.k]||1.5)*(d.nt?1:1.15));
 /* by score; a model with an early score stands where its score puts it */
 const rank=m=>S.test==='all'?(m.s.all!=null?200-m.s.all:9999):S.test in SK?(m.t?200-m.t[SK[S.test]]+(100-m.s.all)/1e3:9999):m.q[S.test]||9999;
+const says=(m,q)=>(m.n+' '+m.m+' '+m.id).toLowerCase().includes(q);
+/* newest first, or the one the visitor picked */
+const special=()=>{const q=S.q.trim().toLowerCase();return MORE.filter(m=>!q||says(m,q)).sort((x,y)=>(y.k===S.pick)-(x.k===S.pick)||y.d.localeCompare(x.d)||x.n.localeCompare(y.n))};
 function list(tab){const d=dev(S.dev),q=S.q.trim().toLowerCase();
  let a=D.mod.filter(m=>tab==='a'?m.v[S.dev]:fit(m,d).s>0);
- if(q)a=a.filter(m=>(m.n+' '+m.m+' '+m.id).toLowerCase().includes(q));
+ if(q)a=a.filter(m=>says(m,q));
  const sp=m=>(spd(m,d)||{}).t||0;
  const un=m=>spd(m,d)?0:1;
  const top=S.pick||(S.sort==='rank'&&!q&&best?best.m.k:''),pin=m=>m.k===top?0:1;
@@ -91,6 +96,7 @@ let tm=0;
 function hero(){const d=dev(S.dev),say=t=>{cancelAnimationFrame(tm);$('ghost').textContent=$('live').textContent=t;$('bub').classList.add('done','mute');$('bubFt').textContent=''};
  $('devName').textContent=(S.dev===S.my?'your '+d.s:nm(d))+'?';$('ramName').textContent=S.ram+' GB of '+memW(d);
  const b=auto(),p=S.pick&&mod(S.pick),ab=q=>(q.x?'about ':'')+f1(q.t);$('pickName').textContent=p?p.n:b?b.m.n:'no model yet';$('pick').options[0].textContent=b?`${b.m.n}, ${b.use==='all'?'the best one here':'first here for '+tname(b.use)}`:'No model yet';
+ if(p&&p.run){$('ans').innerHTML=`<b>${esc(p.n)}</b> doesn’t open in the usual apps. ${esc(p.run)}<small>${b?`${esc(b.m.n)} runs well here: it gets ${pcT(b.s)} of test questions right and writes ${ab(b)} tokens a second.`:''}</small>`;say(`${p.n} needs special software. I can’t type for it.`);return}
  if(p){const x=spd(p,d),f=fit(p,d),sc=p.s.all,better=!!p.q.all&&b&&b.s>sc,tail=b&&b.m!==p?`${esc(b.m.n)} ${better?'does better here':'runs well here'}: it gets ${pcT(b.s)} and writes ${ab(b)} a second.`:b?b.use==='all'?'Nothing that runs well here scores higher.':`Nothing that runs well here does better in ${tname(b.use)}.`:'',rate=sc==null?'':`It gets ${p.early?'about ':''}<b>${pcT(sc)}</b> of test questions right.`;
   if(!f.s){$('ans').innerHTML=`<b>${esc(p.n)}</b> is too big for this computer. It needs about ${th(Math.ceil(p.g+1))} GB. ${rate}<small>${tail}</small>`;say(`I can’t even open ${p.n} here. Pick more memory or a smaller model.`);return}
   if(!x){$('ans').innerHTML=`<b>${esc(p.n)}</b> fits this computer. ${rate} No speed test here yet.<small>${tail}</small>`;say(`${p.n} fits here. Timed it yourself? Send us your speed and I will type it.`);return}
@@ -138,14 +144,18 @@ function detail(m,v,d){const CT=['not stated','short','long'],x=spd(m,d);
 function absent(L){const bare=t=>t.toLowerCase().replace(/[^a-z0-9.]/g,''),q=bare(S.q),W=D.wait.filter(x=>q.length>2&&x[0].toLowerCase().replace(/[^a-z0-9.]/g,'').includes(q)),w=W.map(x=>esc(x[1])).join(' ');if(W.some(x=>bare(x[0])===q)&&!D.mod.some(m=>bare(m.n)===q))return w;
  const z=D.mod.filter(m=>(m.n+m.m).toLowerCase().replace(/[^a-z0-9.]/g,'').includes(q)&&!L.includes(m)&&!fit(m,dev(S.dev)).s).sort((a,b)=>(a.q.all||999)-(b.q.all||999)).slice(0,3);
  return z.length||w?(z.length?`Too big for this computer: ${z.map(m=>`<b>${esc(m.n)}</b> needs about ${th(Math.ceil(m.g+1))} GB${m.s.all!=null?` and gets ${pcT(m.s.all)} right`:''}`).join('. ')}. `:'')+w:L.length?'':'No model with that name in our list.'}
-function board(){best=auto();const d=dev(S.dev),A=list('a'),B=list('b'),L=S.tab==='a'?A:B,all=S.test==='all';
- $('bTitle').textContent=`What runs on ${nm(d)}`;
- $('tabA').textContent=`Tested on it (${A.length})`;$('tabB').textContent=`Everything that fits (${B.length})`;$('tabA').setAttribute('aria-pressed',S.tab==='a');$('tabB').setAttribute('aria-pressed',S.tab==='b');
+function rowX(m){const o=S.open===m.k;
+ return`<div class="grid row sx ${o?'open':''} ${S.pick===m.k?'mine':''}" data-k="${esc(m.k)}"><div class="c1"><button class="nm" type="button" aria-expanded="${o}">${esc(m.n)}<small>${S.pick===m.k?'Your pick. ':''}${esc(m.m)}, ${mon(m.d)}</small></button></div><div class="cx">${esc(m.run)}</div>
+ <svg class="cv" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>${o?`<div class="det">${m.note?`<p class="note wide">${esc(m.note)}</p>`:''}<div class="facts">${m.par?`<span>Size <b>${m.par<1?th(m.par*1000)+' million':f1(m.par)+' billion'}</b> parameters</span>`:''}<span>Looks at pictures <b>${m.see?'yes':'no'}</b></span><span>Licence <b>${esc(m.lic)}</b></span><span><a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">Model page</a></span></div></div>`:''}`}
+function board(){best=auto();const d=dev(S.dev),A=list('a'),B=list('b'),C=special(),c=S.tab==='c',L=c?C:S.tab==='a'?A:B,all=S.test==='all';
+ $('bTitle').textContent=S.tab==='c'?'Models that need special software':`What runs on ${nm(d)}`;
+ $('tabA').textContent=`Tested on it (${A.length})`;$('tabB').textContent=`Everything that fits (${B.length})`;$('tabC').textContent=`Special software (${C.length})`;$('bTitle').closest('.sheet').classList.toggle('sp',c);$('tabC').setAttribute('aria-pressed',c);$('tabA').setAttribute('aria-pressed',S.tab==='a');$('tabB').setAttribute('aria-pressed',S.tab==='b');
  $('hFit').innerHTML=d.v?`<div class="mem"><span>Card,<br>${d.v} GB</span><span>RAM,<br>${S.ram} GB</span></div>`:`Does it fit<br>in ${S.ram} GB?`;const sk=S.test in SK;$('hRank').innerHTML=all?'Score,<br>% right':sk?`${S.test==='inst'?'Instructions':TEST[S.test][0]},<br>% right`:`Rank,<br>of ${D.meta.nq[S.test]}`;
  $('kTest').textContent=TEST[S.test][1];
  const V=S.all||S.q?L:L.slice(0,12);let h='',c2=false;
- for(const m of V){if(S.sort==='rank'&&m.k!==S.pick){   if(!c2&&rank(m)===9999){c2=true;h+='<div class="div">More models, most downloaded first</div>'}}h+=row(m)}
- const ab=S.q?absent(L):L.length?'':'Nothing here yet.';if(ab)h+=`<p class="none">${ab}</p>`;
+ for(const m of V){if(c){h+=rowX(m);continue}if(S.sort==='rank'&&m.k!==S.pick){   if(!c2&&rank(m)===9999){c2=true;h+='<div class="div">More models, most downloaded first</div>'}}h+=row(m)}
+ if(S.q&&!c&&C.length)h+='<div class="div">Needs special software</div>'+C.map(rowX).join('');
+ const ab=S.q?c?L.length?'':'No model with that name in this list.':absent(L.length?L:C):L.length?'':'Nothing here yet.';if(ab)h+=`<p class="none">${ab}</p>`;
  if(L.length>V.length)h+=`<button class="more" type="button" id="more">Show all ${L.length}</button>`;
  $('rows').innerHTML=h}
 
@@ -301,9 +311,9 @@ function readMe(){const h=READ.hit,s=shortChip(READ.s);if(h)setF(h.d.n,1);$('fMs
 function ramOpts(){const d=dev(S.dev);S.ram=READ.hit&&READ.hit.d===d?ramOf(d):d.r0;$('ram').innerHTML=d.r.map(g=>`<option value="${g}" ${g===S.ram?'selected':''}>${g} GB</option>`).join('')}
 function mix(){combo();picks()}
 /* the picked model: the turtle, the board, the computers chart and the graph all follow it */
-function setPick(k){S.pick=k;$('pick').value=k;const m=k&&mod(k);S.open='';S.all=false;S.tab='b';S.mod=m&&Object.keys(m.v).length>2?k:DEF;S.allBars=false;$('mod').value=S.mod;hero();board();bars();combo();jump()}
+function setPick(k){S.pick=k;$('pick').value=k;const m=k&&mod(k);S.open='';S.all=false;S.tab=m&&m.run?'c':'b';S.mod=m&&!m.run&&Object.keys(m.v).length>2?k:DEF;S.allBars=false;$('mod').value=S.mod;hero();board();bars();combo();jump()}
 function pickOpts(){const d=dev(S.dev),by=a=>a.sort((x,y)=>x.n.localeCompare(y.n,'en',{numeric:true})).map(m=>`<option value="${esc(m.k)}">${esc(m.n)}</option>`).join(''),a=D.mod.filter(m=>m.v[d.n]),b=D.mod.filter(m=>!m.v[d.n]&&m.e[d.i]),c=D.mod.filter(m=>!m.v[d.n]&&!m.e[d.i]);
- $('pick').innerHTML=`<option value=""></option><optgroup label="Tested on this computer">${by(a)}</optgroup>${b.length?`<optgroup label="Estimated speed">${by(b)}</optgroup>`:''}<optgroup label="No speed yet, or too big">${by(c)}</optgroup>`;$('pick').value=S.pick}
+ $('pick').innerHTML=`<option value=""></option><optgroup label="Tested on this computer">${by(a)}</optgroup>${b.length?`<optgroup label="Estimated speed">${by(b)}</optgroup>`:''}<optgroup label="No speed yet, or too big">${by(c)}</optgroup><optgroup label="Needs special software">${by([...MORE])}</optgroup>`;$('pick').value=S.pick}
 function setDev(n){S.dev=n;S.open='';S.all=false;S.tab='b';pickOpts();$('dev').value=$('dev2').value=n;ramOpts();hero();seen();board();bars();mix();jump()}
 function setTest(t){S.test=t;$('test').value=t;hero();board();jump()}
 function setTab(t){S.tab=t;S.open='';S.all=false;board()}
@@ -319,7 +329,7 @@ $('ram').onchange=e=>{S.ram=+e.target.value;hero();board();mix();jump()};
 $('test').onchange=e=>setTest(e.target.value);
 $('sort').onchange=e=>{S.sort=e.target.value;board()};
 $('q').oninput=e=>{S.q=e.target.value;board()};
-$('tabA').onclick=()=>setTab('a');$('tabB').onclick=()=>setTab('b');
+$('tabA').onclick=()=>setTab('a');$('tabB').onclick=()=>setTab('b');$('tabC').onclick=()=>setTab('c');
 $('again').onclick=hero;$('pick').onchange=e=>setPick(e.target.value);
 $('kFeel').innerHTML=FEEL.map(f=>`<span><i class="d" style="background:${f[1]}"></i>${f[2]}</span>`).join('');
 $('mod').onchange=e=>setMod(e.target.value);
@@ -359,7 +369,7 @@ $('fA').onclick=e=>{const a=e.target.closest('.alt');if(a){F.w=+a.dataset.w;find
 $('find').onclick=e=>{if(e.target===$('find'))$('find').close()};
 if(READ.hit){S.dev=S.my=READ.hit.d.n;$('dev').value=$('dev2').value=S.dev}
 /* greencube.app/local-ai-index?pc=rtx-3060&ram=32&model=qwen4-35b-a3b opens on that computer and model */
-const slug=s=>s.toLowerCase().replace(/\+/g,' plus').replace(/×/g,'x').replace(/[^a-z0-9.]+/g,'-').replace(/^-|-$/g,''),ASK=new URLSearchParams(location.search),askD=ASK.get('pc')&&D.dev.find(d=>slug(d.s)===slug(ASK.get('pc'))),askM=ASK.get('model')&&D.mod.find(m=>slug(m.n)===slug(ASK.get('model')));
+const slug=s=>s.toLowerCase().replace(/\+/g,' plus').replace(/×/g,'x').replace(/[^a-z0-9.]+/g,'-').replace(/^-|-$/g,''),ASK=new URLSearchParams(location.search),askD=ASK.get('pc')&&D.dev.find(d=>slug(d.s)===slug(ASK.get('pc'))),askM=ASK.get('model')&&ALL.find(m=>slug(m.n)===slug(ASK.get('model')));
 const linkTo=()=>{const d=dev(S.dev),m=S.pick&&mod(S.pick);return'https://greencube.app/local-ai-index?pc='+slug(d.s)+(S.ram!==d.r0?'&ram='+S.ram:'')+(m?'&model='+slug(m.n):'')};
 $('copyL').onclick=async()=>{const b=$('copyL'),u=linkTo();try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch(e){prompt('Copy this link',u)}setTimeout(()=>b.textContent='Copy link to this',2200)};
 window.indexPage={S,setDev,setPick,choose,matchChip,spd,mod,dev,fit,D};

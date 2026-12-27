@@ -15,7 +15,7 @@ import index_parts as parts
 
 ROOT = parts.ROOT; OUT = os.path.join(ROOT, 'local-ai-index')
 EDITION, EDITION_DATE = 'December 2026', '2026-12-08'
-UPDATED, UPDATED_HUMAN = '2026-12-26', '26 December 2026'   # the day these pages last changed: set it when publishing
+UPDATED, UPDATED_HUMAN = '2026-12-28', '28 December 2026'   # the day these pages last changed: set it when publishing
 CSV_NAME = 'local-ai-index-2026-12.csv'          # our own measurements
 CSV_ALL = 'local-ai-index-2026-12-all.csv'       # every model and computer, written by index_home.py
 URL = 'https://greencube.app/local-ai-index'
@@ -94,7 +94,7 @@ def write_csv():
 N_ROWS = write_csv(); DATES = sorted(r['date'] for p in PCS for r in p['runs'])
 
 # ================= the main page's own numbers: scores, and speeds in short and long chats =================
-IDX = load('index-home', 'page.json'); IM = IDX['meta']
+IDX = load('index-home', 'page.json'); IM = IDX['meta']; NMOD = len(IDX['mod']) + len(IDX.get('more', []))   # 'more': models that need special software
 RANKED = sorted((m for m in IDX['mod'] if 'all' in m['q']), key=lambda m: m['q']['all'])
 def need(m): return m['g'] + 1                    # GB: the 4-bit file plus 1, as on the main page
 def pct(m): return f"{int(m['s']['all'] + .5)}%"
@@ -103,7 +103,7 @@ SCORED = sorted((m for m in IDX['mod'] if m['s'].get('all') is not None), key=la
 def fit(gb): return [m for m in RANKED if need(m) <= gb]
 SH8 = next(m for m in RANKED if m.get('sp', 0) >= 19 and need(m) <= 8 + 32 - 6)  # the best one that shares an 8 GB card with 32 GB of RAM and still runs well, the main page's rule
 BASKET = ', '.join(f'{b} ({a.lower()})' for a, b, _ in IM['basket'][:-1]) + f" and {IM['basket'][-1][1]} ({IM['basket'][-1][0].lower()})"
-LIC = {'apache-2.0': 'Apache 2.0', 'mit': 'MIT', 'gemma': 'Gemma licence', 'llama3': 'Llama 3 licence', 'llama3.1': 'Llama 3.1 licence', 'llama3.2': 'Llama 3.2 licence', 'llama3.3': 'Llama 3.3 licence', 'cc-by-nc-4.0': 'CC BY-NC 4.0'}
+LIC = {'apache-2.0': 'Apache 2.0', 'mit': 'MIT', 'gemma': 'Gemma licence', 'llama3': 'Llama 3 licence', 'llama3.1': 'Llama 3.1 licence', 'llama3.2': 'Llama 3.2 licence', 'llama3.3': 'Llama 3.3 licence', 'cc-by-nc-4.0': 'CC BY-NC 4.0', 'cc-by-nc-sa-4.0': 'CC BY-NC-SA 4.0', 'cc-by-sa-4.0': 'CC BY-SA 4.0', 'llama2': 'Llama 2 licence', 'agpl-3.0': 'AGPL 3.0', 'wtfpl': 'WTFPL', 'openrail': 'OpenRAIL', 'bigcode-openrail-m': 'BigCode OpenRAIL-M', 'apple-amlr': 'Apple research licence'}
 def licence(m): return LIC.get(m['lic'], 'own licence')
 KINDS = {d['n']: d['k'] for d in IDX['dev']}
 # t = the middle of the tests in short chats, l = the middle of at least two tests at 32,000 tokens or more
@@ -329,11 +329,11 @@ QWEN = dict(h_fam)['Qwen (Alibaba)'] / sum(m['downloads'] for m in OD['hf']) * 1
 
 MODELS = dict(
     title='Best open LLMs, ranked by score and memory | Local AI Index', desc=f'{len(SCORED)} open-source AI models ranked by the questions they get right, with the memory each one needs, its licence, its maker and how it does on real jobs.',
-    h1='Every open AI model, <em>ranked</em>', lead=f'The {len(SCORED)} models with a score, out of {len(IDX["mod"])} in the Index, by the share of test questions they get right, with who makes each one, the memory it needs and its licence.',
+    h1='Every open AI model, <em>ranked</em>', lead=f'The {len(SCORED)} models with a score, out of {NMOD} in the Index, by the share of test questions they get right, with who makes each one, the memory it needs and its licence.',
     say=f"The smartest one that fits a 24 GB card is <b>{esc(fit(24)[0]['n'])}</b>. It gets {pct(fit(24)[0])} of the questions right. An 8 GB card runs <b>{esc(SH8['n'])}</b> together with 32 GB of RAM, with {pct(SH8)}.",
     board=model_board, under=key((C_CARD, 'Fits a 24 GB graphics card'), (C_CPU, 'Needs more memory'))
     + note(f"The score is the average of six public tests, the same one as on <a href=\"/local-ai-index#best\">the Index’s main page</a>: {BASKET}. A gap of {IM['serr']} points or less is a tie. Early score: few independent tests so far. <a href=\"/local-ai-index/methods#score\">How the score works</a>. The memory is for the 4-bit version, and long chats need more.")
-    + note(f"The Index has {len(IDX['mod']) - len(SCORED)} more models. They’re all in <a href=\"/local-ai-index/data/{CSV_ALL}\" download>the full data</a>."),
+    + note(f"The Index has {NMOD - len(SCORED)} more models. They’re all in <a href=\"/local-ai-index/data/{CSV_ALL}\" download>the full data</a>."),
     secs=[
         ('intelligence', 'Best for your card', '#CFE2F3', 'The smartest model for each card', 'The highest score that fits in the card’s memory, and the next one.', bars(by_card, tail=400)
          + note('<a href="/local-ai-index">Choose your own computer</a> on the main page to see how fast each one writes on it.')),
@@ -388,7 +388,7 @@ cost_table = table(['Step', 'PC and model', 'Measured', 'A million tokens', 'Sou
     ['Writing the answer', 'RTX 4060 Ti, Qwen2.5 7B, Ollama', '2.48 J a token', f'<b>{cents(2.478):.1f}¢</b>', STUDY]])
 hosts = sorted((h for h in IM['hosts'] if h[0] != 'GreenCube'), key=lambda h: -h[1]); us = next(h for h in IM['hosts'] if h[0] == 'GreenCube')[1]
 HOW = [
-    ('what', 'What is in the Index', f"<p>{len(IDX['mod'])} open-source AI models and {len(IDX['dev'])} computers: graphics cards, laptops, Macs, mini PCs, bigger machines and phones. {len(SCORED)} of the models have a score, and {len(RANKED)} have a rank. The speeds come from {IM['tests']:,} tests.</p>"),
+    ('what', 'What is in the Index', f"<p>{NMOD} open-source AI models and {len(IDX['dev'])} computers: graphics cards, laptops, Macs, mini PCs, bigger machines and phones. {len(SCORED)} of the models have a score, and {len(RANKED)} have a rank. The speeds come from {IM['tests']:,} tests.</p><p>{parts.RULE}</p>"),
     ('score', 'The score', f"""<ul>
 <li><strong>What it is:</strong> the share of questions a model gets right, averaged over six public tests, one per skill: {BASKET}. Each one counts the same. Nobody votes.</li>
 <li><strong>Missing tests:</strong> no model has taken all six. Where one is missing, we work it out from the other tests that model has taken. To check that, we hid the results we did have for {IM['nhid']} models and worked them out again. Half came within {IM['hid50']:.0f} points and 8 in 10 within {IM['hid80']:.0f}.</li>
@@ -416,7 +416,8 @@ HOW = [
     ('reuse', 'Download and reuse', f"""<p>Our own measurements are free to quote, chart and republish under {link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}, and the whole Index is free to quote. Either way, link to <a href="/local-ai-index">the Index</a>.</p>
 <div class="acts"><a class="btn k" href="/local-ai-index/data/{CSV_ALL}" download>Download every model and computer</a><a class="btn w" href="/local-ai-index/data/{CSV_NAME}" download>Only our own measurements ({N_ROWS} rows)</a><a class="btn w" href="{parts.REPO}" target="_blank" rel="noopener">See it on GitHub</a></div>
 <p class="quote" id="cite-text">{esc(CITE)}</p><button class="txtbtn" type="button" id="cite-copy">Copy the citation</button>"""),
-    ('changelog', 'Changes', f"""<p><strong>26 December 2026:</strong> 3 models added, 449 in total: Ling 3.3 Flash, LLM-jp 4.2 8B Thinking and RepressedMouse 12B. None has a rank yet.</p>
+    ('changelog', 'Changes', f"""<p><strong>28 December 2026:</strong> 243 models added, 692 in total: every model we used to leave out because the usual apps don’t open it, and older ones people still ask about. 155 of them have a normal 4-bit file, such as DeepSeek R1 Zero, Command R+, LLaVA 1.6 and Grok 1. 88 need special software, such as BitNet, DiffusionGemma, Molmo3 and MiniMax M1: they have their own tab, with what they run on. None of the 243 has a score or a rank, and we show no speed for them until somebody has timed one.</p>
+<p><strong>26 December 2026:</strong> 3 models added, 449 in total: Ling 3.3 Flash, LLM-jp 4.2 8B Thinking and RepressedMouse 12B. None has a rank yet.</p>
 <p><strong>25 December 2026:</strong> 136 models added, 446 in total and 225 with a rank. New ones from this year, such as Ripple 65B Preview, Swift 1.5, Maxwell V1 Flash and DeepSeek V4 Flash Vision, and older ones people still use, such as Mistral Nemo, Qwen3 VL, DeepSeek R1 Distill 32B and TinyLlama. Three versions of Inkling 2 Mini made for 8 GB cards are here with our own speeds, measured on an NVIDIA L4 with 8 GB free: Neutrino-2, Majorana 1 and Inkling 2 Mini dondon. The only timing of GLM 4 9B came from a very long chat, so it no longer counts.</p>
 <p><strong>24 December 2026:</strong> 20 models added: GLM 5.4, LongCat 2.5, Nex N2.6, Hy4.1 Flash, Nemotron Labs Dory 2.0 4B, Matilda Quokka 1 40B, Relic Y2K 20B Chat, Sage A1.5 27B and 35B, Sage Evolve 35B, SmolSwarm 9B, edama petit 31B A3B, EKA-1, Raon 1 Mini and Nano, GigaChat 4 37B A4B, Bienenelfe 1.1, Xing 4.1 (preview), and Nemotron 3.5 Bolt E4B and E2B. New test results from Epoch AI, UGI, EuroEval and, for the first time, <a href="https://openweightsbench.com" target="_blank" rel="noopener">OpenWeights Bench</a>: 184 models now have a rank, among them Muse Glimmer 1.5 30B, Muse Glimmer 30B, Ornith 1.5 35B A3B, GLM 5.4 and both Mistral 5 previews. Models that only their maker has tested no longer get a score. New look, and a link you can share for any computer and model.</p>
 <p><strong>19 December 2026:</strong> 12 models added: Muse Glimmer 1.5 30B, Nemotron Cascade 3 30B A3B, Mistral 5 Nano and Mistral 5 Flash (both previews), INTELLECT-4, Hydra 1 Flash, Nanbeige4.3 3B, ZAYA1.5 8B, Sabi Noema 1.5, MedGemma 2 26B A4B and E4B, and Bienenelfe Mini. Mistral 5 Nano comes with 20 speed tests on five computers, Nemotron Cascade 3 with five on a Snapdragon laptop that has no graphics card and an M5 Max Mac, and Muse Glimmer 1.5 with three on an 8 GB RTX 3050 and two of our own on an NVIDIA L4. The notes for Muse Glimmer 1.5 and both Mistral 5 previews quote the Artificial Analysis Intelligence Index, with a link; it is not part of our score.</p>

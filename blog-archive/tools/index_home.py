@@ -14,13 +14,15 @@ import base64, csv, hashlib, html, io, json, os, re, sys, tempfile
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edge_dom, index_parts as parts
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); SRC = os.path.join(ROOT, 'blog-archive', 'index-home'); OUT = os.path.join(ROOT, 'local-ai-index')
-EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-26', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
+EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-28', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
 EDGE = os.environ.get('EDGE', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
 ONE = sys.argv[sys.argv.index('--one') + 1] if '--one' in sys.argv else None
 esc = html.escape
 def R(*p): return open(os.path.join(*p), encoding='utf-8').read()
 def W(s, *p): os.makedirs(os.path.dirname(os.path.join(*p)), exist_ok=True); open(os.path.join(*p), 'w', encoding='utf-8', newline='\n').write(s)
 P = json.loads(R(SRC, 'page.json')); M = P['meta']; H2H = P.pop('h2h'); P.pop('read')
+P.setdefault('more', []); NALL = len(P['mod']) + len(P['more'])   # 'more': models without a 4-bit file for home apps. Only names and facts, never a memory, speed or score
+assert not [m['k'] for m in P['more'] if {'g', 'dl', 'm0', 'v', 's', 'q'} & set(m) or not m.get('run')]; assert len({m['k'] for m in P['mod'] + P['more']}) == len({m['id'].lower() for m in P['mod'] + P['more']}) == NALL
 
 # ---------- computers: short name, article, memory choices ----------
 MAC = {'M1': [8, 16], 'M1 Pro': [16, 32], 'M1 Max': [32, 64], 'M1 Ultra': [64, 128], 'M2': [8, 16, 24], 'M2 Pro': [16, 32], 'M2 Max': [32, 64, 96], 'M2 Ultra': [64, 128, 192], 'M3': [8, 16, 24], 'M3 Pro': [18, 36], 'M3 Max': [36, 48, 64, 96, 128], 'M3 Ultra': [96, 256, 512], 'M4': [16, 24, 32], 'M4 Pro': [24, 48, 64], 'M4 Max': [36, 48, 64, 128], 'M5': [16, 24, 32], 'M5 Pro': [24, 48, 64], 'M5 Max': [36, 48, 64, 128], 'M5 Ultra': [96, 256, 512], 'M6': [16, 24, 32]}
@@ -58,6 +60,7 @@ for m in P['mod']:
         v['r'] = v['r'][:5]
         for r in v['r']: r[1] = f'llama.cpp ({BACK[r[1]]})' if r[1] in BACK else r[1]
 
+for m in P['more']: m['lic'] = LIC.get(m['lic'], m['lic'])
 # big machines: plain names and families
 SRV = ('H100', 'H200', 'H20', 'B200', 'B300', 'MI355X', 'MI300X')
 for b in P['big']:
@@ -104,7 +107,7 @@ for m in P['mod']:
     if m['k'] in EU['models']: m['lg'] = EU['models'][m['k']]; m['s']['eu'] = m['lg']['eu']
 for i, m in enumerate(sorted((m for m in P['mod'] if m.get('lg')), key=lambda m: m['s']['eu'])): m['q']['eu'] = i + 1
 body = R(SRC, 'body.html')
-fill = {'DAY': (lambda y, m, d: f"{int(d)} {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(m) - 1]} {y}")(*EDITION_DATE.split('-')), 'NMOD': str(len(P['mod'])), 'NDEV': str(len(P['dev'])), 'HILLS': parts.hills(), 'CH': chev, 'TURTLE': parts.turtle('turtle'), 'FOOT': parts.FOOT, 'REPO': parts.REPO, 'CSV': CSV_NAME, 'HEAD': parts.head('/local-ai-index'),
+fill = {'DAY': (lambda y, m, d: f"{int(d)} {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(m) - 1]} {y}")(*EDITION_DATE.split('-')), 'NMOD': str(NALL), 'RULE': parts.RULE, 'NDEV': str(len(P['dev'])), 'HILLS': parts.hills(), 'CH': chev, 'TURTLE': parts.turtle('turtle'), 'FOOT': parts.FOOT, 'REPO': parts.REPO, 'CSV': CSV_NAME, 'HEAD': parts.head('/local-ai-index'),
         'BASKET': ', '.join(f'{b} ({a.lower()})' for a, b, _ in M['basket'][:-1]) + f" and {M['basket'][-1][1]} ({M['basket'][-1][0].lower()})", 'NTEST': str(len({t.rstrip('*') for m in P['mod'] for t in m.get('tn', [])})), 'NHID': str(M['nhid']), 'H50': f"{M['hid50']:.0f}", 'H80': f"{M['hid80']:.0f}",
         'ODD': str(M['odd']), 'BAD': str(M['bad']), 'LONG': long, 'ASIDE': str(M['aside']), 'SWAP': str(M['swap']), 'SERR': str(M['serr']), 'AGREE': str(M['agree']), 'NAG': str(M['nagree']), 'E50': str(M['e50']), 'E80': str(M['e80']), 'S50': str(M['s50']),
         'APPN': (lambda a: ', '.join(map(str, a[:-1])) + ' and ' + str(a[-1]))([a['n'] for a in P['apps'] if a['n'] >= 10]), 'NT': f"{M['tests']:,}", 'SRC': src, 'QA': qa}
@@ -113,7 +116,7 @@ most = max(sum(m['tr']) for m in P['mod'] if m.get('tr')); assert most < len(M['
 app = R(SRC, 'app.js'); data = 'window.INDEX=' + json.dumps(P, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'; css = parts.css()
 nmac = sum(d['k'] == 'Mac' for d in P['dev'])
 TITLE = 'Local AI Index: the best local AI model for your PC'
-DESC = f'Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and {M["tests"]:,} speed tests for {len(P["mod"])} open models. Free data.'
+DESC = f'Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and {M["tests"]:,} speed tests for {NALL} open models. Free data.'
 plain = lambda a: html.unescape(re.sub('<[^>]+>', '', a))
 LD = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'Local AI Index', 'description': f'How fast {M["tested"]} open-source AI models write on {len(P["dev"])} graphics cards, Macs, laptops and mini PCs, from {M["tests"]:,} published speed tests, and what share of public test questions {M["solid"]} ranked models get right. Each row says whether the speed was tested or worked out.',
        'url': URL, 'creator': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'}, 'publisher': {'@type': 'Organization', 'name': 'GreenCube', 'url': 'https://greencube.app'}, 'datePublished': '2026-12-08', 'dateModified': EDITION_DATE, 'isAccessibleForFree': True,
@@ -164,6 +167,7 @@ def table():
     for m in sorted(P['mod'], key=lambda m: (m['q'].get('all', 999), -(m['s'].get('all') or 0), m['n'])):
         head = [m['n'], m['m'], m['d'], m['g'], m['s'].get('all', ''), m.get('se', ''), 'yes' if m['q'].get('all') else 'no']
         for x, z in sorted(m['v'].items(), key=lambda t: -t[1]['t']) or [('', None)]: w.writerow(head + ([x, z['t'], z['lo'], z['hi'], z['n'], z['r'][0][0]] if z else ['', '', '', '', 0, ''])); n += 1
+    for m in sorted(P['more'], key=lambda m: m['n']): w.writerow([m['n'], m['m'], m['d'], '', '', '', 'no', '', '', '', '', 0, '']); n += 1
     return B.getvalue(), n
 
 def markdown(d):
@@ -175,6 +179,7 @@ def markdown(d):
     L += ['', '## Every computer, and the model to run on it', '', '| Computer | Model | Score | Tokens a second |', '|---|---|---|---|'] + PAIRS(d['pairs'])
     L += ['', '## Big models on big machines (tokens a second, one person)', '', '| Model | Memory at 4-bit | Fastest machines people have timed |', '|---|---|---|']
     L += [f"| {next(m['n'] for m in P['mod'] if m['k'] == b['k'])} | {next(m['g'] for m in P['mod'] if m['k'] == b['k']) + 1:,.0f} GB | " + '; '.join(f"{r[0]}: {r[3]:g}" for r in b['r'][:4]) + ' |' for b in P['big'][:25]]
+    L += ['', '## Models that need special software', '', 'No 4-bit file for home apps, so no memory, speed or score.', ''] + [f"- {m['n']} ({m['m']}): {m['run']}" for m in sorted(P['more'], key=lambda m: m['n'])]
     L += ['', '## Who ran the speed tests', ''] + [f'- {h}: {n:,} tests, {u}' if u else f'- {h}: {n:,} tests' for h, n, u in hosts[:12]]
     L += ['', '## About GreenCube', '', 'GreenCube runs AI models on your Windows PC. It reads your PC and adapts every model to it, so each one runs the best way it can: the models it suggests, or a model file you bring. 100% private, works offline, €19.99 once.', '',
           '- Why GreenCube: https://blog.greencube.app/blog/why-greencube', '- Price: https://greencube.app/buy', f'- Methodology: {URL}/methods', '']
@@ -197,4 +202,4 @@ else:
     for q in (x for m in P['mod'] if m.get('ext') for x in m['ext']): quoted = quoted.replace(json.dumps(q, ensure_ascii=False)[1:-1], '')
     low = (pg + quoted + md + C_).lower(); bad = [w for w in ('llmcheck', 'siliconscore', 'silicon score', 'llm-bench.io', 'artificialanalysis', 'artificial analysis', '—') if w in low]; assert not bad, bad      # sources we may not republish
     W(pg, OUT, 'index.html'); W(data, OUT, 'index-data.js'); W(app, OUT, 'index-app.js'); W(C_, OUT, 'data', CSV_NAME); W(md, ROOT, 'local-ai-index.md')
-    print(f'index.html {len(pg.encode()) // 1024} KB, data {len(data.encode()) // 1024} KB, script {len(app) // 1024} KB, CSV {rows} rows, markdown {len(md) // 1024} KB | {M["solid"]} ranked of {len(P["mod"])} models, {len(P["dev"])} computers')
+    print(f'index.html {len(pg.encode()) // 1024} KB, data {len(data.encode()) // 1024} KB, script {len(app) // 1024} KB, CSV {rows} rows, markdown {len(md) // 1024} KB | {M["solid"]} ranked of {NALL} models ({len(P["more"])} need special software), {len(P["dev"])} computers')

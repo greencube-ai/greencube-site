@@ -99,17 +99,17 @@ h1{font-size:clamp(40px,5.7vw,74px);line-height:1}
 /* the board */
 .board{position:relative;z-index:3;margin-top:min(-228px,calc(103px - 23vw))}
 .sheet{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
-.bar{display:flex;flex-wrap:wrap;align-items:end;gap:14px 18px;padding:22px 24px 18px}
+.bar{display:flex;flex-wrap:wrap;align-items:end;gap:14px;padding:22px 24px 18px}
 .bar h2{font-size:clamp(24px,2.5vw,32px);flex:1 1 100%}
 .seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:11px;overflow:hidden}
-.seg button{border:0;background:#fff;padding:0 15px;min-height:44px;font-size:14.5px;font-weight:500;cursor:pointer}
+.seg button{border:0;background:#fff;padding:0 12px;min-height:44px;font-size:14.5px;font-weight:500;cursor:pointer}
 .seg button+button{border-left:1.5px solid var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .seg button:focus-visible{outline-offset:-4px}
 .fld{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--ink2)}
 .fld select,.fld input{height:44px;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:0 12px;font-size:15px;color:var(--ink);min-width:0}
-.fld select{padding-right:8px}.fld select:hover,.fld input:hover{border-color:var(--ink)}
-.fld.find{margin-left:auto}.fld.find input{width:190px}
+.fld select{padding-right:8px;width:174px}.fld select:hover,.fld input:hover{border-color:var(--ink)}
+.fld.find{margin-left:auto}.fld.find input{width:176px}
 .grid{display:grid;grid-template-columns:minmax(0,1.5fr) 196px minmax(0,1.65fr) 74px 84px 24px;gap:0 22px;align-items:center;padding:0 24px}
 .hd{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft);font-size:13.5px;color:var(--ink2);min-height:58px}
 .hd>div:nth-child(4),.hd>div:nth-child(5){text-align:right;line-height:1.3}
@@ -137,6 +137,8 @@ h1{font-size:clamp(40px,5.7vw,74px);line-height:1}
 .trk .dt.one{background:#fff;border:3px solid var(--c)}
 .trk .nt{position:absolute;top:50%;transform:translateY(-50%);left:0;font-size:14px;color:var(--ink2);background:var(--card);padding-right:8px}
 .row:hover .nt,.row.open .nt{background:var(--soft)}
+.sx{grid-template-columns:minmax(0,1.5fr) minmax(0,3fr) 24px}.cx{font-size:15px;color:var(--ink2);line-height:1.4}.note.wide{grid-column:1/-1;margin-bottom:0}
+.sp .fld:not(.find),.sp .hd,.sp .key{display:none}.sp #rows{border-top:1px solid var(--line)}
 .rds{text-align:right;font-size:15px}
 .rk{text-align:right;font:600 19px/1 var(--disp);letter-spacing:-.02em}.rk.no{font:400 14.5px var(--body);color:var(--mute);letter-spacing:0}
 .cv{width:14px;height:14px;justify-self:end;transition:transform .18s}.open .cv{transform:rotate(180deg)}
@@ -279,6 +281,7 @@ details[open] summary::after{transform:rotate(225deg);top:28px}
  .grid.hd{display:none}#rows{border-top:1px solid var(--line)}
  .row.grid{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:14px 16px 16px}
  .row>.c1{grid-area:1/1}.row>.c5{grid-area:1/2;align-self:start;padding-top:3px}.row>.c3{grid-area:2/1/3/3}.row>.c2{grid-area:3/1;display:flex;align-items:center;gap:12px}.row>.cv{grid-area:3/2;align-self:center}
+ .row.sx>.c1{grid-area:1/1}.row.sx>.cx{grid-area:2/1/3/3}.row.sx>.cv{grid-area:1/2;align-self:start;margin-top:4px}
  .mem{margin:0}.box{width:58px}.box.rm{width:46px}.nm{padding:0}.spd{grid-template-columns:auto minmax(0,1fr)}.n{text-align:left;min-width:84px}
  .n.t::after{content:' tok/s';font:400 13.5px var(--body);letter-spacing:0;color:var(--ink2)}
  .rk::after{content:attr(data-of);display:block;font:400 13px/1.3 var(--body);color:var(--ink2);margin-top:3px;letter-spacing:0}
@@ -566,7 +569,7 @@ div.hb{cursor:default;outline-offset:-2px}
 <section class="s tint" id="help" style="--c:#DCE7C5"><div class="wrap"><h2>What you can do about it</h2><div class="tips"><p><b>Start a new chat for a new subject.</b>The AI stops carrying the old one along, so it’s faster and gets less mixed up.</p><p><b>Paste the part that matters again.</b>If something from the start is important now, put it in your new message.</p><p><b>Look at the memory when you buy.</b>A bigger graphics card leaves more room for the chat, next to the model itself.</p></div></div></section>
 <section class="s tint last" id="dig" style="--c:#CFE4EF"><div class="wrap"><h2>More from the Index</h2>
  <div class="links"><a style="background:#fff" href="/local-ai-index"><b>Back to the Index</b><span>Choose your computer and see what it can run</span></a><a style="background:var(--sky)" href="/local-ai-index/hardware"><b>Every graphics card</b><span>Speed on one standard test, card by card</span></a><a style="background:var(--sage)" href="/local-ai-index/models"><b>Every model</b><span>Size, maker, licence and scores</span></a><a style="background:var(--butter)" href="/local-ai-index/methods"><b>Pictures, energy and methods</b><span>How long a picture takes, what it costs, how we test</span></a></div>
- <div class="cite"><p>Updated 26 December 2026. Free to quote with a link: Local AI Index, greencube.app/local-ai-index.</p><div class="acts"><a class="btn w" href="/local-ai-index/data/local-ai-index-2026-12-all.csv" download>Download all the data</a><a class="btn w" href="https://github.com/greencube-ai/Local-AI-Index" target="_blank" rel="noopener">See it on GitHub</a></div></div>
+ <div class="cite"><p>Updated 28 December 2026. Free to quote with a link: Local AI Index, greencube.app/local-ai-index.</p><div class="acts"><a class="btn w" href="/local-ai-index/data/local-ai-index-2026-12-all.csv" download>Download all the data</a><a class="btn w" href="https://github.com/greencube-ai/Local-AI-Index" target="_blank" rel="noopener">See it on GitHub</a></div></div>
 </div></section>
 </main>
 <footer class="ix"><div class="f-wrap">
