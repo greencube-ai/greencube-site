@@ -1,6 +1,6 @@
 # Claude vs GreenCube: ¿IA en la nube con límites o IA local en tu PC? (2026)
 
-> Claude es una de las IAs en la nube más potentes, con un límite que se reinicia cada cinco horas y otro semanal. GreenCube ejecuta modelos de IA en tu PC con Windows, sin límites. Respuestas, archivos, privacidad y precio, con los datos de Claude sacados de las páginas de Anthropic.
+> Claude es una de las IAs en la nube más potentes, con un límite que se reinicia cada cinco horas y otro semanal. GreenCube ejecuta modelos de IA en tu propio PC, sin límites. Respuestas, archivos, privacidad y precio, con los datos de Claude sacados de las páginas de Anthropic.
 
 Canonical: https://blog.greencube.app/blog/es/claude-vs-greencube  
 Published: 2026-12-08 · Updated: 2026-12-15  
@@ -37,7 +37,7 @@ Claude te da uno de los modelos más grandes, con búsqueda web, voz y archivos 
 |  | GreenCube | Claude |
 | --- | --- | --- |
 | Precio | 0 € para uso personal | Gratis con límites. Pro 20 $ al mes (17 $ pagando el año), Max 100 $, Ultra 200 $ |
-| Dónde funciona la IA | En tu PC con Windows | En los servidores de Anthropic |
+| Dónde funciona la IA | En tu propio PC | En los servidores de Anthropic |
 | Sin internet | Sí, una vez instalado | No |
 | Escritura difícil, razonamiento y código | Bien para estudiar, escribir y el trabajo del día a día. Más flojo en las preguntas más difíciles | Mucho más potente: sus modelos son mucho más grandes que cualquiera que quepa en un PC |
 | Límites de uso | Ninguno. La velocidad depende de tu PC | En todos los planes: un límite que se reinicia cinco horas después de tu primer mensaje, más uno semanal |
@@ -78,7 +78,7 @@ El plan gratuito de Claude no cuesta nada, con límites más estrictos. Claude P
 
 ## ¿Cuál va en tu ordenador?
 
-Claude funciona en cualquier ordenador o móvil con internet, porque el trabajo se hace en los servidores de Anthropic. GreenCube necesita un PC con Windows y al menos 8 GB de memoria. Ahí va lento: de 5 a 7 tokens por segundo en nuestro portátil de 8 GB, más o menos lo que tardas en leer. En un portátil de 16 GB sin tarjeta gráfica, resumió un informe de dos páginas en 16 segundos.
+Claude funciona en cualquier ordenador o móvil con internet, porque el trabajo se hace en los servidores de Anthropic. GreenCube necesita un PC con Windows o Linux y al menos 8 GB de memoria. Ahí va lento: de 5 a 7 tokens por segundo en nuestro portátil de 8 GB, más o menos lo que tardas en leer. En un portátil de 16 GB sin tarjeta gráfica, resumió un informe de dos páginas en 16 segundos.
 
 ¿No sabes qué puede tu PC? El [Local AI Index](https://greencube.app/local-ai-index) te lo dice. ¿Comparas GreenCube con otras apps que usan IA en tu PC? Mira [Ollama](https://blog.greencube.app/blog/es/ollama-vs-greencube), [LM Studio](https://blog.greencube.app/blog/es/lm-studio-vs-greencube) y [Jan](https://blog.greencube.app/blog/es/jan-vs-greencube).
 

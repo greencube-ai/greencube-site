@@ -39,7 +39,7 @@ El agente personal de Meta, con el que hablas en su propia app o en WhatsApp. Pu
 
 ### 4. GreenCube: hace el trabajo en tu PC
 
-[GreenCube](https://greencube.app/es/) es una app para Windows y Linux que ejecuta su IA en tu ordenador. Está hecha para las tareas para las que la mayoría de la gente quería un agente:
+[GreenCube](https://greencube.app/es/) es una app para Windows y Linux que ejecuta su IA en tu ordenador. Está hecha para las tareas para las que la mayoría de la gente quería un agente (conectar el correo, de momento, solo se puede en Windows):
 
 - **Tu email.** Conecta Gmail, iCloud o Yahoo. Pregunta «¿qué me ha mandado Laura?» y encuentra el email, te lo resume y escribe la respuesta, o un email nuevo. Lo ves en una tarjeta, lo cambias si quieres, y solo sale cuando pulsas Enviar. Archiva, mueve o te da de baja de remitentes cuando le dices que sí, y puedes dejar que se encargue siempre de un remitente sin preguntar.
 - **Tus suscripciones.** Lee los recibos de tu bandeja de entrada y te dice qué pagas, cuánto cuesta cada cosa, cuándo te cobra la próxima vez y el total al mes. Pídele que deje de pagar una y abre la página de cancelación de ese servicio para que pulses tú el último botón.
@@ -57,7 +57,7 @@ No hay nada que pagar para uso personal. Sin cuenta, sin suscripción y sin lím
 
 |  | Agentes en la nube (ChatGPT Work, dots, Claude, Muse) | GreenCube |
 | --- | --- | --- |
-| Dónde funciona la IA | En la nube de la empresa | En tu PC con Windows |
+| Dónde funciona la IA | En la nube de la empresa | En tu propio PC |
 | Navega, reserva y compra | Sí, con tu aprobación | No |
 | Email | Sí | Sí: encuentra, resume, escribe; envía con tu clic |
 | Ordena y encuentra tus archivos | Algunos (Claude trabaja en las carpetas que eliges) | Sí, con Deshacer, nunca borra |
@@ -83,7 +83,7 @@ Para agentes en la nube que navegan y actúan en la web: ChatGPT Work y dots de 
 
 ### ¿Hay algún agente de IA que no necesite suscripción?
 
-GreenCube: nada para uso personal. Funciona en tu PC con Windows o Linux y se encarga de email, archivos, suscripciones y documentos. No navega por webs ni compra cosas por ti.
+GreenCube: nada para uso personal. Funciona en tu PC con Windows o Linux y se encarga de email, archivos, suscripciones y documentos. Conectar el correo, de momento, solo se puede en Windows. No navega por webs ni compra cosas por ti.
 
 ### ¿Puede un agente de IA funcionar sin internet?
 

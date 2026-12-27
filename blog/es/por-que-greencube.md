@@ -1,12 +1,12 @@
 # ¿Por qué GreenCube? Modelos de IA que funcionan en tu PC, preparados para él
 
-> Qué es GreenCube, qué hace por ti en tu propio PC con Windows, cómo lo probamos y cómo se compara con ChatGPT, Claude, Gemini, Ollama, LM Studio y Jan.
+> Qué es GreenCube, qué hace por ti en tu propio PC, cómo lo probamos y cómo se compara con ChatGPT, Claude, Gemini, Ollama, LM Studio y Jan.
 
 Canonical: https://blog.greencube.app/blog/es/por-que-greencube  
 Published: 2026-12-08 · Updated: 2026-12-15  
 Author: Hector Gras
 
-- [GreenCube](https://greencube.app/es/) es IA local: los modelos funcionan en tu propio PC con Windows, no en los servidores de una empresa.
+- [GreenCube](https://greencube.app/es/) es IA local: los modelos funcionan en tu propio PC, no en los servidores de una empresa.
 - Chatea, hace presentaciones, documentos, flashcards y tests, lee tus PDF y fotos, y te ayuda con tu correo y tus archivos.
 - Funciona sin internet y guarda tus chats en tu ordenador.
 - No hay nada que configurar: elige por sí solo la IA que va bien en tu PC.

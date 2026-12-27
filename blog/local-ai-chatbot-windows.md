@@ -80,7 +80,7 @@ The AI runs the same on both, because what matters is your RAM and graphics card
 
 1. After the first download, turn on airplane mode (or unplug the cable) and chat. If it answers, the AI is running on your PC.
 2. Watch the network. Press **Windows + R**, type **resmon** and open the **Network** tab. "Processes with Network Activity" lists every program sending or receiving data while you chat.
-3. Read what the app says goes online. [GreenCube](https://greencube.app/) signs in once to activate, downloads the AI and its updates, and its Online search (which starts off every time you open the app) sends search terms to search engines. Nothing else leaves: "We never receive your chats, files, memories or images."
+3. Read what the app says goes online. [GreenCube](https://greencube.app/) downloads the AI and its updates, and its Online search (which starts off every time you open the app) sends search terms to search engines. Once a week it also sends a small anonymous count, which you can turn off. "We never receive your chats, files, memories or images."
 
 ## What offline AI on Windows can't do
 

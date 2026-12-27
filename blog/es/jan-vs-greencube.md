@@ -1,6 +1,6 @@
 # Jan AI vs GreenCube: ¿qué app de IA local te conviene? (2026)
 
-> Jan es una app gratis y de código abierto para chatear con IA en tu ordenador. GreenCube ejecuta modelos de IA en tu PC con Windows, los elige y los ajusta a él, y hace presentaciones y documentos. Qué hace cada una, para que elijas.
+> Jan es una app gratis y de código abierto para chatear con IA en tu ordenador. GreenCube ejecuta modelos de IA en tu propio PC, los elige y los ajusta a él, y hace presentaciones y documentos. Qué hace cada una, para que elijas.
 
 Canonical: https://blog.greencube.app/blog/es/jan-vs-greencube  
 Published: 2026-12-08 · Updated: 2026-12-14  
@@ -70,7 +70,7 @@ Jan tiene aquí una ventaja. Si le conectas un modelo grande en la nube, respond
 
 ## ¿Cuál va mejor en un PC pequeño?
 
-Las dos empiezan en 8 GB de memoria. GreenCube funciona en un PC con Windows, 8 GB y sin tarjeta gráfica. Ahí va lenta: de 5 a 7 tokens por segundo en nuestro portátil de 8 GB, más o menos lo que tardas en leer. Jan [pide](https://jan.ai/docs/desktop/install/windows) 8 GB en Windows y recomienda 16 GB.
+Las dos empiezan en 8 GB de memoria. GreenCube funciona en un PC con Windows o Linux, 8 GB y sin tarjeta gráfica. Ahí va lenta: de 5 a 7 tokens por segundo en nuestro portátil de 8 GB, más o menos lo que tardas en leer. Jan [pide](https://jan.ai/docs/desktop/install/windows) 8 GB en Windows y recomienda 16 GB.
 
 ## Una IA que es tuya
 

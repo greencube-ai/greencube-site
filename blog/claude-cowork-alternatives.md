@@ -33,7 +33,7 @@ Cowork isn't sold on its own. Anthropic lists it in its paid plans: Pro at $20 a
 
 ### 1. GreenCube: file and email jobs, done on your PC
 
-[GreenCube](https://greencube.app/) is a Windows and Linux app that runs its AI on your own computer. It doesn't try to be a general agent that can do anything on the web. It does the everyday jobs, on your machine:
+[GreenCube](https://greencube.app/) is a Windows and Linux app that runs its AI on your own computer. It doesn't try to be a general agent that can do anything on the web. It does the everyday jobs, on your machine (connecting your email works on Windows only for now):
 
 - **Tidy a folder.** "Clean up my Downloads" shows a plan first: what goes where, which files are copies, which installers are old. Nothing moves until you click. Files are sorted into folders by kind (documents, pictures, installers and so on), copies and old installers go to their own folders for you to look at, nothing is ever deleted or overwritten, and one click on Undo puts everything back. The tidying itself is done by the app's own code, not by the AI guessing, so a file can't be lost on a whim.
 - **Find files.** Ask for "this year's invoices" and it looks by name in Documents, Desktop and Downloads, reads what it finds, and gives each file a Show in folder button.
@@ -62,7 +62,7 @@ If your files follow simple patterns (all PDFs in one place, all pictures in ano
 
 |  | Claude (Cowork) | GreenCube |
 | --- | --- | --- |
-| Where the AI runs | Anthropic's cloud | Your Windows PC |
+| Where the AI runs | Anthropic's cloud | Your own PC |
 | Works on your folders | Yes, the ones you choose | Yes: tidy, find, read |
 | Deletes files | Only with your approval | Never |
 | Undo a tidy | Not stated | One click puts everything back |

@@ -39,7 +39,7 @@ Meta's personal agent, which you talk to in its own app or in WhatsApp. It can s
 
 ### 4. GreenCube: does the work on your PC
 
-[GreenCube](https://greencube.app/) is a Windows and Linux app that runs its AI on your computer. It's built for the jobs most people actually wanted an agent for:
+[GreenCube](https://greencube.app/) is a Windows and Linux app that runs its AI on your computer. It's built for the jobs most people actually wanted an agent for (connecting your email works on Windows only for now):
 
 - **Your email.** Connect Gmail, iCloud or Yahoo. Ask "what did Laura send me?" and it finds the email, sums it up and writes the reply, or a new email. You see it on a card, edit it if you want, and it only goes out when you press Send. It archives, moves or unsubscribes from senders after you say yes, and you can let it always handle one sender without asking.
 - **Your subscriptions.** It reads the receipts in your inbox and lists what you pay for, what each costs, when it charges next and the monthly total. Ask it to stop one and it opens that service's own cancel page for you to press the last button.
@@ -57,7 +57,7 @@ There’s nothing to pay for personal use. No account, no subscription, no usage
 
 |  | Cloud agents (ChatGPT Work, dots, Claude, Muse) | GreenCube |
 | --- | --- | --- |
-| Where the AI runs | The company's cloud | Your Windows PC |
+| Where the AI runs | The company's cloud | Your own PC |
 | Browses, books and buys | Yes, with your approval | No |
 | Email | Yes | Yes: finds, sums up, writes; sends on your click |
 | Tidies and finds your files | Some (Claude works in chosen folders) | Yes, with Undo, never deletes |

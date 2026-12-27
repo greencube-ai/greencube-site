@@ -37,7 +37,7 @@ ChatGPT te da los modelos más grandes y todo lo que trae la nube. GreenCube te 
 |  | GreenCube | ChatGPT |
 | --- | --- | --- |
 | Precio | 0 € para uso personal | Gratis para el texto del día a día. Go 8 €, Plus 23 €, Pro desde 103 €, todos al mes |
-| Dónde funciona la IA | En tu PC con Windows | En los servidores de OpenAI |
+| Dónde funciona la IA | En tu propio PC | En los servidores de OpenAI |
 | Sin internet | Sí, una vez instalado | No |
 | Matemáticas difíciles, código y datos poco conocidos | Bien para estudiar, escribir y el trabajo del día a día. Más flojo en las preguntas más difíciles | Mucho más potente: sus modelos son mucho más grandes que cualquiera que quepa en un PC |
 | Adónde van tus chats | Se quedan en tu PC | A OpenAI. En Free, Plus y Pro pueden usarse para entrenar, salvo que lo desactives |
@@ -74,7 +74,7 @@ La IA de GreenCube funciona en tu PC, así que no hay nada que desactivar. Puede
 
 ## ¿Cuál va en tu ordenador?
 
-ChatGPT funciona en cualquier ordenador o móvil con internet, porque el trabajo se hace en los servidores de OpenAI. GreenCube necesita un PC con Windows y al menos 8 GB de memoria. Ahí va lento: de 5 a 7 tokens por segundo en nuestro portátil de 8 GB, más o menos lo que tardas en leer. En un portátil de 16 GB sin tarjeta gráfica, resumió un informe de dos páginas en 16 segundos.
+ChatGPT funciona en cualquier ordenador o móvil con internet, porque el trabajo se hace en los servidores de OpenAI. GreenCube necesita un PC con Windows o Linux y al menos 8 GB de memoria. Ahí va lento: de 5 a 7 tokens por segundo en nuestro portátil de 8 GB, más o menos lo que tardas en leer. En un portátil de 16 GB sin tarjeta gráfica, resumió un informe de dos páginas en 16 segundos.
 
 ¿No sabes qué puede tu PC? El [Local AI Index](https://greencube.app/local-ai-index) te lo dice. ¿Comparas GreenCube con otras apps que usan IA en tu PC? Mira [Ollama](https://blog.greencube.app/blog/es/ollama-vs-greencube), [LM Studio](https://blog.greencube.app/blog/es/lm-studio-vs-greencube) y [Jan](https://blog.greencube.app/blog/es/jan-vs-greencube).
 
@@ -92,7 +92,7 @@ En las preguntas más difíciles no: los modelos de ChatGPT son mucho más grand
 
 ### ¿Qué diferencia hay entre ChatGPT y GreenCube?
 
-ChatGPT es una IA en la nube: cada mensaje va a los servidores de OpenAI, así que necesita internet. GreenCube es IA local: ejecuta modelos de IA en tu PC con Windows, va sin internet y tus chats se quedan en tu ordenador.
+ChatGPT es una IA en la nube: cada mensaje va a los servidores de OpenAI, así que necesita internet. GreenCube es IA local: ejecuta modelos de IA en tu propio PC, va sin internet y tus chats se quedan en tu ordenador.
 
 ### ¿ChatGPT entrena con mis chats?
 

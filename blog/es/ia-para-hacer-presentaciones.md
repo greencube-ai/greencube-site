@@ -38,7 +38,7 @@ Copilot trabaja dentro de PowerPoint, así que lo que sale ya es tu archivo, con
 
 ### Si la haces a partir de tus apuntes y no quieres subirlos
 
-Todas las anteriores funcionan en la nube: tus apuntes, tu trabajo o los números de tu empresa pasan por sus servidores. [GreenCube](https://greencube.app/es/) hace la presentación en tu ordenador, también con el wifi apagado, y guarda un .pptx que abres en PowerPoint. La contrapartida: sus diapositivas son de texto (títulos, viñetas, 15 estilos y 6 temas de color), todavía sin imágenes dentro, y no hay versión para Mac. Lo explico en detalle en [PowerPoint con IA sin internet](https://blog.greencube.app/blog/es/powerpoint-con-ia-sin-internet).
+Todas las anteriores funcionan en la nube: tus apuntes, tu trabajo o los números de tu empresa pasan por sus servidores. [GreenCube](https://greencube.app/es/) hace la presentación en tu ordenador, también con el wifi apagado, y guarda un .pptx que abres en PowerPoint. La contrapartida: sus diapositivas son de texto (títulos, viñetas, 15 estilos y 6 temas de color), todavía sin imágenes dentro, y no hay versión para Mac. Lo explicamos en detalle en [PowerPoint con IA sin internet](https://blog.greencube.app/blog/es/powerpoint-con-ia-sin-internet).
 
 ## Lo que hicimos con GreenCube
 

@@ -55,7 +55,7 @@ What it does for you:
 
 Where your data goes: the AI runs on your PC, so none of your data goes to us. When you connect your email or your bookings, your PC talks to them directly, the same way your mail app does. Chat, files, slides and pictures keep working with the wifi off.
 
-What it doesn't do, and this matters if you're comparing it with Muse: [GreenCube](https://greencube.app/) never buys anything, never books for you and never signs into websites to fill in forms. It doesn't keep working after you close it, and it's a Windows app, not a phone app. It also needs a reasonably recent PC: it picks a model that fits yours, and a slower PC means slower answers.
+What it doesn't do, and this matters if you're comparing it with Muse: [GreenCube](https://greencube.app/) never buys anything, never books for you and never signs into websites to fill in forms. It doesn't keep working after you close it, and it's a Windows and Linux app, not a phone app. Connecting your email works on Windows only for now. It also needs a reasonably recent PC: it picks a model that fits yours, and a slower PC means slower answers.
 
 There’s nothing to pay for personal use, no account and no subscription.
 

@@ -9,7 +9,7 @@ Author: Hector Gras
 - Si buscas código abierto, Jan es el sustituto más cercano de LM Studio (Apache 2.0, en Windows, Mac y Linux), y Ollama (MIT) es el otro grande.
 - En un Mac Intel, Ollama es el que todavía lista soporte para Intel en su documentación.
 - En el móvil, prueba PocketPal AI o Atomic Chat.
-- ¿Cansado de la lista de modelos de LM Studio? [GreenCube](https://greencube.app/es/) mira tu PC con Windows y descarga la IA que le va, así que no hay nada que elegir.
+- ¿Cansado de la lista de modelos de LM Studio? [GreenCube](https://greencube.app/es/) mira tu PC y descarga la IA que le va, así que no hay nada que elegir.
 
 Las nueve no están ordenadas de mejor a peor. Los datos salen de la web, la documentación o la página de GitHub de cada app, leídas el 21 de octubre de 2026, y el 23 de octubre volvimos a comprobar la compatibilidad con Mac en las páginas de instalación de Jan y de Ollama. "No lo dice" significa que las páginas de esa app no lo indican. No hemos comparado el rendimiento de estas apps entre sí.
 

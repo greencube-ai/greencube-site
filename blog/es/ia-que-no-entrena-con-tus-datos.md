@@ -68,4 +68,4 @@ No del todo. Los comentarios que des se pueden seguir usando, algunas empresas g
 
 ### ¿Hay alguna IA que guarde mis chats en mi ordenador?
 
-Sí: una IA que funciona en local, como GreenCube, guarda los chats y archivos en tu PC. Aparte de descargar la IA y sus actualizaciones, su única parte online es una búsqueda web opcional que envía términos de búsqueda, y empieza apagada cada vez.
+Sí: una IA que funciona en local, como GreenCube, guarda los chats y archivos en tu PC. Aparte de descargar la IA, sus actualizaciones y un pequeño recuento anónimo a la semana, su única parte online es una búsqueda web opcional que envía términos de búsqueda, y empieza apagada cada vez.

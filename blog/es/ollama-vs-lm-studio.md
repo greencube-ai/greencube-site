@@ -34,7 +34,7 @@ Les dimos a las dos las mismas tareas y los mismos archivos de modelo. LM Studio
 
 ## ¿Prefieres no elegir ningún modelo?
 
-GreenCube mira tu PC con Windows y prepara un modelo que encaja, en tu tarjeta gráfica o en el procesador, sin tocar nada. También puedes traer cualquier archivo GGUF.
+GreenCube mira tu PC y prepara un modelo que encaja, en tu tarjeta gráfica o en el procesador, sin tocar nada. También puedes traer cualquier archivo GGUF.
 
 [Descargar GreenCube](https://greencube.app/es/download)[Pruébalo aquí primero](https://blog.greencube.app/blog/es/ollama-vs-lm-studio#try)
 

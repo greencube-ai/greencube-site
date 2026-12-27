@@ -72,7 +72,7 @@ La IA funciona igual en los dos, porque lo que importa es tu RAM y tu tarjeta gr
 
 1. Después de la primera descarga, activa el modo avión (o desenchufa el cable) y chatea. Si responde, la IA está funcionando en tu PC.
 2. Vigila la red. Pulsa **Windows + R**, escribe **resmon** y abre la pestaña **Red**. "Procesos con actividad de red" muestra todos los programas que envían o reciben datos mientras chateas.
-3. Lee lo que la app dice que se conecta a internet. [GreenCube](https://greencube.app/es/) descarga la IA y sus actualizaciones, y su búsqueda Online (que empieza apagada cada vez que abres la app) envía términos de búsqueda a buscadores. No sale nada más: "Nunca recibimos tus chats, archivos, recuerdos ni imágenes".
+3. Lee lo que la app dice que se conecta a internet. [GreenCube](https://greencube.app/es/) descarga la IA y sus actualizaciones, y su búsqueda Online (que empieza apagada cada vez que abres la app) envía términos de búsqueda a buscadores. Una vez a la semana envía también un pequeño recuento anónimo, que puedes apagar. "Nunca recibimos tus chats, archivos, recuerdos ni imágenes".
 
 ## Lo que no puede hacer una IA sin internet en Windows
 

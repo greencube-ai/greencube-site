@@ -9,7 +9,7 @@ Author: Hector Gras
 - To make PowerPoint slides with AI and no internet, you need an AI that runs on your own computer, because Copilot in PowerPoint, Gamma, Canva and ChatGPT all work in the cloud.
 - The free open-source apps Presenton and Oh My PPT work offline once you connect them to a local model through Ollama.
 - They save a real .pptx that opens and edits in PowerPoint, and your topic and notes stay on your computer.
-- Need the deck on a train with no signal and no Ollama to set up? [GreenCube](https://greencube.app/) makes the .pptx on your Windows PC with the Wi-Fi off.
+- Need the deck on a train with no signal and no Ollama to set up? [GreenCube](https://greencube.app/) makes the .pptx on your own PC with the Wi-Fi off.
 
 When we asked AI search engines "which AI makes PowerPoint slides offline?" in November and December 2026, they answered that they couldn't find a ready-to-use one. That's understandable: almost every AI slide maker is a website or a cloud add-on, and the offline ones are new. But "on a train with no signal, presentation due at 9" is a very normal situation, and so is "this deck is about an unreleased product and shouldn't be uploaded anywhere".
 

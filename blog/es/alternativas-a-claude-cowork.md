@@ -33,7 +33,7 @@ Cowork no se vende por separado. Anthropic lo incluye en sus planes de pago: Pro
 
 ### 1. GreenCube: tareas de archivos y email, hechas en tu PC
 
-[GreenCube](https://greencube.app/es/) es una app para Windows y Linux que ejecuta su IA en tu propio ordenador. No intenta ser un agente general capaz de hacer cualquier cosa en la web. Hace las tareas del día a día, en tu equipo:
+[GreenCube](https://greencube.app/es/) es una app para Windows y Linux que ejecuta su IA en tu propio ordenador. No intenta ser un agente general capaz de hacer cualquier cosa en la web. Hace las tareas del día a día, en tu equipo (conectar el correo, de momento, solo se puede en Windows):
 
 - **Ordenar una carpeta.** «Ordena mis Descargas» te enseña primero un plan: qué va dónde, qué archivos son copias, qué instaladores son viejos. No se mueve nada hasta que haces clic. Los archivos se colocan en carpetas por tipo (documentos, imágenes, instaladores, etc.), las copias y los instaladores viejos van a sus propias carpetas para que los revises, nunca se borra ni se sobrescribe nada, y un clic en Deshacer lo deja todo como estaba. La ordenación la hace el propio código de la app, no la IA adivinando, así que un archivo no se puede perder por un capricho.
 - **Encontrar archivos.** Pide «las facturas de este año» y busca por nombre en Documentos, Escritorio y Descargas, lee lo que encuentra y pone a cada archivo un botón para mostrarlo en su carpeta.
@@ -62,7 +62,7 @@ Si tus archivos siguen patrones sencillos (todos los PDF en un sitio, todas las 
 
 |  | Claude (Cowork) | GreenCube |
 | --- | --- | --- |
-| Dónde funciona la IA | En la nube de Anthropic | En tu PC con Windows |
+| Dónde funciona la IA | En la nube de Anthropic | En tu propio PC |
 | Trabaja con tus carpetas | Sí, las que eliges | Sí: ordenar, encontrar, leer |
 | Borra archivos | Solo con tu aprobación | Nunca |
 | Deshacer una ordenación | No lo indica | Un clic lo deja todo como estaba |
@@ -92,4 +92,4 @@ Puede trabajar en carpetas de tu ordenador a través de la app de escritorio, pe
 
 ### ¿Hay alguna IA que ordene mis archivos sin subirlos?
 
-Sí. GreenCube ejecuta su IA en tu PC con Windows. Si le pides que ordene una carpeta como Descargas, te enseña un plan, coloca los archivos en carpetas por tipo, nunca borra nada y Deshacer lo deja todo como estaba.
+Sí. GreenCube ejecuta su IA en tu propio PC. Si le pides que ordene una carpeta como Descargas, te enseña un plan, coloca los archivos en carpetas por tipo, nunca borra nada y Deshacer lo deja todo como estaba.

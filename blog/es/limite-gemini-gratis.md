@@ -64,7 +64,7 @@ Si sobre todo haces preguntas cortas, Gemini gratis te da para mucho. Abre un ch
 
 Google AI Pro tiene sentido si vives en las apps de Google, necesitas darle documentos larguísimos (la ventana de 1 millón de tokens es su gran ventaja) o quieres crear vídeos, y 19,99 dólares al mes no te suponen un problema.
 
-Una IA en tu propio PC le va bien a quien trabaja con montones de PDFs y apuntes, quiere imágenes sin contador, suele tener mal wifi o no quiere otra suscripción. [GreenCube](https://greencube.app/es/) es una: sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. No llega al nivel de los modelos más grandes de Gemini en preguntas difíciles, y no hace informes de investigación a fondo. También hay apps gratuitas que ejecutan IA en tu PC; las tengo en [qué IAs no tienen ningún límite](https://blog.greencube.app/blog/es/ia-sin-limites).
+Una IA en tu propio PC le va bien a quien trabaja con montones de PDFs y apuntes, quiere imágenes sin contador, suele tener mal wifi o no quiere otra suscripción. [GreenCube](https://greencube.app/es/) es una: sin límites de chats, archivos ni imágenes, y funciona sin internet tras la primera descarga. No llega al nivel de los modelos más grandes de Gemini en preguntas difíciles, y no hace informes de investigación a fondo. También hay apps gratuitas que ejecutan IA en tu PC; las tenemos en [qué IAs no tienen ningún límite](https://blog.greencube.app/blog/es/ia-sin-limites).
 
 Con los otros grandes chatbots pasa algo parecido: [ChatGPT gratis](https://blog.greencube.app/blog/es/limite-chatgpt-gratis) ya tiene texto ilimitado pero limita archivos e imágenes, y [Claude](https://blog.greencube.app/blog/claude-usage-limit) también funciona con límites de 5 horas y semanales.
 
