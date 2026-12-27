@@ -764,7 +764,6 @@ h1 em::after {
   const $ = (id) => document.getElementById(id);
   const qs = new URLSearchParams(location.search);
   const local = /^(localhost|127\.)/.test(location.hostname);
-  const ref = qs.get('ref') || qs.get('client_reference_id') || '';
 
   const formatEur = (cents) => {
     const euros = cents / 100;
@@ -976,7 +975,7 @@ h1 em::after {
       const res = await fetch('/api/support', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode, amount: cents, ref, lang: document.documentElement.lang }),
+        body: JSON.stringify({ mode, amount: cents, lang: document.documentElement.lang }),
       });
       if (res.ok) open = await res.json();
     } catch {

@@ -24,14 +24,12 @@ export async function POST(request) {
 
   let mode = 'payment';
   let amount = 1000;
-  let ref = '';
   let lang = '';
   try {
     const b = await request.json();
     if (b.mode === 'subscription') mode = 'subscription';
     const parsed = Math.round(Number(b.amount));
     if (Number.isFinite(parsed)) amount = Math.max(MIN_CENTS, Math.min(MAX_CENTS, parsed));
-    ref = String(b.ref || '');
     lang = String(b.lang || '').toLowerCase();
   } catch {
     // Empty or malformed body falls back to default €10 one-time support.
@@ -67,8 +65,7 @@ export async function POST(request) {
     body.set('adaptive_pricing[enabled]', 'true');
   }
 
-  const cleanRef = ref.replace(/[^A-Za-z0-9_-]/g, '-').replace(/^-+|-+$/g, '').slice(0, 180);
-  body.set('client_reference_id', cleanRef ? `support_${cleanRef}` : 'support');
+  body.set('client_reference_id', 'support');
 
   const res = await fetch(API, {
     method: 'POST',
