@@ -99,7 +99,7 @@ With Gemma 4, GreenCube wrote faster at all three jobs. With Qwen3.5 4B, Ollama 
 | Gemma 4 12B | **32** / 23 | **58** / 33 | **51** / 32 |
 | Qwen3.5 4B | **47** / 50 | **45** / 50 | **44** / 50 |
 
-**How we tested:** GreenCube 0.1.56’s engine on Linux and Ollama 0.40.25, on Google Colab on 24 December 2026, with thinking off in both. The short chat is two questions of about 150 words, the code edit is one Python function, and the text is a paragraph to put in the past tense. We did each job three times with Gemma and 11 times with Qwen, and the table shows the middle result. Each app used its own download of the model. So Ollama had its helper for Gemma here. We ran every code edit and read every text, and they were all right in both apps.
+**How we tested:** GreenCube 0.1.56’s engine on Linux and Ollama 0.40.25, on the same NVIDIA T4 graphics card on 24 December 2026, with thinking off in both. The short chat is two questions of about 150 words, the code edit is one Python function, and the text is a paragraph to put in the past tense. We did each job three times with Gemma and 11 times with Qwen, and the table shows the middle result. Each app used its own download of the model. So Ollama had its helper for Gemma here. We ran every code edit and read every text, and they were all right in both apps.
 
 ## Which gives better answers?
 

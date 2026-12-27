@@ -18,6 +18,7 @@ Les dimos a las dos las mismas tareas y los mismos modelos de IA. GreenCube fue 
 - tu PC tiene 8 GB de memoria
 - quieres presentaciones, documentos de Word, flashcards y tests hechos en tu propio PC
 - quieres ayuda con tu correo de Gmail, iCloud, Yahoo u otros
+- quieres una app de código abierto
 
 [Descargar GreenCube](https://greencube.app/es/download)[Pruébalo aquí primero](https://blog.greencube.app/blog/es/lm-studio-vs-greencube#try)
 
@@ -95,7 +96,7 @@ Con Gemma 4, GreenCube escribió más rápido en las tres tareas. Con Qwen3.5 4B
 | Gemma 4 12B | **32** / 16 | **58** / 15 | **51** / 16 |
 | Qwen3.5 4B | **47** / 50 | **45** / 50 | **44** / 50 |
 
-**Cómo lo probamos:** el motor de GreenCube 0.1.56 en Linux y el motor de LM Studio (llmster 0.1.6), en Google Colab, el 24 de diciembre de 2026, sin que ninguna de las dos pensara antes de responder. El chat corto son dos preguntas de unas 150 palabras, el código es una función de Python y el texto es un párrafo que hay que pasar al pasado. Hicimos cada tarea tres veces con Gemma y 11 con Qwen, y la tabla muestra el resultado del medio. Cada app usó su propia descarga del modelo. Ejecutamos cada código y leímos cada texto, y todos estaban bien en las dos apps.
+**Cómo lo probamos:** el motor de GreenCube 0.1.56 en Linux y el motor de LM Studio (llmster 0.1.6), en la misma tarjeta gráfica NVIDIA T4, el 24 de diciembre de 2026, sin que ninguna de las dos pensara antes de responder. El chat corto son dos preguntas de unas 150 palabras, el código es una función de Python y el texto es un párrafo que hay que pasar al pasado. Hicimos cada tarea tres veces con Gemma y 11 con Qwen, y la tabla muestra el resultado del medio. Cada app usó su propia descarga del modelo. Ejecutamos cada código y leímos cada texto, y todos estaban bien en las dos apps.
 
 ## ¿Cuál responde mejor?
 
