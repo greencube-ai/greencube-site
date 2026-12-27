@@ -45,7 +45,7 @@ They're made by OpenAI, but they aren't ChatGPT: they don't know your ChatGPT ac
 | Beyond chat | Slides, flashcards, quizzes, pictures, your PDFs and photos | Chat and documents; more with add-ons | Chat |
 | Works with Wi-Fi off | Yes, after the first download | Yes, after the model download | Yes |
 | Computers | Windows and Linux | Windows, Mac, Linux | Windows, Mac, Linux |
-| Price | Nothing for personal use | Free | Free |
+| Price | Nothing | Free | Free |
 
 ## Will it run on your computer?
 
@@ -69,7 +69,7 @@ An AI on your laptop is smaller than ChatGPT's, so it's weaker on the hardest ma
 | Hardest problems | Stronger | Good for study, writing and everyday questions |
 | Today's news | Yes, with search | No |
 | Where your chats are kept | OpenAI's servers | Your PC |
-| Price | Free, or $20 a month for Plus | Nothing for personal use |
+| Price | Free, or $20 a month for Plus | Nothing |
 
 Plenty of people use both: ChatGPT when they're online, and an offline AI on the train or for notes they'd rather keep to themselves.
 

@@ -59,7 +59,7 @@ Some of what we've measured:
 
 ## The price
 
-Nothing for personal use. No subscription, no message limits, and every PC gets the same app. It runs on Windows and Linux. The demo below shows it working.
+Nothing. [GreenCube](https://greencube.app/) is open source (MIT), with no subscription and no message limits, and every PC gets the same app. It runs on Windows and Linux. The demo below shows it working.
 
 ## FAQ
 
@@ -73,7 +73,7 @@ AI whose model runs on your own computer instead of a company's servers. It work
 
 ### How much does GreenCube cost?
 
-Nothing for personal use. No account, no subscription and no message limits. It runs on Windows and Linux.
+Nothing. GreenCube is open source, with no account, no subscription and no message limits. It runs on Windows and Linux.
 
 ### Is GreenCube right for me?
 

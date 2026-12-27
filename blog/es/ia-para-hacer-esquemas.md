@@ -42,7 +42,7 @@ Para cambiarlo, se lo pides: «añade cuándo entró España en la OTAN» y vuel
 |  | Chat de IA | Gemini Notebook | GreenCube |
 | --- | --- | --- | --- |
 | Formato | Texto o tabla | Mapa mental ramificado | Flujo, línea de tiempo, mapa conceptual, ciclo y más |
-| Gratis | Sí, con límites de subida | Sí, con límites de uso | Sí, para uso personal |
+| Gratis | Sí, con límites de subida | Sí, con límites de uso | Sí |
 | Se suben tus apuntes | Sí | Sí | No |
 | Sin internet | No | No | Sí |
 | En el móvil | Sí | No, solo navegador | No, solo Windows |

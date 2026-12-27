@@ -38,7 +38,7 @@ In practice, that means three things:
 | Voice | Limited; longer when signed in | Higher usage than free | Higher usage than free | Not available |
 | Ads | May appear | No | No | None |
 | Works with no internet | No | No | No | Yes, after one download |
-| Price (US) | Free | $9.99 / $12.99 a month | $19.99 a month | Nothing for personal use |
+| Price (US) | Free | $9.99 / $12.99 a month | $19.99 a month | Nothing |
 
 Plan names, prices and the picture wording are from Microsoft's [pricing page for individuals](https://www.microsoft.com/en-us/copilot/pricing/individuals) and its [Microsoft 365 comparison](https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products), checked on 11 December 2026. Prices are US list prices before tax; Microsoft was running first-month and first-year discounts that day, and prices differ by country. There is also a Microsoft 365 Pro plan at $99.99 a month with the highest limits. Copilot Pro, the old add-on, no longer appears on these pages.
 

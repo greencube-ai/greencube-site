@@ -59,7 +59,7 @@ Algo de lo que hemos medido:
 
 ## El precio
 
-0 € para uso personal. Sin suscripción, sin límite de mensajes, y todos los PCs reciben la misma app al mismo precio. Funciona en Windows y Linux. La demo de abajo lo enseña funcionando.
+0 €. [GreenCube](https://greencube.app/es/) es de código abierto (MIT), sin suscripción y sin límite de mensajes, y todos los PCs reciben la misma app. Funciona en Windows y Linux. La demo de abajo lo enseña funcionando.
 
 ## FAQ
 
@@ -73,7 +73,7 @@ IA cuyo modelo funciona en tu propio ordenador en vez de en los servidores de un
 
 ### ¿Cuánto cuesta GreenCube?
 
-0 € para uso personal. Sin cuenta, sin suscripción y sin límite de mensajes. Funciona en Windows y Linux.
+0 €. GreenCube es de código abierto, sin cuenta, sin suscripción y sin límite de mensajes. Funciona en Windows y Linux.
 
 ### ¿GreenCube es para mí?
 

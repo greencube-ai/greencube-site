@@ -36,7 +36,7 @@ ChatGPT te da los modelos más grandes y todo lo que trae la nube. GreenCube te 
 
 |  | GreenCube | ChatGPT |
 | --- | --- | --- |
-| Precio | 0 € para uso personal | Gratis para el texto del día a día. Go 8 €, Plus 23 €, Pro desde 103 €, todos al mes |
+| Precio | 0 € | Gratis para el texto del día a día. Go 8 €, Plus 23 €, Pro desde 103 €, todos al mes |
 | Dónde funciona la IA | En tu propio PC | En los servidores de OpenAI |
 | Sin internet | Sí, una vez instalado | No |
 | Matemáticas difíciles, código y datos poco conocidos | Bien para estudiar, escribir y el trabajo del día a día. Más flojo en las preguntas más difíciles | Mucho más potente: sus modelos son mucho más grandes que cualquiera que quepa en un PC |
@@ -53,11 +53,11 @@ Los datos de ChatGPT salen de las páginas de OpenAI sobre el [plan gratuito](ht
 
 ## ¿Cuál sale más barato?
 
-Para el texto del día a día, el plan gratuito de ChatGPT no cuesta nada, pero muestra anuncios y limita archivos, voz e imágenes. Plus cuesta 23 € cada mes. En GreenCube no hay nada que pagar para uso personal.
+Para el texto del día a día, el plan gratuito de ChatGPT no cuesta nada, pero muestra anuncios y limita archivos, voz e imágenes. Plus cuesta 23 € cada mes. GreenCube es de código abierto y no hay nada que pagar.
 
 Pagas por cosas distintas. ChatGPT te alquila tiempo en un modelo enorme. GreenCube es tuyo, está en tu PC y sigue funcionando sin internet.
 
-- **0 €**por GreenCube, para uso personal
+- **0 €**por GreenCube
 - **276 €**al año por ChatGPT Plus, a 23 € al mes
 
 ## ¿Cuál responde mejor?

@@ -44,7 +44,7 @@ Dónde van tus archivos: a ningún sitio. La IA funciona en tu PC, así que ning
 
 Lo que pierdes frente a Cowork: [GreenCube](https://greencube.app/es/) no hace proyectos largos y abiertos con muchas herramientas, no navega por webs por ti y no sigue trabajando cuando lo cierras. Su IA es más pequeña que la de Claude, porque tiene que caber en un PC normal, así que en razonamientos difíciles o textos largos un modelo grande en la nube es mejor. Funciona en Windows y Linux, y un PC más lento da respuestas más lentas.
 
-No hay nada que pagar para uso personal, ni cuenta ni suscripción.
+[GreenCube](https://greencube.app/es/) es de código abierto. No hay nada que pagar, ni cuenta ni suscripción.
 
 ### 2. ChatGPT Work
 
@@ -68,7 +68,7 @@ Si tus archivos siguen patrones sencillos (todos los PDF en un sitio, todas las 
 | Deshacer una ordenación | No lo indica | Un clic lo deja todo como estaba |
 | Proyectos largos con muchas herramientas | Sí | No |
 | Sin internet | No | Archivos, chat, presentaciones e imágenes funcionan |
-| Precio | Desde 20 $ al mes | 0 € para uso personal |
+| Precio | Desde 20 $ al mes | 0 € |
 
 ## ¿Cuál deberías elegir?
 

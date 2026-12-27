@@ -44,7 +44,7 @@ Where your files go: nowhere. The AI runs on your PC, so none of your data goes 
 
 What you give up compared with Cowork: [GreenCube](https://greencube.app/) won't do long open-ended projects across many tools, doesn't browse websites for you, and doesn't keep working after you close it. Its AI is smaller than Claude's, because it has to fit on a normal PC, so on hard reasoning or long writing a big cloud model is better. It runs on Windows and Linux, and a slower PC gives slower answers.
 
-There’s nothing to pay for personal use, no account and no subscription.
+[GreenCube](https://greencube.app/) is open source. There’s nothing to pay, no account and no subscription.
 
 ### 2. ChatGPT Work
 
@@ -68,7 +68,7 @@ If your files follow simple patterns (all PDFs in one place, all pictures in ano
 | Undo a tidy | Not stated | One click puts everything back |
 | Long multi-tool projects | Yes | No |
 | Without internet | No | Files, chat, slides and pictures work |
-| Price | From $20 a month | Nothing for personal use |
+| Price | From $20 a month | Nothing |
 
 ## Which one should you pick?
 

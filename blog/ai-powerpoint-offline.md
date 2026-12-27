@@ -61,7 +61,7 @@ Checked on 6 December 2026. Both are free and open source (Apache 2.0), and both
 | Pictures in the slides | Yes | Yes, photo search needs internet | No | Not yet |
 | Setup | None (website or add-on) | Install Ollama + a model | Pick and download a model | One install |
 | Your content uploaded | Yes | No, with a local model | No | No |
-| Price | Monthly plans (some free tiers) | Free | Free | Nothing for personal use |
+| Price | Monthly plans (some free tiers) | Free | Free | Nothing |
 
 If you have a connection and want slides full of pictures, Canva or Copilot will look fancier. If you don't mind setting up Ollama and a model, Presenton and Oh My PPT are free. If you want a deck done with no signal, or you'd rather your content never left your laptop, that's what [GreenCube](https://greencube.app/) is for. You can try it right here on this page: ask it for a deck.
 

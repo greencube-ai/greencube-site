@@ -40,7 +40,7 @@ Very little. Writing a million tokens, about 750,000 words, costs 5 to 15 US cen
 
 ### What is the easiest way to run AI on my own PC?
 
-With an app that downloads and runs the model for you. Ollama, LM Studio and Jan are free and work on Windows, Mac and Linux. GreenCube, made by the team behind this Index, sets each model up for your PC by itself; it runs on Windows and Linux.
+With an app that downloads and runs the model for you. Ollama, LM Studio and Jan are free and work on Windows, Mac and Linux. GreenCube, made by the team behind this Index, sets each model up for your PC by itself; it is open source and runs on Windows and Linux.
 
 ## The best open models
 

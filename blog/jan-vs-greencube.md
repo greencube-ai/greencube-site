@@ -23,7 +23,6 @@ Both can run the same AI models on your computer. The difference is what you get
 
 ## Pick Jan if
 
-- you want it free and open source
 - you're on a Mac with an Apple chip
 - you want local and cloud AI models in one app
 - you want to connect your own tools, or build on its local server
@@ -32,11 +31,11 @@ Both can run the same AI models on your computer. The difference is what you get
 
 ## What you get with each one
 
-Jan is free under Apache 2.0 and lets you swap models or add cloud AIs. GreenCube's full code is also public on [GitHub](https://github.com/greencube-ai/greencube) (source-available), while the app gives you fewer settings and more finished work.
+Jan is free under Apache 2.0 and lets you swap models or add cloud AIs. GreenCube is open source too, under the MIT licence ([GitHub](https://github.com/greencube-ai/greencube)). The app gives you fewer settings and more finished work.
 
 |  | GreenCube | Jan |
 | --- | --- | --- |
-| Price | Nothing for personal use | Free. Cloud models are paid to the company that runs them |
+| Price | Nothing | Free. Cloud models are paid to the company that runs them |
 | Computers | Windows and Linux | Windows, Mac with an Apple chip, and Linux |
 | Choosing a model | It picks one that fits your PC | It starts you with a first model. After that you pick from its library, which shows what fits your computer |
 | Slides and documents | Yes, as PowerPoint and Word files you can edit, made on your PC | Not among the features it lists. [Cowork](https://jan.ai/docs/desktop/cowork), a preview in its nightly version for testers, creates files |
@@ -47,7 +46,7 @@ Jan is free under Apache 2.0 and lets you swap models or add cloud AIs. GreenCub
 | Searching the web | Optional online lookup | Yes, built in, with models that can use tools |
 | Cloud AI like ChatGPT | No, the AI runs on your PC | Yes, with your own API key |
 | Building your own apps | Not made for that | Yes: a local API that works like OpenAI's |
-| Open source | Source-available ([GitHub](https://github.com/greencube-ai/greencube)) | Yes, Apache 2.0 |
+| Open source | Yes, MIT licence ([GitHub](https://github.com/greencube-ai/greencube)) | Yes, Apache 2.0 |
 | Without internet | Yes, once it's set up | Yes, once the model is downloaded |
 | Where your chats go | They stay on your PC | They stay on your computer, unless you use a cloud model |
 
@@ -82,7 +81,7 @@ GreenCube picks the AI that fits your PC and sets itself up. There’s no accoun
 
 ### Is GreenCube better than Jan?
 
-It depends on what you want. GreenCube is the better fit if you want slides, documents, flashcards or help with email, all made on your own PC. Jan is the better fit if you want something open source, use a Mac, or want local and cloud AI models in one app.
+It depends on what you want. GreenCube is the better fit if you want slides, documents, flashcards or help with email, all made on your own PC. Jan is the better fit if you use a Mac, or want local and cloud AI models in one app.
 
 ### Is Jan AI free and open source?
 

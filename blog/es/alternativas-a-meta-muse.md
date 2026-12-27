@@ -57,7 +57,7 @@ Dónde van tus datos: la IA funciona en tu PC, así que ninguno de tus datos nos
 
 Lo que no hace, y esto importa si lo comparas con Muse: [GreenCube](https://greencube.app/es/) nunca compra nada, nunca reserva por ti y nunca inicia sesión en webs para rellenar formularios. No sigue trabajando cuando lo cierras, y es una app para Windows y Linux, no para el móvil. Conectar el correo, de momento, solo se puede en Windows. También necesita un PC razonablemente reciente: elige un modelo que encaje con el tuyo, y un PC más lento da respuestas más lentas.
 
-No hay nada que pagar para uso personal, ni cuenta ni suscripción.
+[GreenCube](https://greencube.app/es/) es de código abierto. No hay nada que pagar, ni cuenta ni suscripción.
 
 ### 2. OpenAI dots
 
@@ -80,7 +80,7 @@ Grok Bot, de xAI, te da una lista de Bots con nombre, cada uno con su propio ord
 | Reserva y compra por ti | Sí, pregunta antes de pagar | No, nunca |
 | Funciona con la app cerrada | Sí | No |
 | Sin internet | No | Chat, archivos, presentaciones e imágenes funcionan |
-| Precio | Gratis, planes de pago para más uso | 0 € para uso personal |
+| Precio | Gratis, planes de pago para más uso | 0 € |
 | Dónde puedes tenerlo | EE. UU., Singapur, Australia (app móvil, web, WhatsApp) | En cualquier sitio, en Windows y Linux |
 
 ## ¿Cuál deberías elegir?

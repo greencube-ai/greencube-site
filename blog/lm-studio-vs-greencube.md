@@ -18,12 +18,12 @@ We gave both the same jobs and the same AI models. GreenCube was faster at editi
 - your PC has 8 GB of memory
 - you want slides, Word documents, flashcards and quizzes made on your own PC
 - you want help with email from Gmail, iCloud, Yahoo or others
+- you want an open-source app
 
 [Download GreenCube](https://greencube.app/download)[Click around it first](https://blog.greencube.app/blog/lm-studio-vs-greencube#try)
 
 ## Pick LM Studio if
 
-- you want to use it at work for free
 - you're on a Mac with an Apple chip
 - you like trying many models and changing their settings
 - you write code, or want big cloud models too
@@ -119,7 +119,7 @@ LM Studio used to be only a place to chat with models. With Bionic it also makes
 
 |  | GreenCube | LM Studio |
 | --- | --- | --- |
-| Price | Nothing for personal use | Free, also at work. Its cloud models cost extra, with credits or from $20 a month |
+| Price | Nothing | Free, also at work. Its cloud models cost extra, with credits or from $20 a month |
 | Computers | Windows and Linux | Windows, Mac with an Apple chip, and Linux |
 | Choosing a model | It picks one that fits your PC | You pick from a large library, and it shows what fits your computer |
 | Slides and documents | Yes, as PowerPoint and Word files you can edit, made on your PC | Yes, in Bionic. [LM Studio's own example](https://lmstudio.ai/blog/kimi-k3-bionic-documents-slides) uses a large cloud model |
@@ -128,7 +128,7 @@ LM Studio used to be only a place to chat with models. With Bionic it also makes
 | Your files | Finds files and tidies folders, with Undo | In Bionic, it edits files and organises folders, and you can roll changes back |
 | Reading your PDFs | Yes, and photos | Yes, and photos with models that can see |
 | Building your own apps | Not made for that | Yes: an API, a command line, and a coding agent in Bionic |
-| Open source | Source-available ([GitHub](https://github.com/greencube-ai/greencube)) | No |
+| Open source | Yes, MIT licence ([GitHub](https://github.com/greencube-ai/greencube)) | No |
 | Without internet | Yes, once it's set up | Yes, once the model is downloaded |
 | Where your chats go | They stay on your PC | They stay on your PC, unless you choose a cloud model. LM Studio says it doesn't keep those |
 
@@ -144,7 +144,7 @@ GreenCube picks the AI that fits your PC and sets itself up. There’s no accoun
 
 ### Is GreenCube better than LM Studio?
 
-It depends on what you want. GreenCube is the better fit if you use Windows or Linux, don't want to choose AI models, or have a PC with 8 GB of memory. LM Studio is the better fit if you use a Mac, want it for work, or like trying many models.
+It depends on what you want. GreenCube is the better fit if you use Windows or Linux, don't want to choose AI models, or have a PC with 8 GB of memory. LM Studio is the better fit if you use a Mac or like trying many models.
 
 ### Which is faster, LM Studio or GreenCube?
 
@@ -160,7 +160,7 @@ Yes, at home and at work, as long as the AI runs on your own computer. Its cloud
 
 ### Are LM Studio and GreenCube open source?
 
-LM Studio is closed source. GreenCube's full source code is public and source-available on GitHub (github.com/greencube-ai/greencube) so anyone can inspect it, but its licence is not an open-source one like MIT or Apache 2.0. Both run open AI models with llama.cpp. If you want an MIT or Apache 2.0 app, look at Ollama or Jan.
+LM Studio is closed source. GreenCube is open source under the MIT licence, and all its code is on GitHub (github.com/greencube-ai/greencube). Both run open AI models with llama.cpp. Ollama (MIT) and Jan (Apache 2.0) are open source too.
 
 ### Do LM Studio and GreenCube work offline?
 

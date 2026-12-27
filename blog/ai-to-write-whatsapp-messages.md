@@ -20,7 +20,7 @@ Some messages are easy. Others take ten minutes: telling your landlord the heati
 | WhatsApp Private Writing Help | In the WhatsApp phone app, on Meta's Private Processing | The message you're writing | You | Free, off until you turn it on |
 | Your phone keyboard's AI (Apple Intelligence Writing Tools, Galaxy AI) | On the phone or the maker's cloud | The text you select | You | Free on phones that have it |
 | Copy from ChatGPT, Claude or Gemini | Their servers | Whatever you paste | You | Free plans, or about $20 a month |
-| [GreenCube](https://greencube.app/) | Your Windows PC | Only what you type to it; it can't see WhatsApp | You (Enter) | Nothing for personal use |
+| [GreenCube](https://greencube.app/) | Your Windows PC | Only what you type to it; it can't see WhatsApp | You (Enter) | Nothing |
 | A bot that sends for you | Logged in as your WhatsApp | Every chat | The bot | Risk of losing your number |
 
 WhatsApp's own Writing Help is the easiest if you write on your phone: you turn it on, and it suggests rewrites of what you've typed in a different tone. Meta says the text goes to its Private Processing system, which it says it can't read and doesn't keep. The phone keyboard tools work the same way across every app, not just WhatsApp. Copying from a chatbot works anywhere but means pasting names and details into a company's servers.

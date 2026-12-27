@@ -53,7 +53,7 @@ Si sobre todo chateas, ChatGPT gratis te sirve ahora que el texto es ilimitado, 
 
 Si estudias con PDFs y diapositivas, ahí es donde aprietan los límites de la nube. Una IA en tu PC lee todos los archivos que le des, y si tu PC tiene 12 GB de RAM también puede crear imágenes sin contador.
 
-Si lo quieres gratis e ilimitado, [GreenCube](https://greencube.app/es/), LM Studio, Jan, Ollama y GPT4All no cuestan nada para uso personal y no tienen límites. En la mayoría eliges y descargas tú el modelo. GreenCube elige el modelo para tu PC y crea imágenes. Todas están comparadas en [12 apps de IA sin internet](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet).
+Si lo quieres gratis e ilimitado, [GreenCube](https://greencube.app/es/), LM Studio, Jan, Ollama y GPT4All no cuestan nada y no tienen límites. En la mayoría eliges y descargas tú el modelo. GreenCube elige el modelo para tu PC y crea imágenes. Todas están comparadas en [12 apps de IA sin internet](https://blog.greencube.app/blog/es/mejor-chatbot-ia-sin-internet).
 
 Los planes cambian a menudo, así que volvemos a leer estas páginas de ayuda cada mes.
 

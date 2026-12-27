@@ -32,7 +32,7 @@ Sacado de las propias páginas de cada herramienta, comprobado el 21 y el 23 de 
 | **ChatGPT** / **Claude** | Subida de archivos limitada en los planes gratis | No están pensados para citar páginas | La nube de OpenAI / de Anthropic | No |
 | **Open Notebook** ([GitHub](https://github.com/lfnovo/open-notebook)) | Sí, MIT, en tu propio servidor | No lo dice | Tu propio servidor; puede usar modelos locales con Ollama o LM Studio | Con modelos locales |
 | **AnythingLLM** ([GitHub](https://github.com/Mintplex-Labs/anything-llm)) | Sí, MIT, app de escritorio | No lo dice | Tu PC (eliges tú el modelo) | Sí |
-| **[GreenCube](https://greencube.app/es/)** ([web](https://greencube.app)) | Sí, para uso personal, sin límites | Responde a partir de los párrafos que encajan con tu pregunta | **Tu PC**: no se sube nada | Sí |
+| **[GreenCube](https://greencube.app/es/)** ([web](https://greencube.app)) | Sí, sin límites | Responde a partir de los párrafos que encajan con tu pregunta | **Tu PC**: no se sube nada | Sí |
 
 Hay más herramientas de PDF, con sus límites exactos, en [alternativas a Humata AI](https://blog.greencube.app/blog/humata-ai-alternatives), y lo que hace cada IA con lo que subes está en [qué IA no entrena con tus chats](https://blog.greencube.app/blog/ai-that-doesnt-train-on-your-data).
 

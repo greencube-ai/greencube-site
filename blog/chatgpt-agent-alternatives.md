@@ -51,7 +51,7 @@ The AI runs on your PC, so none of your data goes to us. When you connect your e
 
 What it doesn't do: browse websites, book, buy or sign in anywhere for you. It doesn't keep working after you close it, and it doesn't run on phones. Its AI is smaller than the cloud ones, so for hard reasoning they are stronger. And it needs a reasonably recent PC; it picks a model that fits yours.
 
-There’s nothing to pay for personal use. No account, no subscription, no usage limits.
+[GreenCube](https://greencube.app/) is open source, with nothing to pay. No account, no subscription, no usage limits.
 
 ## Cloud agents vs GreenCube
 
@@ -63,7 +63,7 @@ There’s nothing to pay for personal use. No account, no subscription, no usage
 | Tidies and finds your files | Some (Claude works in chosen folders) | Yes, with Undo, never deletes |
 | Works while closed | Yes | No |
 | Without internet | No | Chat, files, slides and pictures work |
-| Price | Monthly plans with usage limits (Muse has a free tier) | Nothing for personal use |
+| Price | Monthly plans with usage limits (Muse has a free tier) | Nothing |
 
 ## Which one should you pick?
 
@@ -83,7 +83,7 @@ For cloud agents that browse and act on the web: ChatGPT Work and dots from Open
 
 ### Is there an AI agent that doesn't need a subscription?
 
-Yes. GreenCube has nothing to pay for personal use. It runs on your PC and handles email, files, subscriptions and documents. It does not browse websites or buy things for you.
+Yes. GreenCube is open source, with nothing to pay. It runs on your PC and handles email, files, subscriptions and documents. It does not browse websites or buy things for you.
 
 ### Can an AI agent work offline?
 

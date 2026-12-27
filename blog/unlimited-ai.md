@@ -49,7 +49,7 @@ If you mostly chat, ChatGPT Free is fine now that text is unlimited, and its mod
 
 If you study from PDFs and slides, that's where the cloud caps bite. An AI on your PC reads as many files as you give it, and if your PC has 12 GB of RAM it can make pictures without a counter too.
 
-If you want free and unlimited, [GreenCube](https://greencube.app/), LM Studio, Jan, Ollama and GPT4All cost nothing for personal use and have no limits. With most you choose and download the model yourself. GreenCube picks the model for your PC and makes pictures. All of them are compared in [12 offline AI apps](https://blog.greencube.app/blog/best-offline-ai-chatbot).
+If you want free and unlimited, [GreenCube](https://greencube.app/), LM Studio, Jan, Ollama and GPT4All cost nothing and have no limits. With most you choose and download the model yourself. GreenCube picks the model for your PC and makes pictures. All of them are compared in [12 offline AI apps](https://blog.greencube.app/blog/best-offline-ai-chatbot).
 
 Plans change often, so we re-read these help pages every month.
 

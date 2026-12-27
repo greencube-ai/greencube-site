@@ -19,7 +19,7 @@ The apps aren't ranked. Every fact below comes from the app's own website, docum
 | --- | --- | --- | --- | --- | --- |
 | LM Studio ([site](https://lmstudio.ai/docs/app/system-requirements)) | Windows (needs AVX2), Mac with Apple chip (macOS 14+), Linux | Free, also for work ([source](https://lmstudio.ai/blog/free-for-work)). Closed source | Desktop app with a chat window; also a local server | Yes: PDF, DOCX, TXT ([docs](https://lmstudio.ai/docs/app/basics/rag)) | Yes, with vision models ([docs](https://lmstudio.ai/docs/typescript/llm-prediction/image-input)) |
 | Jan ([site](https://github.com/janhq/jan)) | Windows 10+, macOS 13.6+, Linux | Free, open source (Apache 2.0) | Desktop app with a chat window | Yes: PDF, Office files, code ([docs](https://docs.jan.ai/desktop/file-upload)) | Yes, with vision models |
-| [GreenCube](https://greencube.app/) ([site](https://greencube.app)) | Windows and Linux | Nothing for personal use, no limits. Source-available ([GitHub](https://github.com/greencube-ai/greencube)) | Desktop app with a chat window; picks and downloads the AI that fits your PC. Can also reach your email, Google Drive and WhatsApp when you ask (those parts go online) | Yes: PDFs, notes, contracts | Yes: photos and screenshots; also makes pictures |
+| [GreenCube](https://greencube.app/) ([site](https://greencube.app)) | Windows and Linux | Nothing, no limits. Open source (MIT, [GitHub](https://github.com/greencube-ai/greencube)) | Desktop app with a chat window; picks and downloads the AI that fits your PC. Can also reach your email, Google Drive and WhatsApp when you ask (those parts go online) | Yes: PDFs, notes, contracts | Yes: photos and screenshots; also makes pictures |
 | Ollama ([site](https://ollama.com/download)) | Windows, macOS, Linux | Free on your computer; optional cloud models, pay as you go or from $20 a month ([source](https://ollama.com/pricing)). Open source (MIT) | Command line, plus a desktop chat window on Windows and Mac since July 2025 ([source](https://ollama.com/blog/new-app)) | Yes, drag and drop text or PDFs | Yes, with models that support it |
 | GPT4All ([site](https://github.com/nomic-ai/gpt4all)) | Windows, macOS 12.6+, Linux (not ARM PCs) | Free, open source (MIT) | Desktop app with a chat window | Yes: PDF, TXT, MD with LocalDocs ([docs](https://docs.gpt4all.io/gpt4all_desktop/localdocs.html)) | Not stated |
 | AnythingLLM ([site](https://anythingllm.com/desktop)) | Windows, macOS, Linux; Android app | Desktop free, open source (MIT) | Desktop app; or a server for teams (Docker) | Yes: PDF, TXT, DOCX ([source](https://github.com/Mintplex-Labs/anything-llm)) | Not stated on the pages we read |
@@ -131,7 +131,7 @@ Yes, once the model is downloaded. That first download needs internet (usually a
 
 ### Is there a free offline AI chatbot?
 
-Yes. LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Atomic Chat, KoboldCpp, llama.cpp and PocketPal AI are free, and Msty has a free plan. GreenCube is too, for personal use.
+Yes. LM Studio, Jan, Ollama, GPT4All, AnythingLLM, Atomic Chat, KoboldCpp, llama.cpp and PocketPal AI are free, and Msty has a free plan. GreenCube is too, and it's open source (MIT).
 
 ### Can an offline AI chatbot read my PDFs?
 
