@@ -248,14 +248,6 @@ a { color: inherit; }
   cursor: pointer;
   transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s, background .18s;
 }
-.tier::after {
-  content: '';
-  position: absolute;
-  inset: -40% -70%;
-  background: linear-gradient(112deg, transparent 40%, rgba(255,255,255,.8) 50%, transparent 60%);
-  transform: translateX(-115%);
-  pointer-events: none;
-}
 .tier:hover {
   transform: translate(-1.5px, -2px);
   box-shadow: 3.5px 3.5px 0 var(--ink);
@@ -269,35 +261,9 @@ a { color: inherit; }
   transform: translate(-1.5px, -2px);
   box-shadow: 4px 4px 0 var(--ink);
 }
-.tier.on::after {
-  animation: tier-sheen .75s cubic-bezier(.22,1,.36,1) both;
-}
-@keyframes tier-sheen {
-  from { transform: translateX(-115%); }
-  to   { transform: translateX(115%); }
-}
 
-.tier-emblem {
-  width: 36px; height: 36px; flex: 0 0 36px;
-  border-radius: 10px; border: 1.5px solid var(--ink);
-  background: #fff;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 2px 2px 0 var(--ink);
-  transition: transform .26s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
-}
-.tier:hover .tier-emblem {
-  transform: rotate(-6deg) scale(1.08);
-}
-.tier.on .tier-emblem {
-  transform: scale(1.08);
-  animation: emblem-pop .42s cubic-bezier(.34,1.56,.64,1);
-}
-@keyframes emblem-pop {
-  0%   { transform: scale(.84) rotate(-12deg); }
-  60%  { transform: scale(1.18) rotate(5deg); }
-  100% { transform: scale(1.08) rotate(0deg); }
-}
-.tier-emblem svg { display: block; width: 24px; height: 24px; overflow: visible; }
+.tier-emblem { display: block; margin-bottom: 4px; }
+.tier-emblem svg { display: block; width: 38px; height: 38px; }
 .tier-name {
   font: 700 15.5px/1.08 var(--display); letter-spacing: -.015em;
 }
@@ -306,15 +272,6 @@ a { color: inherit; }
 }
 .tier-price small { font: 500 11.5px/1 var(--sans); color: var(--soft); }
 .tier.on .tier-price small { color: var(--ink-body); }
-
-.sparkle-glint {
-  transform-origin: center;
-  animation: glint 2.8s ease-in-out infinite;
-}
-@keyframes glint {
-  0%, 100% { opacity: .45; transform: scale(.85); }
-  50%      { opacity: 1; transform: scale(1.18); }
-}
 
 [hidden] { display: none !important; }
 
@@ -392,7 +349,7 @@ a { color: inherit; }
 .pw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @keyframes pw { to { background-position: -150% 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .pay-wait i, .tier.on::after, .tier.on .tier-emblem, .sparkle-glint { animation: none !important; }
+  .pay-wait i { animation: none !important; }
 }
 #cur:not(:empty) { margin-bottom: 8px; }
 
@@ -622,18 +579,7 @@ a { color: inherit; }
         <div class="tiers" id="monthly-grid" role="group" aria-label="Monthly supporter tiers" hidden>
           <button type="button" class="tier" data-cents="500" data-tier="Bronze" data-shadow="#E59B62" style="--tier-bg:var(--bronze)">
             <span class="tier-emblem" aria-hidden="true">
-              <svg viewBox="0 0 28 28">
-                <defs>
-                  <linearGradient id="g-bronze" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#F6C596"/>
-                    <stop offset="50%" stop-color="#CD7F45"/>
-                    <stop offset="100%" stop-color="#8A481E"/>
-                  </linearGradient>
-                </defs>
-                <polygon points="14,2 24,8 24,20 14,26 4,20 4,8" fill="url(#g-bronze)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
-                <polygon points="14,6 20.5,9.8 20.5,18.2 14,22 7.5,18.2 7.5,9.8" fill="none" stroke="#FFF4E6" stroke-width="1.1" opacity=".75"/>
-                <polygon points="14,9.2 15.6,12.5 19.2,13 16.6,15.5 17.2,19 14,17.3 10.8,19 11.4,15.5 8.8,13 12.4,12.5" fill="#FFF4E6" stroke="#1A1A1A" stroke-width="1.1" stroke-linejoin="round"/>
-              </svg>
+              <svg viewBox="0 0 40 40" fill="none" stroke="#1A1A1A" stroke-width="1.5"><circle cx="20" cy="20" r="18.2" fill="#D9A679"/><circle cx="20" cy="20" r="14.2" stroke="#A8744A" stroke-width="1.2"/><rect x="14.8" y="14.8" width="10.4" height="10.4" rx="2.2" stroke-width="1.9"/></svg>
             </span>
             <span class="tier-name">Bronze</span>
             <span class="tier-price">€5<small>/mo</small></span>
@@ -641,18 +587,7 @@ a { color: inherit; }
 
           <button type="button" class="tier on" data-cents="1500" data-tier="Silver" data-shadow="#A8BCD4" style="--tier-bg:var(--silver)">
             <span class="tier-emblem" aria-hidden="true">
-              <svg viewBox="0 0 28 28">
-                <defs>
-                  <linearGradient id="g-silver" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="45%" stop-color="#CBD5E1"/>
-                    <stop offset="100%" stop-color="#64748B"/>
-                  </linearGradient>
-                </defs>
-                <path d="M14 2.2 L23.5 6.2 V13.5 C23.5 19.2 19.3 23.4 14 25.8 C8.7 23.4 4.5 19.2 4.5 13.5 V6.2 Z" fill="url(#g-silver)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M14 2.2 L23.5 6.2 V13.5 C23.5 19.2 19.3 23.4 14 25.8 Z" fill="#94A3B8" opacity=".32"/>
-                <path d="M9.5 13.8 L12.8 17.1 L19.2 10.4" fill="none" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <svg viewBox="0 0 40 40" fill="none" stroke="#1A1A1A" stroke-width="1.5"><circle cx="20" cy="20" r="18.2" fill="#D5DAE0"/><circle cx="20" cy="20" r="14.2" stroke="#98A1AC" stroke-width="1.2"/><rect x="14.8" y="14.8" width="10.4" height="10.4" rx="2.2" stroke-width="1.9"/></svg>
             </span>
             <span class="tier-name">Silver</span>
             <span class="tier-price">€15<small>/mo</small></span>
@@ -660,20 +595,7 @@ a { color: inherit; }
 
           <button type="button" class="tier" data-cents="5000" data-tier="Gold" data-shadow="#F9DD5E" style="--tier-bg:var(--gold)">
             <span class="tier-emblem" aria-hidden="true">
-              <svg viewBox="0 0 28 28">
-                <defs>
-                  <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#FFF6B3"/>
-                    <stop offset="50%" stop-color="#F5C531"/>
-                    <stop offset="100%" stop-color="#B97A0C"/>
-                  </linearGradient>
-                </defs>
-                <path d="M3.5 21.5 L5.5 9.5 L10.5 14.5 L14 6.5 L17.5 14.5 L22.5 9.5 L24.5 21.5 Z" fill="url(#g-gold)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
-                <rect x="4" y="21.5" width="20" height="3.2" rx="1.4" fill="#E6A91A" stroke="#1A1A1A" stroke-width="1.5"/>
-                <circle cx="14" cy="5.2" r="1.8" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.3"/>
-                <circle cx="5.2" cy="8.4" r="1.5" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.2"/>
-                <circle cx="22.8" cy="8.4" r="1.5" fill="#FFF7BD" stroke="#1A1A1A" stroke-width="1.2"/>
-              </svg>
+              <svg viewBox="0 0 40 40" fill="none" stroke="#1A1A1A" stroke-width="1.5"><circle cx="20" cy="20" r="18.2" fill="#EBC75C"/><circle cx="20" cy="20" r="14.2" stroke="#B08E2B" stroke-width="1.2"/><rect x="14.8" y="14.8" width="10.4" height="10.4" rx="2.2" stroke-width="1.9"/></svg>
             </span>
             <span class="tier-name">Gold</span>
             <span class="tier-price">€50<small>/mo</small></span>
@@ -681,25 +603,7 @@ a { color: inherit; }
 
           <button type="button" class="tier" data-cents="15000" data-tier="Diamond" data-shadow="#7EB8F7" style="--tier-bg:var(--diamond)">
             <span class="tier-emblem" aria-hidden="true">
-              <svg viewBox="0 0 28 28">
-                <defs>
-                  <linearGradient id="g-dia-top" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="55%" stop-color="#BAE6FD"/>
-                    <stop offset="100%" stop-color="#60A5FA"/>
-                  </linearGradient>
-                  <linearGradient id="g-dia-bot" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#93C5FD"/>
-                    <stop offset="55%" stop-color="#3B82F6"/>
-                    <stop offset="100%" stop-color="#1D4ED8"/>
-                  </linearGradient>
-                </defs>
-                <polygon points="7.5,4.5 20.5,4.5 25.5,11 14,24.8 2.5,11" fill="url(#g-dia-bot)" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/>
-                <polygon points="7.5,4.5 20.5,4.5 25.5,11 2.5,11" fill="url(#g-dia-top)" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round"/>
-                <polyline points="7.5,4.5 10.2,11 14,24.8 17.8,11 20.5,4.5" fill="none" stroke="#1A1A1A" stroke-width="1.25" stroke-linejoin="round"/>
-                <polygon points="10.2,11 17.8,11 14,24.8" fill="#E0F2FE" opacity=".48"/>
-                <path class="sparkle-glint" d="M23.5 1.5 L24.2 3.8 L26.5 4.5 L24.2 5.2 L23.5 7.5 L22.8 5.2 L20.5 4.5 L22.8 3.8 Z" fill="#FFF59D" stroke="#1A1A1A" stroke-width=".9"/>
-              </svg>
+              <svg viewBox="0 0 40 40" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round"><path d="M10.5 6h19L38 15.5 20 36 2 15.5z" fill="#F5FAFF"/><path d="M2 15.5h36M13 15.5L20 36l7-20.5L20 6z" stroke-width="1.2"/></svg>
             </span>
             <span class="tier-name">Diamond</span>
             <span class="tier-price">€150<small>/mo</small></span>
