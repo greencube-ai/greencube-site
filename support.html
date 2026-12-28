@@ -596,7 +596,7 @@ a { color: inherit; }
           <h2 id="thanks-title">You just helped keep local AI free.</h2>
           <p id="thanks-copy">Your support goes straight into hardware testing, signing, and making GreenCube faster on every computer.</p>
           <p id="thanks-receipt">Your receipt comes by email.</p>
-          <p>You can cancel a monthly payment at any time. For help, write to support@greencube.app.</p>
+          <p><span id="thanks-monthly">You can cancel your monthly payment at any time. </span>For help, write to support@greencube.app.</p>
           <div class="thanks-actions">
             <a class="btn-primary" href="/download">Download GreenCube</a>
             <a class="btn-plain" href="/local-ai-index">Local AI Index</a>
@@ -828,20 +828,19 @@ a { color: inherit; }
 
     const level = celebrationLevel(mode, cents);
     const tier = mode === 'subscription' ? tierFor(cents) : null;
-    const titles = {
-      bronze: 'Coffee received. Back to building!',
-      silver: 'You just fueled the next benchmark run.',
-      gold: 'Legend. You are powering the hardware lab.',
-      diamond: 'Diamond backer. You are helping build the future.',
-    };
-    $('thanks-title').textContent = titles[level];
+    const words = {
+      bronze: ['Legend. Thank you!', 'keeps us building AI for the good of everyone, not for big tech.'],
+      silver: ['You absolute legend. Thank you!', 'helps us build AI that belongs to the people, not to a few big companies.'],
+      gold: ['Certified legend. Thank you!', 'goes a long way. Big tech has billions. We have people like you.'],
+      diamond: ['Wow. You are a true legend.', 'is huge for us. Together we take AI back from big tech and put it in everyone\u2019s hands.'],
+    }[level];
+    $('thanks-title').textContent = words[0];
     if (cents >= 100) {
       $('thanks-copy').textContent = mode === 'subscription'
-        ? (tier
-            ? `Welcome to the ${tier} tier (${formatEur(cents)}/month). Your backing goes straight into real hardware testing, signing, and keeping GreenCube free.`
-            : `Your ${formatEur(cents)}/month backing goes straight into real hardware testing, signing, and keeping GreenCube free.`)
-        : `Your ${formatEur(cents)} contribution goes straight into real hardware testing, signing, and keeping GreenCube free.`;
+        ? `${tier ? `Welcome to the ${tier} tier. ` : ''}Your ${formatEur(cents)} a month ${words[1]}`
+        : `Your ${formatEur(cents)} ${words[1]}`;
     }
+    $('thanks-monthly').hidden = mode !== 'subscription';
     requestAnimationFrame(() => startCelebrationStage(level));
   }
 
