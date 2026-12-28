@@ -17,7 +17,20 @@ function monthlyTierName(cents) {
   return 'GreenCube Monthly Supporter';
 }
 
-// How a payment ended, for the thank-you page: only its state, nothing about the person.
+// Stripe counts in the smallest unit: cents for most, whole units for these, thousandths for the others.
+const NO_CENTS = new Set(['bif', 'clp', 'djf', 'gnf', 'jpy', 'kmf', 'krw', 'mga', 'pyg', 'rwf', 'vnd', 'vuv', 'xaf', 'xof', 'xpf']);
+const THOUSANDTHS = new Set(['bhd', 'jod', 'kwd', 'omr', 'tnd']);
+
+// What was really paid, in the currency the person paid in (Stripe can convert a one-time payment).
+export function paidAmount(session) {
+  const local = session.presentment_details;
+  const currency = String(local?.presentment_currency || session.currency || '').toLowerCase();
+  const units = local?.presentment_currency ? local.presentment_amount : session.amount_total;
+  if (!currency || !Number.isFinite(units)) return null;
+  return { value: units / (NO_CENTS.has(currency) ? 1 : THOUSANDTHS.has(currency) ? 1000 : 100), currency };
+}
+
+// How a payment ended, for the thank-you page: its state and amount, nothing about the person.
 export async function GET(request) {
   const key = (process.env.STRIPE_CHECKOUT_KEY || '').trim();
   const id = new URL(request.url).searchParams.get('session_id') || '';
@@ -27,7 +40,13 @@ export async function GET(request) {
   const session = await res.json().catch(() => ({}));
   if (!res.ok || session.metadata?.kind !== 'support') return Response.json({ error: 'not found' }, { status: 404 });
   return Response.json(
-    { status: session.status, paid: session.payment_status === 'paid' || session.payment_status === 'no_payment_required' },
+    {
+      status: session.status,
+      paid: session.payment_status === 'paid' || session.payment_status === 'no_payment_required',
+      mode: session.mode,
+      cents: session.amount_total,   // in euros, for the tier
+      amount: paidAmount(session),   // as the person paid it
+    },
     { headers: { 'Cache-Control': 'no-store' } },
   );
 }

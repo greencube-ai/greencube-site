@@ -820,7 +820,14 @@ a { color: inherit; }
     }
   }
 
-  function showThanks(mode, cents, isPreview = false) {
+  // The amount as Stripe says it was paid, also in another currency.
+  function paidText(amount) {
+    if (amount.currency === 'eur') return formatEur(Math.round(amount.value * 100));
+    const whole = Number.isInteger(amount.value) ? { minimumFractionDigits: 0 } : {};
+    return new Intl.NumberFormat('en', { style: 'currency', currency: amount.currency, ...whole }).format(amount.value);
+  }
+
+  function showThanks(mode, cents, isPreview = false, paid = formatEur(cents)) {
     $('form').style.display = 'none';
     const box = $('thanks');
     box.classList.add('show');
@@ -837,8 +844,8 @@ a { color: inherit; }
     $('thanks-title').textContent = words[0];
     if (cents >= 100) {
       $('thanks-copy').textContent = mode === 'subscription'
-        ? `${tier ? `Welcome to the ${tier} tier. ` : ''}Your ${formatEur(cents)} a month ${words[1]}`
-        : `Your ${formatEur(cents)} ${words[1]}`;
+        ? `${tier ? `Welcome to the ${tier} tier. ` : ''}Your ${paid} a month ${words[1]}`
+        : `Your ${paid} ${words[1]}`;
     }
     $('thanks-monthly').hidden = mode !== 'subscription';
     requestAnimationFrame(() => startCelebrationStage(level));
@@ -866,10 +873,16 @@ a { color: inherit; }
       $('amount-msg').textContent = 'The payment did not go through. You can try again.';
       return;
     }
+    // The words name the amount Stripe has, never the one in the address.
+    if (got && got.paid && got.amount) {
+      showThanks(got.mode, got.cents, false, paidText(got.amount));
+      return;
+    }
     showThanks(qs.get('mode') || 'payment', Number(qs.get('amount') || 0), false);
-    if (got && got.paid) return;
     $('thanks-title').textContent = 'Thank you.';
-    $('thanks-copy').textContent = got
+    $('thanks-copy').textContent = got && got.paid
+      ? 'Your support keeps us building AI for the good of everyone, not for big tech.'
+      : got
       ? 'Your bank is still confirming the payment. Your receipt comes by email when it is done.'
       : 'We could not check the payment just now. If it went through, your receipt comes by email.';
     $('thanks-receipt').hidden = true;
