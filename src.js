@@ -43,6 +43,7 @@
    - t30 t120: 30 s / 2 min with the page on screen
    - demo, demo-run, demo-chip-*, demo-open-*, demo-tab-*, demo-flip, demo-quiz, demo-style, demo-image, demo-follow, demo-save
    - click-buy, click-download, click-get, click-checkout: links they clicked (best effort, the next page may load first)
+   - file-windows, file-linux: they started downloading the app itself (click-download only opens the Download page)
    - ix-*: on the Local AI Index, a part they used (pick, find, row, best, apps, slider, copy, shared) or a link they
      followed (greencube, github, data, source)
    Read them with ~/greencube-bench/gsc/cf_events.py. */
@@ -119,6 +120,8 @@
       else if (/(^|\.)greencube\.app$/.test(u.hostname)) {
         if (/(^|\/)buy$/.test(p)) mark('click-buy');
         else if (/(^|\/)download$/.test(p)) mark('click-download');
+        else if (/\.exe$/i.test(p)) mark('file-windows');
+        else if (/\.(appimage|deb)$/i.test(p)) mark('file-linux');
         else if (/(^|\/)get(\/[ab])?$/.test(p)) mark('click-get');
       }
     } catch (e2) {}
