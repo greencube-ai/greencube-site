@@ -605,6 +605,8 @@ a { color: inherit; }
         </div>
       </div>
 
+      <p class="panel" id="checking" role="status" hidden>Checking your payment…</p>
+
       <form class="panel" id="form" novalidate>
         <div id="step-amount">
         <div class="freq-wrap" role="group" aria-label="Support frequency">
@@ -852,11 +854,13 @@ a { color: inherit; }
   /* Back from Stripe: thanks only when Stripe itself says the payment is complete. */
   async function afterPayment(id) {
     $('form').style.display = 'none';
+    $('checking').hidden = false;
     let got = null;
     try {
       const res = await fetch('/api/support?session_id=' + encodeURIComponent(id));
       if (res.ok) got = await res.json();
     } catch {}
+    $('checking').hidden = true;
     if (got && got.status !== 'complete') {
       history.replaceState(null, '', location.pathname);
       $('form').style.display = '';
@@ -890,6 +894,7 @@ a { color: inherit; }
   let reqSeq = 0;
   let openFor = '';
   let failed = false;   // no session could be opened: Pay tries again
+  let sessionId = '';   // the open session, to ask how it ended when the payer comes back with the browser's Back
 
   const setMsg = (t) => { $('msg').textContent = t; };
 
@@ -994,10 +999,16 @@ a { color: inherit; }
     const cents = currentCents();
     openFor = mode + cents;
     sessionTotal = '';
+    sessionId = '';
     failed = false;
     setMsg('');
     unmountStripe();
     updateUI();
+    if (typeof Stripe !== 'function') {
+      failed = true;
+      setMsg('Stripe could not load. Check your connection or ad blocker, then reload this page.');
+      return;
+    }
 
     let open = null;
     try {
@@ -1011,12 +1022,6 @@ a { color: inherit; }
       open = null;
     }
     if (seq !== reqSeq) return;
-
-    if (typeof Stripe !== 'function') {
-      failed = true;
-      setMsg('Stripe could not load. Please check your connection or ad blocker and try again.');
-      return;
-    }
 
     if (!open && local) {
       $('preview-bar').classList.add('show');
@@ -1045,6 +1050,7 @@ a { color: inherit; }
       return;
     }
 
+    sessionId = open.clientSecret.split('_secret_')[0];
     const checkout = Stripe(open.key, { locale: 'en' }).initCheckoutElementsSdk({
       clientSecret: open.clientSecret,
       elementsOptions: look,
@@ -1106,6 +1112,13 @@ a { color: inherit; }
   addEventListener('popstate', () => {
     if (busy) history.pushState(null, '', '#pay');
     else showStep(location.hash === '#pay');
+  });
+  /* Back from the bank's page with the browser's Back: the browser can show this page as it was left, still locked.
+     Ask Stripe how that payment ended, as when the bank itself sends the payer back. */
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted || !busy) return;
+    const q = new URLSearchParams({ thanks: '1', mode, amount: String(currentCents()), session_id: sessionId });
+    location.replace(location.pathname + '?' + q);
   });
   $('change').addEventListener('click', () => history.back());
 
