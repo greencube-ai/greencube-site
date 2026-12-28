@@ -17,6 +17,21 @@ function monthlyTierName(cents) {
   return 'GreenCube Monthly Supporter';
 }
 
+// How a payment ended, for the thank-you page: only its state, nothing about the person.
+export async function GET(request) {
+  const key = (process.env.STRIPE_CHECKOUT_KEY || '').trim();
+  const id = new URL(request.url).searchParams.get('session_id') || '';
+  if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(id)) return Response.json({ error: 'bad id' }, { status: 400 });
+  if (!key) return Response.json({ error: 'not set up' }, { status: 503 });
+  const res = await fetch(`${API}/${id}`, { headers: { Authorization: `Bearer ${key}`, 'Stripe-Version': '2026-11-18.endive' } });
+  const session = await res.json().catch(() => ({}));
+  if (!res.ok || session.metadata?.kind !== 'support') return Response.json({ error: 'not found' }, { status: 404 });
+  return Response.json(
+    { status: session.status, paid: session.payment_status === 'paid' || session.payment_status === 'no_payment_required' },
+    { headers: { 'Cache-Control': 'no-store' } },
+  );
+}
+
 export async function POST(request) {
   const key = (process.env.STRIPE_CHECKOUT_KEY || '').trim();
   const pub = (process.env.STRIPE_PUBLISHABLE_KEY || '').trim();
@@ -40,7 +55,8 @@ export async function POST(request) {
   const home = LANGS.has(lang) ? '/' + lang : '';
 
   const isMonthly = mode === 'subscription';
-  const returnUrl = new URL(`${home}/support?thanks=1&mode=${mode}&amount=${amount}`, request.url).href;
+  const returnUrl = new URL(`${home}/support?thanks=1&mode=${mode}&amount=${amount}`, request.url).href
+    + '&session_id={CHECKOUT_SESSION_ID}';   // Stripe fills this in; GET below asks how it ended
 
   const body = new URLSearchParams({
     ui_mode: 'elements',

@@ -595,7 +595,8 @@ a { color: inherit; }
         <div class="thanks-body">
           <h2 id="thanks-title">You just helped keep local AI free.</h2>
           <p id="thanks-copy">Your support goes straight into hardware testing, signing, and making GreenCube faster on every computer.</p>
-          <p>A receipt has been sent to your email. You can cancel a monthly payment at any time. For help, write to support@greencube.app.</p>
+          <p id="thanks-receipt">Your receipt comes by email.</p>
+          <p>You can cancel a monthly payment at any time. For help, write to support@greencube.app.</p>
           <div class="thanks-actions">
             <a class="btn-primary" href="/download">Download GreenCube</a>
             <a class="btn-plain" href="/local-ai-index">Local AI Index</a>
@@ -711,11 +712,12 @@ a { color: inherit; }
 
         <div class="custom-box" id="custom-box">
           <span aria-hidden="true">€</span>
-          <input id="custom-amount" type="number" inputmode="decimal" min="1" max="5000" step="any" placeholder="Other amount" aria-label="Other amount in euros">
+          <input id="custom-amount" type="text" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="Other amount" aria-label="Other amount in euros">
         </div>
 
         <p class="impact" id="impact">Covers an hour of GPU testing for new open models on the Local AI Index.</p>
         <button class="go" id="next" type="submit">Continue</button>
+        <p class="msg" id="amount-msg" role="alert"></p>
         <p class="safe">Support is voluntary. You can cancel a monthly payment at any time.</p>
         </div>
 
@@ -772,11 +774,12 @@ a { color: inherit; }
     return Number.isInteger(euros) ? '€' + euros : '€' + euros.toFixed(2);
   };
 
+  // the same limits as api/support.mjs, so the page, Stripe and the receipt say the same tier
   function tierFor(cents) {
-    if (cents === 15000) return 'Diamond';
-    if (cents === 5000) return 'Gold';
-    if (cents === 1500) return 'Silver';
-    if (cents === 500) return 'Bronze';
+    if (cents >= 15000) return 'Diamond';
+    if (cents >= 5000) return 'Gold';
+    if (cents >= 1500) return 'Silver';
+    if (cents >= 500) return 'Bronze';
     return null;
   }
 
@@ -846,10 +849,29 @@ a { color: inherit; }
     $('form').style.display = '';
   });
 
-  if (qs.get('thanks') === '1') {
+  /* Back from Stripe: thanks only when Stripe itself says the payment is complete. */
+  async function afterPayment(id) {
+    $('form').style.display = 'none';
+    let got = null;
+    try {
+      const res = await fetch('/api/support?session_id=' + encodeURIComponent(id));
+      if (res.ok) got = await res.json();
+    } catch {}
+    if (got && got.status !== 'complete') {
+      history.replaceState(null, '', location.pathname);
+      $('form').style.display = '';
+      $('amount-msg').textContent = 'The payment did not go through. You can try again.';
+      return;
+    }
     showThanks(qs.get('mode') || 'payment', Number(qs.get('amount') || 0), false);
-    return;
+    if (got && got.paid) return;
+    $('thanks-title').textContent = 'Thank you.';
+    $('thanks-copy').textContent = got
+      ? 'Your bank is still confirming the payment. Your receipt comes by email when it is done.'
+      : 'We could not check the payment just now. If it went through, your receipt comes by email.';
+    $('thanks-receipt').hidden = true;
   }
+  if (qs.get('thanks') === '1' && qs.get('session_id')) void afterPayment(qs.get('session_id'));
 
   let mode = qs.get('mode') === 'subscription' ? 'subscription' : 'payment';
   let onceCents = 1000;
@@ -866,15 +888,17 @@ a { color: inherit; }
   let activePaymentEl = null;
   let activeCurrencyEl = null;
   let reqSeq = 0;
+  let openFor = '';
+  let failed = false;   // no session could be opened: Pay tries again
 
   const setMsg = (t) => { $('msg').textContent = t; };
 
   function impactLine(c, m) {
     if (m === 'subscription') {
-      if (c >= 15000) return 'Diamond tier: featured sponsor on GitHub and release notes, directly funding our hardware lab.';
-      if (c >= 5000) return 'Gold tier: listed in Supporters and helps fund real NVIDIA, AMD, Intel, and Mac test machines.';
+      if (c >= 15000) return 'Diamond tier: featured sponsor on GitHub and in release notes, if you like. Directly funds our hardware lab.';
+      if (c >= 5000) return 'Gold tier: your name in Supporters, if you like. Helps fund real NVIDIA, AMD, Intel, and Mac test machines.';
       if (c >= 1500) return 'Silver tier: covers monthly multi-GPU benchmark runs for every major model release.';
-      return 'Bronze tier: steady monthly backing that helps keep GreenCube free and independent.';
+      return (c >= 500 ? 'Bronze tier: steady' : 'Steady') + ' monthly backing that helps keep GreenCube free and independent.';
     }
     if (c >= 5000) return 'Goes straight toward real NVIDIA, AMD, and Mac test hardware for GreenCube.';
     if (c >= 2500) return 'Funds a full multi-GPU benchmark run for the free Local AI Index.';
@@ -882,7 +906,8 @@ a { color: inherit; }
     return 'Buys a coffee and keeps the late-night engine builds going.';
   }
 
-  function updateUI(displayTotal) {
+  let sessionTotal = '';   // what Stripe will charge, in the payer's currency, for the session openFor
+  function updateUI() {
     const isMonthly = mode === 'subscription';
     const cents = currentCents();
     $('mode-once').setAttribute('aria-pressed', String(!isMonthly));
@@ -896,7 +921,7 @@ a { color: inherit; }
       : 'For your receipt. No spam.';
     $('impact').textContent = impactLine(cents, mode);
 
-    const amountText = displayTotal || formatEur(cents);
+    const amountText = (openFor === mode + cents && sessionTotal) || formatEur(cents);
     const tier = isMonthly ? tierFor(cents) : null;
     $('go').textContent = isMonthly ? `Pay ${amountText} / month` : `Pay ${amountText}`;
     $('chosen-amount').textContent = amountText;
@@ -964,11 +989,12 @@ a { color: inherit; }
     $('pay-shell').classList.remove('pay-ready');
   }
 
-  let openFor = '';
   async function openSession() {
     const seq = ++reqSeq;
     const cents = currentCents();
     openFor = mode + cents;
+    sessionTotal = '';
+    failed = false;
     setMsg('');
     unmountStripe();
     updateUI();
@@ -987,6 +1013,7 @@ a { color: inherit; }
     if (seq !== reqSeq) return;
 
     if (typeof Stripe !== 'function') {
+      failed = true;
       setMsg('Stripe could not load. Please check your connection or ad blocker and try again.');
       return;
     }
@@ -1013,7 +1040,8 @@ a { color: inherit; }
     }
 
     if (!open) {
-      setMsg('Could not start Stripe checkout right now. Please try again in a moment.');
+      failed = true;
+      setMsg('Could not start the payment. Press Pay to try again.');
       return;
     }
 
@@ -1027,7 +1055,9 @@ a { color: inherit; }
     const showTotal = (session) => {
       if (seq !== reqSeq) return;
       const amt = session?.total?.total?.amount;
-      if (amt) updateUI(amt);
+      if (!amt) return;
+      sessionTotal = amt;
+      updateUI();
     };
     checkout.on('change', showTotal);
 
@@ -1040,7 +1070,9 @@ a { color: inherit; }
     const box = checkout.createPaymentElement(paymentLayout);
     box.on('ready', () => { if (seq === reqSeq) $('pay-shell').classList.add('pay-ready'); });
     box.on('loaderror', () => {
-      if (seq === reqSeq) setMsg('Could not load payment methods. Please refresh and try again.');
+      if (seq !== reqSeq) return;
+      failed = true;
+      setMsg('Could not load the card form. Press Pay to try again.');
     });
     box.mount('#pay-el');
     activePaymentEl = box;
@@ -1049,7 +1081,8 @@ a { color: inherit; }
     const loaded = await activeActionsPromise;
     if (seq !== reqSeq) return;
     if (loaded.type === 'error') {
-      setMsg('Could not initialize payment session. Please try again.');
+      failed = true;
+      setMsg('Could not start the payment. Press Pay to try again.');
       return;
     }
     showTotal(loaded.actions.getSession());
@@ -1057,18 +1090,23 @@ a { color: inherit; }
 
   /* Two steps: first the amount, then the email and the card. Stripe is asked for a payment only at the second
      one, and the browser's Back button goes back to the amount. */
-  let paying = false;
+  let atPay = false;
+  let busy = false;   // a payment is being sent: nothing may change until it has ended
+  function lock(on) { busy = on; $('go').disabled = $('change').disabled = on; }
   function showStep(pay) {
-    paying = pay;
+    atPay = pay;
     $('step-amount').hidden = pay;
     $('step-pay').hidden = !pay;
-    $('go').disabled = $('change').disabled = false;
     if (!pay) return;
-    if (openFor !== mode + currentCents() || !activePaymentEl) void openSession();
+    if (openFor !== mode + currentCents() || !activePaymentEl || failed) void openSession();
+    updateUI();
     $('chosen').focus({ preventScroll: true });
     if ($('chosen').getBoundingClientRect().top < 0 || innerWidth <= 900) document.querySelector('.pay').scrollIntoView();
   }
-  addEventListener('popstate', () => showStep(location.hash === '#pay'));
+  addEventListener('popstate', () => {
+    if (busy) history.pushState(null, '', '#pay');
+    else showStep(location.hash === '#pay');
+  });
   $('change').addEventListener('click', () => history.back());
 
   function choose(nextMode, cents) {
@@ -1077,16 +1115,34 @@ a { color: inherit; }
     else if (cents) onceCents = cents;
     updateUI();
   }
-  $('mode-once').addEventListener('click', () => { $('custom-amount').value = ''; choose('payment'); });
-  $('mode-monthly').addEventListener('click', () => { $('custom-amount').value = ''; choose('subscription'); });
+  const PRESETS = { payment: [500, 1000, 2500, 5000], subscription: [500, 1500, 5000, 15000] };
+  const START = { payment: 1000, subscription: 1500 };
+  // An amount typed by hand: 12, 12.50 or 12,50. Gives cents, or the sentence that says what is wrong.
+  function typedAmount() {
+    const text = $('custom-amount').value.replace(/[€\s]/g, '');
+    if (!text) return START[mode];
+    if (!/^\d+([.,]\d{1,2})?$/.test(text)) return 'Please type an amount like 12 or 12.50.';
+    const cents = Math.round(parseFloat(text.replace(',', '.')) * 100);
+    return cents < 100 || cents > 500000 ? 'Please choose an amount from €1 to €5000.' : cents;
+  }
+  function useTyped() {
+    const got = typedAmount();
+    $('amount-msg').textContent = '';
+    if (typeof got === 'number') choose(mode, got);
+    return typeof got === 'number' ? '' : got;
+  }
+  function switchTo(next) {
+    $('custom-amount').value = $('amount-msg').textContent = '';
+    choose(next);
+    if (!PRESETS[next].includes(currentCents())) choose(next, START[next]);
+  }
+  $('mode-once').addEventListener('click', () => switchTo('payment'));
+  $('mode-monthly').addEventListener('click', () => switchTo('subscription'));
   document.querySelectorAll('.amt, .tier').forEach((btn) => btn.addEventListener('click', () => {
-    $('custom-amount').value = '';
+    $('custom-amount').value = $('amount-msg').textContent = '';
     choose(mode, Number(btn.dataset.cents));
   }));
-  $('custom-amount').addEventListener('input', () => {
-    const val = parseFloat($('custom-amount').value);
-    choose(mode, Number.isFinite(val) ? Math.max(100, Math.min(500000, Math.round(val * 100))) : (mode === 'subscription' ? 1500 : 1000));
-  });
+  $('custom-amount').addEventListener('input', useTyped);
 
   $('preview-thanks').addEventListener('click', () => {
     showThanks(mode, currentCents(), true);
@@ -1094,8 +1150,12 @@ a { color: inherit; }
 
   $('form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (busy) return;
     setMsg('');
-    if (!paying) {
+    if (!atPay) {
+      const wrong = $('custom-amount').value.trim() ? useTyped() : '';
+      $('amount-msg').textContent = wrong;
+      if (wrong) return;
       history.pushState(null, '', '#pay');
       showStep(true);
       return;
@@ -1106,6 +1166,10 @@ a { color: inherit; }
       $('email').focus();
       return;
     }
+    if (failed) {
+      void openSession();
+      return;
+    }
     if (local && !activeActionsPromise) {
       setMsg('This is a local preview. Nothing is charged.');
       return;
@@ -1114,12 +1178,12 @@ a { color: inherit; }
       setMsg('Payment form is still loading. Try again in a moment.');
       return;
     }
-    $('go').disabled = $('change').disabled = true;
+    lock(true);
     try {
       const loaded = await activeActionsPromise;
       if (loaded.type === 'error' || !loaded.actions) {
         setMsg('Payment session expired. Refreshing now...');
-        $('go').disabled = $('change').disabled = false;
+        lock(false);
         void openSession();
         return;
       }
@@ -1127,15 +1191,16 @@ a { color: inherit; }
       const out = set.type === 'error' ? set : await loaded.actions.confirm();
       if (out.type === 'error') {
         setMsg(out.error.message || 'Payment could not be completed.');
-        $('go').disabled = $('change').disabled = false;
+        lock(false);
       }
     } catch {
       setMsg('Something went wrong. Please try again.');
-      $('go').disabled = $('change').disabled = false;
+      lock(false);
     }
   });
 
   if (location.hash === '#pay') history.replaceState(null, '', location.pathname + location.search);
+  if (!PRESETS[mode].includes(currentCents())) $('custom-amount').value = String(currentCents() / 100);
   updateUI();
 })();
 </script>
