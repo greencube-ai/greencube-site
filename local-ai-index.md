@@ -1,6 +1,6 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 8,916 speed tests for 697 open models. Free data.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 8,913 speed tests for 697 open models. Free data.
 
 Published by GreenCube. Updated 2026-12-29. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv and https://github.com/greencube-ai/Local-AI-Index. Free to quote with a link to the web page.
 
@@ -257,11 +257,11 @@ No 4-bit file for home apps, so no memory, speed or score.
 
 - oMLX users: 3,495 tests, https://omlx.ai/benchmarks
 - llama.cpp community tests: 1,372 tests, https://github.com/ggml-org/llama.cpp/discussions/15013
-- Local AI Registry: 1,056 tests, https://github.com/0xSero/local-ai-registry
+- Local AI Registry: 1,079 tests, https://github.com/0xSero/local-ai-registry
 - LocalScore: 513 tests, https://www.localscore.ai
 - LocalLLMAdvisor: 431 tests, https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks
 - john-rocky: 353 tests, https://github.com/john-rocky/apple-silicon-llm-bench
-- localmaxxing.com: 306 tests, https://www.localmaxxing.com/en/runs/cmrxhw662007do401l63khn34
+- localmaxxing.com: 303 tests, https://www.localmaxxing.com/en/runs/cmrxhw662007do401l63khn34
 - Hardware Corner: 301 tests, https://www.hardware-corner.net/gpu-llm-benchmarks/
 - Nitish Goud: 164 tests, https://huggingface.co/datasets/Nitish-Goud/local-llm-8gb-vram-benchmark
 - Hugging Face posts: 101 tests, https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF
