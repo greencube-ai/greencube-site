@@ -175,7 +175,7 @@ def markdown(d):
     """plain copy for readers and AI tools that don't run scripts"""
     L = ['# Local AI Index', '', f'> Can I run AI locally? {DESC}', '', f'Published by GreenCube. Updated {EDITION_DATE}. Web page: {URL}. Data: {URL}/data/{CSV_NAME} and {parts.REPO}. Free to quote with a link to the web page.', '', '## Quick answers', '']
     for q, a in QA: L += [f'### {plain(q)}', '', plain(a), '']
-    L += ['## The best open models', '', 'Score: share of questions right, averaged over six public tests: ' + fill['BASKET'] + '. A model is ranked once somebody other than its maker has tested it and the score is sure to within 5 points.', '', '| # | Model | Maker | Score | Give or take | Memory at 4-bit |', '|---|---|---|---|---|---|']
+    L += ['## The best open models', '', 'Score: share of questions right, averaged over six public tests: ' + fill['BASKET'] + '. A model is ranked once two testers other than its maker have tested it, or one has and that tester’s results alone pin the score to within 5 points.', '', '| # | Model | Maker | Score | Give or take | Memory at 4-bit |', '|---|---|---|---|---|---|']
     L += [f"| {m['q']['all']} | {m['n']} | {m['m']} | {pc(m)} | {max(1, round(m['se']))} | {m['g'] + 1:,.0f} GB |" for m in top[:60]]
     L += ['', '## Every computer, and the model to run on it', '', '| Computer | Model | Score | Tokens a second |', '|---|---|---|---|'] + PAIRS(d['pairs'])
     L += ['', '## Big models on big machines (tokens a second, one person)', '', '| Model | Memory at 4-bit | Fastest machines people have timed |', '|---|---|---|']

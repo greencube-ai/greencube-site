@@ -1,6 +1,6 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 8,913 speed tests for 697 open models. Free data.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 8,842 speed tests for 697 open models. Free data.
 
 Published by GreenCube. Updated 2026-12-29. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv and https://github.com/greencube-ai/Local-AI-Index. Free to quote with a link to the web page.
 
@@ -8,7 +8,7 @@ Published by GreenCube. Updated 2026-12-29. Web page: https://greencube.app/loca
 
 ### Can I run AI locally on my PC?
 
-Yes, if it has 8 GB of RAM or more. How good the AI is depends on your memory. With 8 GB of RAM and no graphics card you can run Gemma 4 E2B, which gets 33% of test questions right and writes about as fast as you read. An 8 GB graphics card runs Qwen3.5 9B, which gets 66%. A 24 GB card runs Muse Glimmer 1.5 30B, which gets 89%. Choose your computer at the top of this page to see every model it can run.
+Yes, if it has 8 GB of RAM or more. How good the AI is depends on your memory. With 8 GB of RAM and no graphics card you can run Gemma 4 E2B, which gets 34% of test questions right and writes about as fast as you read. An 8 GB graphics card runs Qwen3.5 9B, which gets 66%. A 24 GB card runs Muse Glimmer 1.5 30B, which gets 89%. Choose your computer at the top of this page to see every model it can run.
 
 ### What is the best local LLM for a home PC?
 
@@ -44,70 +44,70 @@ With an app that downloads and runs the model for you. Ollama, LM Studio and Jan
 
 ## The best open models
 
-Score: share of questions right, averaged over six public tests: GPQA Diamond (science), OTIS Mock AIME (maths), MMLU-Pro (general knowledge), SWE-bench Verified (coding), BFCL (using tools) and IFBench (following instructions). A model is ranked once somebody other than its maker has tested it and the score is sure to within 5 points.
+Score: share of questions right, averaged over six public tests: GPQA Diamond (science), OTIS Mock AIME (maths), MMLU-Pro (general knowledge), SWE-bench Verified (coding), BFCL (using tools) and IFBench (following instructions). A model is ranked once two testers other than its maker have tested it, or one has and that tester’s results alone pin the score to within 5 points.
 
 | # | Model | Maker | Score | Give or take | Memory at 4-bit |
 |---|---|---|---|---|---|
-| 1 | Kimi K3.1 Pro | Moonshot AI | 92% | 2 | 1,669 GB |
+| 1 | Kimi K3.1 Pro | Moonshot AI | 92% | 1 | 1,669 GB |
 | 2 | DeepSeek V4.1 Flash (1214) | DeepSeek | 92% | 2 | 502 GB |
 | 3 | Mistral 5 Flash (Preview) | Mistral | 91% | 2 | 241 GB |
 | 4 | DeepSeek V4.1 Flash (1017) | DeepSeek | 91% | 2 | 502 GB |
 | 5 | Hy4 | Tencent | 91% | 2 | 466 GB |
 | 6 | MiMo V2.6 Pro | Xiaomi | 90% | 2 | 555 GB |
 | 7 | Kimi K3 | Moonshot AI | 90% | 2 | 1,510 GB |
-| 8 | Inkling 2 Small | Thinking Machines | 89% | 2 | 370 GB |
+| 8 | Inkling 2 Small | Thinking Machines | 90% | 2 | 370 GB |
 | 9 | Mistral 5 Nano (Preview) | Mistral | 89% | 2 | 54 GB |
 | 10 | Ergo | Amazon | 89% | 2 | 623 GB |
-| 11 | Muse Glimmer 1.5 30B | Meta | 89% | 2 | 17 GB |
-| 12 | MiniMax M3.1 Flash | MiniMax | 89% | 2 | 250 GB |
-| 13 | Step 5 Preview | StepFun | 89% | 2 | 364 GB |
+| 11 | MiniMax M3.1 Flash | MiniMax | 89% | 2 | 250 GB |
+| 12 | Step 5 Preview | StepFun | 89% | 2 | 364 GB |
+| 13 | Muse Glimmer 1.5 30B | Meta | 89% | 2 | 17 GB |
 | 14 | DeepSeek V4 Pro (0813) | DeepSeek | 89% | 2 | 851 GB |
 | 15 | DeepSeek V4.1 Flash | DeepSeek | 89% | 2 | 502 GB |
-| 16 | MiMo V2.6 Flash | Xiaomi | 88% | 2 | 168 GB |
-| 17 | Hy4 Preview | Tencent | 88% | 2 | 418 GB |
+| 16 | MiMo V2.6 Flash | Xiaomi | 89% | 2 | 168 GB |
+| 17 | Hy4 Preview | Tencent | 89% | 2 | 418 GB |
 | 18 | GLM 5.4 | Z.ai | 88% | 2 | 429 GB |
 | 19 | Qwen3.8 2.4T A95B | Alibaba | 88% | 2 | 1,469 GB |
 | 20 | GLM 5.3 | Z.ai | 88% | 2 | 468 GB |
-| 21 | Muse Spark Open 816B | Meta | 87% | 2 | 506 GB |
+| 21 | Muse Spark Open 816B | Meta | 88% | 2 | 506 GB |
 | 22 | Mistral Large 4 | Mistral | 87% | 2 | 606 GB |
 | 23 | Qwen3.8 Flash Next | Alibaba | 87% | 2 | 112 GB |
 | 24 | GLM 5.3 Flash | Z.ai | 87% | 2 | 201 GB |
 | 25 | DeepSeek V4 Flash (0731) | DeepSeek | 87% | 2 | 156 GB |
 | 26 | Hy4 Flash | Tencent | 87% | 3 | 143 GB |
-| 27 | Ornith 1.5 122B | Ornith AI | 86% | 2 | 81 GB |
-| 28 | Qwen4 35B A3B | Alibaba | 86% | 2 | 24 GB |
-| 29 | Kimi K2.6 | Moonshot AI | 85% | 2 | 585 GB |
-| 30 | GLM 5.2 | Z.ai | 85% | 2 | 467 GB |
-| 31 | Beam 1.0 501B A23B | Reflection | 84% | 2 | 308 GB |
-| 32 | Kimi K2.7 Code | Moonshot AI | 84% | 2 | 585 GB |
-| 33 | DeepSeek V4 Pro | DeepSeek | 84% | 2 | 960 GB |
-| 34 | Nex N2 Pro | Nex AGI | 83% | 3 | 252 GB |
-| 35 | Qwen3.8 27B | Alibaba | 83% | 2 | 18 GB |
-| 36 | Inkling 2 Mini | Thinking Machines | 83% | 2 | 18 GB |
-| 37 | GLM 5.1 | Z.ai | 82% | 2 | 466 GB |
-| 38 | Inkling Small | Thinking Machines | 82% | 2 | 164 GB |
-| 39 | Laguna S 2.1 | Poolside | 82% | 3 | 73 GB |
-| 40 | MiMo V2.5 | Xiaomi | 82% | 4 | 192 GB |
-| 41 | Inkling | Thinking Machines | 81% | 2 | 588 GB |
-| 42 | Ripple 65B Preview | Ricursive | 81% | 2 | 40 GB |
-| 43 | Ornith 1.5 35B A3B | Ornith AI | 80% | 3 | 23 GB |
-| 44 | DeepSeek V4 Flash | DeepSeek | 80% | 3 | 156 GB |
-| 45 | Qwen3.5 397B A17B | Alibaba | 80% | 2 | 245 GB |
-| 46 | Kimi K2.5 | Moonshot AI | 80% | 2 | 622 GB |
-| 47 | Intern S1 Pro | Shanghai AI Lab | 80% | 5 | 551 GB |
-| 48 | Ring 2.6 1T | Ant Group | 79% | 3 | 616 GB |
-| 49 | DeepSeek V3.2 Speciale | DeepSeek | 79% | 4 | 406 GB |
-| 50 | Step 3.7 Flash | StepFun | 79% | 4 | 123 GB |
-| 51 | Flint v1.1 | Recursive | 79% | 3 | 24 GB |
-| 52 | Qwen3.6 27B | Alibaba | 79% | 2 | 18 GB |
-| 53 | MiniMax M3 | MiniMax | 79% | 2 | 266 GB |
-| 54 | Qwen3.5 122B A10B | Alibaba | 78% | 3 | 78 GB |
-| 55 | Gemma 4 31B | Google | 78% | 2 | 19 GB |
-| 56 | Step 3.5 Flash | StepFun | 78% | 2 | 121 GB |
-| 57 | GLM 5 | Z.ai | 78% | 2 | 457 GB |
-| 58 | Muse Glimmer 30B | Meta | 78% | 3 | 17 GB |
-| 59 | Nemotron 3 Ultra 550B A55B | NVIDIA | 78% | 2 | 360 GB |
-| 60 | GLM 4.7 | Z.ai | 77% | 2 | 218 GB |
+| 27 | Qwen4 35B A3B | Alibaba | 86% | 2 | 24 GB |
+| 28 | Kimi K2.6 | Moonshot AI | 85% | 2 | 585 GB |
+| 29 | GLM 5.2 | Z.ai | 85% | 2 | 467 GB |
+| 30 | Beam 1.0 501B A23B | Reflection | 84% | 2 | 308 GB |
+| 31 | Kimi K2.7 Code | Moonshot AI | 84% | 2 | 585 GB |
+| 32 | DeepSeek V4 Pro | DeepSeek | 84% | 2 | 960 GB |
+| 33 | Nex N2 Pro | Nex AGI | 83% | 2 | 252 GB |
+| 34 | Qwen3.8 27B | Alibaba | 83% | 2 | 18 GB |
+| 35 | Inkling 2 Mini | Thinking Machines | 83% | 2 | 18 GB |
+| 36 | GLM 5.1 | Z.ai | 83% | 2 | 466 GB |
+| 37 | Inkling Small | Thinking Machines | 82% | 2 | 164 GB |
+| 38 | MiMo V2.5 | Xiaomi | 82% | 3 | 192 GB |
+| 39 | Inkling | Thinking Machines | 81% | 2 | 588 GB |
+| 40 | Ornith 1.5 35B A3B | Ornith AI | 80% | 3 | 23 GB |
+| 41 | DeepSeek V4 Flash | DeepSeek | 80% | 3 | 156 GB |
+| 42 | Qwen3.5 397B A17B | Alibaba | 80% | 2 | 245 GB |
+| 43 | Kimi K2.5 | Moonshot AI | 80% | 2 | 622 GB |
+| 44 | Intern S1 Pro | Shanghai AI Lab | 80% | 5 | 551 GB |
+| 45 | Ring 2.6 1T | Ant Group | 79% | 3 | 616 GB |
+| 46 | DeepSeek V3.2 Speciale | DeepSeek | 79% | 4 | 406 GB |
+| 47 | MiniMax M3 | MiniMax | 79% | 2 | 266 GB |
+| 48 | Qwen3.6 27B | Alibaba | 79% | 2 | 18 GB |
+| 49 | Qwen3.5 122B A10B | Alibaba | 78% | 2 | 78 GB |
+| 50 | Gemma 4 31B | Google | 78% | 2 | 19 GB |
+| 51 | GLM 5 | Z.ai | 78% | 2 | 457 GB |
+| 52 | Step 3.5 Flash | StepFun | 78% | 2 | 121 GB |
+| 53 | Muse Glimmer 30B | Meta | 78% | 3 | 17 GB |
+| 54 | Nemotron 3 Ultra 550B A55B | NVIDIA | 78% | 2 | 360 GB |
+| 55 | GLM 4.7 | Z.ai | 77% | 2 | 218 GB |
+| 56 | MiniMax M2.7 | MiniMax | 77% | 3 | 141 GB |
+| 57 | Qwen3.6 35B A3B | Alibaba | 77% | 2 | 24 GB |
+| 58 | Qwen3.5 27B | Alibaba | 77% | 3 | 18 GB |
+| 59 | Nemotron 3.5 Super VL 120B A12B | NVIDIA | 76% | 3 | 73 GB |
+| 60 | Kimi K2 Thinking | Moonshot AI | 76% | 2 | 622 GB |
 
 ## Every computer, and the model to run on it
 
@@ -116,7 +116,7 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | RTX 4060 (8 GB card) | Qwen4 35B A3B | 86% | ~30 |
 | RTX 3060 (12 GB card) | Qwen4 35B A3B | 86% | ~37 |
 | RTX 5070 Ti (16 GB card) | Qwen4 35B A3B | 86% | ~48 |
-| RTX 4090 (24 GB card) | Muse Glimmer 1.5 30B | 89% | ~45 |
+| RTX 4090 (24 GB card) | Muse Glimmer 1.5 30B | 89% | ~46 |
 | RTX 5090 (32 GB card) | Muse Glimmer 1.5 30B | 89% | ~66 |
 | RTX 4060 laptop (8 GB card) | Gemma 4 26B A4B | 72% | ~31 |
 | Intel Core Ultra laptop (16 GB) | Qwen3.5 4B | 59% | ~16 |
@@ -125,7 +125,7 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 | Ryzen AI Max+ (128 GB) | Mistral 5 Nano (Preview) | 89% | 20 |
 | DGX Spark (128 GB) | Mistral 5 Nano (Preview) | 89% | ~27 |
 | 2 DGX Sparks, linked (256 GB) | Mistral 5 Nano (Preview) | 89% | ~27 |
-| M5 Ultra Mac (512 GB) | Mistral 5 Nano (Preview) | 89% | 85 |
+| M5 Ultra Mac (512 GB) | Inkling 2 Small | 90% | ~38 |
 
 ## Big models on big machines (tokens a second, one person)
 
@@ -255,14 +255,14 @@ No 4-bit file for home apps, so no memory, speed or score.
 
 ## Who ran the speed tests
 
-- oMLX users: 3,495 tests, https://omlx.ai/benchmarks
+- oMLX users: 3,492 tests, https://omlx.ai/benchmarks
 - llama.cpp community tests: 1,372 tests, https://github.com/ggml-org/llama.cpp/discussions/15013
-- Local AI Registry: 1,079 tests, https://github.com/0xSero/local-ai-registry
+- Local AI Registry: 1,043 tests, https://github.com/0xSero/local-ai-registry
 - LocalScore: 513 tests, https://www.localscore.ai
 - LocalLLMAdvisor: 431 tests, https://huggingface.co/datasets/LocalLLMAdvisor/local-llm-advisor-benchmarks
 - john-rocky: 353 tests, https://github.com/john-rocky/apple-silicon-llm-bench
-- localmaxxing.com: 303 tests, https://www.localmaxxing.com/en/runs/cmrxhw662007do401l63khn34
 - Hardware Corner: 301 tests, https://www.hardware-corner.net/gpu-llm-benchmarks/
+- localmaxxing.com: 271 tests, https://www.localmaxxing.com/en/runs/cmrxhw662007do401l63khn34
 - Nitish Goud: 164 tests, https://huggingface.co/datasets/Nitish-Goud/local-llm-8gb-vram-benchmark
 - Hugging Face posts: 101 tests, https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF
 - Khadim Hussain: 76 tests, https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus
