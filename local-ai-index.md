@@ -8,15 +8,15 @@ Published by GreenCube. Updated 2026-12-29. Web page: https://greencube.app/loca
 
 ### Can I run AI locally on my PC?
 
-Yes, if it has 8 GB of RAM or more. How good the AI is depends on your memory. With 8 GB of RAM and no graphics card you can run Gemma 4 E2B, which gets 30% of test questions right and writes about as fast as you read. An 8 GB graphics card runs Qwen3.5 9B, which gets 65%. A 24 GB card runs Muse Glimmer 1.5 30B, which gets 88%. Choose your computer at the top of this page to see every model it can run.
+Yes, if it has 8 GB of RAM or more. How good the AI is depends on your memory. With 8 GB of RAM and no graphics card you can run Gemma 4 E2B, which gets 33% of test questions right and writes about as fast as you read. An 8 GB graphics card runs Qwen3.5 9B, which gets 66%. A 24 GB card runs Muse Glimmer 1.5 30B, which gets 89%. Choose your computer at the top of this page to see every model it can run.
 
 ### What is the best local LLM for a home PC?
 
-Of the models that fit on a 24 GB card, Muse Glimmer 1.5 30B gets the most right, 88% on average over six public tests. Qwen4 35B A3B and Qwen3.8 27B follow with 83%. Of those that fit on an 8 GB card, Qwen3.5 9B is first with 65%. Gemma 4 26B A4B gets 67% and still writes 38 tokens a second on an RTX 4060, because it only uses a small part of itself for each word.
+Of the models that fit on a 24 GB card, Muse Glimmer 1.5 30B gets the most right, 89% on average over six public tests. Qwen4 35B A3B follows with 86% and Qwen3.8 27B with 83%. Of those that fit on an 8 GB card, Qwen3.5 9B is first with 66%. Gemma 4 26B A4B gets 72% and still writes 38 tokens a second on an RTX 4060, because it only uses a small part of itself for each word.
 
 ### What is the best open-source model?
 
-Kimi K3.1 Pro comes first. It gets 91% of questions right over six public tests. DeepSeek V4.1 Flash (1214) gets the same, too close for the score alone to separate them. Put side by side on tests run by outsiders, each of them does better in 2 of 5, and Kimi K3.1 Pro does better than GLM 5.3 in all 16. Epoch AI’s own index of models puts it first too. But it needs about 1.7 TB of memory, so no home PC runs it.
+Kimi K3.1 Pro comes first. It gets 92% of questions right over six public tests. DeepSeek V4.1 Flash (1214) gets the same, too close for the score alone to separate them. Put side by side on tests run by outsiders, each of them does better in 2 of 5, and Kimi K3.1 Pro does better than GLM 5.3 in all 16. Epoch AI’s own index of models puts it first too. But it needs about 1.7 TB of memory, so no home PC runs it.
 
 ### How fast does a local AI model run on a gaming PC?
 
@@ -48,84 +48,84 @@ Score: share of questions right, averaged over six public tests: GPQA Diamond (s
 
 | # | Model | Maker | Score | Give or take | Memory at 4-bit |
 |---|---|---|---|---|---|
-| 1 | Kimi K3.1 Pro | Moonshot AI | 91% | 2 | 1,669 GB |
-| 2 | DeepSeek V4.1 Flash (1214) | DeepSeek | 91% | 2 | 502 GB |
-| 3 | Mistral 5 Flash (Preview) | Mistral | 90% | 2 | 241 GB |
-| 4 | Hy4 | Tencent | 90% | 2 | 466 GB |
-| 5 | MiMo V2.6 Pro | Xiaomi | 89% | 2 | 555 GB |
-| 6 | Inkling 2 Small | Thinking Machines | 89% | 2 | 370 GB |
-| 7 | DeepSeek V4.1 Flash (1017) | DeepSeek | 89% | 2 | 502 GB |
-| 8 | Kimi K3 | Moonshot AI | 89% | 2 | 1,510 GB |
+| 1 | Kimi K3.1 Pro | Moonshot AI | 92% | 2 | 1,669 GB |
+| 2 | DeepSeek V4.1 Flash (1214) | DeepSeek | 92% | 2 | 502 GB |
+| 3 | Mistral 5 Flash (Preview) | Mistral | 91% | 2 | 241 GB |
+| 4 | DeepSeek V4.1 Flash (1017) | DeepSeek | 91% | 2 | 502 GB |
+| 5 | Hy4 | Tencent | 91% | 2 | 466 GB |
+| 6 | MiMo V2.6 Pro | Xiaomi | 90% | 2 | 555 GB |
+| 7 | Kimi K3 | Moonshot AI | 90% | 2 | 1,510 GB |
+| 8 | Inkling 2 Small | Thinking Machines | 89% | 2 | 370 GB |
 | 9 | Mistral 5 Nano (Preview) | Mistral | 89% | 2 | 54 GB |
-| 10 | Ergo | Amazon | 88% | 2 | 623 GB |
-| 11 | Qwen3.8 2.4T A95B | Alibaba | 88% | 2 | 1,469 GB |
-| 12 | Step 5 Preview | StepFun | 88% | 2 | 364 GB |
-| 13 | Hy4 Preview | Tencent | 88% | 2 | 418 GB |
-| 14 | Muse Glimmer 1.5 30B | Meta | 88% | 2 | 17 GB |
-| 15 | MiniMax M3.1 Flash | MiniMax | 88% | 3 | 250 GB |
-| 16 | DeepSeek V4 Pro (0813) | DeepSeek | 88% | 2 | 851 GB |
-| 17 | GLM 5.4 | Z.ai | 87% | 2 | 429 GB |
-| 18 | MiMo V2.6 Flash | Xiaomi | 87% | 2 | 168 GB |
-| 19 | Hy4 Flash | Tencent | 87% | 3 | 143 GB |
-| 20 | Mistral Large 4 | Mistral | 86% | 2 | 606 GB |
-| 21 | GLM 5.3 | Z.ai | 86% | 2 | 468 GB |
-| 22 | Qwen3.8 Flash Next | Alibaba | 86% | 2 | 112 GB |
-| 23 | Ornith 1.5 122B | Ornith AI | 85% | 2 | 81 GB |
-| 24 | DeepSeek V4.1 Flash | DeepSeek | 85% | 2 | 502 GB |
-| 25 | Muse Spark Open 816B | Meta | 85% | 1 | 506 GB |
-| 26 | Beam 1.0 501B A23B | Reflection | 85% | 2 | 308 GB |
-| 27 | GLM 5.3 Flash | Z.ai | 84% | 2 | 201 GB |
-| 28 | DeepSeek V4 Flash (0731) | DeepSeek | 83% | 1 | 156 GB |
-| 29 | DeepSeek V4 Pro | DeepSeek | 83% | 2 | 960 GB |
-| 30 | GLM 5.2 | Z.ai | 83% | 2 | 467 GB |
-| 31 | Nex N2 Pro | Nex AGI | 83% | 3 | 252 GB |
-| 32 | Kimi K2.7 Code | Moonshot AI | 83% | 2 | 585 GB |
-| 33 | Qwen4 35B A3B | Alibaba | 83% | 1 | 24 GB |
-| 34 | Qwen3.8 27B | Alibaba | 83% | 2 | 18 GB |
-| 35 | Kimi K2.6 | Moonshot AI | 82% | 2 | 585 GB |
-| 36 | Inkling 2 Mini | Thinking Machines | 82% | 2 | 18 GB |
-| 37 | Inkling Small | Thinking Machines | 82% | 2 | 164 GB |
-| 38 | GLM 5.1 | Z.ai | 82% | 2 | 466 GB |
-| 39 | Ripple 65B Preview | Ricursive | 82% | 2 | 40 GB |
-| 40 | Laguna S 2.1 | Poolside | 82% | 3 | 73 GB |
-| 41 | DeepSeek V4 Flash | DeepSeek | 81% | 2 | 156 GB |
-| 42 | Inkling | Thinking Machines | 81% | 2 | 588 GB |
-| 43 | MiMo V2.5 | Xiaomi | 81% | 4 | 192 GB |
-| 44 | Ornith 1.5 35B A3B | Ornith AI | 80% | 3 | 23 GB |
+| 10 | Ergo | Amazon | 89% | 2 | 623 GB |
+| 11 | Muse Glimmer 1.5 30B | Meta | 89% | 2 | 17 GB |
+| 12 | MiniMax M3.1 Flash | MiniMax | 89% | 2 | 250 GB |
+| 13 | Step 5 Preview | StepFun | 89% | 2 | 364 GB |
+| 14 | DeepSeek V4 Pro (0813) | DeepSeek | 89% | 2 | 851 GB |
+| 15 | DeepSeek V4.1 Flash | DeepSeek | 89% | 2 | 502 GB |
+| 16 | MiMo V2.6 Flash | Xiaomi | 88% | 2 | 168 GB |
+| 17 | Hy4 Preview | Tencent | 88% | 2 | 418 GB |
+| 18 | GLM 5.4 | Z.ai | 88% | 2 | 429 GB |
+| 19 | Qwen3.8 2.4T A95B | Alibaba | 88% | 2 | 1,469 GB |
+| 20 | GLM 5.3 | Z.ai | 88% | 2 | 468 GB |
+| 21 | Muse Spark Open 816B | Meta | 87% | 2 | 506 GB |
+| 22 | Mistral Large 4 | Mistral | 87% | 2 | 606 GB |
+| 23 | Qwen3.8 Flash Next | Alibaba | 87% | 2 | 112 GB |
+| 24 | GLM 5.3 Flash | Z.ai | 87% | 2 | 201 GB |
+| 25 | DeepSeek V4 Flash (0731) | DeepSeek | 87% | 2 | 156 GB |
+| 26 | Hy4 Flash | Tencent | 87% | 3 | 143 GB |
+| 27 | Ornith 1.5 122B | Ornith AI | 86% | 2 | 81 GB |
+| 28 | Qwen4 35B A3B | Alibaba | 86% | 2 | 24 GB |
+| 29 | Kimi K2.6 | Moonshot AI | 85% | 2 | 585 GB |
+| 30 | GLM 5.2 | Z.ai | 85% | 2 | 467 GB |
+| 31 | Beam 1.0 501B A23B | Reflection | 84% | 2 | 308 GB |
+| 32 | Kimi K2.7 Code | Moonshot AI | 84% | 2 | 585 GB |
+| 33 | DeepSeek V4 Pro | DeepSeek | 84% | 2 | 960 GB |
+| 34 | Nex N2 Pro | Nex AGI | 83% | 3 | 252 GB |
+| 35 | Qwen3.8 27B | Alibaba | 83% | 2 | 18 GB |
+| 36 | Inkling 2 Mini | Thinking Machines | 83% | 2 | 18 GB |
+| 37 | GLM 5.1 | Z.ai | 82% | 2 | 466 GB |
+| 38 | Inkling Small | Thinking Machines | 82% | 2 | 164 GB |
+| 39 | Laguna S 2.1 | Poolside | 82% | 3 | 73 GB |
+| 40 | MiMo V2.5 | Xiaomi | 82% | 4 | 192 GB |
+| 41 | Inkling | Thinking Machines | 81% | 2 | 588 GB |
+| 42 | Ripple 65B Preview | Ricursive | 81% | 2 | 40 GB |
+| 43 | Ornith 1.5 35B A3B | Ornith AI | 80% | 3 | 23 GB |
+| 44 | DeepSeek V4 Flash | DeepSeek | 80% | 3 | 156 GB |
 | 45 | Qwen3.5 397B A17B | Alibaba | 80% | 2 | 245 GB |
-| 46 | Kimi K2.5 | Moonshot AI | 79% | 2 | 622 GB |
-| 47 | Ring 2.6 1T | Ant Group | 79% | 4 | 616 GB |
-| 48 | Qwen3.5 122B A10B | Alibaba | 79% | 2 | 78 GB |
-| 49 | Step 3.7 Flash | StepFun | 79% | 4 | 123 GB |
-| 50 | Flint v1.1 | Recursive | 79% | 4 | 24 GB |
-| 51 | Step 3.5 Flash | StepFun | 78% | 2 | 121 GB |
-| 52 | DeepSeek V3.2 Speciale | DeepSeek | 78% | 5 | 406 GB |
-| 53 | Qwen3.6 27B | Alibaba | 78% | 2 | 18 GB |
-| 54 | MiniMax M3 | MiniMax | 78% | 2 | 266 GB |
-| 55 | Qwen3.5 27B | Alibaba | 78% | 3 | 18 GB |
-| 56 | MiniMax M2.7 | MiniMax | 78% | 2 | 141 GB |
-| 57 | GLM 5 | Z.ai | 77% | 2 | 457 GB |
-| 58 | Nemotron 3 Ultra 550B A55B | NVIDIA | 77% | 2 | 360 GB |
-| 59 | Muse Glimmer 30B | Meta | 77% | 3 | 17 GB |
-| 60 | GLM 4.7 | Z.ai | 76% | 2 | 218 GB |
+| 46 | Kimi K2.5 | Moonshot AI | 80% | 2 | 622 GB |
+| 47 | Intern S1 Pro | Shanghai AI Lab | 80% | 5 | 551 GB |
+| 48 | Ring 2.6 1T | Ant Group | 79% | 3 | 616 GB |
+| 49 | DeepSeek V3.2 Speciale | DeepSeek | 79% | 4 | 406 GB |
+| 50 | Step 3.7 Flash | StepFun | 79% | 4 | 123 GB |
+| 51 | Flint v1.1 | Recursive | 79% | 3 | 24 GB |
+| 52 | Qwen3.6 27B | Alibaba | 79% | 2 | 18 GB |
+| 53 | MiniMax M3 | MiniMax | 79% | 2 | 266 GB |
+| 54 | Qwen3.5 122B A10B | Alibaba | 78% | 3 | 78 GB |
+| 55 | Gemma 4 31B | Google | 78% | 2 | 19 GB |
+| 56 | Step 3.5 Flash | StepFun | 78% | 2 | 121 GB |
+| 57 | GLM 5 | Z.ai | 78% | 2 | 457 GB |
+| 58 | Muse Glimmer 30B | Meta | 78% | 3 | 17 GB |
+| 59 | Nemotron 3 Ultra 550B A55B | NVIDIA | 78% | 2 | 360 GB |
+| 60 | GLM 4.7 | Z.ai | 77% | 2 | 218 GB |
 
 ## Every computer, and the model to run on it
 
 | Computer | Model | Score | Tokens a second |
 |---|---|---|---|
-| RTX 4060 (8 GB card) | Qwen4 35B A3B | 83% | ~30 |
-| RTX 3060 (12 GB card) | Qwen4 35B A3B | 83% | ~37 |
-| RTX 5070 Ti (16 GB card) | Qwen4 35B A3B | 83% | ~48 |
-| RTX 4090 (24 GB card) | Muse Glimmer 1.5 30B | 88% | ~45 |
-| RTX 5090 (32 GB card) | Muse Glimmer 1.5 30B | 88% | ~66 |
-| RTX 4060 laptop (8 GB card) | Gemma 4 26B A4B | 67% | ~31 |
+| RTX 4060 (8 GB card) | Qwen4 35B A3B | 86% | ~30 |
+| RTX 3060 (12 GB card) | Qwen4 35B A3B | 86% | ~37 |
+| RTX 5070 Ti (16 GB card) | Qwen4 35B A3B | 86% | ~48 |
+| RTX 4090 (24 GB card) | Muse Glimmer 1.5 30B | 89% | ~45 |
+| RTX 5090 (32 GB card) | Muse Glimmer 1.5 30B | 89% | ~66 |
+| RTX 4060 laptop (8 GB card) | Gemma 4 26B A4B | 72% | ~31 |
 | Intel Core Ultra laptop (16 GB) | Qwen3.5 4B | 59% | ~16 |
-| M4 Mac (24 GB) | Inkling 2 Mini | 82% | ~14 |
-| M5 Max Mac (48 GB) | Muse Glimmer 1.5 30B | 88% | ~27 |
+| M4 Mac (24 GB) | Inkling 2 Mini | 83% | ~14 |
+| M5 Max Mac (48 GB) | Muse Glimmer 1.5 30B | 89% | ~27 |
 | Ryzen AI Max+ (128 GB) | Mistral 5 Nano (Preview) | 89% | 20 |
 | DGX Spark (128 GB) | Mistral 5 Nano (Preview) | 89% | ~27 |
 | 2 DGX Sparks, linked (256 GB) | Mistral 5 Nano (Preview) | 89% | ~27 |
-| M5 Ultra Mac (512 GB) | Inkling 2 Small | 89% | ~38 |
+| M5 Ultra Mac (512 GB) | Mistral 5 Nano (Preview) | 89% | 85 |
 
 ## Big models on big machines (tokens a second, one person)
 
