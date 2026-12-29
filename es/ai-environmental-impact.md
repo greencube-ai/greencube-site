@@ -7,7 +7,7 @@ Published: 2026-07-16 · Updated: 2026-10-07
 
 La IA y el planeta
 
-# La IA funciona con agua y energía.
+# La IA funciona con  agua y electricidad.
 
 Aquí tienes las cifras reales, y qué cambia cuando la IA está en tu PC.
 
@@ -63,8 +63,8 @@ No gasta agua para enfriar centros de datos ni necesita centros nuevos. Tu PC si
 
 No. Crece rápido, pero sigue siendo una parte pequeña de la energía del mundo. Lo que más importa es cómo se construye y con qué energía funciona.
 
-¿Quieres más? [¿Cuánta agua gasta la IA?](https://greencube.app/es/how-much-water-does-ai-use)
+¿Quieres más? [¿Cuánta agua usa la IA?](https://greencube.app/es/how-much-water-does-ai-use)
 
 ## IA en el PC que ya tienes.
 
-[Consigue GreenCube, 19,99 € →](https://greencube.app/es/buy) [Mira qué hace](https://greencube.app/es/#what)
+[Descargar →](https://greencube.app/es/download) [Mira qué hace](https://greencube.app/es/#uses)

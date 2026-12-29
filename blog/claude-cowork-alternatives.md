@@ -33,7 +33,7 @@ Cowork isn't sold on its own. Anthropic lists it in its paid plans: Pro at $20 a
 
 ### 1. GreenCube: file and email jobs, done on your PC
 
-[GreenCube](https://greencube.app/) is a Windows app that runs its AI on your own computer. It doesn't try to be a general agent that can do anything on the web. It does the everyday jobs, on your machine:
+[GreenCube](https://greencube.app/) is a Windows and Linux app that runs its AI on your own computer. It doesn't try to be a general agent that can do anything on the web. It does the everyday jobs, on your machine (connecting your email works on Windows only for now):
 
 - **Tidy a folder.** "Clean up my Downloads" shows a plan first: what goes where, which files are copies, which installers are old. Nothing moves until you click. Files are sorted into folders by kind (documents, pictures, installers and so on), copies and old installers go to their own folders for you to look at, nothing is ever deleted or overwritten, and one click on Undo puts everything back. The tidying itself is done by the app's own code, not by the AI guessing, so a file can't be lost on a whim.
 - **Find files.** Ask for "this year's invoices" and it looks by name in Documents, Desktop and Downloads, reads what it finds, and gives each file a Show in folder button.
@@ -42,9 +42,9 @@ Cowork isn't sold on its own. Anthropic lists it in its paid plans: Pro at $20 a
 
 Where your files go: nowhere. The AI runs on your PC, so none of your data goes to us, and tidying, finding and reading files all work with the wifi off.
 
-What you give up compared with Cowork: [GreenCube](https://greencube.app/) won't do long open-ended projects across many tools, doesn't browse websites for you, and doesn't keep working after you close it. Its AI is smaller than Claude's, because it has to fit on a normal PC, so on hard reasoning or long writing a big cloud model is better. It runs on Windows, and a slower PC gives slower answers.
+What you give up compared with Cowork: [GreenCube](https://greencube.app/) won't do long open-ended projects across many tools, doesn't browse websites for you, and doesn't keep working after you close it. Its AI is smaller than Claude's, because it has to fit on a normal PC, so on hard reasoning or long writing a big cloud model is better. It runs on Windows and Linux, and a slower PC gives slower answers.
 
-It costs €19.99 once, no subscription, with a 15-day refund if you change your mind.
+[GreenCube](https://greencube.app/) is open source. There’s nothing to pay, no account and no subscription.
 
 ### 2. ChatGPT Work
 
@@ -62,13 +62,13 @@ If your files follow simple patterns (all PDFs in one place, all pictures in ano
 
 |  | Claude (Cowork) | GreenCube |
 | --- | --- | --- |
-| Where the AI runs | Anthropic's cloud | Your Windows PC |
+| Where the AI runs | Anthropic's cloud | Your own PC |
 | Works on your folders | Yes, the ones you choose | Yes: tidy, find, read |
 | Deletes files | Only with your approval | Never |
 | Undo a tidy | Not stated | One click puts everything back |
 | Long multi-tool projects | Yes | No |
 | Without internet | No | Files, chat, slides and pictures work |
-| Price | From $20 a month | €19.99 once |
+| Price | From $20 a month | Nothing |
 
 ## Which one should you pick?
 
@@ -92,4 +92,4 @@ It can work in folders on your computer through the desktop app, but the AI itse
 
 ### Is there an AI that tidies my files without uploading them?
 
-Yes. GreenCube runs its AI on your Windows PC. Asked to clean up a folder like Downloads, it shows a plan, sorts the files into folders by kind, never deletes anything, and Undo puts everything back.
+Yes. GreenCube runs its AI on your PC. Asked to clean up a folder like Downloads, it shows a plan, sorts the files into folders by kind, never deletes anything, and Undo puts everything back.

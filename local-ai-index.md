@@ -1,8 +1,8 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,864 speed tests for 692 open models. Free data.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 7,864 speed tests for 697 open models. Free data.
 
-Published by GreenCube. Updated 2026-12-28. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv and https://github.com/greencube-ai/Local-AI-Index. Free to quote with a link to the web page.
+Published by GreenCube. Updated 2026-12-29. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv and https://github.com/greencube-ai/Local-AI-Index. Free to quote with a link to the web page.
 
 ## Quick answers
 
@@ -40,7 +40,7 @@ Very little. Writing a million tokens, about 750,000 words, costs 5 to 15 US cen
 
 ### What is the easiest way to run AI on my own PC?
 
-With an app that downloads and runs the model for you. Ollama, LM Studio and Jan are free and work on Windows, Mac and Linux. GreenCube, made by the team behind this Index, sets each model up for your PC by itself; it is for Windows and costs €19.99 once.
+With an app that downloads and runs the model for you. Ollama, LM Studio and Jan are free and work on Windows, Mac and Linux. GreenCube, made by the team behind this Index, sets each model up for your PC by itself; it is open source and runs on Windows and Linux.
 
 ## The best open models
 
@@ -177,6 +177,7 @@ No 4-bit file for home apps, so no memory, speed or score.
 - FLUNG 8B (Black Forest Labs): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with Transformers.
 - FastVLM 0.5B (Apple): Runs with Apple’s own code or Transformers.
 - Fuyu 8B (Adept): No GGUF yet. Runs with Transformers, a Python toolkit.
+- Gemma 4 E2B Skyfall (KamilPyc): Runs only on Macs with an Apple chip and macOS 27, with LiteRT-LM, Google’s own program.
 - GigaEdge 129M (Sber): Runs only with its maker’s own kit for smart homes.
 - GroundAnything VLM (GroundingPI): Runs with its maker’s version of SGLang, on servers.
 - HRM Text 1B (Sapient Intelligence): Runs with Transformers, a Python toolkit. Nobody has made a 4-bit GGUF yet.
@@ -200,7 +201,9 @@ No 4-bit file for home apps, so no memory, speed or score.
 - LocateAnything 3B (NVIDIA): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with Transformers.
 - LongCat Flash Lite (Meituan): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with SGLang.
 - LongCat Next (Meituan): No GGUF yet. Runs with Transformers or SGLang, on several big graphics cards.
+- Loyal Puli 1.5 30B (Loyal AI): Runs with its maker’s own code on a Mac or an NVIDIA card. Its small GGUF needs a changed version of llama.cpp, and the normal GGUF is bigger.
 - Loyal Puli 30B (Loyal AI): Runs with its maker’s own code, or with vLLM after unpacking it. The normal GGUF is much bigger than the original.
+- Marin Mochi 535B A23B (Marin): No GGUF yet. Runs with its maker’s version of vLLM, on servers.
 - Ming Flash Omni 2.0 (Ant Group): No GGUF yet. Runs with its maker’s own code.
 - MiniCPM SALA 9B (OpenBMB): No GGUF yet. Runs with Transformers or its maker’s version of SGLang.
 - MiniMax M1 80k (MiniMax): No GGUF yet. Runs with vLLM, on servers.
@@ -267,8 +270,8 @@ No 4-bit file for home apps, so no memory, speed or score.
 
 ## About GreenCube
 
-GreenCube runs AI models on your Windows PC. It reads your PC and adapts every model to it, so each one runs the best way it can: the models it suggests, or a model file you bring. 100% private, works offline, €19.99 once.
+GreenCube runs AI models on your Windows or Linux PC. It reads your PC and adapts every model to it, so each one runs the best way it can: the models it suggests, or a model file you bring. 100% private, works offline.
 
 - Why GreenCube: https://blog.greencube.app/blog/why-greencube
-- Price: https://greencube.app/buy
+- Download: https://greencube.app/download
 - Methodology: https://greencube.app/local-ai-index/methods

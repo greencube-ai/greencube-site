@@ -1,14 +1,14 @@
 # Why GreenCube? AI Models That Run on Your PC, Set Up for It
 
-> What GreenCube is, what it does for you on your own Windows PC, how we test it, and how it compares with ChatGPT, Claude, Gemini, Ollama, LM Studio and Jan.
+> What GreenCube is, what it does for you on your own PC, how we test it, and how it compares with ChatGPT, Claude, Gemini, Ollama, LM Studio and Jan.
 
 Canonical: https://blog.greencube.app/blog/why-greencube  
 Published: 2026-12-08 · Updated: 2026-12-15  
 Author: Hector Gras
 
-- [GreenCube](https://greencube.app/) is local AI: the models run on your own Windows PC, not on a company's servers.
+- [GreenCube](https://greencube.app/) is local AI: the models run on your own PC, not on a company's servers.
 - It chats, makes slides, documents, flashcards and quizzes, reads your PDFs and photos, and helps with your email and files.
-- It works with no internet, keeps your chats on your computer, and costs €19.99 once.
+- It works with no internet, and keeps your chats on your computer.
 - There's nothing to set up: it picks the right AI for your PC by itself.
 
 The short version: what [GreenCube](https://greencube.app/) is, what it does for you, and whether it fits you. Everything here is in the version you can download today.
@@ -31,7 +31,7 @@ It never pays, signs in to your accounts or deletes anything for you. It warns y
 
 ## Good to know
 
-- It runs on Windows.
+- It runs on Windows and Linux.
 - A graphics card makes it faster, and it also runs on laptops without one.
 - For today's news, turn on the optional Online switch.
 - It doesn't do voice chats yet: you type, and it answers in text.
@@ -54,18 +54,18 @@ Some of what we've measured:
 | want the strongest answers and are always online | ChatGPT, Claude or Gemini ([ChatGPT](https://blog.greencube.app/blog/chatgpt-vs-greencube), [Claude](https://blog.greencube.app/blog/claude-vs-greencube), [Gemini](https://blog.greencube.app/blog/gemini-vs-greencube) vs [GreenCube](https://greencube.app/)) |
 | want a free app and like choosing models | LM Studio or Jan ([LM Studio vs GreenCube](https://blog.greencube.app/blog/lm-studio-vs-greencube), [Jan vs GreenCube](https://blog.greencube.app/blog/jan-vs-greencube)) |
 | are a developer who wants an API | Ollama ([Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube)) |
-| are on a Mac or Linux | Ollama, LM Studio or Jan |
-| are on Windows and want AI models set up for their PC, privately, with nothing to do | [GreenCube](https://greencube.app/) |
+| are on a Mac | Ollama, LM Studio or Jan |
+| are on Windows or Linux and want AI models set up for their PC, privately, with nothing to do | [GreenCube](https://greencube.app/) |
 
 ## The price
 
-€19.99, once, with a refund within 15 days. No subscription, no message limits, and every PC gets the same app at the same price. It runs on Windows. The demo below shows it working.
+Nothing. [GreenCube](https://greencube.app/) is open source (MIT), with no subscription and no message limits, and every PC gets the same app. It runs on Windows and Linux. The demo below shows it working.
 
 ## FAQ
 
 ### What is GreenCube?
 
-GreenCube runs AI models on your Windows PC and adapts each one to it. The AI runs on your own PC, so it works with no internet and keeps your chats on your computer. It chats, makes slides, documents, flashcards and quizzes, reads your PDFs and photos, and helps with your email and files.
+GreenCube runs AI models on your PC and adapts each one to it. The AI runs on your own PC, so it works with no internet and keeps your chats on your computer. It chats, makes slides, documents, flashcards and quizzes, reads your PDFs and photos, and helps with your email and files.
 
 ### What is local AI?
 
@@ -73,11 +73,11 @@ AI whose model runs on your own computer instead of a company's servers. It work
 
 ### How much does GreenCube cost?
 
-€19.99 once, with no subscription and no message limits, and a refund within 15 days. It runs on Windows.
+Nothing. GreenCube is open source, with no account, no subscription and no message limits. It runs on Windows and Linux.
 
 ### Is GreenCube right for me?
 
-If you are on Windows and want AI models that run privately on your own PC, set up and tuned for it, with finished files made in the same app, yes. For the very hardest maths or code, a big cloud AI like ChatGPT is stronger, and GreenCube runs on Windows.
+If you are on Windows or Linux and want AI models that run privately on your own PC, set up and tuned for it, with finished files made in the same app, yes. For the very hardest maths or code, a big cloud AI like ChatGPT is stronger.
 
 ### How do you test GreenCube?
 

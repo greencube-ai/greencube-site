@@ -1,6 +1,6 @@
 # ChatGPT agent alternatives (2026): where it went, and agents that run on your own PC
 
-> ChatGPT agent is no longer available: OpenAI now points to ChatGPT Work. Here are the alternatives, checked on their own pages: ChatGPT Work and dots, Claude, Meta Muse, and GreenCube, an assistant that handles your email and files on your own PC for one payment.
+> ChatGPT agent is no longer available: OpenAI now points to ChatGPT Work. Here are the alternatives, checked on their own pages: ChatGPT Work and dots, Claude, Meta Muse, and GreenCube, an assistant that handles your email and files on your own PC.
 
 Canonical: https://blog.greencube.app/blog/chatgpt-agent-alternatives  
 Published: 2026-11-25  
@@ -39,7 +39,7 @@ Meta's personal agent, which you talk to in its own app or in WhatsApp. It can s
 
 ### 4. GreenCube: does the work on your PC
 
-[GreenCube](https://greencube.app/) is a Windows app that runs its AI on your computer. It's built for the jobs most people actually wanted an agent for:
+[GreenCube](https://greencube.app/) is a Windows and Linux app that runs its AI on your computer. It's built for the jobs most people actually wanted an agent for (connecting your email works on Windows only for now):
 
 - **Your email.** Connect Gmail, iCloud or Yahoo. Ask "what did Laura send me?" and it finds the email, sums it up and writes the reply, or a new email. You see it on a card, edit it if you want, and it only goes out when you press Send. It archives, moves or unsubscribes from senders after you say yes, and you can let it always handle one sender without asking.
 - **Your subscriptions.** It reads the receipts in your inbox and lists what you pay for, what each costs, when it charges next and the monthly total. Ask it to stop one and it opens that service's own cancel page for you to press the last button.
@@ -49,21 +49,21 @@ Meta's personal agent, which you talk to in its own app or in WhatsApp. It can s
 
 The AI runs on your PC, so none of your data goes to us. When you connect your email, your PC talks to your email provider directly, like any mail app.
 
-What it doesn't do: browse websites, book, buy or sign in anywhere for you. It doesn't keep working after you close it, and it doesn't run on phones. Its AI is smaller than the cloud ones, so for hard reasoning they are stronger. And it needs a reasonably recent Windows PC; it picks a model that fits yours.
+What it doesn't do: browse websites, book, buy or sign in anywhere for you. It doesn't keep working after you close it, and it doesn't run on phones. Its AI is smaller than the cloud ones, so for hard reasoning they are stronger. And it needs a reasonably recent PC; it picks a model that fits yours.
 
-The price is €19.99 once. No subscription, no usage limits, and a 15-day refund if you change your mind.
+[GreenCube](https://greencube.app/) is open source, with nothing to pay. No account, no subscription, no usage limits.
 
 ## Cloud agents vs GreenCube
 
 |  | Cloud agents (ChatGPT Work, dots, Claude, Muse) | GreenCube |
 | --- | --- | --- |
-| Where the AI runs | The company's cloud | Your Windows PC |
+| Where the AI runs | The company's cloud | Your own PC |
 | Browses, books and buys | Yes, with your approval | No |
 | Email | Yes | Yes: finds, sums up, writes; sends on your click |
 | Tidies and finds your files | Some (Claude works in chosen folders) | Yes, with Undo, never deletes |
 | Works while closed | Yes | No |
 | Without internet | No | Chat, files, slides and pictures work |
-| Price | Monthly plans with usage limits (Muse has a free tier) | €19.99 once |
+| Price | Monthly plans with usage limits (Muse has a free tier) | Nothing |
 
 ## Which one should you pick?
 
@@ -83,7 +83,7 @@ For cloud agents that browse and act on the web: ChatGPT Work and dots from Open
 
 ### Is there an AI agent that doesn't need a subscription?
 
-GreenCube costs €19.99 once. It runs on your Windows PC and handles email, files, subscriptions and documents. It does not browse websites or buy things for you.
+Yes. GreenCube is open source, with nothing to pay. It runs on your PC and handles email, files, subscriptions and documents. It does not browse websites or buy things for you.
 
 ### Can an AI agent work offline?
 

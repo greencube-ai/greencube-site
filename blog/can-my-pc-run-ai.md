@@ -106,4 +106,4 @@ Not on its own. On a desktop with 48 GB of RAM, the same model ran 14 times fast
 
 ### Do I need internet to run AI on my PC?
 
-Only once, to download the app and the AI and to activate it. After that, chatting works with no internet at all.
+Only once, to download the app and the AI. After that, chatting works with no internet at all.

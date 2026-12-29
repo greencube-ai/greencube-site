@@ -63,7 +63,7 @@ Con 8 GB de RAM funciona, despacio; con 16 GB va cómodo; con una tarjeta gráfi
 
 ## Cuánto cuesta
 
-NotebookLM es gratis. ChatGPT Plus cuesta 20 $ al mes; en un año de oposición, 240 $. [GreenCube](https://greencube.app/es/) cuesta 19,99 € una vez, sin límite de temas, preguntas ni imágenes, porque todo funciona en tu propio ordenador. [Qué IAs no tienen ningún límite](https://blog.greencube.app/blog/es/ia-sin-limites).
+NotebookLM es gratis. ChatGPT Plus cuesta 20 $ al mes; en un año de oposición, 240 $. [GreenCube](https://greencube.app/es/) no tiene límite de temas, preguntas ni imágenes, porque todo funciona en tu propio ordenador. [Qué IAs no tienen ningún límite](https://blog.greencube.app/blog/es/ia-sin-limites).
 
 ## FAQ
 
@@ -73,7 +73,7 @@ Depende de dónde quieras tener tu temario. NotebookLM es gratis, cita de qué p
 
 ### ¿Hay una IA gratis para estudiar oposiciones?
 
-Sí: NotebookLM es gratis y hace flashcards y cuestionarios a partir de tus documentos. Las apps gratis que ejecutan la IA en tu PC (LM Studio, Jan, GPT4All) también sirven, pero eliges y configuras tú el modelo. GreenCube cuesta 19,99 € una vez.
+Sí: NotebookLM es gratis y hace flashcards y cuestionarios a partir de tus documentos. Las apps gratis que ejecutan la IA en tu PC (LM Studio, Jan, GPT4All) también sirven, pero eliges y configuras tú el modelo. GreenCube lo elige por ti.
 
 ### ¿Puedo subir el temario de mi academia a una IA?
 

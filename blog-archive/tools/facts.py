@@ -1,22 +1,12 @@
 """Fact fixes applied to the saved BabyLoveGrowth posts before we publish them.
 
-Only things a reader could act on are changed in the text (price, brand spelling).
+Only things a reader could act on are changed in the text (brand spelling).
 Outdated product descriptions (the old Quick / All-rounder models, "no account")
 are not rewritten; the post gets a dated note at the top instead (see notes_for).
 """
 import re
 
 GC = re.compile(r'green\s?cube', re.I)
-
-PRICE_FIXES = [
-    # GreenCube was €8.99 / €9 / €9.99 at different times; it's €19.99 / US$19.99 since 29 Nov 2026 (agent update).
-    (r'€\s?8[.,]9[89]', '€19.99'),
-    (r'€\s?9(?![.,]?\d)', '€19.99'),
-    (r'(?<![\d.,])9[.,]99 euros\b', '19.99 euros'),
-    (r'\b9 euros\b', '19.99 euros'),
-]
-# "about $10" style wording only when the same sentence is about GreenCube
-ABOUT_10 = re.compile(r'\b(about|approximately|around|roughly) \$10\b( USD)?', re.I)
 
 OLD_MODELS = re.compile(r'All-rounder|\bQuick\b[^.<]{0,40}\bmodel|\btwo (local )?models\b|Llama 3\.2 3B|Gemma 4 E4B', re.I)
 NO_ACCOUNT = re.compile(r'no (cloud )?accounts?\b|without (an )?account|no (account|sign[- ]?in|signup|sign[- ]up|login)\b|no account creation|no activation key', re.I)
@@ -81,12 +71,12 @@ HARDWARE_BLANKS = [
     ('<td>10 GB free</td><td>—</td>', '<td>10 GB free</td><td>10 GB+ free (more for pictures)</td>'),
 ]
 
-# Claims about GreenCube that are not true (it goes online to sign in once, download the AI and updates, and search when
+# Claims about GreenCube that are not true (it goes online to download the AI and updates, and to search when
 # Online is on) or not measured (better than LM Studio, Ollama and the rest), fixed by exact phrase (2026-10-18)
-ONLINE = 'it goes online only to sign in once, download the AI and its updates, and search the web when you turn Online on (it starts off every time)'
+ONLINE = 'it goes online to download the AI, for small things like updates, and to search the web when you turn Online on (it starts off every time)'
 EXACT_FIXES = [
     ('The best offline AI chatbot for most users is <strong>Greencube</strong>: a one-time purchase desktop app',
-     'One offline AI chatbot to look at is <strong>Greencube</strong>: a one-time purchase desktop app'),
+     'One offline AI chatbot to look at is <strong>Greencube</strong>: a desktop app'),
     ('reads PDFs and images, and never phones home', 'reads PDFs and images, and keeps your chats and files on your PC'),
     ('deserve a tool that never phones home', 'deserve a tool that keeps them on your own PC'),
     ('reads their documents, and never phones home', 'reads their documents, and keeps their chats and files on their own machine'),
@@ -109,37 +99,10 @@ EXACT_FIXES = [
 ]
 
 def fix_text(s):
-    """Fix prices and brand spelling in a piece of HTML or text. Returns (new, changes)."""
+    """Fix brand spelling and old product names in a piece of HTML or text. Returns (new, changes)."""
     changes = []
-    def sub(rx, rep, s, only_gc=False):
-        def r(m):
-            if only_gc:
-                # look at the surrounding sentence
-                a = max(s.rfind('.', 0, m.start()), s.rfind('>', 0, m.start()))
-                b = min([x for x in (s.find('.', m.end()), s.find('<', m.end())) if x != -1] or [len(s)])
-                if not GC.search(s[a + 1:b]): return m.group(0)
-            new = m.expand(rep) if '\\' in rep else rep
-            changes.append((m.group(0), new))
-            return new
-        return re.sub(rx, r, s)
-    for rx, rep in PRICE_FIXES:
-        s = sub(rx, rep, s)
-    s = sub(ABOUT_10, 'US$19.99', s, only_gc=True)
-    # the refund window is 15 days since 2026-10-11 (terms §5); only inside sentences about a refund
-    def refund15(m):
-        a = max(s.rfind('.', 0, m.start()), s.rfind('>', 0, m.start()), s.rfind('"', 0, m.start()))
-        b = min([x for x in (s.find('.', m.end()), s.find('<', m.end()), s.find('"', m.end())) if x != -1] or [len(s)])
-        if 'refund' not in s[a + 1:b].lower(): return m.group(0)
-        changes.append((m.group(0), '15' + m.group(1)))
-        return '15' + m.group(1)
-    s = re.sub(r'\b14([- ]days?)\b', refund15, s)
     # the Why GreenCube page moved into the home page (2026-10-15); a link fix, not a content change
     s = re.sub(r'https://(?:www\.)?greencube\.app/(es/)?how-it-works', lambda m: f'https://greencube.app/{m.group(1) or ""}#what', s)
-    for old, new in (('Refund window</td><td>14 days', 'Refund window</td><td>15 days'),
-                     ('GreenCube offers 14 days', 'GreenCube offers 15 days'),
-                     ('A 14-day window covers', 'A 15-day window covers')):
-        if old in s:
-            changes.append((old, new)); s = s.replace(old, new)
     for old, new in EXACT_FIXES:
         if old in s:
             changes.append((old[:40], new[:40])); s = s.replace(old, new)
@@ -150,7 +113,6 @@ def fix_text(s):
     for old, new in HARDWARE_BLANKS:
         if old in s:
             changes.append((old[:40], new[:40])); s = s.replace(old, new)
-    s = s.replace('$19.99 USD', 'US$19.99').replace('$9.99 USD', 'US$19.99')
     n = len(re.findall(r'\bGreencube\b', s))
     if n: changes.append(('Greencube', 'GreenCube x%d' % n))
     s = re.sub(r'\bGreencube\b', 'GreenCube', s)

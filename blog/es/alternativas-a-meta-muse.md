@@ -41,7 +41,7 @@ Aun así, un agente en la nube necesita internet para todo, y solo funciona en l
 
 ### 1. GreenCube: hace el trabajo en tu propio PC
 
-[GreenCube](https://greencube.app/es/) ejecuta modelos de IA en tu PC con Windows en lugar de en la nube. Es para quien quiere la ayuda sin entregar su bandeja de entrada y sus archivos a un servidor.
+[GreenCube](https://greencube.app/es/) ejecuta modelos de IA en tu PC en lugar de en la nube. Es para quien quiere la ayuda sin entregar su bandeja de entrada y sus archivos a un servidor.
 
 Lo que hace por ti:
 
@@ -55,9 +55,9 @@ Lo que hace por ti:
 
 Dónde van tus datos: la IA funciona en tu PC, así que ninguno de tus datos nos llega a nosotros. Cuando conectas tu email o tus reservas, tu PC habla con ellos directamente, igual que tu app de correo. El chat, los archivos, las presentaciones y las imágenes siguen funcionando con el wifi apagado.
 
-Lo que no hace, y esto importa si lo comparas con Muse: [GreenCube](https://greencube.app/es/) nunca compra nada, nunca reserva por ti y nunca inicia sesión en webs para rellenar formularios. No sigue trabajando cuando lo cierras, y es una app para Windows, no para el móvil. También necesita un PC razonablemente reciente: elige un modelo que encaje con el tuyo, y un PC más lento da respuestas más lentas.
+Lo que no hace, y esto importa si lo comparas con Muse: [GreenCube](https://greencube.app/es/) nunca compra nada, nunca reserva por ti y nunca inicia sesión en webs para rellenar formularios. No sigue trabajando cuando lo cierras, y es una app para Windows y Linux, no para el móvil. Conectar el correo, de momento, solo se puede en Windows. También necesita un PC razonablemente reciente: elige un modelo que encaje con el tuyo, y un PC más lento da respuestas más lentas.
 
-Cuesta 19,99 € una vez, sin suscripción y con 15 días de reembolso si cambias de opinión.
+[GreenCube](https://greencube.app/es/) es de código abierto. No hay nada que pagar, ni cuenta ni suscripción.
 
 ### 2. OpenAI dots
 
@@ -75,13 +75,13 @@ Grok Bot, de xAI, te da una lista de Bots con nombre, cada uno con su propio ord
 
 |  | Meta Muse | GreenCube |
 | --- | --- | --- |
-| Dónde funciona la IA | Su propio ordenador en la nube de Meta | Tu PC con Windows |
+| Dónde funciona la IA | Su propio ordenador en la nube de Meta | Tu propio PC |
 | Email | Lee, y envía si se lo permites | Lee y escribe; envía cuando pulsas Enviar |
 | Reserva y compra por ti | Sí, pregunta antes de pagar | No, nunca |
 | Funciona con la app cerrada | Sí | No |
 | Sin internet | No | Chat, archivos, presentaciones e imágenes funcionan |
-| Precio | Gratis, planes de pago para más uso | 19,99 € una vez |
-| Dónde puedes tenerlo | EE. UU., Singapur, Australia (app móvil, web, WhatsApp) | En cualquier sitio, en Windows |
+| Precio | Gratis, planes de pago para más uso | 0 € |
+| Dónde puedes tenerlo | EE. UU., Singapur, Australia (app móvil, web, WhatsApp) | En cualquier sitio, en Windows y Linux |
 
 ## ¿Cuál deberías elegir?
 
@@ -105,4 +105,4 @@ Todavía no. Meta lo lanzó en Estados Unidos y después anunció Singapur (octu
 
 ### ¿Hay alguna alternativa a Muse que funcione en mi propio ordenador?
 
-Sí. GreenCube ejecuta su IA en tu PC con Windows. Lee y responde tus emails, ordena tus carpetas, encuentra tus archivos y tus suscripciones y crea presentaciones e imágenes, y ninguno de tus datos le llega a GreenCube. No reserva ni compra cosas por ti.
+Sí. GreenCube ejecuta su IA en tu PC. Lee y responde tus emails, ordena tus carpetas, encuentra tus archivos y tus suscripciones y crea presentaciones e imágenes, y ninguno de tus datos le llega a GreenCube. No reserva ni compra cosas por ti.

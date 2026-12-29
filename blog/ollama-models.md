@@ -68,7 +68,7 @@ Once Ollama is installed, open a terminal and type `ollama run` followed by the 
 
 ## If you'd rather not choose at all
 
-Ollama is free, open-source and very good if you enjoy picking models. If you just want a private assistant that works, [GreenCube](https://greencube.app/) does the choosing: it looks at your PC, downloads a model that fits and sets it up, and it can also use the models you already pulled with Ollama, LM Studio, Jan or GPT4All. It runs on Windows, works without internet, and costs 19.99 euros once. The full comparison is in [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube).
+Ollama is free, open-source and very good if you enjoy picking models. If you just want a private assistant that works, [GreenCube](https://greencube.app/) does the choosing: it looks at your PC, downloads a model that fits and sets it up, and it can also use the models you already pulled with Ollama, LM Studio, Jan or GPT4All. It runs on Windows and Linux and works without internet. The full comparison is in [Ollama vs GreenCube](https://blog.greencube.app/blog/ollama-vs-greencube).
 
 ## FAQ
 
@@ -94,4 +94,4 @@ No. Tags ending in -cloud, like gpt-oss:20b-cloud or gemma4:31b-cloud, run on Ol
 
 ### Is there an easier way than choosing an Ollama model?
 
-Yes. GreenCube picks a model that fits your PC by itself and sets it up, so you don't choose tags or sizes. It can also use models you already downloaded with Ollama. It costs 19.99 euros once, on Windows, while Ollama itself is free.
+Yes. GreenCube picks a model that fits your PC by itself and sets it up, so you don't choose tags or sizes. It can also use models you already downloaded with Ollama. It runs on Windows and Linux.

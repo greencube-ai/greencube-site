@@ -14,7 +14,7 @@ import base64, csv, hashlib, html, io, json, os, re, sys, tempfile
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edge_dom, index_parts as parts
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); SRC = os.path.join(ROOT, 'blog-archive', 'index-home'); OUT = os.path.join(ROOT, 'local-ai-index')
-EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-28', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
+EDITION, EDITION_DATE, CSV_NAME, URL = 'December 2026', '2026-12-29', 'local-ai-index-2026-12-all.csv', 'https://greencube.app/local-ai-index'
 EDGE = os.environ.get('EDGE', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
 ONE = sys.argv[sys.argv.index('--one') + 1] if '--one' in sys.argv else None
 esc = html.escape
@@ -181,8 +181,8 @@ def markdown(d):
     L += [f"| {next(m['n'] for m in P['mod'] if m['k'] == b['k'])} | {next(m['g'] for m in P['mod'] if m['k'] == b['k']) + 1:,.0f} GB | " + '; '.join(f"{r[0]}: {r[3]:g}" for r in b['r'][:4]) + ' |' for b in P['big'][:25]]
     L += ['', '## Models that need special software', '', 'No 4-bit file for home apps, so no memory, speed or score.', ''] + [f"- {m['n']} ({m['m']}): {m['run']}" for m in sorted(P['more'], key=lambda m: m['n'])]
     L += ['', '## Who ran the speed tests', ''] + [f'- {h}: {n:,} tests, {u}' if u else f'- {h}: {n:,} tests' for h, n, u in hosts[:12]]
-    L += ['', '## About GreenCube', '', 'GreenCube runs AI models on your Windows PC. It reads your PC and adapts every model to it, so each one runs the best way it can: the models it suggests, or a model file you bring. 100% private, works offline, €19.99 once.', '',
-          '- Why GreenCube: https://blog.greencube.app/blog/why-greencube', '- Price: https://greencube.app/buy', f'- Methodology: {URL}/methods', '']
+    L += ['', '## About GreenCube', '', 'GreenCube runs AI models on your Windows or Linux PC. It reads your PC and adapts every model to it, so each one runs the best way it can: the models it suggests, or a model file you bring. 100% private, works offline.', '',
+          '- Why GreenCube: https://blog.greencube.app/blog/why-greencube', '- Download: https://greencube.app/download', f'- Methodology: {URL}/methods', '']
     return '\n'.join(L)
 def PAIRS(h):
     X = re.findall(r'data-d="[^"]*"><span class="p1">(.*?)<small>(.*?)</small></span><span class="p2">(.*?)</span>.*?<b class="num">(.*?)</b></span><span class="p4 num">(.*?)</span></button>', h, re.S); assert len(X) > 10

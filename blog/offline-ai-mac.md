@@ -9,9 +9,9 @@ Author: Hector Gras
 - Apple Intelligence is only partly offline on a Mac.
 - On a Mac with an Apple chip, LM Studio, Jan, Ollama, GPT4All, Msty and AnythingLLM all work offline once you've downloaded a model.
 - LM Studio and Jan are the easiest to start with; on an older Intel Mac, the list shrinks to Ollama on the processor.
-- Also have a Windows PC? [GreenCube](https://greencube.app/) runs offline there and picks the AI that fits it; there's no Mac version.
+- Also have a Windows or Linux PC? [GreenCube](https://greencube.app/) runs offline there and picks the AI that fits it. The Mac version is coming.
 
-[GreenCube](https://greencube.app/), an offline AI app, is Windows-only, so it isn't one of the options here. Everything below comes from each app's own pages, which we read on 21 and 23 October 2026.
+[GreenCube](https://greencube.app/), an offline AI app, is for Windows and Linux, so it isn't one of the options here. Everything below comes from each app's own pages, which we read on 21 and 23 October 2026.
 
 ## Offline AI apps for Mac, checked
 
@@ -48,7 +48,7 @@ We measure on Windows PCs, so we don't have Mac speeds of our own to give you.
 
 ## On a Windows PC instead?
 
-If you also have a Windows PC, that's where [GreenCube](https://greencube.app/) runs. It picks the AI that fits the PC, reads PDFs and photos and makes pictures, all offline, for €19.99 once. There's no Mac version for sale. The Windows side, with speeds, is in [offline AI for Windows, measured on 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
+If you also have a Windows or Linux PC, that's where [GreenCube](https://greencube.app/) runs. It picks the AI that fits the PC, reads PDFs and photos and makes pictures, all offline. The Mac version is coming. The Windows side, with speeds, is in [offline AI for Windows, measured on 10 PCs](https://blog.greencube.app/blog/local-ai-chatbot-windows).
 
 ## FAQ
 
@@ -66,4 +66,4 @@ Yes, with limits. LM Studio and Jan need an Apple chip. Ollama lists Intel Macs 
 
 ### Does GreenCube work on Mac?
 
-No, GreenCube is for Windows. On a Mac, use one of the apps on this page.
+Not yet: the Mac version is coming. Until then, use one of the apps on this page.

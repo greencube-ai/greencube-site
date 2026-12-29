@@ -68,7 +68,7 @@ Con Ollama instalado, abre una terminal y escribe `ollama run` seguido del model
 
 ## Si prefieres no elegir
 
-Ollama es gratis, de código abierto y muy bueno si te gusta elegir modelos. Si solo quieres un asistente privado que funcione, [GreenCube](https://greencube.app/es/) elige por ti: mira tu PC, descarga un modelo que cabe y lo deja listo, y también puede usar los modelos que ya descargaste con Ollama, LM Studio, Jan o GPT4All. Funciona en Windows, sin internet, y cuesta 19,99 euros una sola vez. La comparación completa está en [Ollama vs GreenCube](https://blog.greencube.app/blog/es/ollama-vs-greencube).
+Ollama es gratis, de código abierto y muy bueno si te gusta elegir modelos. Si solo quieres un asistente privado que funcione, [GreenCube](https://greencube.app/es/) elige por ti: mira tu PC, descarga un modelo que cabe y lo deja listo, y también puede usar los modelos que ya descargaste con Ollama, LM Studio, Jan o GPT4All. Funciona en Windows y Linux, sin internet. La comparación completa está en [Ollama vs GreenCube](https://blog.greencube.app/blog/es/ollama-vs-greencube).
 
 ## FAQ
 
@@ -94,4 +94,4 @@ No. Las etiquetas que terminan en -cloud, como gpt-oss:20b-cloud o gemma4:31b-cl
 
 ### ¿Hay una forma más fácil que elegir un modelo de Ollama?
 
-Sí. GreenCube elige solo un modelo que cabe en tu PC y lo deja listo, así que no tienes que elegir etiquetas ni tamaños. También puede usar los modelos que ya descargaste con Ollama. Cuesta 19,99 euros una sola vez, en Windows, mientras que Ollama es gratis.
+Sí. GreenCube elige solo un modelo que cabe en tu PC y lo deja listo, así que no tienes que elegir etiquetas ni tamaños. También puede usar los modelos que ya descargaste con Ollama. Funciona en Windows y Linux.

@@ -165,9 +165,9 @@ def tiles_for(lang):
     return {kind: tuple(v) for kind, v in _TILES[lang].items()}
 TILES = {}
 # where each group's main button goes (the second button goes to the other page)
-BRIDGE_URL = {'pc': ('what-you-get', 'buy'), 'limits': ('buy', 'what-you-get'), 'private': ('buy', 'your-data'),
-              'compare': ('buy', 'what-you-get'), 'jobs': ('buy', 'what-you-get'), 'about': ('buy', None),
-              'offline': ('buy', '#try')}
+BRIDGE_URL = {'pc': ('what-you-get', 'download'), 'limits': ('download', 'what-you-get'), 'private': ('download', 'your-data'),
+              'compare': ('download', 'what-you-get'), 'jobs': ('download', 'what-you-get'), 'about': ('download', None),
+              'offline': ('download', '#try')}
 
 def bridge_group(slug):
     if slug in BRIDGE_OF: return BRIDGE_OF[slug]
@@ -176,7 +176,7 @@ def bridge_group(slug):
     return 'about'
 
 # posts about a card, a laptop or a model's needs (English slug); can-my-pc-run-ai has its own checker
-TURTLE_SVG = re.sub(r'\s*\n\s*', '', re.search(r'<div class="gt dl-turtle".*?(<svg.*?</svg>)', open('download.html', encoding='utf-8').read(), re.S).group(1))  # the waving turtle
+TURTLE_SVG = open('blog-archive/data/waving-turtle.svg', encoding='utf-8').read().strip()  # from the download page of e9064e51
 HW_CARD = re.compile(r'^ai-on-|^(gpu|laptop|hardware)-for-local-ai$|^how-much-vram|^run-ai-on-|-requirements$')
 
 # English posts about hardware or which model to run: their side card opens the Local AI Index (in English only).
@@ -214,7 +214,7 @@ def bridge_box(lang, slug):
 def send_pc(lang, where='post'):
     """Phones only (filled by greencube.app/send-to-pc.js in the reader's language; empty and hidden elsewhere):
     "On your phone? Send it to your PC" opens the phone's own share menu with this language's buy page."""
-    return f'<p class="send-pc" data-from="{where}" data-send-pc="{site_url(lang, "buy")}"></p>'
+    return f'<p class="send-pc" data-from="{where}" data-send-pc="{site_url(lang, "download")}"></p>'
 
 def bridge_mid(lang, slug, body):
     """One short line once the post has answered its question: before its second <h2>, only in posts with 3 or more."""
@@ -231,8 +231,8 @@ def bridge_mid(lang, slug, body):
             f' <span aria-hidden="true">&rarr;</span></a></p>\n')
     return body[:heads[1]] + line + body[heads[1]:]
 
-_G = open('get.html', encoding='utf-8').read()
-DEMO_WIN = re.search(r'  <div class="gd-win" id="gd">.*?\n  </div>\n(?=\s*<p class="gd-label">)', _G, re.S).group(0)
+_G = open('index.html', encoding='utf-8').read()
+DEMO_WIN = re.search(r'  <div class="gd-win" id="gd">.*?\n  </div>\n(?=\s*</div>\s*<p class="gd-label">)', _G, re.S).group(0)
 def group_try(lang, slug):
     """This post's group has its own demo words: its buttons that said 'try it in your browser' scroll to the demo."""
     B = WD[lang]['post'].get('bridge'); g = bridge_group(slug)
@@ -242,7 +242,7 @@ def has_try(lang, slug):
     B = WD[lang]['post'].get('bridge')
     return bool(B and ('try_h' in B or group_try(lang, slug)))
 def try_box(lang, slug):
-    """The clickable app (the /get demo window, replaying example answers) inside the post: the easiest first step."""
+    """The clickable app (the home page's demo window, replaying example answers) inside the post: the easiest first step."""
     if not has_try(lang, slug): return ''
     B = WD[lang]['post']['bridge']; w = B[bridge_group(slug)] if group_try(lang, slug) else B
     lab = json.load(open(f'demo/i18n/{lang}.json', encoding='utf-8'))['ui']['label']
@@ -431,7 +431,7 @@ def bridge_top(lang, slug, body):
     if not m: return body
     w = B[g]; main, second = BRIDGE_URL[g]
     second = '#here' if has_try(lang, slug) else (second if second == '#try' else main)  # the easy first step
-    main = 'buy'  # Hector 29 Nov: buy buttons go to the buy page (it has the demo), never straight to checkout
+    main = 'download'
     strip = (f'<aside class="bridge-top"><img src="https://greencube.app/icon-512.png" alt="" width="44" height="44"/>'
              f'<div class="bt-text"><b>{w["top_h"]}</b><span>{w["top_p"]}</span></div>'
              f'<div class="bt-btns"><a class="cta" href="{site_url(lang, second)}">{w["top_a"]} <span aria-hidden="true">&rarr;</span></a>'
@@ -506,7 +506,7 @@ def clean(body):
 NOTE_PARTS = {
     'models': 'today GreenCube picks the right AI model for your computer automatically '
               '(Cube 2B on smaller PCs, Cube 4B with a graphics card, both built on Google’s Gemma), so you no longer choose between two models',
-    'account': 'today you sign in once with Google or Microsoft to activate it, and the first launch downloads the AI model; '
+    'account': 'today the first launch downloads the AI model; '
                'after that it works offline, and your chats and files stay on your PC',
 }
 
@@ -517,7 +517,6 @@ def note(kinds):
     text = parts[0][0].upper() + parts[0][1:] + ('. Also, ' + parts[1].replace('today you', 'you') if len(parts) > 1 else '')
     return ('<aside class="update" role="note"><strong>Updated October 2026</strong>'
             '<p>Parts of this article describe an earlier version of GreenCube. ' + text + '. '
-            'It costs &euro;19.99, paid once. '
             '<a href="https://greencube.app/what-you-get">Check what runs on your PC</a></p></aside>')
 
 def nice_date(iso):
@@ -533,7 +532,7 @@ def shell_words(lang):
     """Menu and footer words: Spanish has its own list; the others take the main site's own translations (i18n/<lang>.json)."""
     if 'shell' in WD[lang]: return WD[lang]['shell']
     d = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'i18n', f'{lang}.json'), encoding='utf-8'))
-    pairs = [(f'>{k}<', f'>{d[k]}<') for k in ('AI &amp; the planet', 'Your data', 'Our mission', 'Get GreenCube',
+    pairs = [(f'>{k}<', f'>{d[k]}<') for k in ('AI &amp; the planet', 'Your data', 'Our mission', 'Donate', 'Download',
                                                'Will it run on my computer?', 'ChatGPT &amp; your data', 'Contact', 'Privacy policy', 'Terms of use')]
     pairs += [(f'<h3>{k}</h3>', f'<h3>{d[k]}</h3>') for k in ('Product', 'Learn', 'Company')]
     ai = d["AI that's"]
@@ -545,7 +544,7 @@ def shell_words(lang):
 def make_shell(lang):
     s = HEAD
     if lang != 'en':
-        for p in ('ai-environmental-impact', 'your-data', 'mission', 'buy', 'what-you-get'):
+        for p in ('ai-environmental-impact', 'your-data', 'mission', 'download', 'what-you-get'):
             s = s.replace(f'href="https://greencube.app/{p}"', f'href="https://greencube.app/{lang}/{p}"')
         for a, b in [('<html lang="en">', f'<html lang="{html_lang(lang)}"' + (' dir="rtl"' if lang == 'ar' else '') + '>'),
                      ('href="https://greencube.app/" class="brand"', f'href="https://greencube.app/{lang}/" class="brand"'),
@@ -942,8 +941,8 @@ CL_VIEW = ('<div class="cl-view" role="dialog" aria-modal="true" aria-label="Pic
            '<button type="button" class="cl-next" aria-label="Next picture">&rsaquo;</button></div>\n'
            '<script>' + open(os.path.join(os.path.dirname(__file__), 'changelog_view.js'), encoding='utf-8').read() + '</script>\n')
 CL_CTA = ('<div class="cta-box"><h3>Run AI models on your PC</h3><p>Every update reaches you inside the app: a message appears, '
-          'you click once, and it installs. GreenCube is &euro;19.99, paid once.</p>'
-          '<a class="cta" href="https://greencube.app/buy">Get GreenCube <span aria-hidden="true">&rarr;</span></a></div>\n')
+          'you click once, and it installs.</p>'
+          '<a class="cta" href="https://greencube.app/download">Download <span aria-hidden="true">&rarr;</span></a></div>\n')
 CL_DOTS = ['#8EA674', '#FA9F75', '#8EABE1', '#E9C54A']  # the site's four pastels, one per update in turn
 cl_urls = []
 for i, (meta, body) in enumerate(cl):

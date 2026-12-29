@@ -9,7 +9,13 @@ ChatGPT & your data
 
 # Does ChatGPT train on your data?
 
-Short answer: on the personal plans (Free, Go, Plus and Pro), yes, unless you turn it off. Temporary Chat, Business, Enterprise and the API aren’t used by default.
+On Free, Go, Plus and Pro: yes, unless you turn it off. On Temporary Chat, Business, Enterprise and the API: no, not by default.
+
+Do you learn from my chats?
+
+Yes. Unless you switch it off.
+
+Improve the model for everyone
 
 Which plans
 
@@ -101,4 +107,4 @@ Use an AI that runs on your own computer, like GreenCube. Then there’s no serv
 
 ## Your chats. Your PC.
 
-[Get GreenCube, €19.99 →](https://greencube.app/buy) [Your data](https://greencube.app/your-data)
+[Download →](https://greencube.app/download) [Your data](https://greencube.app/your-data)

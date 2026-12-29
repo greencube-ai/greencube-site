@@ -9,7 +9,7 @@ Author: Hector Gras
 - Sí, hay IAs que puedes usar sin cuenta: ChatGPT, Perplexity y Duck.ai en su web, y Gemini en parte. Claude pide registrarte.
 - Sin cuenta pierdes sobre todo el historial: el chat suele vivir solo en esa pestaña o en ese navegador, así que copia lo que quieras guardar.
 - Sin registro no quiere decir privado: lo que escribes sigue llegando a los servidores de la empresa.
-- Si lo que buscas es privacidad, una IA en tu propio PC guarda los chats ahí. [GreenCube](https://greencube.app/es/) es una: pide iniciar sesión una vez para activarla y después funciona sin internet.
+- Si lo que buscas es privacidad, una IA en tu propio PC guarda los chats ahí. [GreenCube](https://greencube.app/es/) es una: no pide cuenta y funciona sin internet después de una descarga.
 
 Los datos de cada chatbot salen de sus propias páginas de ayuda, leídas el 15 de diciembre de 2026 y enlazadas abajo.
 
@@ -53,7 +53,7 @@ Una regla sencilla: chat sin cuenta para lo que no te importaría perder, y una 
 
 Una IA local le da la vuelta a todo esto. El modelo funciona en tu ordenador, así que tus preguntas y archivos no viajan a ningún sitio, y tu historial se queda en tu disco. A cambio, hay una descarga y, en un PC lento, hay que tener algo de paciencia. Si quieres ver las opciones y lo que necesita tu PC, mira [cómo usar ChatGPT y otras IAs sin internet](https://blog.greencube.app/blog/es/chatgpt-sin-internet).
 
-[GreenCube](https://greencube.app/es/) es una. No es sin registro, y preferimos decirlo claro: inicias sesión una vez con una cuenta de Google o Microsoft, solo para comprobar que has pagado, y la primera vez que lo abres descarga la IA. Después funciona sin internet, nunca ve tus chats ni tus archivos, y todo se guarda en tu PC. Es para Windows y cuesta 19,99 € una vez, con 15 días para pedir la devolución. Las grandes IAs en la nube siguen siendo más listas en los problemas más difíciles, así que es un cambio, no una mejora en todo.
+[GreenCube](https://greencube.app/es/) es una. No pide cuenta. La primera vez que lo abres descarga la IA. Después funciona sin internet, nunca ve tus chats ni tus archivos, y todo se guarda en tu PC. Es para Windows y Linux. Las grandes IAs en la nube siguen siendo más listas en los problemas más difíciles, así que es un cambio, no una mejora en todo.
 
 Si quieres compararlas una a una: [ChatGPT vs GreenCube](https://blog.greencube.app/blog/es/chatgpt-vs-greencube), [Claude vs GreenCube](https://blog.greencube.app/blog/es/claude-vs-greencube) y [Gemini vs GreenCube](https://blog.greencube.app/blog/es/gemini-vs-greencube).
 
@@ -77,4 +77,4 @@ No del todo. Sin cuenta, la empresa no une el chat a tu nombre, pero lo que escr
 
 ### ¿Hay alguna IA privada que no necesite internet?
 
-Sí, una IA que funcione en tu PC. GreenCube es una: pide iniciar sesión una vez con Google o Microsoft, solo para comprobar que has pagado, y después funciona sin internet y guarda tus chats en tu ordenador. Cuesta 19,99 € una vez, para Windows.
+Sí, una IA que funcione en tu PC. GreenCube es una: no pide cuenta, funciona sin internet después de una descarga y guarda tus chats en tu ordenador. Es para Windows y Linux.
