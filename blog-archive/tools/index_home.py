@@ -78,10 +78,11 @@ by = {m['n']: m for m in P['mod']}; top = sorted([m for m in P['mod'] if 'all' i
 g = by['Gemma 4 26B A4B']; h24 = [m for m in top if m['g'] + 1 <= 24]; h8 = [m for m in top if m['g'] + 1 <= 8]
 def duel(a, b): w, l, d = H2H[a + '|' + b]; return w, w + l + d
 K = top[0]; second = next(m for m in top[1:] if K['n'] + '|' + m['n'] in H2H); glm = by['GLM 5.3']; w2, n2 = duel(K['n'], second['n']); wg, ng = duel(K['n'], glm['n']); assert wg == ng
-P['duel'] = f"Put side by side on tests run by outsiders, {K['n']} does better than {second['n']} in {w2} of {n2}, and better than {glm['n']} in all {ng}."
-P['wait'] = [['MiniMax M4', 'MiniMax M4 is not here yet: MiniMax launched it on 3 December but has not put its files online.'],
-             ['DeepSeek V4.1 Flash (1214)', 'DeepSeek V4.1 Flash (1214) came out on 14 December. It has no rank yet, because a rank needs two outside tests and it has one.']]
-best = (f"{K['n']} comes first. It gets {pc(K)} of questions right over six public tests. {second['n']} follows with {pc(second)}, too close for the score alone to separate them. {P['duel']} Epoch AI’s own index of models puts it first too. "
+l2 = H2H[K['n'] + '|' + second['n']][1]
+P['duel'] = (f"Put side by side on tests run by outsiders, each of them does better in {w2} of {n2}, and {K['n']} does better than {glm['n']} in all {ng}." if w2 == l2 else
+             f"Put side by side on tests run by outsiders, {K['n']} does better than {second['n']} in {w2} of {n2}, and better than {glm['n']} in all {ng}.")
+P['wait'] = [['MiniMax M4', 'MiniMax M4 is not here yet: MiniMax launched it on 3 December but has not put its files online.']]
+best = (f"{K['n']} comes first. It gets {pc(K)} of questions right over six public tests. {second['n']} {'gets the same' if pc(second) == pc(K) else 'follows with ' + pc(second)}, too close for the score alone to separate them. {P['duel']} Epoch AI’s own index of models puts it first too. "
         f"But it needs about {K['g'] / 1000:.1f} TB of memory, so no home PC runs it.")
 follow = f"{h24[1]['n']} and {h24[2]['n']} follow with {pc(h24[1])}" if pc(h24[1]) == pc(h24[2]) else f"{h24[1]['n']} follows with {pc(h24[1])} and {h24[2]['n']} with {pc(h24[2])}"
 smart = (f"Of the models that fit on a 24 GB card, {h24[0]['n']} gets the most right, {pc(h24[0])} on average over six public tests. {follow}. Of those that fit on an 8 GB card, {h8[0]['n']} is first with {pc(h8[0])}. "
@@ -174,7 +175,7 @@ def markdown(d):
     """plain copy for readers and AI tools that don't run scripts"""
     L = ['# Local AI Index', '', f'> Can I run AI locally? {DESC}', '', f'Published by GreenCube. Updated {EDITION_DATE}. Web page: {URL}. Data: {URL}/data/{CSV_NAME} and {parts.REPO}. Free to quote with a link to the web page.', '', '## Quick answers', '']
     for q, a in QA: L += [f'### {plain(q)}', '', plain(a), '']
-    L += ['## The best open models', '', 'Score: share of questions right, averaged over six public tests: ' + fill['BASKET'] + '. A model is ranked when at least two tests were run by somebody other than its maker.', '', '| # | Model | Maker | Score | Give or take | Memory at 4-bit |', '|---|---|---|---|---|---|']
+    L += ['## The best open models', '', 'Score: share of questions right, averaged over six public tests: ' + fill['BASKET'] + '. A model is ranked once somebody other than its maker has tested it and the score is sure to within 5 points.', '', '| # | Model | Maker | Score | Give or take | Memory at 4-bit |', '|---|---|---|---|---|---|']
     L += [f"| {m['q']['all']} | {m['n']} | {m['m']} | {pc(m)} | {max(1, round(m['se']))} | {m['g'] + 1:,.0f} GB |" for m in top[:60]]
     L += ['', '## Every computer, and the model to run on it', '', '| Computer | Model | Score | Tokens a second |', '|---|---|---|---|'] + PAIRS(d['pairs'])
     L += ['', '## Big models on big machines (tokens a second, one person)', '', '| Model | Memory at 4-bit | Fastest machines people have timed |', '|---|---|---|']
