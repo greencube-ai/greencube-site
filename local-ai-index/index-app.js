@@ -111,7 +111,7 @@ const dur=s=>s<90?Math.round(s)+' seconds':(s/60).toFixed(s<600?1:0).replace('.0
 function play(m,v,d){cancelAnimationFrame(tm);$('bub').classList.remove('mute');const r=v.t/5,
  txt=`This is ${m.n} on ${nm(d)}: ${v.x?'about ':''}${f1(v.t)} tokens a second. `+(r>=2.5?'You read about 5 a second, so I finish long before you do.':r>=1.2?'You read about 5 a second, so I stay just ahead of you.':'You read about 5 a second, so you would be waiting for me.')+` A full page of text takes me about ${dur(667/v.t)}.`;
  $('ghost').textContent=txt;$('bubFt').textContent=`${v.x?'about ':''}${f1(v.t)} tokens a second`;$('bub').style.setProperty('--c',feel(v.t));
- const tok=txt.match(/\s?[^\s]{1,7}/g),live=$('live'),bub=$('bub'),end=()=>{bub.classList.add('done');$('bubFt').textContent=`${tok.length} tokens in ${(tok.length/v.t).toFixed(1)} seconds`};
+ const tok=txt.match(/\s?[^\s]{1,7}/g),live=$('live'),bub=$('bub'),end=()=>{bub.classList.add('done');$('bubFt').textContent=`${f1(v.t)} tokens/s`};
  if(RM){live.textContent=txt;end();return}
  bub.classList.remove('done');live.textContent='';let t0=0,n=-1;
  const step=t=>{t0=t0||t+350;const k=Math.max(0,Math.min(tok.length,Math.floor((t-t0)/1000*v.t)));if(k!==n){n=k;live.textContent=tok.slice(0,k).join('')}
