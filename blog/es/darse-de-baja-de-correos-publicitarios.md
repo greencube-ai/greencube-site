@@ -1,4 +1,4 @@
-# Cómo darse de baja de correos publicitarios y newsletters de golpe (2026): Gmail, Outlook, iPhone y las apps con las que tener cuidado
+# Cómo darse de baja de correos publicitarios y newsletters de golpe: Gmail, Outlook, iPhone y las apps con las que tener cuidado
 
 > Las formas gratis que ya traen Gmail, Outlook y Apple Mail para darte de baja de muchas newsletters a la vez, qué ganan las apps de 'darse de baja' a cambio de leer tu correo, y cómo hacerlo desde tu PC sin dar tu correo a ninguna empresa.
 

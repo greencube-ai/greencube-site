@@ -1,4 +1,4 @@
-# Best offline AI chatbot in 2026: 12 apps that work without internet
+# Best offline AI chatbot: 12 apps that work without internet
 
 > Want an AI chatbot that works with no internet? We compared 12 apps, from LM Studio and Jan to GreenCube: what each runs on, what it costs, and what still goes online.
 

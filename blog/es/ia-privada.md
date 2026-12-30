@@ -1,4 +1,4 @@
-# IA privada: 10 asistentes comprobados (2026)
+# IA privada: 10 asistentes comprobados
 
 > ¿Qué IA es la más privada? Comprobamos ChatGPT, Gemini, Claude, Copilot, Perplexity, NotebookLM, Mistral, DeepSeek, Meta AI y una IA local: quién entrena con tus chats por defecto, quién los guarda, quién puede leerlos, y la única opción en la que nada sale de tu PC.
 

@@ -1,4 +1,4 @@
-# AI to summarize your notes: which to pick for limits and privacy (2026)
+# AI to summarize your notes: which to pick for limits and privacy
 
 > NotebookLM, ChatGPT, Gemini or an AI on your own PC to summarize notes: how many files each lets you upload for free, whether it trains on them, and how long it takes locally, checked in October 2026.
 

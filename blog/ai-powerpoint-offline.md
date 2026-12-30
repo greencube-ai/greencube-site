@@ -1,4 +1,4 @@
-# Make PowerPoint slides offline with AI (2026): a real .pptx, no internet needed
+# Make PowerPoint slides offline with AI: a real .pptx, no internet needed
 
 > Most AI slide makers (Copilot in PowerPoint, Gamma, Canva, ChatGPT) need the internet. The ones that work offline: GreenCube, Presenton and Oh My PPT. Here's how to make a PowerPoint deck with AI with the wifi off: describe it, get the slides, save a real .pptx you can edit in PowerPoint.
 

@@ -1,4 +1,4 @@
-# ¿Hay una app de DeepSeek para PC? Lo que ofrece DeepSeek en Windows y Mac (2026)
+# ¿Hay una app de DeepSeek para PC? Lo que ofrece DeepSeek en Windows y Mac
 
 > La app de chat de DeepSeek solo existe para el móvil. En el PC se chatea en el navegador, y la única descarga para escritorio en la web de DeepSeek es DeepSeek Harness, una app de agentes que necesita una clave de API de pago. Qué hace cada opción, cómo evitar instaladores falsos y cómo usar DeepSeek sin internet en tu propio PC.
 

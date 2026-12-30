@@ -1,4 +1,4 @@
-# Ollama models (December 2026): which one to run on your PC
+# Ollama models: which one to run on your PC
 
 > The most popular Ollama models right now, their download sizes, and which one fits a PC with 8 or 16 GB of RAM or a 6 to 24 GB graphics card. Plus the tags that don't run on your PC at all.
 

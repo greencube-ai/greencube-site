@@ -1,4 +1,4 @@
-# Claude vs GreenCube: Cloud AI with Limits or Local AI on Your PC? (2026)
+# Claude vs GreenCube: Cloud AI with Limits or Local AI on Your PC?
 
 > Claude is one of the strongest cloud AIs, with a limit that resets every five hours and a weekly one. GreenCube runs AI models on your PC, with no limits. Answers, files, privacy and price, with Claude's facts from Anthropic's own pages.
 

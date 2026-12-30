@@ -1,4 +1,4 @@
-# Límite de Copilot gratis (2026): ¿Microsoft Copilot es gratis y cuánto puedes usarlo?
+# Límite de Copilot gratis: ¿Microsoft Copilot es gratis y cuánto puedes usarlo?
 
 > Microsoft Copilot es gratis con una cuenta de Microsoft, pero limitado según la capacidad: Microsoft no publica ningún número diario de chats, imágenes ni voz. Qué está limitado, cuándo se recarga, qué añaden los planes de pago y los límites de GitHub Copilot Free.
 

@@ -1,4 +1,4 @@
-# Alternativas a Claude Cowork (2026): IA que trabaja con tus archivos, incluida una que nunca sale de tu PC
+# Alternativas a Claude Cowork: IA que trabaja con tus archivos, incluida una que nunca sale de tu PC
 
 > Claude Cowork ahora es parte de Claude: un agente que trabaja en las carpetas que eliges y sigue funcionando en la nube. Estas son las alternativas para ordenar archivos, encontrar documentos y gestionar el email, incluida GreenCube, que hace el trabajo en tu propio PC.
 

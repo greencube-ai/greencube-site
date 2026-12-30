@@ -1,4 +1,4 @@
-# IA sin límites: cuál no limita mensajes, archivos ni imágenes (2026)
+# IA sin límites: cuál no limita mensajes, archivos ni imágenes
 
 > ¿Qué IA es de verdad ilimitada? ChatGPT gratis no tiene límite de mensajes de texto desde agosto de 2026, pero limita archivos, imágenes y voz; Gemini funciona con un cupo que se recarga cada 5 horas. La única IA sin ningún límite de uso es la que funciona en tu propio PC. Límites comprobados y velocidades medidas.
 

@@ -1,4 +1,4 @@
-# Gemini vs GreenCube: Google's Cloud AI or Local AI on Your PC? (2026)
+# Gemini vs GreenCube: Google's Cloud AI or Local AI on Your PC?
 
 > Gemini is Google's cloud AI, with limits that refresh every 5 hours up to a weekly limit. GreenCube runs AI models on your PC, with no limits. Answers, files, privacy and price, with Gemini's facts from Google's own pages.
 

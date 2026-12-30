@@ -1,4 +1,4 @@
-# Ollama vs GreenCube: Which Local AI Should You Use? (2026)
+# Ollama vs GreenCube: Which Local AI Should You Use?
 
 > We gave Ollama and GreenCube the same jobs on the same laptop, with the same AI models. Speed, right answers and what each one does, so you can choose.
 

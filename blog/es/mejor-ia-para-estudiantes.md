@@ -1,4 +1,4 @@
-# IA para estudiar: la mejor para estudiantes, tarea por tarea (2026)
+# IA para estudiar: la mejor para estudiantes, tarea por tarea
 
 > La mejor IA para estudiar depende de la tarea: ChatGPT gratis para dudas rápidas, NotebookLM para citar tus apuntes, el año gratis de AI Plus de Google para universitarios, y una IA en tu propio PC para PDF sin límite, flashcards y estudiar sin internet. Límites comprobados y tiempos medidos.
 

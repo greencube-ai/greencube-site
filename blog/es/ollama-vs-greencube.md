@@ -1,4 +1,4 @@
-# Ollama vs GreenCube: ¿qué IA local te conviene? (2026)
+# Ollama vs GreenCube: ¿qué IA local te conviene?
 
 > Les dimos a Ollama y a GreenCube las mismas tareas en el mismo portátil y con los mismos modelos de IA. Velocidad, aciertos y qué hace cada una, para que elijas.
 

@@ -1,4 +1,4 @@
-# Copilot free limits (2026): is Microsoft Copilot free, and what's the daily limit?
+# Copilot free limits: is Microsoft Copilot free, and what's the daily limit?
 
 > Microsoft Copilot is free with a Microsoft account, but limited by capacity: Microsoft publishes no daily number for chats, pictures or voice. What's capped, when it resets, what the paid plans add, and GitHub Copilot Free's 2,000 completions.
 

@@ -1,4 +1,4 @@
-# Alternativas a Humata AI: 11 formas de chatear con tus PDF, comprobadas (octubre 2026)
+# Alternativas a Humata AI: 11 formas de chatear con tus PDF, comprobadas
 
 > Humata da 60 páginas gratis al mes y luego cuesta 9,99 $ al mes. NotebookLM, ChatPDF, el AI Assistant de Adobe Acrobat, ChatGPT, Claude, Gemini y 5 apps que leen PDF en tu propio PC: límites, precios y si entrenan con tus archivos, según sus propias páginas.
 

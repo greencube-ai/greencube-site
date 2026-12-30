@@ -1,4 +1,4 @@
-# IA que funciona sin internet: 12 apps comparadas (diciembre 2026)
+# IA que funciona sin internet: 12 apps comparadas
 
 > Comparamos 12 apps de IA que funcionan sin internet en PC, Mac y móvil: cuáles son gratis, cuáles leen tus PDF y qué datos siguen saliendo a internet.
 

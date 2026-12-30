@@ -1,4 +1,4 @@
-# Límite de uso de Claude (diciembre 2026): el de 5 horas, el semanal y cuándo se reinician
+# Límite de uso de Claude: el de 5 horas, el semanal y cuándo se reinician
 
 > Cómo funcionan los límites de Claude en diciembre de 2026: uno cada 5 horas y otro semanal en Free, Pro y Max, solo el semanal en Ultra verificado, y un tope semanal aparte para Fable. Qué los gasta, cuándo se reinicia cada uno, Claude Code y qué hacer al llegar.
 

@@ -1,4 +1,4 @@
-# Alternativas a LM Studio: 9 opciones para Windows, Mac, Linux y móvil (2026)
+# Alternativas a LM Studio: 9 opciones para Windows, Mac, Linux y móvil
 
 > LM Studio es gratis pero de código cerrado, necesita AVX2 en Windows y un chip de Apple en Mac. Las alternativas para código abierto, Mac con Intel, Android y Windows sin complicaciones: Jan, Ollama, GPT4All, AnythingLLM, Msty, KoboldCpp, PocketPal AI, Atomic Chat y GreenCube, según sus propias páginas.
 

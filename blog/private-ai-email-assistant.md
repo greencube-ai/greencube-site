@@ -1,4 +1,4 @@
-# Private AI email assistant (2026): an AI that reads and answers your email on your own PC
+# Private AI email assistant: an AI that reads and answers your email on your own PC
 
 > Most AI email assistants send your inbox through their servers. How a private one works instead: the AI runs on your PC, finds and sums up your email, writes the reply, and only sends when you press Send. Options compared, and what to check before you connect your inbox.
 

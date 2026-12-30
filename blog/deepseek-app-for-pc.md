@@ -1,4 +1,4 @@
-# Is there a DeepSeek app for PC? What DeepSeek offers on Windows and Mac (2026)
+# Is there a DeepSeek app for PC? What DeepSeek offers on Windows and Mac
 
 > DeepSeek's chat app is phone-only. On a PC you chat in the browser, and the one desktop download on DeepSeek's site is DeepSeek Harness, an agent app that needs a paid API key. What each option does, how to avoid fake installers, and how to run DeepSeek offline on your own PC.
 

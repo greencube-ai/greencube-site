@@ -1,4 +1,4 @@
-# Límite de ChatGPT gratis (2026): cuántas preguntas, imágenes y archivos puedes subir
+# Límite de ChatGPT gratis: cuántas preguntas, imágenes y archivos puedes subir
 
 > ChatGPT gratis tiene chat de texto ilimitado, pero solo 3 subidas de archivos al día, imágenes limitadas y voz limitada. Cuántos archivos, fotos e imágenes te deja, qué añaden Go y Plus, y la IA sin ningún límite.
 

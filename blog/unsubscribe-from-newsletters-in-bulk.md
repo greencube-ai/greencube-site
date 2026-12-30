@@ -1,4 +1,4 @@
-# How to unsubscribe from newsletters in bulk (2026): Gmail, Outlook, iPhone, and apps to be careful with
+# How to unsubscribe from newsletters in bulk: Gmail, Outlook, iPhone, and apps to be careful with
 
 > The free, built-in ways to unsubscribe from lots of newsletters at once in Gmail, Outlook and Apple Mail, what 'unsubscribe' apps get in return for reading your inbox, and how to do it from your own PC without handing your email to a company.
 

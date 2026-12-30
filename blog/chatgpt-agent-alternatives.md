@@ -1,4 +1,4 @@
-# ChatGPT agent alternatives (2026): where it went, and agents that run on your own PC
+# ChatGPT agent alternatives: where it went, and agents that run on your own PC
 
 > ChatGPT agent is no longer available: OpenAI now points to ChatGPT Work. Here are the alternatives, checked on their own pages: ChatGPT Work and dots, Claude, Meta Muse, and GreenCube, an assistant that handles your email and files on your own PC.
 

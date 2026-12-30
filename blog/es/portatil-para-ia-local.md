@@ -1,4 +1,4 @@
-# Mejor portátil para IA local (Black Friday 2026)
+# Mejor portátil para IA local
 
 > Qué portátil comprar para usar IA sin internet: cuánta RAM hace falta, velocidades medidas en portátiles reales y precios de noviembre de 2026.
 

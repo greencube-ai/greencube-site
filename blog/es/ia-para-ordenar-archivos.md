@@ -1,4 +1,4 @@
-# IA que ordena tus archivos: limpia Descargas sin subir nada (2026)
+# IA que ordena tus archivos: limpia Descargas sin subir nada
 
 > Cómo dejar que una IA ordene tus Descargas, tu Escritorio o cualquier carpeta desordenada sin riesgos: ver el plan primero, nada borrado y Deshacer para todo. Las opciones comparadas, de los agentes en la nube a las apps que ordenan tus archivos en tu propio PC.
 

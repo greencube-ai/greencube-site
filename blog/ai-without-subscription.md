@@ -1,4 +1,4 @@
-# AI without a subscription: what actually exists in 2026, with checked prices
+# AI without a subscription: what actually exists, with checked prices
 
 > ChatGPT, Claude, Gemini and Perplexity bill monthly; none sells a one-time purchase. The three real ways to use AI with no monthly fee, with official prices checked in October 2026 and what a school year costs.
 

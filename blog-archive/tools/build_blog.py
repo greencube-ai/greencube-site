@@ -438,6 +438,17 @@ def bridge_top(lang, slug, body):
              f'<a class="bridge-2" href="{site_url(lang, main)}">{w["top_a2"]}</a></div>{send_pc(lang)}</aside>\n')
     return body[:m.end()] + strip + body[m.end():]
 
+# The limits posts bring the most readers and no downloads (30 Dec 2026): one box after the key points, only in languages
+# whose words have post.bridge.limits_top. On a phone the button gives way to "send it to your PC" (blog.css).
+LIMITS_TOP = {'chatgpt-free-limits', 'claude-usage-limit', 'gemini-free-limits'}
+def limits_top(lang, slug, body):
+    w = (WD[lang]['post'].get('bridge') or {}).get('limits_top')
+    m = re.search(r'<div class="answer">.*?</div>\n?', body, re.S)
+    if slug not in LIMITS_TOP or not w or not m: return body
+    box = (f'<aside class="limits-top"><div class="lt-text"><b>{w["h"]}</b><span>{w["p"]}</span></div>'
+           f'<a class="cta" href="{site_url(lang, "download")}">{w["a"]} <span aria-hidden="true">&darr;</span></a>{send_pc(lang, "limits")}</aside>\n')
+    return body[:m.end()] + box + body[m.end():]
+
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(f'{OUT}/images')
 for css in ('blog.css', 'versus.css'): shutil.copy(os.path.join(os.path.dirname(__file__), css), f'{OUT}/{css}')
@@ -730,7 +741,7 @@ for lang, slug, meta, body in own:
         body = body[:up.end()] + try_box(lang, key) + body[up.end():]
     proto = key in PROTO and has_try(lang, key)
     vs = meta.get('layout') == 'versus'  # "GreenCube vs another app": its own full-width page (versus.py), same demo and links
-    if proto and not vs: body = link_gc(body, lang)
+    if proto and not vs: body = limits_top(lang, key, link_gc(body, lang))
     if vs:
         rival = key.replace('-vs-greencube', '')
         body = versus.fill(body, key, lang)

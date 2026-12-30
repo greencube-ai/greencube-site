@@ -1,4 +1,4 @@
-# IA que escribe tus mensajes de WhatsApp (2026): formas seguras y los bots que hacen que te bloqueen el número
+# IA que escribe tus mensajes de WhatsApp: formas seguras y los bots que hacen que te bloqueen el número
 
 > Cómo hacer que una IA te escriba un mensaje de WhatsApp: la ayuda para escribir del propio WhatsApp, la IA del teclado del móvil, un chatbot o una app en tu PC que abre WhatsApp con el mensaje ya escrito. Qué ve cada una y por qué los bots que envían por ti ponen en riesgo tu número.
 

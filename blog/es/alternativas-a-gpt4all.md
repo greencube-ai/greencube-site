@@ -1,4 +1,4 @@
-# Alternativas a GPT4All: 8 apps de IA local que siguen actualizándose (2026)
+# Alternativas a GPT4All: 8 apps de IA local que siguen actualizándose
 
 > La última versión de escritorio de GPT4All fue la v3.10.0, en febrero de 2025. Apps de IA local que la sustituyen, incluida su función LocalDocs: Jan, LM Studio, Ollama, AnythingLLM, Msty, KoboldCpp, Atomic Chat y GreenCube, con licencias, sistemas y chat con documentos comprobados en sus propias páginas.
 

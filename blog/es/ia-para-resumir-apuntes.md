@@ -1,4 +1,4 @@
-# IA para resumir apuntes: cuál elegir según tus límites y tu privacidad (2026)
+# IA para resumir apuntes: cuál elegir según tus límites y tu privacidad
 
 > NotebookLM, ChatGPT, Gemini o una IA en tu propio PC para resumir apuntes: cuántos archivos deja subir cada una gratis, si entrena con lo que subes y cuánto tarda en local, con datos comprobados en octubre de 2026.
 

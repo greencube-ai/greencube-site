@@ -1,4 +1,4 @@
-# Alternativas a Open WebUI: 11 opciones comprobadas, de LibreChat a LM Studio (octubre 2026)
+# Alternativas a Open WebUI: 11 opciones comprobadas, de LibreChat a LM Studio
 
 > LibreChat, Onyx, LobeHub, AnythingLLM, Chatbox, LM Studio, Jan, Msty, text-generation-webui, la web propia de llama.cpp y GreenCube: licencia, precio, cómo se instala cada una y si necesita un motor aparte, según sus propias páginas.
 

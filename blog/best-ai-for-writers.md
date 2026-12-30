@@ -1,4 +1,4 @@
-# Most private AI writing assistant: training, retention and confidential documents (2026)
+# Most private AI writing assistant: training, retention and confidential documents
 
 > Which AI writing assistant protects your text best? Training defaults, how long chats are kept, human review and business accounts for ChatGPT, Gemini, Claude, Perplexity, Mistral and others, checked on their own pages, plus the only setup where confidential drafts never leave your PC.
 

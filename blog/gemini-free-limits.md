@@ -11,6 +11,10 @@ Author: Hector Gras
 - You can upload up to 10 files or photos per prompt, 100 MB each. Pictures it creates have no fixed number: each one uses a lot of your allowance.
 - Keep hitting the weekly cap? An AI that runs on your own PC has no meter at all, because nothing is computed on Google's servers. [GreenCube](https://greencube.app/) is one.
 
+**No limits on your own PC** GreenCube runs AI on your computer, so nothing counts your chats, files or pictures.
+
+[Download ↓](https://greencube.app/download)
+
 Everything about Gemini below comes from Google's own help pages, read on 13 December 2026 and linked where it's used.
 
 ## What changed in May 2026

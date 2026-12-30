@@ -1,4 +1,4 @@
-# Can a Local AI Hold a Long Conversation? What We Measured on a Laptop (2026)
+# Can a Local AI Hold a Long Conversation? What We Measured on a Laptop
 
 > Local AI on a normal laptop gets a small working memory, so long chats drift. What we measured in 81 messages on a 16 GB laptop with no graphics card, and what we fixed in the app.
 

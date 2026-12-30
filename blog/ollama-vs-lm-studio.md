@@ -1,4 +1,4 @@
-# Ollama vs LM Studio: differences and which is faster (2026)
+# Ollama vs LM Studio: differences and which is faster
 
 > Ollama vs LM Studio: speed and memory on the same laptop, NVIDIA, AMD and Mac support, APIs for coding tools, MCP and price. Checked 21 December 2026.
 

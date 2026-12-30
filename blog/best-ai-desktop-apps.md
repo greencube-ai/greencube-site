@@ -1,4 +1,4 @@
-# AI desktop apps for Windows (2026): the new ChatGPT app, Claude, Gemini, Copilot vs local apps
+# AI desktop apps for Windows: the new ChatGPT app, Claude, Gemini, Copilot vs local apps
 
 > The AI desktop apps for Windows, checked on their makers' pages: ChatGPT (a new app with Chat, Work and Codex since July 2026), Claude, Gemini, Perplexity and Copilot need internet; LM Studio, Jan, GPT4All and GreenCube run the AI on your PC. Requirements, prices and where your chats go.
 

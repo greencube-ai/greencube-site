@@ -1,4 +1,4 @@
-# DeepSeek free limits (2026): the daily quota, the 40,000-character cap and the 7-day rule
+# DeepSeek free limits: the daily quota, the 40,000-character cap and the 7-day rule
 
 > DeepSeek's free chat got its first limits in November 2026: a daily quota nobody has published, a cap of about 40,000 characters per message, and long chats that lock after 7 days. What each one means, when it resets, and what to do instead.
 

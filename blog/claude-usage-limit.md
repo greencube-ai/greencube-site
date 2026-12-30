@@ -1,4 +1,4 @@
-# Claude usage limits (December 2026): the 5-hour and weekly limit, and when they reset
+# Claude usage limits: the 5-hour and weekly limit, and when they reset
 
 > How Claude's usage limits work in December 2026: a 5-hour limit and a weekly limit on Free, Pro and Max, only the weekly one on verified Ultra, plus Fable's own weekly cap. What uses it up, when each resets, Claude Code, and what to do when you hit it.
 
@@ -10,6 +10,10 @@ Author: Hector Gras
 - Anthropic doesn't say how many messages you get: long chats, big files and the strongest models use the limit up faster.
 - Hit it? Start a new chat, send smaller files, use a lighter model for simple questions, or wait for the reset shown in your Usage settings.
 - Hit the 5-hour or weekly limit again? An AI on your own PC has no counter, because there's no server to pay for. [GreenCube](https://greencube.app/) is one, and it works even with no internet.
+
+**No limits on your own PC** GreenCube runs AI on your computer, so nothing counts your chats, files or pictures.
+
+[Download ↓](https://greencube.app/download)
 
 ## The limits, plan by plan
 

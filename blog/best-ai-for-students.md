@@ -1,4 +1,4 @@
-# Best AI for students (2026): studying, notes and exams, tested
+# Best AI for students: studying, notes and exams, tested
 
 > The best AI for students depends on the job: ChatGPT Free for quick questions, NotebookLM for citing your notes, Google's free year of AI Plus for university students, and an AI on your own PC for unlimited PDFs, flashcards and offline study. Checked limits and measured times.
 

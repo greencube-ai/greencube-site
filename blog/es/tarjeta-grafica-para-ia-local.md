@@ -1,4 +1,4 @@
-# Mejor tarjeta gráfica para IA local (diciembre 2026)
+# Mejor tarjeta gráfica para IA local
 
 > Qué gráfica comprar para usar IA en tu PC: cuánta VRAM hace falta, velocidades que medimos en 8 tarjetas, resultados de llama.cpp en 185 tarjetas y chips, y precios vistos en noviembre de 2026.
 

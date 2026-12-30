@@ -1,4 +1,4 @@
-# Apps de IA para PC con Windows: ChatGPT, Claude, Gemini, Copilot o apps locales (2026)
+# Apps de IA para PC con Windows: ChatGPT, Claude, Gemini, Copilot o apps locales
 
 > Las apps de IA de escritorio para Windows, comprobadas en las páginas de sus creadores: ChatGPT, Claude, Gemini (nueva en Windows desde septiembre de 2026), Perplexity y Copilot necesitan internet; LM Studio, Jan, GPT4All y GreenCube ejecutan la IA en tu PC. Requisitos, precios y adónde van tus chats.
 

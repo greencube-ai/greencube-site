@@ -1,4 +1,4 @@
-# ChatGPT free limits (December 2026): unlimited chat, 3 files a day, capped pictures
+# ChatGPT free limits: unlimited chat, 3 files a day, capped pictures
 
 > ChatGPT Free has unlimited text chat, but only 3 file uploads a day, limited image creation and limited voice. How many files, photos and pictures you get, what Go and Plus add, and the AI with no limits at all.
 
@@ -10,6 +10,10 @@ Author: Hector Gras
 - What's capped is the heavier work: 3 file uploads a day, a limited number of pictures, limited voice and limited data analysis.
 - OpenAI publishes the file limit but not the picture or voice ones. When you hit them, ChatGPT tells you when to try again.
 - Study from your own PDFs and slides? Those are exactly the parts that run out. An AI that runs on your own PC has none of these caps, because nobody is counting. [GreenCube](https://greencube.app/) is one.
+
+**No limits on your own PC** GreenCube runs AI on your computer, so nothing counts your chats, files or pictures.
+
+[Download ↓](https://greencube.app/download)
 
 Everything about ChatGPT below comes from OpenAI's own help and pricing pages, read on 11 December 2026 and linked where it's used.
 

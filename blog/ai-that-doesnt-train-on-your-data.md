@@ -1,4 +1,4 @@
-# Which AI doesn't train on your chats? We checked 9 (October 2026)
+# Which AI doesn't train on your chats? We checked 9
 
 > Does ChatGPT, Gemini, Claude, Copilot, Perplexity, NotebookLM, Mistral, DeepSeek or Meta AI train on what you type? What each one's own help pages say, how to turn it off, and what the switch doesn't cover.
 

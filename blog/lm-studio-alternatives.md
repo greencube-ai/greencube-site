@@ -1,4 +1,4 @@
-# LM Studio alternatives: 9 options for Windows, Mac, Linux and phones (2026)
+# LM Studio alternatives: 9 options for Windows, Mac, Linux and phones
 
 > LM Studio is free but closed source, needs AVX2 on Windows and an Apple chip on Mac. The alternatives for open source, Intel Macs, Android and no-setup Windows: Jan, Ollama, GPT4All, AnythingLLM, Msty, KoboldCpp, PocketPal AI, Atomic Chat and GreenCube, from their own pages.
 

@@ -1,4 +1,4 @@
-# Modelos de Ollama (diciembre 2026): cuál usar en tu PC
+# Modelos de Ollama: cuál usar en tu PC
 
 > Los modelos de Ollama más usados ahora, cuánto ocupan y cuál cabe en un PC con 8 o 16 GB de RAM o una gráfica de 6 a 24 GB. Y las etiquetas que ni siquiera funcionan en tu PC.
 

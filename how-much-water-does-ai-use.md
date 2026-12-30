@@ -1,4 +1,4 @@
-# How much water does AI use? The real numbers (2026)
+# How much water does AI use? The real numbers
 
 > How much water one AI question uses, why estimates disagree, and exactly how GreenCube counts the data-centre water you save.
 

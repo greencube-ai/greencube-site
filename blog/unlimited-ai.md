@@ -1,4 +1,4 @@
-# Unlimited AI: which has no limits on messages, files and pictures? (2026)
+# Unlimited AI: which has no limits on messages, files and pictures?
 
 > Which AI chat is really unlimited? ChatGPT Free is unlimited for text since August 2026 but caps files, pictures and voice; Gemini gives you an allowance that refills every 5 hours. The only AI with no usage limits at all runs on your own PC. Checked limits and measured speeds.
 

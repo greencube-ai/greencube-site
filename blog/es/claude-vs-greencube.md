@@ -1,4 +1,4 @@
-# Claude vs GreenCube: ¿IA en la nube con límites o IA local en tu PC? (2026)
+# Claude vs GreenCube: ¿IA en la nube con límites o IA local en tu PC?
 
 > Claude es una de las IAs en la nube más potentes, con un límite que se reinicia cada cinco horas y otro semanal. GreenCube ejecuta modelos de IA en tu propio PC, sin límites. Respuestas, archivos, privacidad y precio, con los datos de Claude sacados de las páginas de Anthropic.
 

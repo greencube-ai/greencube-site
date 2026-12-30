@@ -1,4 +1,4 @@
-# GPT4All alternatives: 8 local AI apps still updated (2026)
+# GPT4All alternatives: 8 local AI apps still updated
 
 > GPT4All's last desktop release was v3.10.0 in February 2025. Local AI apps that replace it, including its LocalDocs feature: Jan, LM Studio, Ollama, AnythingLLM, Msty, KoboldCpp, Atomic Chat and GreenCube, with licences, systems and document chat checked on their own pages.
 

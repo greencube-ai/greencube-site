@@ -1,4 +1,4 @@
-# Best graphics card for local AI (December 2026): VRAM and speed
+# Best graphics card for local AI: VRAM and speed
 
 > Which graphics card to get for running AI on your own PC: how much VRAM you need, the speeds we measured on 8 cards, and llama.cpp results for more than 100 cards and chips.
 

@@ -1,4 +1,4 @@
-# IA sin registro (2026): qué chatbots funcionan sin cuenta y qué pierdes
+# IA sin registro: qué chatbots funcionan sin cuenta y qué pierdes
 
 > ChatGPT, Gemini, Perplexity y Duck.ai se pueden usar sin cuenta, con menos funciones. Claude pide registrarte. Qué pierdes sin cuenta y por qué sin registro no quiere decir privado, con datos de sus propias páginas de ayuda.
 

@@ -1,4 +1,4 @@
-# LM Studio vs GreenCube: ¿qué app de IA local te conviene? (2026)
+# LM Studio vs GreenCube: ¿qué app de IA local te conviene?
 
 > Les dimos a LM Studio y a GreenCube las mismas tareas en el mismo portátil, con los mismos modelos de IA. Velocidad, la nueva app Bionic y qué hace cada una, para que elijas.
 

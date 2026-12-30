@@ -1,4 +1,4 @@
-# ¿Qué IA no entrena con tus chats? Lo comprobamos en 9 (octubre 2026)
+# ¿Qué IA no entrena con tus chats? Lo comprobamos en 9
 
 > ¿ChatGPT, Gemini, Claude, Copilot, Perplexity, NotebookLM, Mistral, DeepSeek o Meta AI entrenan con lo que escribes? Lo que dicen sus propias páginas de ayuda, cómo desactivarlo y lo que ese ajuste no cubre.
 

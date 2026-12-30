@@ -1,4 +1,4 @@
-# Cómo encontrar todas tus suscripciones (2026): en tu email, en tu banco o con una IA en tu PC
+# Cómo encontrar todas tus suscripciones: en tu email, en tu banco o con una IA en tu PC
 
 > Tres formas de encontrar lo que pagas cada mes: los recibos de tu email, el extracto del banco y la tienda de apps del móvil. Además, cómo una IA puede leer los recibos por ti y abrir la página para cancelar, sin conectar tu cuenta del banco.
 

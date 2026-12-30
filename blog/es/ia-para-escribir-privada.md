@@ -1,4 +1,4 @@
-# IA para escribir más privada: entrenamiento, retención y documentos confidenciales (2026)
+# IA para escribir más privada: entrenamiento, retención y documentos confidenciales
 
 > ¿Qué asistente de IA para escribir protege mejor tu texto? Entrenamiento por defecto, cuánto se guardan los chats, revisión humana y cuentas de empresa de ChatGPT, Gemini, Claude, Perplexity, Mistral y otros, comprobados en sus propias páginas, y la única opción en la que tus borradores confidenciales no salen de tu PC.
 

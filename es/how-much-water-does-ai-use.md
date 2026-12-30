@@ -1,4 +1,4 @@
-# ¿Cuánta agua gasta la IA? Las cifras reales (2026)
+# ¿Cuánta agua gasta la IA? Las cifras reales
 
 > Cuánta agua gasta una pregunta a una IA, por qué las estimaciones no coinciden y cómo cuenta GreenCube el agua que ahorras.
 

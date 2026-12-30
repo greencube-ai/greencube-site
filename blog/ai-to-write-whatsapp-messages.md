@@ -1,4 +1,4 @@
-# AI that writes your WhatsApp messages (2026): safe ways, and the bots that get numbers banned
+# AI that writes your WhatsApp messages: safe ways, and the bots that get numbers banned
 
 > How to get an AI to write a WhatsApp message for you: WhatsApp's own Writing Help, your phone keyboard's AI, a chatbot, or an app on your PC that opens WhatsApp with the message typed. What each one sees, and why bots that send for you put your number at risk.
 

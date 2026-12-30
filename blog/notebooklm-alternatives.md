@@ -1,4 +1,4 @@
-# NotebookLM alternatives for studying: free, open-source, offline (2026)
+# NotebookLM alternatives for studying: free, open-source, offline
 
 > NotebookLM alternatives for studying from your own notes and PDFs: Humata, ChatPDF, Adobe Acrobat AI Assistant, ChatGPT, Claude, Open Notebook, AnythingLLM and GreenCube. Limits, prices, whether they cite sources and whether your files leave your PC, with measured times.
 

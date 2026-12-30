@@ -1,4 +1,4 @@
-# ChatGPT vs GreenCube: Cloud AI or Local AI on Your PC? (2026)
+# ChatGPT vs GreenCube: Cloud AI or Local AI on Your PC?
 
 > ChatGPT runs on OpenAI's servers. GreenCube runs AI models on your PC and adapts each one to it. Answers, privacy, ads, limits and price, with ChatGPT's facts from OpenAI's own pages.
 

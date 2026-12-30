@@ -1,4 +1,4 @@
-# Poe alternatives (2026): what Poe shares, and apps that keep your chats
+# Poe alternatives: what Poe shares, and apps that keep your chats
 
 > Poe, by Quora, lets you chat with many AI bots in one app, but its privacy policy says model providers and bot developers may receive your chats. Poe alternatives checked on their own pages: Msty and Jan for many models in one app, ChatGPT, Claude and Gemini direct, and apps that run AI on your own PC.
 

@@ -1,4 +1,4 @@
-# Claude Cowork alternatives (2026): AI that works on your files, including one that never leaves your PC
+# Claude Cowork alternatives: AI that works on your files, including one that never leaves your PC
 
 > Claude Cowork is now part of Claude: an agent that works in the folders you choose and keeps going in the cloud. Here are the alternatives for tidying files, finding documents and handling email, including GreenCube, which does the work on your own PC.
 

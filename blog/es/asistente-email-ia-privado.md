@@ -1,4 +1,4 @@
-# Asistente de email con IA privado (2026): una IA que lee y responde tu correo en tu propio PC
+# Asistente de email con IA privado: una IA que lee y responde tu correo en tu propio PC
 
 > La mayoría de asistentes de email con IA mandan tu bandeja de entrada por sus servidores. Así funciona uno privado: la IA está en tu PC, encuentra y resume tus emails, escribe la respuesta y solo envía cuando pulsas Enviar. Opciones comparadas, y qué mirar antes de conectar tu correo.
 

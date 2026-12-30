@@ -1,4 +1,4 @@
-# IA para hacer esquemas y mapas conceptuales de tus apuntes (2026)
+# IA para hacer esquemas y mapas conceptuales de tus apuntes
 
 > Cómo hacer un esquema o un mapa conceptual con IA a partir de tus apuntes: en texto con cualquier chat, como mapa mental en Gemini Notebook (antes NotebookLM) o como diagrama en tu propio PC con GreenCube. Qué da cada una gratis y qué tienes que revisar tú.
 

@@ -1,4 +1,4 @@
-# LM Studio vs GreenCube: Which Local AI App Should You Use? (2026)
+# LM Studio vs GreenCube: Which Local AI App Should You Use?
 
 > We gave LM Studio and GreenCube the same jobs on the same laptop, with the same AI models. Speed, the new Bionic app and what each one does, so you can choose.
 

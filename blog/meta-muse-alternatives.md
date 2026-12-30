@@ -1,4 +1,4 @@
-# Meta Muse alternatives (2026): personal AI agents, and one that runs on your own PC
+# Meta Muse alternatives: personal AI agents, and one that runs on your own PC
 
 > Meta Muse is a personal AI agent that runs on its own computer in Meta's cloud and can book, buy and send for you. Here are the alternatives, checked on their own pages: OpenAI dots, Claude Duet, Grok Bot, and GreenCube, which runs AI models on your own PC.
 

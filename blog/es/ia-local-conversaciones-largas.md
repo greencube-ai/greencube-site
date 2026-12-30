@@ -1,4 +1,4 @@
-# ¿Puede una IA local mantener una conversación larga? Lo medimos en un portátil (2026)
+# ¿Puede una IA local mantener una conversación larga? Lo medimos en un portátil
 
 > En un portátil normal, la IA local tiene poca memoria de trabajo y los chats largos pierden el hilo. Lo que medimos en 81 mensajes en un portátil de 16 GB sin tarjeta gráfica, y lo que arreglamos en la app.
 

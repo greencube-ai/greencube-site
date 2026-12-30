@@ -1,4 +1,4 @@
-# Ollama vs LM Studio: diferencias y cuál va más rápido (2026)
+# Ollama vs LM Studio: diferencias y cuál va más rápido
 
 > Ollama vs LM Studio: velocidad y memoria en el mismo portátil, NVIDIA, AMD y Mac, APIs para programar, MCP y precio. Comprobado el 21 de diciembre de 2026.
 

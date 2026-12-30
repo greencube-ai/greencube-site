@@ -1,4 +1,4 @@
-# Alternativas a Meta Muse (2026): agentes de IA personales, y uno que funciona en tu propio PC
+# Alternativas a Meta Muse: agentes de IA personales, y uno que funciona en tu propio PC
 
 > Meta Muse es un agente de IA personal que funciona en su propio ordenador en la nube de Meta y puede reservar, comprar y enviar por ti. Estas son las alternativas, comprobadas en sus propias páginas: OpenAI dots, Claude Duet, Grok Bot y GreenCube, que ejecuta modelos de IA en tu propio PC.
 

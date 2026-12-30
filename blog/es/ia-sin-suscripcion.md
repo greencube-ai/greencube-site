@@ -1,4 +1,4 @@
-# IA sin suscripción: qué existe de verdad en 2026, con precios comprobados
+# IA sin suscripción: qué existe de verdad, con precios comprobados
 
 > ChatGPT, Claude, Gemini y Perplexity se pagan cada mes; ninguno vende un pago único. Las tres formas reales de usar IA sin cuota mensual, con precios oficiales comprobados en octubre de 2026 y lo que cuesta un curso entero.
 

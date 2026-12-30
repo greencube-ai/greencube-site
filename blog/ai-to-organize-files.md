@@ -1,4 +1,4 @@
-# AI that organizes your files: clean up Downloads without uploading anything (2026)
+# AI that organizes your files: clean up Downloads without uploading anything
 
 > How to let an AI tidy your Downloads, Desktop or any messy folder safely: see the plan first, nothing deleted, Undo for everything. The options compared, from cloud agents to apps that sort your files on your own PC.
 

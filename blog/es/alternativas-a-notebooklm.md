@@ -1,4 +1,4 @@
-# Alternativas a NotebookLM para estudiar: gratis y sin internet (2026)
+# Alternativas a NotebookLM para estudiar: gratis y sin internet
 
 > Alternativas a NotebookLM para estudiar con tus apuntes y PDF: Humata, ChatPDF, Adobe Acrobat AI Assistant, ChatGPT, Claude, Open Notebook, AnythingLLM y GreenCube. Límites, precios, si citan la fuente y si tus archivos salen de tu PC, con tiempos medidos.
 

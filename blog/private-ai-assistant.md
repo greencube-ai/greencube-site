@@ -1,4 +1,4 @@
-# Most private AI assistant in 2026: 10 AIs checked
+# Most private AI assistant: 10 AIs checked
 
 > Which AI keeps your chats private? We checked ChatGPT, Gemini, Claude, Copilot, Perplexity and five more: who trains on your chats, who keeps them, and how to keep them on your own PC.
 

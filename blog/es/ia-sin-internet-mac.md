@@ -1,4 +1,4 @@
-# IA sin internet en Mac: apps para chip de Apple y Mac con Intel (2026)
+# IA sin internet en Mac: apps para chip de Apple y Mac con Intel
 
 > Apps de IA sin internet para Mac, comprobadas en sus propias páginas: LM Studio, Jan, Ollama, GPT4All, Msty, AnythingLLM, Atomic Chat y KoboldCpp. Cuáles necesitan chip de Apple, cuáles siguen funcionando en Mac con Intel, qué macOS pide cada una y si Apple Intelligence funciona sin conexión.
 

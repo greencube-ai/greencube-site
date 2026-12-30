@@ -1,4 +1,4 @@
-# Límite de Gemini gratis: cuántas imágenes, archivos y preguntas (2026)
+# Límite de Gemini gratis: cuántas imágenes, archivos y preguntas
 
 > Gemini gratis: hasta 10 archivos o fotos por mensaje de 100 MB, imágenes sin número fijo y un cupo que se recarga cada 5 horas, con tope semanal.
 

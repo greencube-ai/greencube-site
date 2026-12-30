@@ -1,4 +1,4 @@
-# ¿ChatGPT funciona sin internet? No. Qué IA sí funciona sin conexión (diciembre 2026)
+# ¿ChatGPT funciona sin internet? No. Qué IA sí funciona sin conexión
 
 > ChatGPT, su app del móvil y su app de escritorio para Windows necesitan internet, y no hay instalador sin conexión. Qué sí funciona con el wifi apagado: los modelos gpt-oss de OpenAI o una app de IA local, qué necesita tu PC y velocidades medidas.
 

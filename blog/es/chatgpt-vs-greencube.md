@@ -1,4 +1,4 @@
-# ChatGPT vs GreenCube: ¿IA en la nube o IA local en tu PC? (2026)
+# ChatGPT vs GreenCube: ¿IA en la nube o IA local en tu PC?
 
 > ChatGPT funciona en los servidores de OpenAI. GreenCube adapta cada modelo de IA a tu PC y lo ejecuta lo mejor que puede. Respuestas, privacidad, anuncios, límites y precio, con los datos de ChatGPT sacados de las páginas de OpenAI.
 

@@ -1,4 +1,4 @@
-# IA para hacer presentaciones: cuál usar gratis y cuál te da un PowerPoint de verdad (2026)
+# IA para hacer presentaciones: cuál usar gratis y cuál te da un PowerPoint de verdad
 
 > Comparamos Gamma, Canva, Copilot, ChatGPT, Gemini y GreenCube para hacer presentaciones con IA: qué dan gratis, cuáles ponen marca de agua, cuáles te dan un .pptx editable y cuáles suben tu contenido. Todo sacado de sus propias páginas.
 

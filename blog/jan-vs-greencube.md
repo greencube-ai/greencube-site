@@ -1,4 +1,4 @@
-# Jan AI vs GreenCube: Which Local AI App Should You Use? (2026)
+# Jan AI vs GreenCube: Which Local AI App Should You Use?
 
 > Jan is a free, open-source app for chatting with AI on your computer. GreenCube runs AI models on your PC, picks and tunes them for it, and makes slides and documents. What each one does, so you can choose.
 
