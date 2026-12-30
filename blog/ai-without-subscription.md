@@ -9,7 +9,7 @@ Author: Hector Gras
 - None of the big cloud AIs sells a one-time purchase: ChatGPT, Claude, Gemini and Perplexity all bill you every month or year.
 - The ways to skip a monthly fee in the cloud: a free plan with its limits, or a student offer.
 - An AI that runs on your PC has no server to pay for every month; the trade-off is speed, which depends on your computer.
-- Want no subscription at all? [GreenCube](https://greencube.app/) is an AI like that: it runs on your own PC, works offline and has no usage limits.
+- Want no subscription at all? [GreenCube](https://greencube.app/) is an AI like that: it runs on your own PC, works offline and has [no usage limits](https://blog.greencube.app/blog/unlimited-ai).
 
 The prices below come from each company's own site, checked on 18 October 2026.
 

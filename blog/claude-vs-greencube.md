@@ -8,7 +8,7 @@ Author: Hector Gras
 
 Claude's facts checked on Anthropic's own pages, 15 December 2026
 
-Claude is one of the strongest cloud AIs for writing, reasoning and code. It runs on Anthropic's servers, with a usage limit that resets every five hours and a weekly one. GreenCube runs AI models on your PC and adapts each one to it. It runs on your own PC with no internet, and has no limit at all.
+Claude is one of the strongest cloud AIs for writing, reasoning and code. It runs on Anthropic's servers, with a usage limit that resets every five hours and a weekly one. GreenCube runs AI models on your PC and adapts each one to it. It runs on your own PC with no internet, and has [no limit at all](https://blog.greencube.app/blog/unlimited-ai).
 
 Both make slides and documents. Claude does it in the cloud with a bigger model. GreenCube does it on your computer, where nobody counts your messages.
 

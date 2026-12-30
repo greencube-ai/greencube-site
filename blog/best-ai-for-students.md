@@ -9,7 +9,7 @@ Author: Hector Gras
 - There's no single best AI for students: there's a best one for each job.
 - Quick questions: ChatGPT Free, with unlimited text since August 2026. Studying from your notes with citations: NotebookLM, free.
 - At university, claim Google's free year of AI Plus.
-- Lots of PDFs, flashcards, offline study or notes you'd rather not upload? An AI on your own PC does it with no limits. [GreenCube](https://greencube.app/) is one.
+- Lots of PDFs, flashcards, offline study or notes you'd rather not upload? An AI on your own PC does it with [no limits](https://blog.greencube.app/blog/unlimited-ai). [GreenCube](https://greencube.app/) is one.
 
 [GreenCube](https://greencube.app/) is that last kind. The limits below come from each company's own pages, and the times are our own tests.
 

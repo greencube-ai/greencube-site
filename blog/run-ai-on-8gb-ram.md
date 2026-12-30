@@ -28,7 +28,7 @@ The laptop has 8 GB of RAM and Intel Iris Xe graphics, with no graphics card, an
 
 ## It works for chat and study
 
-5 to 7 tokens a second in real chats is about reading speed. [GreenCube](https://greencube.app/)'s short startup test gave 9.3, but in real chats it came out lower. You'll wait half a minute for a long answer, but it gets there, with no internet and no limits.
+5 to 7 tokens a second in real chats is about reading speed. [GreenCube](https://greencube.app/)'s short startup test gave 9.3, but in real chats it came out lower. You'll wait half a minute for a long answer, but it gets there, with no internet and [no limits](https://blog.greencube.app/blog/unlimited-ai).
 
 ## Free memory is the real limit
 

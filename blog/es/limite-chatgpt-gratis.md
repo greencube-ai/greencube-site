@@ -11,6 +11,8 @@ Author: Hector Gras
 - OpenAI publica el límite de archivos, pero no el de imágenes ni el de voz. Cuando llegas a ellos, ChatGPT te dice cuándo volver a probar.
 - ¿Estudias con tus propios PDFs y diapositivas? Es justo lo que se acaba. Una IA que funciona en tu propio PC no tiene esos límites, porque nadie la está contando. [GreenCube](https://greencube.app/es/) es una.
 
+[IA sin límites: cuál no limita mensajes, archivos ni imágenes](https://blog.greencube.app/blog/es/ia-sin-limites)
+
 Todo lo que contamos de ChatGPT sale de las páginas de ayuda y de precios de la propia OpenAI, leídas el 11 de diciembre de 2026 y enlazadas donde las usamos.
 
 ## Preguntas de texto: ilimitadas desde agosto de 2026

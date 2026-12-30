@@ -56,7 +56,7 @@ A full summary takes a while because the AI has to read every part of the chapte
 
 Not in the cloud. Every one we checked caps the free plan. ChatGPT allows 3 file uploads a day, Gemini allows up to 10 files per message with 5-hour and weekly limits, and NotebookLM allows 50 sources per notebook and 100 notebooks. Paid plans raise those limits, but they're monthly subscriptions.
 
-An AI that runs on your computer doesn't have this problem, because it uploads nothing. It reads files straight from your disk, and the only limit is how long your PC takes. [GreenCube](https://greencube.app/) has no limits on messages or files.
+An AI that runs on your computer doesn't have this problem, because it uploads nothing. It reads files straight from your disk, and the only limit is how long your PC takes. [GreenCube](https://greencube.app/) has [no limits on messages or files](https://blog.greencube.app/blog/unlimited-ai).
 
 ## Can AI combine several notes and PDFs into one summary?
 

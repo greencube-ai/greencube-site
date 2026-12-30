@@ -42,7 +42,7 @@ ChatGPT gives you the biggest models and everything that comes with the cloud. G
 | Hard maths, code and rare facts | Good for study, writing and everyday work. Weaker on the hardest questions | Much stronger: its models are far bigger than anything that fits on a PC |
 | Where your chats go | They stay on your PC | To OpenAI. On Free, Plus and Pro they may be used for training unless you switch it off |
 | Ads | None | On Free and Go, rolling out by region. Free can choose no ads, with lower limits |
-| Limits | None on chats, files or pictures. Speed depends on your PC | Free: unlimited everyday text, 3 file uploads a day, limited voice and deep research |
+| Limits | [None on chats, files or pictures](https://blog.greencube.app/blog/unlimited-ai). Speed depends on your PC | Free: unlimited everyday text, 3 file uploads a day, limited voice and deep research |
 | Slides, documents, flashcards | PowerPoint and Word files you can edit, flashcards and quizzes, made on your PC | It writes them in the chat, and can make files with its data analysis, which has its own limit on Free |
 | Making pictures | Yes, on PCs with 12 GB of memory or more, with no limit | Yes, limited on Free |
 | Today's news | Yes, with the optional online lookup | Yes, search is built in |

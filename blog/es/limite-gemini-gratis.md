@@ -11,6 +11,8 @@ Author: Hector Gras
 - Puedes subir hasta 10 archivos o fotos por mensaje, de 100 MB cada uno. Las imágenes que crea no tienen un número fijo: gastan mucho cupo.
 - ¿Te topas con el tope semanal? Una IA que funciona en tu propio PC no tiene contador, porque nada se calcula en los servidores de Google. [GreenCube](https://greencube.app/es/) es una.
 
+[IA sin límites: cuál no limita mensajes, archivos ni imágenes](https://blog.greencube.app/blog/es/ia-sin-limites)
+
 Todo lo que cuento de Gemini sale de las páginas de ayuda de la propia Google, leídas el 13 de diciembre de 2026 y enlazadas donde las uso.
 
 ## Qué cambió en mayo de 2026

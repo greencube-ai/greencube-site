@@ -82,7 +82,7 @@ Making a picture takes far more than chatting. It took 8 to 9 seconds on an 11 G
 
 ## Why run AI on your own PC at all?
 
-An AI on your own PC has no message limits and no monthly subscription, and it keeps working with no internet, on a train or in a library with terrible Wi-Fi. It won't beat the biggest cloud AIs at everything, and it's only as quick as your hardware. But for studying, writing, summarising and everyday questions, the AI on a normal PC does the job, and it never runs out.
+An AI on your own PC has [no message limits](https://blog.greencube.app/blog/unlimited-ai) and no monthly subscription, and it keeps working with no internet, on a train or in a library with terrible Wi-Fi. It won't beat the biggest cloud AIs at everything, and it's only as quick as your hardware. But for studying, writing, summarising and everyday questions, the AI on a normal PC does the job, and it never runs out.
 
 Ready to try it? [How to run AI on your PC](https://blog.greencube.app/blog/local-ai-chatbot-windows) goes through it step by step.
 

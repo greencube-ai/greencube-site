@@ -8,7 +8,7 @@ Author: Hector Gras
 
 Gemini's facts checked on Google's own pages, 15 December 2026
 
-Gemini is Google's cloud AI. It's very capable, reads huge documents on paid plans, and makes pictures and videos. It runs on Google's servers, with a limit that refreshes every 5 hours until you reach a weekly one. GreenCube runs AI models on your PC and adapts each one to it. It runs on your own PC with no internet, and has no limit at all.
+Gemini is Google's cloud AI. It's very capable, reads huge documents on paid plans, and makes pictures and videos. It runs on Google's servers, with a limit that refreshes every 5 hours until you reach a weekly one. GreenCube runs AI models on your PC and adapts each one to it. It runs on your own PC with no internet, and has [no limit at all](https://blog.greencube.app/blog/unlimited-ai).
 
 Both make slides, documents and pictures. Gemini does it in the cloud with a bigger model. GreenCube does it on your computer, where nobody counts what you ask.
 

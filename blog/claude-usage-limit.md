@@ -15,6 +15,8 @@ Author: Hector Gras
 
 [Download ↓](https://greencube.app/download)
 
+[Unlimited AI: which has no limits on messages, files and pictures?](https://blog.greencube.app/blog/unlimited-ai)
+
 ## The limits, plan by plan
 
 |  | Price | Every 5 hours | Every week |

@@ -11,6 +11,8 @@ Author: Hector Gras
 - There's no paid plan to lift the quota. The only paid route is DeepSeek's API, billed per use.
 - Locked out until tomorrow again? A DeepSeek model running on your own PC has no quota: the small R1 fits an 8 GB graphics card. [GreenCube](https://greencube.app/) runs AI models on your own PC the same way.
 
+[Unlimited AI: which has no limits on messages, files and pictures?](https://blog.greencube.app/blog/unlimited-ai)
+
 DeepSeek has not announced any of these limits, so this page puts together what users and the press reported, what DeepSeek's own pages say, and a test by an independent site. Everything was read on 9 December 2026 and is linked where it's used.
 
 ## The three limits that arrived in November

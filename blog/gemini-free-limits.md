@@ -15,6 +15,8 @@ Author: Hector Gras
 
 [Download ↓](https://greencube.app/download)
 
+[Unlimited AI: which has no limits on messages, files and pictures?](https://blog.greencube.app/blog/unlimited-ai)
+
 Everything about Gemini below comes from Google's own help pages, read on 13 December 2026 and linked where it's used.
 
 ## What changed in May 2026

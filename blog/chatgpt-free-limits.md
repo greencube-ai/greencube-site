@@ -15,6 +15,8 @@ Author: Hector Gras
 
 [Download ↓](https://greencube.app/download)
 
+[Unlimited AI: which has no limits on messages, files and pictures?](https://blog.greencube.app/blog/unlimited-ai)
+
 Everything about ChatGPT below comes from OpenAI's own help and pricing pages, read on 11 December 2026 and linked where it's used.
 
 ## Text chat: unlimited since August 2026

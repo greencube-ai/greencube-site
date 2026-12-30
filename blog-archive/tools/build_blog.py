@@ -449,6 +449,17 @@ def limits_top(lang, slug, body):
            f'<a class="cta" href="{site_url(lang, "download")}">{w["a"]} <span aria-hidden="true">&darr;</span></a>{send_pc(lang, "limits")}</aside>\n')
     return body[:m.end()] + box + body[m.end():]
 
+# Someone who just hit a limit is often looking for an AI without one: the limits posts, in every language, point to
+# the unlimited AI post near the top, after the key points (and after the Download box where there is one). The words
+# are that post's own title, so there is nothing extra to translate.
+LIMITS_NEXT = LIMITS_TOP | {'copilot-free-limits', 'deepseek-free-limits'}
+def limits_next(lang, slug, body):
+    to = next(((s, m) for l, s, m, _ in own if l == lang and group_key(l, s, m) == 'unlimited-ai'), None)
+    m = re.search(r'<aside class="limits-top">.*?</aside>\n?', body, re.S) or re.search(r'<div class="answer">.*?</div>\n?', body, re.S)
+    if slug not in LIMITS_NEXT or not to or not m: return body
+    link = f'<p class="next-post"><a href="{pc_pages.blog_path(lang, to[0])}">{esc(to[1]["title"])}</a></p>\n'
+    return body[:m.end()] + link + body[m.end():]
+
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(f'{OUT}/images')
 for css in ('blog.css', 'versus.css'): shutil.copy(os.path.join(os.path.dirname(__file__), css), f'{OUT}/{css}')
@@ -742,6 +753,7 @@ for lang, slug, meta, body in own:
     proto = key in PROTO and has_try(lang, key)
     vs = meta.get('layout') == 'versus'  # "GreenCube vs another app": its own full-width page (versus.py), same demo and links
     if proto and not vs: body = limits_top(lang, key, link_gc(body, lang))
+    if not vs: body = limits_next(lang, key, body)
     if vs:
         rival = key.replace('-vs-greencube', '')
         body = versus.fill(body, key, lang)

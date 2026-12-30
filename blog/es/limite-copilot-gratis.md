@@ -11,6 +11,8 @@ Author: Hector Gras
 - Pagar significa un plan de Microsoft 365, con límites más altos y sin anuncios. GitHub Copilot es otro producto, con su propio límite gratuito.
 - ¿Cansado de un límite que ni siquiera ves? Una IA que funciona en tu propio PC no tiene cupo, porque nada pasa por los servidores de Microsoft. [GreenCube](https://greencube.app/es/) es una.
 
+[IA sin límites: cuál no limita mensajes, archivos ni imágenes](https://blog.greencube.app/blog/es/ia-sin-limites)
+
 Todo lo que contamos de Copilot sale de las páginas de Microsoft y de GitHub, leídas el 11 de diciembre de 2026 y enlazadas donde las usamos.
 
 ## ¿Copilot es gratis de verdad?

@@ -11,6 +11,8 @@ Author: Hector Gras
 - Paying means a Microsoft 365 plan, with higher limits than free and no ads. GitHub Copilot is a separate product with its own free limit.
 - Tired of a limit you can't even see? An AI that runs on your own PC has no allowance at all, because nothing runs on Microsoft's servers. [GreenCube](https://greencube.app/) is one.
 
+[Unlimited AI: which has no limits on messages, files and pictures?](https://blog.greencube.app/blog/unlimited-ai)
+
 Everything about Copilot below comes from Microsoft's and GitHub's own pages, read on 11 December 2026 and linked where it's used.
 
 ## Is Copilot really free?

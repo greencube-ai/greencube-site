@@ -11,6 +11,8 @@ Author: Hector Gras
 - No hay plan de pago para quitar la cuota. La única vía de pago es la API de DeepSeek, que se cobra por uso.
 - ¿Otra vez bloqueado hasta mañana? Un modelo de DeepSeek en tu propio PC no tiene cuota: el pequeño R1 cabe en una tarjeta gráfica de 8 GB. [GreenCube](https://greencube.app/es/) ejecuta modelos de IA en tu propio PC de la misma forma.
 
+[IA sin límites: cuál no limita mensajes, archivos ni imágenes](https://blog.greencube.app/blog/es/ia-sin-limites)
+
 DeepSeek no ha anunciado ninguno de estos límites, así que esta página junta lo que han contado los usuarios y la prensa, lo que dicen las propias páginas de DeepSeek y una prueba de una web independiente. Todo se consultó el 9 de diciembre de 2026 y está enlazado donde se usa.
 
 ## Los tres límites que llegaron en noviembre

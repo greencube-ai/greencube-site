@@ -11,6 +11,8 @@ Author: Hector Gras
 - ¿Has llegado? Abre un chat nuevo, sube archivos más pequeños, usa un modelo más ligero para preguntas sencillas o espera al reinicio que ves en tus ajustes de Uso.
 - ¿Otra vez el límite de 5 horas o el semanal? Una IA en tu propio PC no tiene contador, porque no hay servidor que pagar. [GreenCube](https://greencube.app/es/) es una, y funciona incluso sin internet.
 
+[IA sin límites: cuál no limita mensajes, archivos ni imágenes](https://blog.greencube.app/blog/es/ia-sin-limites)
+
 ## Los límites, plan por plan
 
 |  | Precio | Cada 5 horas | Cada semana |
