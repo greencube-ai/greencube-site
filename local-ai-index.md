@@ -1,8 +1,8 @@
 # Local AI Index
 
-> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 8,842 speed tests for 697 open models. Free data.
+> Can I run AI locally? Pick your graphics card, Mac or laptop and see which local LLM to run. Benchmark scores and 8,847 speed tests for 703 open models. Free data.
 
-Published by GreenCube. Updated 2026-12-29. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv and https://github.com/greencube-ai/Local-AI-Index. Free to quote with a link to the web page.
+Published by GreenCube. Updated 2026-12-31. Web page: https://greencube.app/local-ai-index. Data: https://greencube.app/local-ai-index/data/local-ai-index-2026-12-all.csv and https://github.com/greencube-ai/Local-AI-Index. Free to quote with a link to the web page.
 
 ## Quick answers
 
@@ -163,6 +163,7 @@ No 4-bit file for home apps, so no memory, speed or score.
 
 - A.X K1 (SK Telecom): No GGUF yet. Runs with its maker’s versions of vLLM or SGLang, on servers.
 - ALoDLM 8B (Amazon): Runs with its maker’s own code.
+- Agnes 3.1 Pro (Agnes AI): No GGUF yet. Runs with vLLM, on servers.
 - Aria 25B (Rhymes AI): No GGUF yet. Runs with vLLM or Transformers.
 - Aya Vision 8B (Cohere): No GGUF yet. Runs with Transformers, a Python toolkit.
 - BAGEL 7B (ByteDance): Runs with its maker’s own code.
@@ -192,6 +193,7 @@ No 4-bit file for home apps, so no memory, speed or score.
 - KLM 1.6 Chat 99M (Minima Labs): No GGUF yet. Runs with Transformers, a Python toolkit.
 - Kimi VL A3B Thinking (April 2025) (Moonshot AI): No GGUF of this version. Runs with vLLM or Transformers.
 - LLaDA 2.0 Uni (Ant Group): No GGUF yet. Runs with its maker’s own code.
+- LLaDA 3.0 Air (Preview) (Ant Group): No GGUF yet. Runs with its maker’s version of SGLang, on servers.
 - LLaDA 8B (GSAI, Renmin University): A GGUF exists, but only a special llama.cpp program opens it. The usual apps don’t.
 - LLaVA OneVision 2.5 4B (LMMs Lab): No GGUF yet. Runs with vLLM or Transformers.
 - Lance (ByteDance): Runs with its maker’s own code, on a very big graphics card.
@@ -249,6 +251,7 @@ No 4-bit file for home apps, so no memory, speed or score.
 - Viridian 1 8B Preview (Sber): No GGUF yet. Runs with vLLM and its maker’s own add-on.
 - Viridian 1 8B Preview Flash (Sber): No GGUF yet. Runs with vLLM and its maker’s own add-on.
 - WeDLM 8B (Tencent): A GGUF exists, but it needs a changed version of llama.cpp. Also runs with its maker’s own code.
+- Xing 4.1 Flash (China Telecom): Runs with its maker’s add-on for vLLM or a new version of SGLang, on servers. The only GGUF so far is a 3-bit one that needs a changed app.
 - Youtu Parsing Omni (Tencent): No GGUF yet. Runs with vLLM or Transformers.
 - ZDTaichu 5.0 9B (Zidong Taichu): Runs with vLLM or Transformers. A GGUF exists, but not from its maker.
 - ZDTaichu 5.1 4B (Zidong Taichu): No GGUF yet. Runs with vLLM or Transformers.
@@ -264,7 +267,7 @@ No 4-bit file for home apps, so no memory, speed or score.
 - Hardware Corner: 301 tests, https://www.hardware-corner.net/gpu-llm-benchmarks/
 - localmaxxing.com: 271 tests, https://www.localmaxxing.com/en/runs/cmrxhw662007do401l63khn34
 - Nitish Goud: 164 tests, https://huggingface.co/datasets/Nitish-Goud/local-llm-8gb-vram-benchmark
-- Hugging Face posts: 101 tests, https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF
+- Hugging Face posts: 106 tests, https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF
 - Khadim Hussain: 76 tests, https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus
 - GitHub: weklund/mlx-coding-bench: 65 tests, https://github.com/weklund/mlx-coding-bench
 
