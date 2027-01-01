@@ -36,7 +36,7 @@ Claude gives you one of the biggest models, with web search, voice and files in 
 
 |  | GreenCube | Claude |
 | --- | --- | --- |
-| Price | Nothing | Free with limits. Pro $20 a month ($17 paid yearly), Max $100, Ultra $200 |
+| Price | Free | Free with limits. Pro $20 a month ($17 paid yearly), Max $100, Ultra $200 |
 | Where the AI runs | On your PC | On Anthropic's servers |
 | Without internet | Yes, once it's set up | No |
 | Hard writing, reasoning and code | Good for study, writing and everyday work. Weaker on the hardest questions | Much stronger: its models are far bigger than anything that fits on a PC |
@@ -74,7 +74,7 @@ GreenCube's AI runs on your PC, so there is nothing to switch off. You can check
 
 ## Which costs less?
 
-Claude's free plan costs nothing, with tighter limits. Claude Pro costs $20 every month, or $17 a month paid yearly. GreenCube is open source, with nothing to pay and no account.
+Claude's free plan costs nothing, with tighter limits. Claude Pro costs $20 every month, or $17 a month paid yearly. GreenCube is free and open source, with no account.
 
 ## Which one fits your computer?
 
@@ -108,7 +108,7 @@ Yes. Claude can create Word, PowerPoint, Excel and PDF files on every plan, in t
 
 ### How much does Claude cost?
 
-Claude has a free plan with limits. Pro is $20 a month ($17 a month paid yearly), Max $100 a month and Ultra $200 a month, in US dollars. GreenCube is open source, with nothing to pay.
+Claude has a free plan with limits. Pro is $20 a month ($17 a month paid yearly), Max $100 a month and Ultra $200 a month, in US dollars. GreenCube is free and open source.
 
 ### Does Claude work offline?
 

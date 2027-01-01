@@ -29,7 +29,7 @@ Copilot en PowerPoint es la opción más integrada, y hace bien lo que hace, per
 
 También puedes adjuntar tus apuntes o un PDF y pedirle diapositivas a partir de ellos. [GreenCube](https://greencube.app/es/) lee el archivo en tu PC; no se sube nada.
 
-Lo que tarda depende de tu PC: un portátil más nuevo o un PC con tarjeta gráfica escribe mucho más rápido que un portátil viejo. Puedes [comprobar el tuyo](https://blog.greencube.app/blog/es/ia-en-mi-pc) antes de comprar.
+Lo que tarda depende de tu PC: un portátil más nuevo o un PC con tarjeta gráfica escribe mucho más rápido que un portátil viejo. Puedes [comprobar el tuyo](https://blog.greencube.app/blog/es/ia-en-mi-pc) antes.
 
 ## Lo que GreenCube todavía no puede hacer
 
@@ -61,7 +61,7 @@ Comprobado el 6 de diciembre de 2026. Las dos son gratis y de código abierto (A
 | Imágenes en las diapositivas | Sí | Sí, la búsqueda de fotos necesita internet | No | Todavía no |
 | Configuración | Ninguna (web o complemento) | Instalar Ollama + un modelo | Elegir y descargar un modelo | Una instalación |
 | Se sube tu contenido | Sí | No, con un modelo local | No | No |
-| Precio | Planes mensuales (algunos gratis) | Gratis | Gratis | 0 € |
+| Precio | Planes mensuales (algunos gratis) | Gratis | Gratis | Gratis |
 
 Si tienes conexión y quieres diapositivas llenas de imágenes, Canva o Copilot quedarán más vistosos. Si no te importa configurar Ollama y un modelo, Presenton y Oh My PPT son gratis. Si quieres una presentación hecha sin cobertura, o prefieres que tu contenido no salga nunca de tu portátil, para eso está [GreenCube](https://greencube.app/es/). Puedes probarlo aquí mismo, en esta página: pídele una presentación.
 

@@ -36,7 +36,7 @@ Gemini gives you Google's biggest models, with pictures, video, voice and huge d
 
 |  | GreenCube | Gemini |
 | --- | --- | --- |
-| Price | Nothing | Free with limits. In the US: Google AI Plus $4.99 a month, Pro $19.99, Ultra from $99.99. Pro is €21.99 in Spain |
+| Price | Free | Free with limits. In the US: Google AI Plus $4.99 a month, Pro $19.99, Ultra from $99.99. Pro is €21.99 in Spain |
 | Where the AI runs | On your PC | On Google's servers |
 | Without internet | Yes, once it's set up | No |
 | Hard questions | Good for study, writing and everyday work. Weaker on the hardest questions | Much stronger: its models are far bigger than anything that fits on a PC |
@@ -75,7 +75,7 @@ GreenCube's AI runs on your PC, so there is nothing to switch off. You can check
 
 ## Which costs less?
 
-Gemini's free plan costs nothing, with tighter limits and a smaller reading window. Google AI Pro costs €21.99 every month in Spain, about €264 a year. GreenCube is open source, with nothing to pay and no account.
+Gemini's free plan costs nothing, with tighter limits and a smaller reading window. Google AI Pro costs €21.99 every month in Spain, about €264 a year. GreenCube is free and open source, with no account.
 
 ## Which one fits your computer?
 
@@ -109,7 +109,7 @@ Yes. Canvas makes slides and documents on every plan, and you export them to Goo
 
 ### How much does Gemini cost?
 
-Gemini has a free plan with limits. In the US, Google AI Plus is $4.99 a month, Google AI Pro $19.99 and Google AI Ultra from $99.99. In Spain, Pro is €21.99 a month. GreenCube is open source, with nothing to pay.
+Gemini has a free plan with limits. In the US, Google AI Plus is $4.99 a month, Google AI Pro $19.99 and Google AI Ultra from $99.99. In Spain, Pro is €21.99 a month. GreenCube is free and open source.
 
 ### Does Gemini work offline?
 

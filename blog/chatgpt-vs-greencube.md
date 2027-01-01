@@ -36,7 +36,7 @@ ChatGPT gives you the biggest models and everything that comes with the cloud. G
 
 |  | GreenCube | ChatGPT |
 | --- | --- | --- |
-| Price | Nothing | Free for everyday text. Go €8, Plus €23 (US$20), Pro from €103, all a month |
+| Price | Free | Free for everyday text. Go €8, Plus €23 (US$20), Pro from €103, all a month |
 | Where the AI runs | On your PC | On OpenAI's servers |
 | Without internet | Yes, once it's set up | No |
 | Hard maths, code and rare facts | Good for study, writing and everyday work. Weaker on the hardest questions | Much stronger: its models are far bigger than anything that fits on a PC |
@@ -53,7 +53,7 @@ ChatGPT's facts come from OpenAI's pages on the [free plan](https://help.openai.
 
 ## Which costs less?
 
-For everyday text, ChatGPT's free plan costs nothing, but it shows ads and limits files, voice and pictures. Plus is €23 every month. GreenCube is open source, with nothing to pay.
+For everyday text, ChatGPT's free plan costs nothing, but it shows ads and limits files, voice and pictures. Plus is €23 every month. GreenCube is free and open source.
 
 You pay for different things. ChatGPT rents you time on a very big model. GreenCube is yours, on your PC, and keeps working without internet.
 

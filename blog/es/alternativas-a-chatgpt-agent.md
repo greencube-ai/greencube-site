@@ -1,6 +1,6 @@
 # Alternativas a ChatGPT agent: qué pasó con él y agentes que funcionan en tu propio PC
 
-> ChatGPT agent ya no está disponible: OpenAI ahora remite a ChatGPT Work. Estas son las alternativas, comprobadas en sus propias páginas: ChatGPT Work y dots, Claude, Meta Muse y GreenCube, un asistente que se encarga de tu email y tus archivos en tu propio PC por un solo pago.
+> ChatGPT agent ya no está disponible: OpenAI ahora remite a ChatGPT Work. Estas son las alternativas, comprobadas en sus propias páginas: ChatGPT Work y dots, Claude, Meta Muse y GreenCube, un asistente que se encarga de tu email y tus archivos en tu propio PC.
 
 Canonical: https://blog.greencube.app/blog/es/alternativas-a-chatgpt-agent  
 Published: 2026-11-25  
@@ -51,7 +51,7 @@ La IA funciona en tu PC, así que ninguno de tus datos nos llega a nosotros. Cua
 
 Lo que no hace: navegar por webs, reservar, comprar ni iniciar sesión en ningún sitio por ti. No sigue trabajando cuando lo cierras y no funciona en móviles. Su IA es más pequeña que las de la nube, así que para razonamientos difíciles las de la nube son mejores. Y necesita un PC razonablemente reciente; elige un modelo que encaje con el tuyo.
 
-[GreenCube](https://greencube.app/es/) es de código abierto y no hay nada que pagar. Sin cuenta, sin suscripción y sin límites de uso.
+[GreenCube](https://greencube.app/es/) es gratis y de código abierto. Sin cuenta, sin suscripción y sin límites de uso.
 
 ## Agentes en la nube frente a GreenCube
 
@@ -63,7 +63,7 @@ Lo que no hace: navegar por webs, reservar, comprar ni iniciar sesión en ningú
 | Ordena y encuentra tus archivos | Algunos (Claude trabaja en las carpetas que eliges) | Sí, con Deshacer, nunca borra |
 | Funciona con la app cerrada | Sí | No |
 | Sin internet | No | Chat, archivos, presentaciones e imágenes funcionan |
-| Precio | Planes mensuales con límites de uso (Muse tiene un plan gratis) | 0 € |
+| Precio | Planes mensuales con límites de uso (Muse tiene un plan gratis) | Gratis |
 
 ## ¿Cuál deberías elegir?
 
@@ -83,7 +83,7 @@ Para agentes en la nube que navegan y actúan en la web: ChatGPT Work y dots de 
 
 ### ¿Hay algún agente de IA que no necesite suscripción?
 
-Sí. GreenCube es de código abierto y no hay nada que pagar. Funciona en tu PC con Windows o Linux y se encarga de email, archivos, suscripciones y documentos. Conectar el correo, de momento, solo se puede en Windows. No navega por webs ni compra cosas por ti.
+Sí. GreenCube es gratis y de código abierto. Funciona en tu PC con Windows o Linux y se encarga de email, archivos, suscripciones y documentos. Conectar el correo, de momento, solo se puede en Windows. No navega por webs ni compra cosas por ti.
 
 ### ¿Puede un agente de IA funcionar sin internet?
 

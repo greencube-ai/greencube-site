@@ -59,7 +59,7 @@ Bank-based apps catch charges that never send an email, which is a real advantag
 | Links your bank | No | Yes | No |
 | Cancelling | You do it | Their team (Premium) | Opens the cancel page, you press |
 | Where your data goes | Nowhere | Their servers | Stays with you; nothing to us |
-| Cost | Half an hour | Free to track, $7 to $14 a month to cancel | Nothing |
+| Cost | Half an hour | Free to track, $7 to $14 a month to cancel | Free |
 
 ## What GreenCube doesn't do
 

@@ -61,7 +61,7 @@ This comes from each app's own website, checked on 21 October 2026. The table do
 
 | App | Windows | Price | Picks the model for you? | Reads your PDFs |
 | --- | --- | --- | --- | --- |
-| **[GreenCube](https://greencube.app/)** | Windows and Linux | Nothing | Yes, from your card and RAM | Yes |
+| **[GreenCube](https://greencube.app/)** | Windows and Linux | Free | Yes, from your card and RAM | Yes |
 | **LM Studio** | Needs a processor with AVX2 | Free | No, you choose from a list | Yes |
 | **Jan** | Windows 10 or newer | Free, open source | No | Yes |
 | **Ollama** | Windows; chat window since July 2025 | Free on your PC | No | Yes |

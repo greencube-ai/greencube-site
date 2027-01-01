@@ -45,7 +45,7 @@ Perplexity's local option is the one exception worth knowing about. It's for Pro
 
 | App | Windows needs | Price | Picks the model? |
 | --- | --- | --- | --- |
-| [GreenCube](https://greencube.app/) | Windows and Linux; 8 GB RAM minimum | Nothing | Yes, from your card and RAM |
+| [GreenCube](https://greencube.app/) | Windows and Linux; 8 GB RAM minimum | Free | Yes, from your card and RAM |
 | LM Studio | A processor with AVX2 | Free | No |
 | Jan | Windows 10 or later | Free, open source | No |
 | GPT4All | Windows (not ARM PCs); last release Feb 2025 | Free, open source | No |

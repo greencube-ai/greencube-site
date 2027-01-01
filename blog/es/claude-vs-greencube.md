@@ -36,7 +36,7 @@ Claude te da uno de los modelos más grandes, con búsqueda web, voz y archivos 
 
 |  | GreenCube | Claude |
 | --- | --- | --- |
-| Precio | 0 € | Gratis con límites. Pro 20 $ al mes (17 $ pagando el año), Max 100 $, Ultra 200 $ |
+| Precio | Gratis | Gratis con límites. Pro 20 $ al mes (17 $ pagando el año), Max 100 $, Ultra 200 $ |
 | Dónde funciona la IA | En tu propio PC | En los servidores de Anthropic |
 | Sin internet | Sí, una vez instalado | No |
 | Escritura difícil, razonamiento y código | Bien para estudiar, escribir y el trabajo del día a día. Más flojo en las preguntas más difíciles | Mucho más potente: sus modelos son mucho más grandes que cualquiera que quepa en un PC |
@@ -74,7 +74,7 @@ La IA de GreenCube funciona en tu PC, así que no hay nada que desactivar. Puede
 
 ## ¿Cuál sale más barato?
 
-El plan gratuito de Claude no cuesta nada, con límites más estrictos. Claude Pro cuesta 20 $ cada mes, o 17 $ al mes pagando el año. GreenCube es de código abierto, no cuesta nada y no pide cuenta.
+El plan gratuito de Claude no cuesta nada, con límites más estrictos. Claude Pro cuesta 20 $ cada mes, o 17 $ al mes pagando el año. GreenCube es gratis, de código abierto y no pide cuenta.
 
 ## ¿Cuál va en tu ordenador?
 
@@ -108,7 +108,7 @@ Sí. Claude puede crear archivos de Word, PowerPoint, Excel y PDF en todos los p
 
 ### ¿Cuánto cuesta Claude?
 
-Claude tiene un plan gratuito con límites. Pro cuesta 20 $ al mes (17 $ al mes pagando el año), Max 100 $ al mes y Ultra 200 $ al mes, en dólares. GreenCube es de código abierto y no cuesta nada.
+Claude tiene un plan gratuito con límites. Pro cuesta 20 $ al mes (17 $ al mes pagando el año), Max 100 $ al mes y Ultra 200 $ al mes, en dólares. GreenCube es gratis y de código abierto.
 
 ### ¿Claude funciona sin internet?
 

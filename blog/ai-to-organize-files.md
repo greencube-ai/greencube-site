@@ -66,7 +66,7 @@ In File Explorer, sort the folder by Type, select a block of the same kind and d
 | Deletes files | Only with your approval | Never | If you do |
 | Undo everything | Not stated | One click | Ctrl+Z, one move at a time |
 | Files leave your PC | Yes, to the cloud | No | No |
-| Cost | From $20 a month | Nothing | An afternoon |
+| Cost | From $20 a month | Free | An afternoon |
 
 ## What GreenCube doesn't do
 

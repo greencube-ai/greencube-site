@@ -14,7 +14,7 @@ Las dos pueden usar los mismos modelos de IA en tu ordenador. La diferencia es l
 
 ## Elige GreenCube si
 
-- usas Windows y no quieres elegir modelos de IA
+- usas Windows o Linux y no quieres elegir modelos de IA
 - quieres presentaciones, documentos de Word, flashcards y tests hechos en tu propio PC
 - quieres ayuda con tu correo de Gmail, iCloud, Yahoo u otros
 - quieres ayuda para encontrar archivos y ordenar carpetas
@@ -35,7 +35,7 @@ Jan es gratis bajo licencia Apache 2.0 y te deja cambiar de modelo o añadir IA 
 
 |  | GreenCube | Jan |
 | --- | --- | --- |
-| Precio | 0 € | Gratis. Los modelos en la nube se los pagas a la empresa que los ofrece |
+| Precio | Gratis | Gratis. Los modelos en la nube se los pagas a la empresa que los ofrece |
 | Ordenadores | Windows y Linux | Windows, Mac con chip de Apple y Linux |
 | Elegir un modelo | Elige por ti uno que encaja en tu PC | Empiezas con un primer modelo. Después eliges tú de su biblioteca, que te dice cuáles caben en tu ordenador |
 | Presentaciones y documentos | Sí, en archivos de PowerPoint y Word que puedes editar, hechos en tu PC | No están entre las funciones que anuncia. [Cowork](https://jan.ai/docs/desktop/cowork), una versión previa que solo está en su versión nightly, crea archivos |
@@ -45,7 +45,7 @@ Jan es gratis bajo licencia Apache 2.0 y te deja cambiar de modelo o añadir IA 
 | Leer tus PDF | Sí, y fotos | Sí, y archivos de Office. Fotos y audio con los modelos que lo permiten |
 | Buscar en internet | Búsqueda online opcional | Sí, incluida, con los modelos que pueden usar herramientas |
 | IA en la nube como ChatGPT | No, la IA funciona en tu PC | Sí, con tu propia clave de API |
-| Crear tus propias apps | No está pensada para eso | Sí: una API local que funciona como la de OpenAI |
+| Crear tus propias apps | Sí: un servidor local que funciona como el de OpenAI y ocho agentes de programación con un clic | Sí: una API local que funciona como la de OpenAI |
 | Código abierto | Sí, licencia MIT ([GitHub](https://github.com/greencube-ai/greencube)) | Sí, Apache 2.0 |
 | Sin internet | Sí, una vez instalada | Sí, una vez descargado el modelo |
 | Dónde quedan tus chats | En tu PC | En tu ordenador, salvo que uses un modelo en la nube |

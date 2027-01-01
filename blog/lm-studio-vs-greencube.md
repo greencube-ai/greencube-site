@@ -119,7 +119,7 @@ LM Studio used to be only a place to chat with models. With Bionic it also makes
 
 |  | GreenCube | LM Studio |
 | --- | --- | --- |
-| Price | Nothing | Free, also at work. Its cloud models cost extra, with credits or from $20 a month |
+| Price | Free | Free, also at work. Its cloud models cost extra, with credits or from $20 a month |
 | Computers | Windows and Linux | Windows, Mac with an Apple chip, and Linux |
 | Choosing a model | It picks one that fits your PC | You pick from a large library, and it shows what fits your computer |
 | Slides and documents | Yes, as PowerPoint and Word files you can edit, made on your PC | Yes, in Bionic. [LM Studio's own example](https://lmstudio.ai/blog/kimi-k3-bionic-documents-slides) uses a large cloud model |
@@ -127,7 +127,7 @@ LM Studio used to be only a place to chat with models. With Bionic it also makes
 | Your email | Gmail, iCloud, Yahoo and other IMAP mail. It drafts replies on your PC and you press Send | Gmail, in Bionic |
 | Your files | Finds files and tidies folders, with Undo | In Bionic, it edits files and organises folders, and you can roll changes back |
 | Reading your PDFs | Yes, and photos | Yes, and photos with models that can see |
-| Building your own apps | Not made for that | Yes: an API, a command line, and a coding agent in Bionic |
+| Building your own apps | Yes: a local server that works like OpenAI's, and eight coding agents in one click | Yes: an API, a command line, and a coding agent in Bionic |
 | Open source | Yes, MIT licence ([GitHub](https://github.com/greencube-ai/greencube)) | No |
 | Without internet | Yes, once it's set up | Yes, once the model is downloaded |
 | Where your chats go | They stay on your PC | They stay on your PC, unless you choose a cloud model. LM Studio says it doesn't keep those |

@@ -119,7 +119,7 @@ LM Studio era solo un sitio para chatear con modelos. Con Bionic también hace d
 
 |  | GreenCube | LM Studio |
 | --- | --- | --- |
-| Precio | Nada | Gratis, también para el trabajo. Sus modelos en la nube se pagan aparte, con créditos o desde 20 $ al mes |
+| Precio | Gratis | Gratis, también para el trabajo. Sus modelos en la nube se pagan aparte, con créditos o desde 20 $ al mes |
 | Ordenadores | Windows y Linux | Windows, Mac con chip de Apple y Linux |
 | Elegir un modelo | Elige por ti uno que encaja en tu PC | Lo eliges tú de una biblioteca enorme, y te dice cuáles caben en tu ordenador |
 | Presentaciones y documentos | Sí, en archivos de PowerPoint y Word que puedes editar, hechos en tu PC | Sí, en Bionic. [El ejemplo de la propia LM Studio](https://lmstudio.ai/blog/kimi-k3-bionic-documents-slides) usa un modelo grande en la nube |
@@ -127,7 +127,7 @@ LM Studio era solo un sitio para chatear con modelos. Con Bionic también hace d
 | Tu correo | Gmail, iCloud, Yahoo y otros correos IMAP. Prepara las respuestas en tu PC y tú le das a Enviar | Gmail, en Bionic |
 | Tus archivos | Encuentra archivos y ordena carpetas, y puedes deshacerlo | En Bionic, cambia archivos y ordena carpetas, y puedes volver atrás |
 | Leer tus PDF | Sí, y fotos | Sí, y fotos con los modelos que pueden ver |
-| Crear tus propias apps | No está pensada para eso | Sí: una API, línea de comandos y un agente que programa en Bionic |
+| Crear tus propias apps | Sí: un servidor local que funciona como el de OpenAI y ocho agentes de programación con un clic | Sí: una API, línea de comandos y un agente que programa en Bionic |
 | Código abierto | Sí, licencia MIT ([GitHub](https://github.com/greencube-ai/greencube)) | No |
 | Sin internet | Sí, una vez instalada | Sí, una vez descargado el modelo |
 | Dónde quedan tus chats | En tu PC | En tu PC, salvo que elijas un modelo en la nube. LM Studio dice que esos no los guarda |

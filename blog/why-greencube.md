@@ -73,7 +73,7 @@ AI whose model runs on your own computer instead of a company's servers. It work
 
 ### How much does GreenCube cost?
 
-Nothing. GreenCube is open source, with no account, no subscription and no message limits. It runs on Windows and Linux.
+It's free. GreenCube is open source under the MIT licence, with no account, no subscription and no message limits. It runs on Windows and Linux.
 
 ### Is GreenCube right for me?
 

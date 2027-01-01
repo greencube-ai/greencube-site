@@ -52,7 +52,7 @@ A local app downloads a model once and runs it on your own graphics card or proc
 | **Msty Studio** | Yes, online and local | Yes (Ollama, llama.cpp, MLX) | Free; Aurum $149/year or $349 once | The online model's company, or nowhere for local models |
 | **Jan** | Yes, online and local | Yes | Free, open source | The online model's company, or nowhere for local models |
 | **ChatGPT / Claude / Gemini** | One company's models | No | Free plans; paid plans on their sites | That company |
-| **[GreenCube](https://greencube.app/)** | No, it picks one model that fits your PC | Yes, only | Nothing | Nowhere: your PC |
+| **[GreenCube](https://greencube.app/)** | No, it picks one model that fits your PC | Yes, only | Free | Nowhere: your PC |
 
 ## How fast a local AI is on a normal PC
 

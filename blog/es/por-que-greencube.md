@@ -73,7 +73,7 @@ IA cuyo modelo funciona en tu propio ordenador en vez de en los servidores de un
 
 ### ¿Cuánto cuesta GreenCube?
 
-0 €. GreenCube es de código abierto, sin cuenta, sin suscripción y sin límite de mensajes. Funciona en Windows y Linux.
+Es gratis. GreenCube es de código abierto, con licencia MIT, sin cuenta, sin suscripción y sin límite de mensajes. Funciona en Windows y Linux.
 
 ### ¿GreenCube es para mí?
 

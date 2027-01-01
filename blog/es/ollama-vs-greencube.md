@@ -116,14 +116,14 @@ Esta es la diferencia más grande. Ollama te da la IA. GreenCube te da la IA y a
 
 |  | GreenCube | Ollama |
 | --- | --- | --- |
-| Precio | Nada | Gratis en tu propio ordenador. Sus modelos en la nube se pagan aparte, por uso o desde 20 $ al mes |
+| Precio | Gratis | Gratis en tu propio ordenador. Sus modelos en la nube se pagan aparte, por uso o desde 20 $ al mes |
 | Ordenadores | Windows y Linux | Windows, Mac y Linux |
 | Elegir un modelo | Elige por ti uno que encaja en tu PC | Lo eliges tú de una biblioteca enorme |
 | Presentaciones, documentos, flashcards, tests | Sí, en archivos de PowerPoint y Word que puedes editar, y flashcards para estudiar | En su propia app no, que responde con texto |
 | Tu correo | Lee tu bandeja de entrada en tu PC y prepara respuestas. Tú le das a Enviar | En su propia app no |
 | Tus archivos | Encuentra archivos y ordena carpetas, y puedes deshacerlo | En su propia app no |
 | Leer tus PDF | Sí, y fotos | Sí, y fotos con los modelos que pueden ver |
-| Crear tus propias apps | No está pensada para eso | Sí: una API, línea de comandos y conexión con herramientas de programación |
+| Crear tus propias apps | Sí: un servidor local que funciona como el de OpenAI y ocho agentes de programación con un clic | Sí: una API, línea de comandos y conexión con herramientas de programación |
 | Código abierto | Sí, licencia MIT ([GitHub](https://github.com/greencube-ai/greencube)) | Sí, licencia MIT |
 | Sin internet | Sí, una vez instalada | Sí, una vez descargado el modelo |
 | Dónde quedan tus chats | En tu PC | En tu PC, salvo que elijas un modelo en la nube |

@@ -35,7 +35,7 @@ Jan is free under Apache 2.0 and lets you swap models or add cloud AIs. GreenCub
 
 |  | GreenCube | Jan |
 | --- | --- | --- |
-| Price | Nothing | Free. Cloud models are paid to the company that runs them |
+| Price | Free | Free. Cloud models are paid to the company that runs them |
 | Computers | Windows and Linux | Windows, Mac with an Apple chip, and Linux |
 | Choosing a model | It picks one that fits your PC | It starts you with a first model. After that you pick from its library, which shows what fits your computer |
 | Slides and documents | Yes, as PowerPoint and Word files you can edit, made on your PC | Not among the features it lists. [Cowork](https://jan.ai/docs/desktop/cowork), a preview in its nightly version for testers, creates files |
@@ -45,7 +45,7 @@ Jan is free under Apache 2.0 and lets you swap models or add cloud AIs. GreenCub
 | Reading your PDFs | Yes, and photos | Yes, and Office files. Photos and audio with models that support them |
 | Searching the web | Optional online lookup | Yes, built in, with models that can use tools |
 | Cloud AI like ChatGPT | No, the AI runs on your PC | Yes, with your own API key |
-| Building your own apps | Not made for that | Yes: a local API that works like OpenAI's |
+| Building your own apps | Yes: a local server that works like OpenAI's, and eight coding agents in one click | Yes: a local API that works like OpenAI's |
 | Open source | Yes, MIT licence ([GitHub](https://github.com/greencube-ai/greencube)) | Yes, Apache 2.0 |
 | Without internet | Yes, once it's set up | Yes, once the model is downloaded |
 | Where your chats go | They stay on your PC | They stay on your computer, unless you use a cloud model |

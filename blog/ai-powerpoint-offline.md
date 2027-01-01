@@ -29,7 +29,7 @@ Copilot in PowerPoint is the most built-in option, and it's good at what it does
 
 You can also attach your notes or a PDF and ask for slides from them. [GreenCube](https://greencube.app/) reads the file on your PC; nothing is uploaded.
 
-How long it takes depends on your PC: a newer laptop or a PC with a graphics card writes much faster than an older laptop. You can [check yours](https://blog.greencube.app/blog/can-my-pc-run-ai) before you buy.
+How long it takes depends on your PC: a newer laptop or a PC with a graphics card writes much faster than an older laptop. You can [check yours](https://blog.greencube.app/blog/can-my-pc-run-ai) first.
 
 ## What GreenCube can't do yet
 
@@ -61,7 +61,7 @@ Checked on 6 December 2026. Both are free and open source (Apache 2.0), and both
 | Pictures in the slides | Yes | Yes, photo search needs internet | No | Not yet |
 | Setup | None (website or add-on) | Install Ollama + a model | Pick and download a model | One install |
 | Your content uploaded | Yes | No, with a local model | No | No |
-| Price | Monthly plans (some free tiers) | Free | Free | Nothing |
+| Price | Monthly plans (some free tiers) | Free | Free | Free |
 
 If you have a connection and want slides full of pictures, Canva or Copilot will look fancier. If you don't mind setting up Ollama and a model, Presenton and Oh My PPT are free. If you want a deck done with no signal, or you'd rather your content never left your laptop, that's what [GreenCube](https://greencube.app/) is for. You can try it right here on this page: ask it for a deck.
 
