@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GreenCube 0.1.59: Faster replies, faster code edits, and instant coding-agent restarts | GreenCube changelog</title>
+  <meta name="description" content="Up to 5.1x faster than Ollama and 8.2x faster than LM Studio on an NVIDIA T4, big 26B and 35B models flying on 8–16 GB cards, instant coding-agent restarts, smarter 8 GB GPU picks, and Linux system keyring support." />
+  <meta name="theme-color" content="#F5F1E8" />
+  <meta property="og:title" content="GreenCube 0.1.59: Faster replies, faster code edits, and instant coding-agent restarts | GreenCube changelog" />
+  <meta property="og:description" content="Up to 5.1x faster than Ollama and 8.2x faster than LM Studio on an NVIDIA T4, big 26B and 35B models flying on 8–16 GB cards, instant coding-agent restarts, smarter 8 GB GPU picks, and Linux system keyring support." />
+  <meta property="og:url" content="https://blog.greencube.app/blog/changelog/0-1-59" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://greencube.app/og.jpg?v=3" />
+  <meta property="og:site_name" content="GreenCube" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://greencube.app/og.jpg?v=3" />
+  <link rel="canonical" href="https://blog.greencube.app/blog/changelog/0-1-59" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/blog/blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GreenCube 0.1.59: Faster replies, faster code edits, and instant coding-agent restarts", "description": "Up to 5.1x faster than Ollama and 8.2x faster than LM Studio on an NVIDIA T4, big 26B and 35B models flying on 8–16 GB cards, instant coding-agent restarts, smarter 8 GB GPU picks, and Linux system keyring support.", "image": "https://greencube.app/og.jpg?v=3", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "en", "mainEntityOfPage": "https://blog.greencube.app/blog/changelog/0-1-59", "author": {"@type": "Person", "name": "Hector Gras", "url": "https://blog.greencube.app/blog/hector-gras"}, "publisher": {"@type": "Organization", "name": "GreenCube", "url": "https://greencube.app", "logo": {"@type": "ImageObject", "url": "https://greencube.app/icon-512.png"}}}</script>
+</head>
+<body>
+
+<header>
+  <a href="https://greencube.app/" class="brand" aria-label="GreenCube home"><span class="mark" aria-hidden="true"></span><span>GreenCube</span></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="https://greencube.app/ai-environmental-impact">AI &amp; the planet</a>
+    <a href="https://greencube.app/your-data">Your data</a>
+    <a href="https://greencube.app/mission">Our mission</a>
+    <a href="https://greencube.app/local-ai-index">Local AI Index</a>
+    <a href="/blog" class="on">Blog</a>
+  </nav>
+  <div class="head-right"><a href="https://greencube.app/support" class="nav-give"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.2 15.7 3 12.5 3 9.1A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9 2.7c0 3.4-2.2 6.6-9 11.4z"/></svg><span>Donate</span></a><a href="https://greencube.app/download" class="nav-cta">Download</a></div>
+</header>
+
+<main>
+<article class="cl-page" style="--dot:#8EA674">
+<a class="cl-back" href="/blog/changelog"><span aria-hidden="true">&larr;</span> All updates</a>
+<h1 class="cl-h1"><span class="cl-num">0.1.59</span><span class="cl-name">Faster replies, faster code edits, and instant coding-agent restarts</span></h1>
+<p class="byline">1 January 2027</p>
+<p>GreenCube 0.1.59 is our biggest speed update yet across both dedicated graphics cards (4 GB to 48 GB) and regular CPU laptops. Same models, zero setup, free and open source under the MIT licence.</p>
+
+<h2>What's new</h2>
+<ul>
+<li><strong>Faster replies, code edits, and rewrites on GPUs.</strong> Measured on the same NVIDIA T4 (16 GB, thinking off in every app):
+  <ul>
+  <li><strong>Gemma 4 12B:</strong> 36 tok/s writing (1.6&times; Ollama), <strong>116 tok/s</strong> fixing code (<strong>3.8&times;</strong> Ollama, <strong>8.2&times;</strong> LM Studio, <strong>5.8&times;</strong> stock llama.cpp), and 75 tok/s rewriting (2.7&times; Ollama).</li>
+  <li><strong>Qwen 3.5 4B:</strong> 55 tok/s writing, <strong>184 tok/s</strong> fixing code (<strong>3.7&times;</strong> Ollama), and <strong>254 tok/s</strong> rewriting (<strong>5.1&times;</strong> Ollama, <strong>6.8&times;</strong> stock llama.cpp).</li>
+  <li><strong>Gemma 4 E4B:</strong> 72 tok/s writing (1.5&times; Ollama), <strong>186 tok/s</strong> fixing code (<strong>2.2&times;</strong> Ollama, <strong>5.0&times;</strong> LM Studio), and 182 tok/s rewriting (2.1&times; Ollama).</li>
+  </ul>
+</li>
+<li><strong>Big models fly on 8–16 GB graphics cards.</strong> Large sparse models like Gemma 4 26B and Qwen 4 35B now load smarter and pair with the right helper for your card's memory. On a 16 GB NVIDIA T4, Gemma 4 26B hits <strong>54 tok/s</strong> writing and <strong>107 tok/s</strong> fixing code (<strong>8.2&times;</strong> LM Studio) with 0.12–0.28s to the first word. On a 24 GB NVIDIA L4, Gemma 4 26B reaches <strong>206 tok/s</strong> (peak 242 tok/s) on code edits and Qwen 4 35B crosses <strong>100 tok/s</strong>.</li>
+<li><strong>Instant coding-agent restarts.</strong> GreenCube saves your coding agent's opening setup in the background so reopening a session starts in seconds instead of re-reading the entire prompt. On our 16 GB Intel Core Ultra 5 laptop (no dedicated GPU), cold agent restarts dropped to <strong>5.9s</strong> on Qwen 3.5 4B (vs 27s in LM Studio and 60s+ in Ollama) and <strong>9.9s</strong> on Gemma 4 E4B (vs 22s in LM Studio and 52s+ in Ollama).</li>
+<li><strong>Faster laptops across everyday and coding work.</strong> On our 16 GB laptop, Gemma 4 E4B now reaches <strong>15 tok/s</strong> chat, <strong>28 tok/s</strong> code edits, and up to <strong>41 tok/s</strong> structured extraction (up to 4.7&times; LM Studio), while Qwen 3.5 4B reaches <strong>28 tok/s</strong> on code edits (up to 3.0&times; LM Studio).</li>
+<li><strong>Smarter model pick on 8 GB GPUs.</strong> PCs with 6–8 GB graphics cards no longer lose 1 GB of detected memory during automatic selection, so 8 GB cards automatically pick the stronger 12B model.</li>
+<li><strong>Linux system keyring.</strong> Saved credentials on Linux now use the native Secret Service keyring instead of a local file.</li>
+</ul>
+
+<h2>What we fixed</h2>
+<ul>
+<li><strong>Exact math on typed price lists.</strong> Plain price lists and exclusions are now summed directly in code without floating-point or rounding mistakes.</li>
+<li><strong>Tight-RAM protection on laptops.</strong> Weight repacking now checks free memory first and routes sparse models cleanly on integrated GPUs to avoid slowing down to disk swap.</li>
+<li><strong>Conversation cache survives interruptions.</strong> Cancelling a reply or running background helper calls no longer clears your active chat cache, and redundant disk chat writes are skipped during long chats.</li>
+<li><strong>Cleaner chat routing and follow-up edits.</strong> Better quote and name detection, cleaner card register edits, and no-op document updates are no longer reported as applied.</li>
+<li><strong>Coding-agent answer room.</strong> Pi now always reserves 4,096 tokens for its own replies before starting.</li>
+<li><strong>Up-to-date dependencies.</strong> Updated Tauri, the in-app updater, Vite, DOMPurify, KaTeX, and the WhatsApp bridge.</li>
+</ul>
+
+<p>This release is tagged <a href="https://github.com/greencube-ai/GreenCube/releases/tag/v0.1.59" rel="noopener">v0.1.59</a> on GitHub under the MIT licence. Want to know which model fits your PC? Check the <a href="https://greencube.app/local-ai-index">Local AI Index</a>.</p>
+
+<p>If you already have GreenCube, the app offers this update the next time you open it with the internet on.</p>
+
+<nav class="cl-nav" aria-label="Updates"><a href="/blog/changelog/0-1-58">&larr; 0.1.58</a><a href="/blog/changelog">All updates</a><span></span></nav>
+<div class="cta-box"><h3>Run AI models on your PC</h3><p>Every update reaches you inside the app: a message appears, you click once, and it installs.</p><a class="cta" href="https://greencube.app/download">Download <span aria-hidden="true">&rarr;</span></a></div>
+</article>
+<div class="cl-view" role="dialog" aria-modal="true" aria-label="Picture" hidden><button type="button" class="cl-x" aria-label="Close">&times;</button><button type="button" class="cl-prev" aria-label="Previous picture">&lsaquo;</button><figure><img alt=""/><figcaption></figcaption><span class="cl-count"></span></figure><button type="button" class="cl-next" aria-label="Next picture">&rsaquo;</button></div>
+<script>// Changelog pictures: click one to see it full size; arrows or the keyboard step through the page's pictures,
+// Esc, the cross or a click on the dark background closes it. Without JavaScript the link opens the picture itself.
+(function () {
+  var view = document.querySelector('.cl-view');
+  var shots = [].slice.call(document.querySelectorAll('a.cl-shot'));
+  if (!view || !shots.length) return;
+  var img = view.querySelector('img'), cap = view.querySelector('figcaption'), count = view.querySelector('.cl-count');
+  var at = 0;
+  function show(i) {
+    at = (i + shots.length) % shots.length;
+    var a = shots[at], thumb = a.querySelector('img');
+    img.src = a.getAttribute('href');
+    img.alt = thumb ? thumb.alt : '';
+    cap.textContent = a.textContent.trim();
+    count.textContent = shots.length > 1 ? (at + 1) + ' / ' + shots.length : '';
+  }
+  function open(i) {
+    show(i);
+    view.hidden = false;
+    document.documentElement.classList.add('cl-locked');
+    view.querySelector('.cl-x').focus();
+  }
+  function close() {
+    view.hidden = true;
+    img.removeAttribute('src');
+    document.documentElement.classList.remove('cl-locked');
+    if (shots[at]) shots[at].focus();
+  }
+  shots.forEach(function (a, i) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(i); });
+  });
+  view.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest('.cl-prev')) show(at - 1);
+    else if (t.closest('.cl-next')) show(at + 1);
+    else if (t.closest('.cl-x') || !t.closest('img')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (view.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(at - 1);
+    else if (e.key === 'ArrowRight') show(at + 1);
+  });
+  if (shots.length < 2) { view.querySelector('.cl-prev').hidden = true; view.querySelector('.cl-next').hidden = true; }
+})();
+</script>
+
+</main>
+
+<footer>
+  <div class="f-wrap">
+    <div class="f-top">
+      <div class="f-brand"><span class="f-turtle" aria-hidden="true"><img src="https://greencube.app/img/turtle.svg" alt="" width="36" height="31" loading="lazy" /></span>
+        <a href="https://greencube.app/" class="brand-lock" aria-label="GreenCube home"><span class="mark" aria-hidden="true"></span><span>GreenCube</span></a>
+        <p class="f-note">AI that's <em>owned,</em> not rented.</p>
+        <a href="mailto:support@greencube.app" class="f-mail">support@greencube.app</a>
+      </div>
+      <nav class="f-col" aria-label="Product">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="https://greencube.app/download">Download</a></li>
+          <li><a href="https://greencube.app/what-you-get">Will it run on my computer?</a></li>
+          <li><a href="https://greencube.app/local-ai-index">Local AI Index</a></li>
+        </ul>
+      </nav>
+      <nav class="f-col" aria-label="Learn">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/blog/changelog">Changelog</a></li>
+          <li><a href="https://greencube.app/your-data">Your data</a></li>
+          <li><a href="https://greencube.app/does-chatgpt-train-on-your-data">ChatGPT &amp; your data</a></li>
+          <li><a href="https://greencube.app/ai-environmental-impact">AI &amp; the planet</a></li>
+        </ul>
+      </nav>
+      <nav class="f-col" aria-label="Company">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="https://greencube.app/mission">Our mission</a></li>
+          <li><a href="mailto:support@greencube.app">Contact</a></li>
+          <li><a href="https://legal.greencube.app/privacy">Privacy policy</a></li>
+          <li><a href="https://legal.greencube.app/terms">Terms of use</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="f-bottom">
+      <div>&copy; 2026 GreenCube. Edunexis SL. Made in Spain.</div>
+    </div>
+      <pre class="f-ascii" aria-hidden="true"> ██████╗ ██████╗ ███████╗███████╗███╗   ██╗ ██████╗██╗   ██╗██████╗ ███████╗
+██╔════╝ ██╔══██╗██╔════╝██╔════╝████╗  ██║██╔════╝██║   ██║██╔══██╗██╔════╝
+██║  ███╗██████╔╝█████╗  █████╗  ██╔██╗ ██║██║     ██║   ██║██████╔╝█████╗
+██║   ██║██╔══██╗██╔══╝  ██╔══╝  ██║╚██╗██║██║     ██║   ██║██╔══██╗██╔══╝
+╚██████╔╝██║  ██║███████╗███████╗██║ ╚████║╚██████╗╚██████╔╝██████╔╝███████╗
+ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝</pre>
+    <p class="f-prompt" aria-hidden="true">C:\&gt; you are infinite <span class="cur"></span></p>
+</div>
+</footer>
+<!-- Cloudflare Web Analytics (no cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a952881922b046ed9632baede7821ad9"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="https://greencube.app/src.js" defer></script>
+<script src="https://greencube.app/magnet.js" defer></script>
+<script src="https://greencube.app/send-to-pc.js" defer></script>
+</body>
+</html>
