@@ -59,7 +59,7 @@ Algo de lo que hemos medido:
 
 ## El precio
 
-0 €. [GreenCube](https://greencube.app/es/) es de código abierto (MIT), sin suscripción y sin límite de mensajes, y todos los PCs reciben la misma app. Funciona en Windows y Linux. La demo de abajo lo enseña funcionando.
+Gratis. [GreenCube](https://greencube.app/es/) es de código abierto (MIT), sin suscripción y sin límite de mensajes, y todos los PCs reciben la misma app. Funciona en Windows y Linux. La demo de abajo lo enseña funcionando.
 
 ## FAQ
 
