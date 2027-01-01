@@ -179,8 +179,8 @@
       top: 0; left: 0; right: 0;
       z-index: 100;
       padding: 22px 32px;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 16px;
       transition: background 0.5s var(--ease-out),
@@ -191,6 +191,8 @@
       border-bottom: 1px solid transparent;
       color: var(--ink);
     }
+    header .brand { justify-self: start; }
+    header .head-right { justify-self: end; }
     header.scrolled {
       background: #F5F1E8;  /* solid paper (Hector 17 Dec): a see-through bar smeared the card borders behind it */
       border-bottom-color: var(--line);
@@ -221,17 +223,18 @@
       to   { rotate: 360deg; }
     }
     .header-nav {
-      position: relative; left: 24px;
+      justify-self: center;
       display: inline-flex;
       align-items: center;
-      gap: 2px;
-      font-size: 15px;
-      font-weight: 600;
+      gap: 6px;
+      font-family: var(--display);
+      font-size: 16.5px;
+      font-weight: 700;
     }
     .header-nav a {
       color: var(--forest);
-      letter-spacing: -0.005em;
-      padding: 8px 14px;
+      letter-spacing: -0.01em;
+      padding: 8px 15px;
       border-radius: 9px;
       white-space: nowrap;
       transition: color 0.3s var(--ease-out), background 0.3s var(--ease-out);
@@ -245,16 +248,16 @@
     /* 1040, not 940: the fifth nav item ("Our mission") pushes the row wide
        enough that the CTA clipped off the right edge in the 940-1000 range. */
     @media (max-width: 1040px) {
-      header { flex-wrap: wrap; row-gap: 8px; }
+      header { display: flex; justify-content: space-between; flex-wrap: wrap; row-gap: 8px; }
       .brand { order: 1; }
       .head-right { order: 2; }
       .header-nav {
-        order: 3; left: 0; width: 100%; justify-content: center;
+        order: 3; width: 100%; justify-content: center;
         flex-wrap: wrap; row-gap: 2px;
-        gap: 0; font-size: 12.5px;
+        gap: 2px; font-size: 14px; font-weight: 700;
         border-top: 1px solid var(--line); padding-top: 9px;
       }
-      .header-nav a { padding: 6px 8px; }
+      .header-nav a { padding: 6px 9px; }
       header.dark .header-nav { border-top-color: var(--on-dark-line); }
     }
     .nav-cta {
@@ -1207,10 +1210,10 @@
     .hm-facts .water a:hover { background: #B9CFF2; }
     .hm-facts .water svg { width: 1.1em; height: 1.1em; flex: 0 0 auto; }
 
-    /* the computer: 1em = one unit of a 62 x 64 stage. Writing speed in tokens a second on an NVIDIA T4 (Google Colab), 24 Dec 2026: the median
-       of two chat questions, three rounds (6 runs), thinking off in every app. Each app with its own download of the model; GreenCube = the 0.1.56 code
-       (greencube-bench/fair-1224/raw/FAIR-T4-1224-1540, jobs W1 and W2). Same figures as the Writing tab of #compare. Bars start at zero.
-       Shows Gemma 4 E4B, then 12B once, and rests on E4B. */
+    /* the computer: 1em = one unit of a 62 x 64 stage. Writing speed in tokens a second on an NVIDIA T4 (Google Colab), 1 Jan 2027: the median
+       of two chat questions (W1 and W2), thinking off in every app. Each app with its own download of the model; GreenCube 0.1.59 (88e0458/6915c64)
+       vs Ollama 0.40.26 and LM Studio (lms 8099d2a). Same figures as the Writing tab of #compare. Bars start at zero.
+       Shows Gemma 4 E4B, then 26B and 12B once, and rests on E4B. */
     .hm-scene { position: relative; overflow: hidden; container-type: size; background: #CFDFF6; margin: 0; }
     .hm-land { position: absolute; inset: 0; width: 100%; height: 100%; }
     .hm-stage { position: absolute; left: 50%; bottom: 0; width: 62em; height: 64em; margin-left: -31em; font-size: min(calc(100cqw / 62), calc(100cqh / 64)); direction: ltr; text-align: left; }
@@ -1520,7 +1523,11 @@
     .md-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; padding: 26px var(--pad); border-top: var(--line2); background: #FFFDF7; font: 500 clamp(16.5px, 1.25vw, 20px)/1.45 var(--sans); } .md-foot p { margin: 0; } .md-foot .use-link { align-self: auto; margin: 0; }
     .hp-quote { background: #C3D3F2; } .hp-quote figure { margin: 0; padding: clamp(48px, 5vw, 84px) var(--pad); } .hp-quote blockquote { margin: 0; max-width: 44em; font: 600 clamp(20px, 1.9vw, 31px)/1.4 var(--display); letter-spacing: -.02em; text-wrap: pretty; }
     .hp-quote figcaption { display: flex; align-items: center; gap: 14px; margin-top: 28px; font: 700 18px/1.25 var(--display); } .hp-quote img { width: 56px; height: 56px; border: var(--line2); border-radius: 50%; object-fit: cover; } .hp-quote small { display: block; font: 500 15px/1.35 var(--sans); }
-    .wy svg { width: clamp(60px, 5.2vw, 86px); padding: clamp(11px, .9vw, 15px); box-sizing: border-box; border: var(--line2); border-radius: 18px; background: #FFFDF7; box-shadow: 5px 5px 0 var(--ink); } .wy h3 { margin-top: 0; } .wy .wy-no { margin: auto 0 0; padding-top: 16px; border-top: 2px solid rgba(26, 26, 26, .22); min-height: 3.6em; }
+    #why .hp-row { padding-block: clamp(28px, 3vw, 48px); align-items: center; }
+    #why h2 em { display: inline; }
+    .wy li { min-height: 0; gap: 20px; padding: clamp(28px, 2.8vw, 44px) clamp(24px, 2.4vw, 40px); }
+    .wy svg { width: clamp(60px, 5.2vw, 86px); padding: clamp(11px, .9vw, 15px); box-sizing: border-box; border: var(--line2); border-radius: 18px; background: #FFFDF7; box-shadow: 5px 5px 0 var(--ink); }
+    .wy h3 { margin: 0; padding-top: 0; }
     @media (max-width: 1100px) { .md { grid-template-columns: 1fr 1fr; } .md li:nth-child(3) { padding-inline-start: var(--pad); border-inline-start: 0; } .md li:nth-child(n+3) { border-top: var(--line2); } }
     @media (max-width: 900px) { .wt .ac-step { min-height: 0; } }
     @media (max-width: 640px) { .md { grid-template-columns: 1fr; } .md li, .md li:nth-child(3) { min-height: 0; padding: 26px 22px 30px; } .md li + li { border-inline-start: 0; border-top: var(--line2); } .md small { min-height: 0; } .md h3 { padding-top: 14px; } }
@@ -1576,23 +1583,23 @@ html:lang(hi) :is(h1, h2, h3), html:lang(th) :is(h1, h2, h3), html:lang(vi) :is(
         <span class="hm-tower"></span><span class="hm-foot"></span><span class="hm-base"></span><span class="hm-lid"></span><span class="hm-screen"></span>
         <span class="hm-turtle gt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104"><g class="tt-bob" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse class="tt-leg a" cx="40" cy="91" rx="12" ry="8" fill="#AFCB7C"/><ellipse class="tt-leg b" cx="80" cy="92" rx="12" ry="8" fill="#AFCB7C"/><g transform="rotate(15 39 63) translate(15.4 11) scale(.55 .9)"><path d="M20,78 C10,54 24,30 47,30 C62,30 69,44 67,60 C65,78 44,88 20,78 Z" fill="#6F8B52" vector-effect="non-scaling-stroke"/><path d="M27,71 C21,55 31,38 46,38 C57,38 61,48 59,60 C57,71 42,77 27,71 Z" fill="#8EA674" stroke-width="1.8" vector-effect="non-scaling-stroke"/></g><ellipse cx="68" cy="69" rx="24" ry="22" fill="#AFCB7C"/><ellipse cx="74" cy="73" rx="13" ry="15" fill="#F4ECD6" stroke-width="1.8"/><g class="tt-arm"><ellipse cx="92" cy="66" rx="6.5" ry="11" fill="#AFCB7C" transform="rotate(-35 92 66)"/></g><circle cx="80" cy="37" r="25" fill="#AFCB7C"/><g stroke="none"><g class="tt-eyes"><circle cx="89" cy="34" r="3.4" fill="#1A1A1A"/><circle cx="101.5" cy="33.5" r="2.5" fill="#1A1A1A"/></g><circle cx="90.2" cy="32.8" r="1" fill="#fff"/><ellipse cx="95" cy="43" rx="4.5" ry="2.6" fill="#FA9F75" opacity=".6"/></g><path d="M92,47 q3,2.2 6,0" fill="none" stroke-width="2"/></g></svg></span>
         <div class="hm-app"><b aria-hidden="true">GreenCube</b>
-          <div class="hm-speed"><p>Velocidade de escrita <small>barra maior = mais rápido</small></p><ul>
-            <li class="us"><span>GreenCube</span><div class="hm-bar"><i style="--v:1.000"></i><em>65</em></div></li>
-            <li><span>Ollama</span><div class="hm-bar"><i style="--v:0.808"></i><em>53</em></div></li>
-            <li><span>LM Studio</span><div class="hm-bar"><i style="--v:0.688"></i><em>45</em></div></li>
+          <div class="hm-speed"><p>Velocidade de escrita <small>tokens por segundo</small></p><ul>
+            <li class="us"><span>GreenCube</span><div class="hm-bar"><i style="--v:1.000"></i><em>72</em></div></li>
+            <li><span>Ollama</span><div class="hm-bar"><i style="--v:0.678"></i><em>49</em></div></li>
+            <li><span>LM Studio</span><div class="hm-bar"><i style="--v:0.577"></i><em>41</em></div></li>
           </ul></div>
         </div>
-        <div class="hm-switch" role="group" aria-label="Modelo de IA"><button type="button" aria-pressed="true" data-on="e4b"><span>Gemma 4 E4B</span></button><button type="button" aria-pressed="false" data-on="12b"><span>Gemma 4 12B</span></button></div>
+        <div class="hm-switch" role="group" aria-label="Modelo de IA"><button type="button" aria-pressed="true" data-on="e4b"><span>Gemma 4 E4B</span></button><button type="button" aria-pressed="false" data-on="12b"><span>Gemma 4 12B</span></button><button type="button" aria-pressed="false" data-on="26b"><span>Gemma 4 26B</span></button></div>
       </div>
-      <figcaption class="hm-note">Testado na mesma placa de vídeo, dez.&nbsp;2026. <a href="#compare">Ver o teste</a></figcaption>
+      <figcaption class="hm-note">Testado na mesma placa de vídeo, jan.&nbsp;2027. <a href="#compare">Ver o teste</a></figcaption>
     </figure>
   </div>
   <ul class="hm-facts">
     <li style="--t:#F9DD5E"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Privada</li>
     <li style="--t:#C9D8B4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="wifi"><path d="M2.1 9.1a14 14 0 0 1 19.8 0M5.3 12.6a9.5 9.5 0 0 1 13.4 0M8.6 16a4.8 4.8 0 0 1 6.8 0M3.4 3.4l17.2 17.2"/><circle cx="12" cy="19.4" r="1.4" fill="currentColor" stroke="none"/></svg>Funciona offline</li>
     <li style="--t:#FBC3A6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8.5a3.5 3.5 0 1 0 0 7c3.5 0 6.5-7 10-7a3.5 3.5 0 1 1 0 7c-3.5 0-6.5-7-10-7z"/></svg>Sem limites</li>
-    <li style="--t:#FFFDF7"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="7.4" r="4.4"/><path d="M1.8 20.6a7.8 7.8 0 0 1 12.6-6.1M17.2 15.6l5 5M22.2 15.6l-5 5"/></svg>Sem conta</li>
     <li class="water"><a href="/pt/how-much-water-does-ai-use"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.4 6 10.6a6 6 0 0 1-12 0c0-4.2 6-10.6 6-10.6z"/></svg>Economiza água</a></li>
+    <li style="--t:#FFFDF7"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="7.4" r="4.4"/><path d="M1.8 20.6a7.8 7.8 0 0 1 12.6-6.1M17.2 15.6l5 5M22.2 15.6l-5 5"/></svg>Sem conta</li>
   </ul>
 
   <div class="gd-home" id="try">
@@ -1800,10 +1807,10 @@ html:lang(hi) :is(h1, h2, h3), html:lang(th) :is(h1, h2, h3), html:lang(vi) :is(
     <p class="hp-sub">A IA na nuvem vive nos computadores de uma empresa. A IA local vive no seu.</p>
   </div>
   <ul class="md wy">
-    <li style="--t:#F9DD5E"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>Totalmente privada</h3><p>As suas conversas ficam no seu PC.</p><p class="wy-no">A IA na nuvem as envia para uma empresa.</p></li>
-    <li style="--t:#C9D8B4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.1 9.1a14 14 0 0 1 19.8 0M5.3 12.6a9.5 9.5 0 0 1 13.4 0M8.6 16a4.8 4.8 0 0 1 6.8 0M3.4 3.4l17.2 17.2"/><circle cx="12" cy="19.4" r="1.4" fill="currentColor" stroke="none"/></svg><h3>Totalmente offline</h3><p>Funciona em qualquer lugar, sem internet.</p><p class="wy-no">A IA na nuvem para quando o Wi-Fi cai.</p></li>
-    <li style="--t:#C3D3F2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.4 6.6 6.4 11a6.4 6.4 0 0 1-12.8 0c0-4.4 6.4-11 6.4-11z"/><path d="M3.4 3.4l17.2 17.2"/></svg><h3>Sem água para resfriar</h3><p>O seu PC não precisa.</p><p class="wy-no">A IA na nuvem usa água para resfriar os data centers.</p></li>
-    <li style="--t:#FBC3A6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><h3>Um futuro melhor</h3><p>Uma IA que é de todos.</p><p class="wy-no">A IA na nuvem é de poucas grandes empresas.</p></li>
+    <li style="--t:#F9DD5E"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>Totalmente privada</h3></li>
+    <li style="--t:#C9D8B4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.1 9.1a14 14 0 0 1 19.8 0M5.3 12.6a9.5 9.5 0 0 1 13.4 0M8.6 16a4.8 4.8 0 0 1 6.8 0M3.4 3.4l17.2 17.2"/><circle cx="12" cy="19.4" r="1.4" fill="currentColor" stroke="none"/></svg><h3>Totalmente offline</h3></li>
+    <li style="--t:#C3D3F2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.4 6.6 6.4 11a6.4 6.4 0 0 1-12.8 0c0-4.4 6.4-11 6.4-11z"/><path d="M3.4 3.4l17.2 17.2"/></svg><h3>Sem água para resfriar</h3></li>
+    <li style="--t:#FBC3A6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><h3>Um futuro melhor</h3></li>
   </ul>
 </section>
 
@@ -1817,17 +1824,17 @@ html:lang(hi) :is(h1, h2, h3), html:lang(th) :is(h1, h2, h3), html:lang(vi) :is(
   <figure class="cmp" data-vs aria-label="Velocidade do GreenCube, Ollama, LM Studio e llama.cpp">
     <div class="cmp-bar">
       <div class="cmp-tabs" role="tablist" aria-label="Tarefa">
-        <button type="button" role="tab" aria-selected="true" data-k="write" style="--t:#F9DD5E">Escrever <b data-x="write">1,2&times;</b></button>
-        <button type="button" role="tab" aria-selected="false" data-k="code" style="--t:#C3D3F2">Corrigir código <b data-x="code">1,4&times;</b></button>
-        <button type="button" role="tab" aria-selected="false" data-k="doc" style="--t:#FBC3A6">Reescrever <b data-x="doc">1,4&times;</b></button>
+        <button type="button" role="tab" aria-selected="false" data-k="write" style="--t:#F9DD5E">Escrever <b data-x="write">1,6&times;</b></button>
+        <button type="button" role="tab" aria-selected="true" data-k="code" style="--t:#C3D3F2">Corrigir código <b data-x="code">3,8&times;</b></button>
+        <button type="button" role="tab" aria-selected="false" data-k="doc" style="--t:#FBC3A6">Reescrever <b data-x="doc">2,7&times;</b></button>
       </div>
       <div class="cmp-opts">
-        <div class="cmp-seg" role="radiogroup" aria-label="Modelo"><button type="button" role="radio" aria-checked="true" data-model="e4b">Gemma 4 E4B</button><button type="button" role="radio" aria-checked="false" data-model="12b">Gemma 4 12B</button><button type="button" role="radio" aria-checked="false" data-model="qwen">Qwen3.5 4B</button></div>
+        <div class="cmp-seg" role="radiogroup" aria-label="Modelo"><button type="button" role="radio" aria-checked="false" data-model="e4b">Gemma 4 E4B</button><button type="button" role="radio" aria-checked="true" data-model="12b">Gemma 4 12B</button><button type="button" role="radio" aria-checked="false" data-model="26b">Gemma 4 26B</button><button type="button" role="radio" aria-checked="false" data-model="qwen">Qwen3.5 4B</button></div>
       </div>
     </div>
     <div class="cmp-body">
       <div class="cmp-big" aria-live="polite">
-        <p class="cmp-x"><span data-big>1,2</span><span class="cmp-times">&times;</span></p>
+        <p class="cmp-x"><span data-big>3,8</span><span class="cmp-times">&times;</span></p>
         <p class="cmp-what" data-what>mais rápido que o Ollama</p>
         <p class="cmp-how" data-how>ao escrever, com o Gemma 4 E4B</p>
       </div>
@@ -1836,10 +1843,9 @@ html:lang(hi) :is(h1, h2, h3), html:lang(th) :is(h1, h2, h3), html:lang(vi) :is(
         <div class="cmp-row"><span class="cmp-name">Ollama</span><span class="cmp-track"><i></i><span class="cmp-val"></span></span></div>
         <div class="cmp-row"><span class="cmp-name">LM Studio</span><span class="cmp-track"><i></i><span class="cmp-val"></span></span></div>
         <div class="cmp-row"><span class="cmp-name">llama.cpp</span><span class="cmp-track"><i></i><span class="cmp-val"></span></span></div>
-        <p class="cmp-unit">Barra maior = mais rápido.</p>
       </div>
     </div>
-    <figcaption class="cmp-foot"><span data-vs-setup>Gemma 4 E4B em uma NVIDIA T4</span><span>Cada app com sua própria cópia da IA, com o raciocínio desligado</span><span>Valor central de 3 testes ou mais, dez. 2026</span></figcaption>
+    <figcaption class="cmp-foot"><span data-vs-setup>Gemma 4 E4B em uma NVIDIA T4</span><span>Cada app com sua própria cópia da IA, com o raciocínio desligado</span><span>Mediana de testes repetidos, jan. 2027</span></figcaption>
   </figure>
 </section>
 
@@ -2184,14 +2190,14 @@ html:lang(hi) :is(h1, h2, h3), html:lang(th) :is(h1, h2, h3), html:lang(vi) :is(
   // goes back; a click on either button stops that.
   (() => {
     const fig = document.querySelector('.hm-scene'); if (!fig) return;
-    const V = { e4b: [65.1, 52.6, 44.8], '12b': [31.5, 22.9, 15.7] };  // tokens a second: GreenCube, Ollama, LM Studio
+    const V = { e4b: [71.7, 48.6, 41.4], '12b': [35.8, 21.7, 14.6], '26b': [53.9, 28.9, 14.3] };  // tokens a second: GreenCube, Ollama, LM Studio
     const rows = [...fig.querySelectorAll('.hm-speed li')], btns = [...fig.querySelectorAll('.hm-switch button')]; let timers = [];
     const show = (on) => {
       btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.on === on)));
       rows.forEach((r, i) => { r.querySelector('i').style.setProperty('--v', (V[on][i] / V[on][0]).toFixed(3)); r.querySelector('em').textContent = Math.round(V[on][i]); });
     };
     btns.forEach((b) => b.addEventListener('click', () => { timers.forEach(clearTimeout); show(b.dataset.on); }));
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timers = [setTimeout(show, 7000, '12b'), setTimeout(show, 13500, 'e4b')];
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timers = [setTimeout(show, 6500, '26b'), setTimeout(show, 12500, '12b'), setTimeout(show, 18500, 'e4b')];
   })();
 </script>
 <script>
@@ -2203,17 +2209,17 @@ html:lang(hi) :is(h1, h2, h3), html:lang(th) :is(h1, h2, h3), html:lang(vi) :is(
     const fig = document.querySelector('[data-vs]');
     if (!fig) return;
     // tokens a second: [GreenCube, Ollama, LM Studio, llama.cpp]
-    // NVIDIA T4, Google Colab, 24 Dec 2026, the same card for every app, thinking off in every app, GreenCube = the 0.1.56 code (c342550), medians of 3 rounds (Qwen: 11 rounds on 3 cards; greencube-bench/fair-1224/raw).
-    // "write" = two questions a round, "code" and "doc" one each. Every code edit was run and every document read: all right, in every app.
-    const DATA = { e4b: { write: [65.1, 52.6, 44.8, 53.1], code: [115.0, 83.8, 42.3, 50.3], doc: [128.0, 88.4, 42.4, 52.3] }, '12b': { write: [31.5, 22.9, 15.7, 22.6], code: [57.6, 33.2, 15.2, 21.0], doc: [50.9, 32.0, 15.9, 22.0] }, qwen: { write: [47.0, 49.7, 49.7, 46.4], code: [44.8, 49.6, 49.6, 43.9], doc: [43.7, 49.8, 49.9, 43.6] } };
+    // NVIDIA T4, Google Colab, 1 Jan 2027, the same card for every app, thinking off in every app, GreenCube 0.1.59 (88e0458/6915c64), Ollama 0.40.26, LM Studio (lms 8099d2a), llama.cpp b13604 CUDA 12.8.
+    // "write" = median across two chat questions (W1+W2, 4-6 runs), "code" and "doc" = median of repeated runs (2-3 rounds; 0.1.59-benchmarks/benchmarks_0159.json).
+    const DATA = { e4b: { write: [71.7, 48.6, 41.4, 52.2], code: [185.7, 84.0, 37.5, 50.0], doc: [181.6, 86.8, 37.5, 50.1] }, '12b': { write: [35.8, 21.7, 14.6, 20.4], code: [115.9, 30.6, 14.2, 20.0], doc: [74.8, 27.9, 15.6, 21.4] }, '26b': { write: [53.9, 28.9, 14.3, 31.0], code: [107.0, 42.3, 13.0, 30.3], doc: [70.9, 42.5, 14.9, 31.0] }, qwen: { write: [54.8, 49.7, 49.8, 40.0], code: [183.6, 49.6, 42.5, 36.7], doc: [253.8, 50.0, 44.9, 37.2] } };
     const APPS = ['GreenCube', 'Ollama', 'LM Studio', 'llama.cpp'];
     // whole sentences, so every language can put {a} (the app) and {m} (the model) where they belong
     const SAY = {"faster": "mais rápido que o {a}", "slower": "a velocidade do {a}", "same": "quase igual ao {a}", "lead": "O {a} é mais rápido aqui.", "tie": "Quase igual ao {a}.", "setup": "{m} em uma NVIDIA T4", "write": "ao escrever, com o {m}", "code": "ao editar código, com o {m}", "doc": "ao reescrever um documento, com o {m}", "dot": ",", "stop": ". "};
     const say = (k, w) => SAY[k].replace(/\{[am]\}/, w), num = (x) => x.toFixed(1).replace('.', SAY.dot);
-    const MODEL = { e4b: 'Gemma 4 E4B', '12b': 'Gemma 4 12B', qwen: 'Qwen3.5 4B' };
+    const MODEL = { e4b: 'Gemma 4 E4B', '12b': 'Gemma 4 12B', '26b': 'Gemma 4 26B', qwen: 'Qwen3.5 4B' };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const tabs = [...fig.querySelectorAll('[role="tab"]')].filter((t) => { t.hidden = !DATA.e4b[t.dataset.k]; return !t.hidden; }), rows = [...fig.querySelectorAll('.cmp-row')], big = fig.querySelector('[data-big]');
-    let model = 'e4b', k = 'write', shown = 0, seen = still || !('IntersectionObserver' in window);
+    let model = '12b', k = 'code', shown = 0, seen = still || !('IntersectionObserver' in window);
     const compare = (v) => ({ r: v[0] / v[1], who: APPS[1] });
     const others = (v) => [2, 3].map((i) => { const x = v[0] / v[i]; return x < .95 ? say('lead', APPS[i]) : x < 1.05 ? say('tie', APPS[i]) : ''; }).filter(Boolean).join(' ');
     const count = (to) => {

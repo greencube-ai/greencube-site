@@ -272,7 +272,7 @@ PRICE = {'nl': '€ 19,99', 'pt': '€19,99', 'id': '€19,99', 'ar': '19.99 €
 STOP = {'ja': '。', 'zh': '。', 'zh-tw': '。', 'hi': '।', 'th': ''}
 # what stays as it is in every language: names, languages, what a terminal prints
 SAME = {'GreenCube', 'Claude Code', 'Codex', 'Crush', 'Goose', 'Qwen Code', 'Kilo Code', 'Local AI Index', 'English', 'Español', 'Português', 'Français', 'Deutsch', 'Italiano', 'Nederlands', 'Polski',
-        'Türkçe', 'Indonesia', 'Tiếng Việt', 'Ollama', 'LM Studio', 'Gemma 4 E4B', 'Gemma 4 12B', 'Qwen3.5 4B', 'llama.cpp', 'Cube 2B',
+        'Türkçe', 'Indonesia', 'Tiếng Việt', 'Ollama', 'LM Studio', 'Gemma 4 E4B', 'Gemma 4 12B', 'Gemma 4 26B', 'Qwen3.5 4B', 'llama.cpp', 'Cube 2B',
         '&uarr;', '&rarr;', '&times;', 'Terminal', 'my-shop', 'C:\\code\\my-shop&gt;', 'opencode', 'OpenCode', 'Cube 4B &middot; GreenCube',
         'Read  invoice.js', 'Edit  invoice.js', '-   for (let i = 1; i &lt; items.length; i++)', '+   for (let i = 0; i &lt; items.length; i++)',
         'Run   node --test', 'pass 2', 'fail 0', '8 GB', '16 GB', 'Sprout', 'support@greencube.app', 'GitHub', 'Blog', '© 2026 GreenCube. Edunexis SL. Made in Spain.',
